@@ -1,8 +1,14 @@
 // Plays the synthesized effects. Clips are rendered once (lib/game/sounds.dart),
 // written to the temporary directory and played from a small pool of players,
 // rate-limited per effect as sounds.js does. Audio failures never reach the game.
+//
+// As sounds.js draws each effect fresh, clips vary: pops, reflections and the
+// fanfare follow the music's chord (a new song every level, a new chord every bar
+// while music plays), and effects with random parts have a few takes, one picked
+// at random each time.
 import 'dart:io';
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
@@ -19,12 +25,20 @@ class SfxPlayer {
   final List<AudioPlayer> _pool = [];
   int _next = 0;
   final Map<String, Future<String?>> _files = {};
+  final Map<String, String> _rendered = {};
   final Map<Sfx, int> _lastAt = {};
   final Stopwatch _clock = Stopwatch()..start();
   bool _ready = false;
   bool _broken = false;
 
-  SfxPlayer({this.enabled = true});
+  final math.Random _random = math.Random();
+
+  /// Takes of each effect with random parts.
+  static const _takes = 3;
+
+  SfxPlayer({this.enabled = true}) {
+    music.onChord = () => unawaited(_warmChord());
+  }
 
   void setSetting(String value) {
     enabled = value != 'off';
@@ -67,28 +81,48 @@ class SfxPlayer {
     }
   }
 
-  static String _key(Sfx kind, int arg) {
-    if (kind == Sfx.pop) return 'pop${(arg - 1) % 60}';
-    if (kind == Sfx.reflect) return 'reflect${arg.abs() % 3}';
-    if (kind == Sfx.win) return 'win$arg';
-    return kind.name;
+  static String _key(Sfx kind, int arg, SfxChord chord, int take) {
+    final base = switch (kind) {
+      Sfx.pop => 'pop${(arg - 1) % 60}',
+      Sfx.reflect => 'reflect${arg.abs() % 3}',
+      Sfx.win => 'win$arg',
+      _ => kind.name,
+    };
+    return [base, if (sfxUsesChord(kind)) chord.key, if (sfxVaries(kind)) 't$take'].join('-');
   }
 
-  Future<String?> _file(Sfx kind, int arg) =>
-      _files.putIfAbsent(_key(kind, arg), () async {
-        try {
-          final bytes = await compute(_render, (kind.index, arg));
-          final dir = await getTemporaryDirectory();
-          final f = File('${dir.path}/mf-${_key(kind, arg)}.wav');
-          await f.writeAsBytes(bytes, flush: true);
-          return f.path;
-        } catch (_) {
-          return null;
-        }
-      });
+  Future<String?> _file(Sfx kind, int arg, {int? take}) {
+    final chord = music.chord, t = take ?? _random.nextInt(_takes);
+    final key = _key(kind, arg, chord, t);
+    // Chords change every level: keep the cache bounded.
+    if (_files.length > 400) {
+      _files.removeWhere((k, _) => k.contains('.'));
+      _rendered.removeWhere((k, _) => k.contains('.'));
+    }
+    return _files.putIfAbsent(key, () async {
+      try {
+        final bytes = await compute(_render, (kind.index, arg, 7 + 101 * t, chord.bass, chord.melody));
+        // On macOS this folder does not exist until something creates it.
+        final dir = await (await getTemporaryDirectory()).create(recursive: true);
+        final f = File('${dir.path}/mf-$key.wav');
+        await f.writeAsBytes(bytes, flush: true);
+        return _rendered[key] = f.path;
+      } catch (_) {
+        return null;
+      }
+    });
+  }
 
-  static Uint8List _render((int, int) a) =>
-      renderSfx(Sfx.values[a.$1], a.$2, gain: .6);
+  static Uint8List _render((int, int, int, double, List<double>) a) =>
+      renderSfx(Sfx.values[a.$1], a.$2, gain: .6, seed: a.$3, chord: SfxChord(a.$4, a.$5));
+
+  /// Render the new chord's common clips ahead of the next pop or fanfare.
+  Future<void> _warmChord() async {
+    if (!enabled) return;
+    for (final (kind, arg) in [(Sfx.win, 3), (Sfx.pop, 1), (Sfx.pop, 2), (Sfx.pop, 3), (Sfx.reflect, 0), (Sfx.win, 2), (Sfx.win, 1)]) {
+      await _file(kind, arg, take: 0);
+    }
+  }
 
   /// Render the common clips ahead of the first tap.
   Future<void> warmUp() async {
@@ -103,7 +137,7 @@ class SfxPlayer {
       Sfx.reflect,
       Sfx.spring,
     ]) {
-      await _file(k, 1);
+      await _file(k, 1, take: 0);
     }
   }
 
@@ -120,7 +154,17 @@ class SfxPlayer {
     try {
       await _init();
       if (_broken || _pool.isEmpty) return;
-      final path = await _file(kind, arg);
+      // A take not rendered yet is started for next time; this play uses one that is.
+      final take = _random.nextInt(_takes);
+      final chord = music.chord;
+      var path = _rendered[_key(kind, arg, chord, take)];
+      if (path == null) {
+        final pending = _file(kind, arg, take: take);
+        for (var t = 0; t < _takes && path == null; t++) {
+          path = _rendered[_key(kind, arg, chord, t)];
+        }
+        path ??= await pending;
+      }
       if (path == null) return;
       final p = _pool[_next];
       _next = (_next + 1) % _pool.length;

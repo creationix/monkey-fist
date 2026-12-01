@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../game/music.dart';
+import '../game/sounds.dart';
 
 /// Bounded PCM streaming: synthesize one bar off the UI thread, then let the
 /// native audio buffer pace the next one. No files, downloads or growing queue.
@@ -14,6 +16,23 @@ class MusicPlayer with WidgetsBindingObserver {
   int _level = 1, _epoch = 0;
   bool _playing = false, _foreground = true, _running = false;
   final Stopwatch _activity = Stopwatch()..start();
+
+  /// The chord effects are tuned to: the bar playing now, or with music off the
+  /// first chord of the level's song (music.js getChord).
+  SfxChord chord = SfxChord.notes(_songChord(1, 0));
+
+  /// Called when [chord] changes, so effects can be rendered ahead.
+  void Function()? onChord;
+
+  static List<int> _songChord(int level, int bar) =>
+      ((musicSongs[(level - 1) % musicSongs.length] as Map<String, dynamic>)['chords'][bar % 4] as List).cast<int>();
+
+  void _setChord(int level, int bar) {
+    final next = SfxChord.notes(_songChord(level, bar));
+    if (next.key == chord.key) return;
+    chord = next;
+    onChord?.call();
+  }
 
   MusicPlayer() {
     WidgetsBinding.instance.addObserver(this);
@@ -53,6 +72,7 @@ class MusicPlayer with WidgetsBindingObserver {
   void startLevel(int level) {
     _stop();
     _level = level;
+    _setChord(level, 0);
     _playing = true;
     activity();
     _sync();
@@ -100,6 +120,8 @@ class MusicPlayer with WidgetsBindingObserver {
           'pcm': rendered.$2,
         });
         if (accepted != true) break;
+        // One bar plays while the next waits: the audible bar is the one before.
+        _setChord(level, math.max(0, synth.bar - 2));
       }
     } catch (_) {
       // A missing/unavailable audio device must not interrupt a puzzle.
