@@ -16,7 +16,9 @@ offline. Open the game (the link above, not this page), then:
 - **Desktop (Chrome or Edge):** click the install icon at the right end of the
   address bar, or choose **Install Monkey Fist** from the menu.
 
-The native Android and iOS apps are built from [`flutter/`](flutter/README.md).
+The native apps (Android, iOS, macOS and Windows) are built from
+[`flutter/`](flutter/README.md); each release on GitHub has the Android, macOS
+and Windows downloads.
 
 ## Layout
 
@@ -25,8 +27,8 @@ generate the same levels:
 
 - [`web/`](web/README.md): the browser game in plain JavaScript, with no build
   step. It is the reference for rules and generation.
-- [`flutter/`](flutter/README.md): the native app for Android, iOS and iPadOS,
-  with the generator ported to Dart.
+- [`flutter/`](flutter/README.md): the native app for Android, iOS, iPadOS,
+  macOS and Windows, with the generator ported to Dart.
 - [`moonbit/`](moonbit/README.md): the generator in MoonBit, compiled to
   WebAssembly. The web game loads it through `web/moonbit`, a link to this folder.
 
@@ -38,4 +40,5 @@ The web game is published on [revision](https://revision.studio): `git push revi
 serves it at https://monkey-fist.revision.site/web/ (see AGENTS.md). Releases are
 tagged with `tools/release.sh`, one version for the web game and the native apps
 (see [flutter/README.md](flutter/README.md#versions)). Workflows in
-`.github/workflows` build the Android APK and check that the iOS app compiles.
+`.github/workflows` build the Android, macOS and Windows apps and check that the
+iOS app compiles.

@@ -1,7 +1,7 @@
-# Monkey Fist for Android and iOS (Flutter)
+# Monkey Fist native apps (Flutter)
 
 A native version of the Monkey Fist rope puzzle: one Dart/Flutter codebase for
-Android phones and tablets, iPhone and iPad. It plays the same 120 Journey levels
+Android phones and tablets, iPhone and iPad, Macs and Windows PCs. It plays the same 120 Journey levels
 and the same Custom sets as the web game. Every level is regenerated on the
 device from its seed with a Dart port of the generator, and it matches the
 JavaScript output exactly.
@@ -204,14 +204,35 @@ https://docs.flutter.dev/deployment/android for its format), or with the debug
 key when that file is missing. Android installs an update only over a copy
 signed with the same key, so sign every build you hand out with the upload key.
 
-The [Android workflow](../.github/workflows/android-build.yml) builds and tests
-every push to `main` that touches `flutter/`. It signs the APK with the same key,
-from the `ANDROID_UPLOAD_KEYSTORE` (base64 of the `.jks`) and
-`ANDROID_UPLOAD_PASSWORD` secrets, and publishes it on the rolling
-`android-latest` prerelease. To sideload, open
+The [native builds workflow](../.github/workflows/native-builds.yml) builds and
+tests every push to `main` that touches `flutter/`, for Android, macOS and
+Windows. It signs the APKs with the same key, from the `ANDROID_UPLOAD_KEYSTORE`
+(base64 of the `.jks`) and `ANDROID_UPLOAD_PASSWORD` secrets, and publishes them
+on the rolling `android-latest` prerelease. To sideload, open
 https://github.com/creationix/monkey-fist/releases/download/android-latest/monkey-fist.apk
-(the 64-bit ARM APK) on the device and allow the browser to install apps. A version tag publishes
-that version's own release too (see [Versions](#versions)).
+(the 64-bit ARM APK) on the device and allow the browser to install apps. A
+version tag publishes that version's own release too (see [Versions](#versions)).
+
+## Build for macOS and Windows
+
+```sh
+flutter build macos --release     # build/macos/Build/Products/Release/Monkey Fist.app
+flutter build windows --release   # build/windows/x64/runner/Release/MonkeyFist.exe (on Windows)
+```
+
+Each needs its own OS: Xcode on a Mac, Visual Studio with the C++ desktop
+workload on Windows. The workflow builds both and publishes them as zips on the
+rolling `desktop-latest` prerelease and on each version's release.
+
+Neither is signed yet. macOS refuses a downloaded app until it's allowed in
+Settings → Privacy & Security → Open Anyway; Windows SmartScreen warns until
+More info → Run anyway. Signing them for good takes an Apple Developer ID
+certificate with notarization, and a Windows code-signing certificate, added to
+the workflow as secrets.
+
+On macOS the game's background runs under a transparent title bar
+(`macos/Runner/MainFlutterWindow.swift`, with the inset in `lib/main.dart`).
+Music plays only on Android and iOS, whose native code streams it.
 
 ## Versions
 
@@ -223,7 +244,8 @@ One version covers the web game and the native apps. `tools/release.sh 1.1.0`
   `<meta name="release">`: `v1.1.0`, or `v1.1.0+3` three commits past it (`dev`
   in a live session or a local copy). It serves the tag at
   `https://monkey-fist--v1-1-0.revision.site/web/` for good;
-- the Android workflow publishes a GitHub release with that version's APK.
+- the native builds workflow publishes a GitHub release with that version's
+  Android APKs and macOS and Windows apps.
 
 Settings shows the version on every platform: the web game from that meta tag,
 the native apps from `pubspec.yaml` with the build number. The build number is the commit count on `main`, which the workflow also

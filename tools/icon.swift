@@ -1,6 +1,6 @@
 // Draws the app icons: the monkey fist knot, an orange one for the web game and a
 // blue one for the native (Flutter) app, so the two can be told apart when both
-// are installed (the macOS app uses the native one). Change the art here and rerun:
+// are installed (the desktop apps use the native one). Change the art here and rerun:
 //
 //   swift tools/icon.swift   (from the repository root, on a Mac)
 //
@@ -108,26 +108,42 @@ for (density, size) in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 14
   write(nativeIcon, "\(res)\(density)/ic_launcher_foreground.png", size: size * 9 / 4, art: size * 3 / 2)
 }
 
-// macOS: the art in a rounded square with a margin and a soft shadow, as macOS
-// app icons are drawn (824 of 1024 px).
-func writeMac(_ svg: String, _ path: String, size: Int) {
-  let s = Double(size), inset = s * 100 / 1024, side = s * 824 / 1024
+// Desktop icons: the art in a rounded square on a transparent canvas. macOS
+// draws it at 824 of 1024 px with a soft shadow; Windows nearly fills the canvas.
+func rounded(_ svg: String, size: Int, side fraction: Double, shadow: Bool) -> Data {
+  let s = Double(size), side = s * fraction, inset = (s - side) / 2
   let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
                       space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-  let rect = CGRect(x: inset, y: inset + s * 10 / 1024, width: side, height: side)
+  let rect = CGRect(x: inset, y: inset + (shadow ? s * 10 / 1024 : 0), width: side, height: side)
   let shape = CGPath(roundedRect: rect, cornerWidth: side * 0.225, cornerHeight: side * 0.225, transform: nil)
-  ctx.saveGState()
-  ctx.setShadow(offset: CGSize(width: 0, height: -s * 10 / 1024), blur: s * 20 / 1024, color: CGColor(gray: 0, alpha: 0.3))
-  ctx.addPath(shape); ctx.setFillColor(CGColor(gray: 0, alpha: 1)); ctx.fillPath()
-  ctx.restoreGState()
+  if shadow {
+    ctx.saveGState()
+    ctx.setShadow(offset: CGSize(width: 0, height: -s * 10 / 1024), blur: s * 20 / 1024, color: CGColor(gray: 0, alpha: 0.3))
+    ctx.addPath(shape); ctx.setFillColor(CGColor(gray: 0, alpha: 1)); ctx.fillPath()
+    ctx.restoreGState()
+  }
   ctx.addPath(shape); ctx.clip()
   NSGraphicsContext.saveGraphicsState()
   NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
   NSImage(data: Data(svg.utf8))!.draw(in: rect)
   NSGraphicsContext.restoreGraphicsState()
-  try! NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!
-    .write(to: URL(fileURLWithPath: path))
+  return NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!
 }
 for size in [16, 32, 64, 128, 256, 512, 1024] {
-  writeMac(nativeIcon, "flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_\(size).png", size: size)
+  try! rounded(nativeIcon, size: size, side: 824 / 1024, shadow: true)
+    .write(to: URL(fileURLWithPath: "flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_\(size).png"))
 }
+
+// Windows: an .ico of PNG images, one per size Windows asks for.
+let icoSizes = [16, 24, 32, 48, 64, 128, 256]
+let pngs = icoSizes.map { rounded(nativeIcon, size: $0, side: 0.94, shadow: false) }
+var ico = Data([0, 0, 1, 0, UInt8(icoSizes.count), 0])
+var offset = 6 + 16 * icoSizes.count
+func le16(_ v: Int) -> [UInt8] { [UInt8(v & 255), UInt8(v >> 8 & 255)] }
+func le32(_ v: Int) -> [UInt8] { le16(v & 0xFFFF) + le16(v >> 16) }
+for (size, png) in zip(icoSizes, pngs) {
+  ico += [UInt8(size % 256), UInt8(size % 256), 0, 0] + le16(1) + le16(32) + le32(png.count) + le32(offset)
+  offset += png.count
+}
+for png in pngs { ico += png }
+try! ico.write(to: URL(fileURLWithPath: "flutter/windows/runner/resources/app_icon.ico"))
