@@ -420,16 +420,18 @@ Set<int> reachableFeatures(Geo g, List<Path?> paths, [int budget = 10000]) {
   };
   final live = <int>{};
   if (all.isEmpty) return live;
+  Pt point(int c) => g.hex ? hexPoint(c, g.w) : Pt(c % g.w, c ~/ g.w);
   var visited = 0;
   for (final original in paths) {
     if (original == null || original.length < 2) continue;
-    var path = original;
+    // The rope as board cells, and each state as one character per cell (cells
+    // fit in 16 bits), rather than points rebuilt and joined every step.
+    var cells = [for (final p in original) g.cell(p)];
     final seen = <String>{};
     while (true) {
       if (visited++ >= budget) return all;
-      final cells = [for (final p in path) g.cell(p)];
-      if (!seen.add(cells.join(','))) break;
-      final head = path[path.length - 1], previous = path[path.length - 2];
+      if (!seen.add(String.fromCharCodes(cells))) break;
+      final head = point(cells.last), previous = point(cells[cells.length - 2]);
       var dq = head.q - previous.q, dr = head.r - previous.r;
       final axis = g.mirror[cells.last];
       if (axis >= 0) {
@@ -447,8 +449,8 @@ Set<int> reachableFeatures(Geo g, List<Path?> paths, [int budget = 10000]) {
       if (cells.contains(at)) break;
       if (all.contains(at)) live.add(at);
       if (live.length == all.length) return all;
-      path = [...path.skip(1), next];
-      if (g.spring[at]) path = path.reversed.toList();
+      cells = cells.sublist(1)..add(at);
+      if (g.spring[at]) cells = cells.reversed.toList();
     }
   }
   return live;
