@@ -1,0 +1,9 @@
+<resources>
+    <!-- The window behind Compose: the web game's page color, so launch and edge-to-edge bars match. -->
+    <style name="Theme.MonkeyFist" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="page">#FF091D27</color>
+</resources>

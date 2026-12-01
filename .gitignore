@@ -1,1 +1,11 @@
 agent.mjs
+
+# Android (Gradle) build output and local SDK paths
+android/**/build/
+android/**/.gradle/
+android/**/.kotlin/
+android/local.properties
+android/**/*.iml
+android/**/.idea/
+android/**/captures/
+android/**/.cxx/
