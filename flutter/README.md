@@ -119,9 +119,16 @@ Run `flutter doctor` to check.
 
 ```sh
 flutter build apk --debug            # quick, debuggable APK for local testing
-flutter build apk --release          # a universal APK in build/app/outputs/flutter-apk/
+flutter build apk --release --split-per-abi   # one APK per processor, in build/app/outputs/flutter-apk/
 flutter build appbundle --release    # an .aab for Google Play
 ```
+
+`--split-per-abi` builds one APK per processor, about 16–20 MB each, instead of
+a 53 MB universal APK that carries all three: `arm64-v8a` for every current
+phone, `armeabi-v7a` for older 32-bit phones, and `x86_64` for emulators and
+Chromebooks. Flutter adds 2000, 1000 or 4000 to each one's version code, so
+each updates its own earlier builds. Google Play's App Bundle gives each device
+only its own code by itself.
 
 ### Local development on Linux
 
@@ -203,7 +210,7 @@ from the `ANDROID_UPLOAD_KEYSTORE` (base64 of the `.jks`) and
 `ANDROID_UPLOAD_PASSWORD` secrets, and publishes it on the rolling
 `android-latest` prerelease. To sideload, open
 https://github.com/creationix/monkey-fist/releases/download/android-latest/monkey-fist.apk
-on the device and allow the browser to install apps. A version tag publishes
+(the 64-bit ARM APK) on the device and allow the browser to install apps. A version tag publishes
 that version's own release too (see [Versions](#versions)).
 
 ## Versions
@@ -224,7 +231,7 @@ uses, so every later commit builds higher, as Android and the App Store
 require. Give local builds the same, so they order with CI's:
 
 ```sh
-flutter build apk --release --build-number "$(git rev-list --count HEAD)"
+flutter build apk --release --split-per-abi --build-number "$(git rev-list --count HEAD)"
 ```
 
 ## Build for iOS and iPadOS
