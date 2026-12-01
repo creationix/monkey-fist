@@ -27,6 +27,8 @@ generate the same levels:
   step. It is the reference for rules and generation.
 - [`flutter/`](flutter/README.md): the native app for Android, iOS and iPadOS,
   with the generator ported to Dart.
+- [`ios/`](ios/README.md) and [`android/`](android/README.md): experimental
+  native ports in Swift and Kotlin, compared with Flutter in their `REPORT.md`.
 - [`moonbit/`](moonbit/README.md): the generator in MoonBit, compiled to
   WebAssembly. The web game loads it through `web/moonbit`, a link to this folder.
 
