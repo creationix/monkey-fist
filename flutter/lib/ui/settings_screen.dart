@@ -181,6 +181,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12, color: appMuted(context)),
                   ),
+                  const SizedBox(height: 6),
+                  // The version and build from pubspec.yaml (tools/release.sh sets
+                  // them), which flutter passes to every build.
+                  Text(
+                    'Monkey Fist ${const String.fromEnvironment('FLUTTER_BUILD_NAME')}'
+                    ' (build ${const String.fromEnvironment('FLUTTER_BUILD_NUMBER')})',
+                    key: const ValueKey('settings-version'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: appMuted(context)),
+                  ),
                 ],
               ),
             ),

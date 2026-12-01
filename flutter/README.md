@@ -203,9 +203,27 @@ from the `ANDROID_UPLOAD_KEYSTORE` (base64 of the `.jks`) and
 `ANDROID_UPLOAD_PASSWORD` secrets, and publishes it on the rolling
 `android-latest` prerelease. To sideload, open
 https://github.com/creationix/monkey-fist/releases/download/android-latest/monkey-fist.apk
-on the device and allow the browser to install apps. The workflow's run number
-is the version code; Android refuses a lower version code than the one
-installed, so give local builds a higher `--build-number` if you mix them.
+on the device and allow the browser to install apps. A version tag publishes
+that version's own release too (see [Versions](#versions)).
+
+## Versions
+
+One version covers the web game and the native apps. `tools/release.sh 1.1.0`
+(from the repository root, on `main`) sets it in `pubspec.yaml` and in the web
+game's settings, commits, tags `v1.1.0`, and pushes to revision and GitHub:
+
+- revision serves the tag at `https://monkey-fist--v1-1-0.revision.site/web/`
+  for good;
+- the Android workflow publishes a GitHub release with that version's APK.
+
+Settings shows the version on every platform; the native apps add the build
+number. The build number is the commit count on `main`, which the workflow also
+uses, so every later commit builds higher, as Android and the App Store
+require. Give local builds the same, so they order with CI's:
+
+```sh
+flutter build apk --release --build-number "$(git rev-list --count HEAD)"
+```
 
 ## Build for iOS and iPadOS
 
@@ -229,11 +247,11 @@ TestFlight installs builds on testers' devices without publishing the app.
 1. In App Store Connect, add the app once (My Apps → + → New App) with the
    bundle identifier above. The App Store name must be unique; the name under
    the icon stays "Monkey Fist".
-2. Build an App Store archive and .ipa, raising the build number for every
-   upload (or raise the `+N` in `pubspec.yaml`):
+2. Build an App Store archive and .ipa; the commit count gives every upload a
+   higher build number:
 
    ```sh
-   flutter build ipa --release --build-number 2
+   flutter build ipa --release --build-number "$(git rev-list --count HEAD)"
    ```
 
 3. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open
