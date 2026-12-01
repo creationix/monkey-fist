@@ -711,14 +711,17 @@ class _Layout {
                   ),
                 )
                 .reduce(math.max);
+      // The board's panel reaches 8 past the fitted board (GameState.panel), so
+      // the side bands keep that and a 12 gap clear of the title and score.
+      const gap = 8 + 12;
       layout.bands = EdgeInsets.fromLTRB(
         math.max(
               layout.headingLeft + heading,
               layout.toolbarSide + button.width * 2 + 14,
             ) +
-            8,
+            gap,
         14,
-        layout.scoreRight + math.max(48, scoreWidth) + 8,
+        layout.scoreRight + math.max(48, scoreWidth) + gap,
         14,
       );
     } else {
