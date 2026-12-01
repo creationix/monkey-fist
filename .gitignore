@@ -9,3 +9,9 @@ android/**/*.iml
 android/**/.idea/
 android/**/captures/
 android/**/.cxx/
+
+# Native iOS app (ios/): Xcode and SwiftPM build output
+ios/build/
+ios/MonkeyFistKit/.build/
+ios/MonkeyFistKit/.swiftpm/
+ios/**/xcuserdata/
