@@ -6,7 +6,7 @@ const level = { W: 4, H: 5, ropes: [[{q:0,r:0},{q:1,r:0}]], plan: [0] };
 function harness(behavior, generate = () => { throw Error('Unexpected main-thread fallback'); }) {
   const calls = [], local = [], context = {setTimeout,clearTimeout,Date,Array,Error,Promise,
     H:{code:()=> 'J3-MONKEYFIST',generate:options=>{local.push(options);return generate(options);}},
-    levelCache:new Map(),pendingGeneration:null,workersWork:true,WORKER:'generator-worker.js?v=23',local};
+    levelCache:new Map(),pendingGeneration:null,workersWork:true,WORKER:'generator-worker.js',local};
   context.MFMoonBit={generate:async(options,fallback)=>fallback(options)};
   context.Worker = class {
     constructor(url) {this.url=url;this.terminated=false;calls.push(this);behavior(this,calls.length,'construct');}
@@ -28,7 +28,7 @@ for(const failure of ['load','message','construct','incomplete']) test(`one tran
     },0);
   });
   assert.equal(await context.weave({index:10}),level);
-  assert.equal(calls.length,2);assert.match(calls[1].url,/&retry=/);assert.ok(calls.slice(failure === 'construct' ? 1 : 0).every(w=>w.terminated));
+  assert.equal(calls.length,2);assert.match(calls[1].url,/\?retry=/);assert.ok(calls.slice(failure === 'construct' ? 1 : 0).every(w=>w.terminated));
   assert.equal(context.pendingGeneration,null);assert.equal(await context.weave({index:10}),level);assert.equal(calls.length,2);
 });
 test('cancellation during retry delay resolves quietly and never creates the stale retry',async()=>{
@@ -54,17 +54,6 @@ for(const failure of ['load','construct']) test(`workers that keep failing to ${
   assert.equal(calls.length,2);assert.equal(context.local.length,1);assert.equal(context.workersWork,false);
   assert.equal(await context.weave({index:11}),level);
   assert.equal(calls.length,2,'no new worker once workers failed');assert.equal(context.local.length,2);
-});
-test('service worker falls back to cached assets on 5xx, but preserves 404 and uncached server errors',async()=>{
-  const handlers={},cacheHit={cached:true}; let response,hit;
-  const context={URL,Response:{error:()=>({networkError:true})},self:{location:new URL('https://example.test/game/sw.js'),addEventListener:(name,fn)=>handlers[name]=fn},
-    fetch:async()=>response,caches:{match:async()=>hit,open:async()=>({put(){}})}};
-  vm.createContext(context);vm.runInContext(fs.readFileSync(require.resolve('../sw.js'),'utf8'),context);
-  const request={method:'GET',url:'https://example.test/game/generator-worker.js?v=13',mode:'same-origin'};
-  async function run(status,cached){response={ok:false,status};hit=cached;let promise;handlers.fetch({request,respondWith:p=>promise=p});return promise;}
-  assert.equal(await run(503,cacheHit),cacheHit);
-  assert.equal((await run(503,undefined)).status,503);
-  assert.equal((await run(404,cacheHit)).status,404);
 });
 test('the real level 11 recovers from its first worker asset request failing',{timeout:60000},async()=>{
   const {base,launch,ready}=require('./browser-helpers.cjs'),browser=await launch();

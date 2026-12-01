@@ -15,11 +15,11 @@ async function load() {
   // wasm-gc first (Chrome 119+, Firefox 120+, Safari 18.2+); the JS build otherwise or on request.
   if (params.get('engine') !== 'js' && typeof WebAssembly === 'object') {
     try {
-      const { instance } = await WebAssembly.instantiateStreaming(fetch('dist/mf.wasm?v=1'), {});
+      const { instance } = await WebAssembly.instantiateStreaming(fetch('dist/mf.wasm'), {});
       return [wrap(instance.exports), 'wasm-gc'];
     } catch (e) { console.warn('wasm-gc unavailable, using the JS build', e); }
   }
-  return [wrap(await import('../dist/mf.js?v=1')), 'js'];
+  return [wrap(await import('../dist/mf.js')), 'js'];
 }
 const [mf, engine] = await load(), X = mf.raw;
 window.mf = mf; // for tests and benchmarks

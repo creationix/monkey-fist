@@ -35,15 +35,15 @@
   // load(): Promise of the generator; rejects only if neither build loads.
   async function load(base, { wasm = true } = {}) {
     if (wasm && typeof WebAssembly === 'object') try {
-      const bytes = await (await fetch(base + 'dist/gen.wasm?v=1')).arrayBuffer();
+      const bytes = await (await fetch(base + 'dist/gen.wasm')).arrayBuffer();
       const { instance } = await WebAssembly.instantiate(bytes, {});
       return wrap(instance.exports, 'wasm-gc');
     } catch { /* No wasm-gc (Safari before 18.2): use the JS build. */ }
     if (!root.MFCore) {
-      if (typeof importScripts === 'function') importScripts(base + 'dist/gen.js?v=1');
+      if (typeof importScripts === 'function') importScripts(base + 'dist/gen.js');
       else await new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = base + 'dist/gen.js?v=1'; s.onload = resolve; s.onerror = () => reject(Error('Could not load the generator'));
+        s.src = base + 'dist/gen.js'; s.onload = resolve; s.onerror = () => reject(Error('Could not load the generator'));
         document.head.append(s);
       });
     }

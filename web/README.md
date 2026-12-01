@@ -3,7 +3,7 @@
 A tap-to-untangle puzzle with colorful braided ropes on square and hexagonal grids.
 No build step, dependencies, accounts, or network requests during play.
 
-**Play:** https://creationix.github.io/monkey-fist/
+**Play:** https://monkey-fist.revision.site/web/
 
 ## One journey, both grids
 
@@ -223,7 +223,7 @@ blocking depth, knots, traps and sliding while keeping the chosen dimensions
 fixed, and packing continues into small gaps while preserving the solution
 certificate.
 
-The historical [`mechanics playground`](https://creationix.github.io/monkey-fist/experiments/mechanics/)
+The historical [`mechanics playground`](https://monkey-fist.revision.site/web/experiments/mechanics/)
 is still available as a separate sandbox. Its older gate/wall fixtures and pure
 kernel tests remain useful; those features are not part of generated gameplay.
 The [generator background](docs/generation.md) retains the original square
@@ -278,8 +278,8 @@ python -m http.server 4173
 
 Open http://localhost:4173/. `moonbit` here links to the repository's
 `moonbit/` folder, which holds the compiled MoonBit generator the game loads.
-The [Pages workflow](../.github/workflows/pages.yml) publishes this folder, with
-that link followed, on every push to `main`. Tests use Node and Playwright with
+`git push revision main` publishes it at https://monkey-fist.revision.site/web/,
+and revision's live session serves the working tree as you save. Tests use Node and Playwright with
 Chromium:
 
 ```sh

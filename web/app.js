@@ -57,7 +57,7 @@ function updateURL() {
 // Workers can exist and still fail to load or start (some older iPads). After the
 // first such failure, every background job runs on the main thread instead.
 let workersWork = typeof Worker !== 'undefined';
-const WORKER = 'generator-worker.js?v=23';
+const WORKER = 'generator-worker.js';
 function startWorker(message, receive, fallback) {
   if (workersWork) try {
     const worker = new Worker(WORKER);
@@ -151,7 +151,7 @@ function weave(options) {
       if (settled) return;
       retryTimer = null; attempts++;
       try {
-        const url = WORKER + (attempts > 1 ? '&retry=' + Date.now().toString(36) : '');
+        const url = WORKER + (attempts > 1 ? '?retry=' + Date.now().toString(36) : '');
         const current = worker = new Worker(url);
         current.onmessage = ({ data }) => {
           if (settled || worker !== current) return;
@@ -204,10 +204,13 @@ async function start(index) {
   G.level = null; G.loading = true; G.paths = []; G.plan = []; G.auto = false;
   G.moves.clear(); G.activations.clear();
   $('chooser').close(); $('result').close(); updateURL(); hud(); syncMusic(); gameAudio.music?.setLevel(G.index + 1); draw(0);
+  // A new version loads between levels; the URL already names this one.
+  if (window.appUpdate?.waiting) window.appUpdate.reload();
   try {
     const level = await weave({ ...opts, index: G.index }); if (request !== generation || !level) return;
     G.level = level; springRotations.delete(level); G.paths = level.ropes; G.plan = level.plan.slice(); G.loading = false;
     Object.assign(G, { frozen: new Set(), taps: 0, undos: 3, history: [], auto: false, usedAutoSolve: false, clearOutro: null, ended: false, hint: -1, hintTime: 0, selected: -1, bump: null, lost: false, clearNo: 0, combo: 0, assisted: new Set(), camera: { zoom: 1, x: 0, y: 0 } });
+    if (resume(level)) { refreshFrozen(); if (!G.plan.length && !G.lost && !G.auto) seekPlan(); }
     resetFeatures(); hud(); resize(); draw(0);
   } catch (error) {
     if (request !== generation) return;
@@ -919,5 +922,32 @@ new ResizeObserver(resize).observe($('boardWrap'));
 start(Math.max(0, Number(params.get('level') || (save.code === H.code(opts) && save.level) || 1) - 1));
 function frame(time) { const dt = Math.min(.05, (time - lastTime) / 1000); lastTime = time; update(dt); if (drawNext || G.moving || G.activations.size || G.hintTime > 0 || G.bump || G.selected >= 0) draw(time / 1000); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// New versions, from revision's appUpdate (absent elsewhere, and added after this
+// script). The button loads one now and keeps this level's progress; otherwise
+// it loads when the next level starts.
+addEventListener('DOMContentLoaded', () => {
+  if (window.appUpdate) window.appUpdate.onupdatefound = () => { $('update').hidden = false; };
+});
+$('update').onclick = () => {
+  if (G.ended) { if (G.index + 1 < H.available(opts, chaptersFor(opts))) { G.index++; updateURL(); } }
+  else if (G.level) {
+    const { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera } = G;
+    try {
+      sessionStorage.setItem('monkey-fist-resume', JSON.stringify({ code: H.code(opts), index: G.index, board: JSON.stringify(G.level.ropes),
+        state: { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, assisted: [...G.assisted] } }));
+    } catch { /* Without storage the level starts over. */ }
+  }
+  $('update').disabled = true; window.appUpdate.reload();
+};
+/** Puts back the progress saved before an update, if it is for this very board. */
+function resume(level) {
+  let saved; try { saved = JSON.parse(sessionStorage.getItem('monkey-fist-resume')); sessionStorage.removeItem('monkey-fist-resume'); } catch { return false; }
+  if (saved?.code !== H.code(opts) || saved.index !== G.index) return false;
+  if (saved.board !== JSON.stringify(level.ropes)) { notice('Updated. This level changed, so it starts over.'); return false; }
+  Object.assign(G, saved.state, { assisted: new Set(saved.state.assisted) });
+  notice('Updated. Your progress is kept.'); return true;
+}
+// Offline support: revision's worker keeps each version's files, minus these folders.
+const SKIP = 'tests/,experiments/,scripts/,docs/,moonbit/src/,moonbit/scripts/,moonbit/bench/,moonbit/tests/';
+navigator.serviceWorker?.register('/_revision/sw.js?skip=' + SKIP, { scope: location.pathname.replace(/[^/]*$/, '') }).catch(() => {});
 window.__game = { G, start, tap, undo, hint, autoSolve, update, draw, screen, get options() { return opts; }, save, get sound() { return gameAudio.sound; }, get music() { return gameAudio.music; } };

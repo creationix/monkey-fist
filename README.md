@@ -2,18 +2,34 @@
 
 A tap-to-untangle puzzle with colorful braided ropes on square and hexagonal grids.
 
-**Play:** https://creationix.github.io/monkey-fist/
+**Play:** https://monkey-fist.revision.site/web/, or **[open the web game](web/)**
+from wherever this page is served.
+
+## Install the web game
+
+The web game installs as an app that opens straight into the game and works
+offline. Open the game (the link above, not this page), then:
+
+- **iPhone and iPad (Safari):** tap Share, then **Add to Home Screen**.
+- **Android (Chrome):** open the ⋮ menu and tap **Add to Home screen** or
+  **Install app**.
+- **Desktop (Chrome or Edge):** click the install icon at the right end of the
+  address bar, or choose **Install Monkey Fist** from the menu.
+
+The native Android and iOS apps are built from [`flutter/`](flutter/README.md).
+
+## Layout
 
 The game has two front ends, and a generator port, that share one design and
 generate the same levels:
 
 - [`web/`](web/README.md): the browser game in plain JavaScript, with no build
-  step. It is the reference for rules and generation, and GitHub Pages publishes
-  it.
+  step. It is the reference for rules and generation.
 - [`flutter/`](flutter/README.md): the native app for Android, iOS and iPadOS,
   with the generator ported to Dart.
 - [`moonbit/`](moonbit/README.md): the generator in MoonBit, compiled to
   WebAssembly. The web game loads it through `web/moonbit`, a link to this folder.
 
-Workflows in `.github/workflows` publish the web game to Pages, build the
-Android APK, and check that the iOS app compiles.
+The web game is published on [revision](https://revision.studio): `git push revision main`
+serves it at https://monkey-fist.revision.site/web/ (see AGENTS.md). Workflows in
+`.github/workflows` build the Android APK and check that the iOS app compiles.
