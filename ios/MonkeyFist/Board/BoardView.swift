@@ -45,6 +45,7 @@ import UIKit
         },
         pick: { [unowned self] p, radius in self.game?.nearest(p.x, p.y, radius: radius)?.rope ?? -1 },
         tap: { [unowned self] i in
+            TouchTrace.log("board tap rope \(i)")
             self.game?.tap(i)
             self.onTap?()
             self.wake()
@@ -53,6 +54,7 @@ import UIKit
     override init(frame: CGRect) {
         super.init(frame: frame)
         isMultipleTouchEnabled = true
+        layer.drawsAsynchronously = true
         isOpaque = false
         backgroundColor = .clear
         contentMode = .redraw
@@ -100,15 +102,24 @@ import UIKit
         let now = l.targetTimestamp
         let dt = last == 0 ? 1.0 / 60 : min(0.05, now - last)
         last = now
+        let t0 = CACurrentMediaTime()
         game.update(dt)
+        let t1 = CACurrentMediaTime()
         setNeedsDisplay()
         onFrame?()
+        if TouchTrace.on {
+            let t2 = CACurrentMediaTime()
+            TouchTrace.log(String(format: "step ts=%.3f late=%.1f update=%.1f hud=%.1f ms", l.timestamp,
+                                  (t0 - l.timestamp) * 1000, (t1 - t0) * 1000, (t2 - t1) * 1000))
+        }
         if !game.animating { sleep() }
     }
 
     override func draw(_ rect: CGRect) {
         guard let game, let ctx = UIGraphicsGetCurrentContext() else { return }
+        let t0 = CACurrentMediaTime()
         renderer.draw(game, in: ctx)
+        if TouchTrace.on { TouchTrace.log(String(format: "draw %.1f ms", (CACurrentMediaTime() - t0) * 1000)) }
     }
 
     /// Forget every contact (menus, backgrounding, a new level).
@@ -166,6 +177,7 @@ import UIKit
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        for t in touches { TouchTrace.log("board \(TouchTrace.name(t)) began (\(Int(at(t).x)),\(Int(at(t).y))) active=\(input.active)") }
         guard let game, !game.ended else { return }
         for t in touches { input.down(id(t), at(t), kind: kind(t)) }
     }
@@ -175,11 +187,17 @@ import UIKit
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        for t in touches { input.up(id(t), at(t)) }
+        for t in touches {
+            TouchTrace.log("board \(TouchTrace.name(t)) ended (\(Int(at(t).x)),\(Int(at(t).y))) active=\(input.active)")
+            input.up(id(t), at(t))
+        }
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
-        for t in touches { input.cancel(id(t)) }
+        for t in touches {
+            TouchTrace.log("board \(TouchTrace.name(t)) cancelled")
+            input.cancel(id(t))
+        }
     }
 }
 

@@ -211,3 +211,23 @@ with tests; the app with Journey and Custom, progress, all puzzle controls,
 results, zoom/pan, audio, settings, VoiceOver, gesture preferences; README and
 this report. Not done: Tiles art, keyboard play, a background planner, icon
 art, signing/TestFlight, device testing.
+
+## On a real iPad (iPad mini 6), December 2026
+
+Played side by side with the Flutter build, the Swift app felt laggy, and the
+Flutter one snappier, so the port was paused here and `main` kept Flutter.
+A touch trace (launch with `-traceTouches YES`; see `MonkeyFist/App/TouchTrace.swift`)
+found:
+
+- **Resting finger:** works. Taps with a second finger went through while one
+  finger rested on the board's edge for seconds.
+- **Sound blocked frames:** starting a stopped `AVAudioPlayerNode` took 8-21 ms on
+  the main thread at each tap. The effect players now keep running between
+  sounds (not yet measured on the device).
+- **About 20 frames a second:** display-link steps came about 50 ms apart while
+  the frame's own work (update and Core Graphics drawing) took under 1 ms. The
+  likely cost is handing a full-screen CPU-drawn bitmap to the display every
+  frame. `drawsAsynchronously` is now set (not yet measured); the real fix is
+  drawing on the GPU (Metal, or a layer per rope that Core Animation moves).
+- **Sound once went silent** after switching between apps; music kept playing.
+  Not reproduced or explained.

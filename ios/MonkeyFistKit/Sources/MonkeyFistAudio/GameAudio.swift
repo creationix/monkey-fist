@@ -35,6 +35,8 @@ public final class GameAudio {
     private var queuedChords: [Chord] = []
     private var barPlayed: CheckedContinuation<Void, Never>?
     private var observers: [any NSObjectProtocol] = []
+    /// Diagnostics: told why each effect did or did not play.
+    public var trace: ((String) -> Void)?
 
     public init() {
         #if os(iOS)
@@ -63,16 +65,21 @@ public final class GameAudio {
 
     /// Plays an effect unless effects are off, or the same effect played moments ago.
     public func play(_ effect: SoundEffect) {
+        trace?("effect \(effect.name) level=\(soundLevel) suspended=\(suspended) running=\(engine.isRunning)")
         guard soundLevel != .off, !suspended else { return }
         let now = ContinuousClock.now
         if let last = lastPlayed[effect.name], now - last < effect.minimumGap { return }
         lastPlayed[effect.name] = now
-        guard startEngine(), let clip = clip(for: effect) else { return }
+        guard startEngine() else { trace?("effect: engine did not start"); return }
+        guard let clip = clip(for: effect) else { trace?("effect: no clip"); return }
         let node = effectNodes[nextEffectNode]
         nextEffectNode = (nextEffectNode + 1) % effectNodes.count
         node.volume = soundLevel == .full ? 1 : 0.25 // sounds.js: Soft .15, Full .6
+        // The effect players keep running between sounds: starting a stopped player
+        // blocks the main thread for 10-20 ms on a device, which drops frames.
         node.scheduleBuffer(clip, at: nil, options: .interrupts)
-        node.play()
+        if !node.isPlaying { node.play() }
+        trace?("effect \(effect.name) played in \(String(format: "%.1f", (ContinuousClock.now - now) / .milliseconds(1))) ms")
     }
 
     /// Starts the song of a level (the six songs take turns) from its first bar. Call it
@@ -242,8 +249,10 @@ public final class GameAudio {
             try AVAudioSession.sharedInstance().setActive(true)
             #endif
             try engine.start()
+            for node in effectNodes { node.play() }
             return true
         } catch {
+            trace?("engine start failed: \(error)")
             return false // Audio is optional; the game plays on silently.
         }
     }
@@ -254,13 +263,19 @@ public final class GameAudio {
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine,
                                             queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.restartMusic(resume: true) }
+            MainActor.assumeIsolated {
+                self?.trace?("engine configuration change")
+                self?.restartMusic(resume: true)
+            }
         })
         #if os(iOS)
         observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
                                             queue: .main) { [weak self] note in
             let ended = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.ended.rawValue
-            MainActor.assumeIsolated { self?.restartMusic(resume: ended) }
+            MainActor.assumeIsolated {
+                self?.trace?("audio interruption ended=\(ended)")
+                self?.restartMusic(resume: ended)
+            }
         })
         #endif
     }

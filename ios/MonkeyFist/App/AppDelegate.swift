@@ -33,7 +33,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let level = UserDefaults.standard.integer(forKey: "level")
         if level > 0 { app.play(journeyCode, level - 1) }
         let root = RootHostingController(app: app)
-        let window = UIWindow(windowScene: scene)
+        let window = TraceWindow(windowScene: scene)
         window.rootViewController = root
         window.overrideUserInterfaceStyle = .dark
         window.makeKeyAndVisible()

@@ -20,6 +20,7 @@ enum Screen: Equatable {
         let a = GameAudio()
         a.soundLevel = progress.sound
         a.musicLevel = progress.music
+        if TouchTrace.on { a.trace = { TouchTrace.log("audio " + $0) } }
         return a
     }()
     var screen = Screen.levels { didSet { chromeChanged?() } }
