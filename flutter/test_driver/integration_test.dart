@@ -1,0 +1,19 @@
+// Host side of the device play test: saves each screenshot the test takes, and its
+// report, under build/playtest/native/.
+import 'dart:io';
+
+import 'package:integration_test/integration_test_driver_extended.dart';
+
+Future<void> main() => integrationDriver(
+  onScreenshot: (name, bytes, [args]) async {
+    File('build/playtest/native/$name.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(bytes);
+    return true;
+  },
+  responseDataCallback: (data) => writeResponseData(
+    data,
+    testOutputFilename: 'report',
+    destinationDirectory: 'build/playtest/native',
+  ),
+);
