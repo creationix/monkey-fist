@@ -73,6 +73,7 @@ compiled to WebAssembly, with its output tracked in `moonbit/dist/`).
   and loads the new version when the next level starts, or at once on a click,
   keeping the level's progress.
 - Releases: `tools/release.sh X.Y.Z` sets one version for the web game and the
-  native apps (`flutter/pubspec.yaml`, and the line in the web settings),
-  commits, tags `vX.Y.Z` and pushes both remotes. Build numbers are the commit
-  count, in CI and locally. Don't edit the version by hand.
+  native apps (`flutter/pubspec.yaml`), commits, tags `vX.Y.Z` and pushes both
+  remotes. The web settings show revision's `<meta name="release">` (`v1.0.0`,
+  `v1.0.0+3` past it, `dev` otherwise). Build numbers are the commit count, in
+  CI and locally. Don't edit the version by hand.

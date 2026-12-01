@@ -3,10 +3,12 @@
 #
 #   tools/release.sh 1.1.0
 #
-# Sets the version in flutter/pubspec.yaml and in web/index.html's settings,
-# commits "Release 1.1.0", tags v1.1.0, and pushes main and the tag to revision
-# and GitHub. revision serves the tag at https://monkey-fist--v1-1-0.revision.site/web/
-# for good; GitHub Actions builds the signed APK and publishes the GitHub release.
+# Sets the version in flutter/pubspec.yaml, commits "Release 1.1.0", tags v1.1.0,
+# and pushes main and the tag together to revision and GitHub. revision tells
+# every page of a deploy its release from the tags (<meta name="release">:
+# v1.1.0, or v1.1.0+3 three commits later), which the web settings show, and
+# serves the tag at https://monkey-fist--v1-1-0.revision.site/web/ for good.
+# GitHub Actions builds the signed APK and publishes the GitHub release.
 #
 # The build number is the commit count, which CI uses for every build too, so a
 # later commit always builds higher (Android and the App Store both require it).
@@ -21,10 +23,9 @@ if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then echo "v$vers
 
 build=$(( $(git rev-list --count HEAD) + 1 ))
 sed -i.bak -E "s/^version: .*/version: $version+$build/" flutter/pubspec.yaml
-sed -i.bak -E "s#(<p class=\"saved\" id=\"version\">)Monkey Fist [^<]*#\\1Monkey Fist $version#" web/index.html
-rm flutter/pubspec.yaml.bak web/index.html.bak
-grep -q "^version: $version+$build\$" flutter/pubspec.yaml && grep -q "Monkey Fist $version<" web/index.html ||
-  { echo "Couldn't set the version; check flutter/pubspec.yaml and web/index.html." >&2; exit 1; }
+rm flutter/pubspec.yaml.bak
+grep -q "^version: $version+$build\$" flutter/pubspec.yaml ||
+  { echo "Couldn't set the version in flutter/pubspec.yaml." >&2; exit 1; }
 
 git commit -qa -m "Release $version" -m "Web and native: Monkey Fist $version, build $build.${RELEASE_TRAILER:+
 

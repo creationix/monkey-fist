@@ -209,15 +209,17 @@ that version's own release too (see [Versions](#versions)).
 ## Versions
 
 One version covers the web game and the native apps. `tools/release.sh 1.1.0`
-(from the repository root, on `main`) sets it in `pubspec.yaml` and in the web
-game's settings, commits, tags `v1.1.0`, and pushes to revision and GitHub:
+(from the repository root, on `main`) sets it in `pubspec.yaml`, commits, tags
+`v1.1.0`, and pushes to revision and GitHub:
 
-- revision serves the tag at `https://monkey-fist--v1-1-0.revision.site/web/`
-  for good;
+- revision tells each deploy's pages their release from the tags, in
+  `<meta name="release">`: `v1.1.0`, or `v1.1.0+3` three commits past it (`dev`
+  in a live session or a local copy). It serves the tag at
+  `https://monkey-fist--v1-1-0.revision.site/web/` for good;
 - the Android workflow publishes a GitHub release with that version's APK.
 
-Settings shows the version on every platform; the native apps add the build
-number. The build number is the commit count on `main`, which the workflow also
+Settings shows the version on every platform: the web game from that meta tag,
+the native apps from `pubspec.yaml` with the build number. The build number is the commit count on `main`, which the workflow also
 uses, so every later commit builds higher, as Android and the App Store
 require. Give local builds the same, so they order with CI's:
 

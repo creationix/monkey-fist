@@ -924,6 +924,8 @@ function frame(time) { const dt = Math.min(.05, (time - lastTime) / 1000); lastT
 requestAnimationFrame(frame);
 // New versions, from revision's appUpdate (absent elsewhere). The button loads one
 // now and keeps this level's progress; otherwise it loads when the next level starts.
+// The release revision tells each deploy (v1.0.0, or v1.0.0+3 past it); "dev" elsewhere.
+$('version').textContent += ' ' + $('release').content;
 if (window.appUpdate) window.appUpdate.onupdatefound = () => { $('update').hidden = false; };
 $('update').onclick = () => {
   if (G.ended) { if (G.index + 1 < H.available(opts, chaptersFor(opts))) { G.index++; updateURL(); } }
