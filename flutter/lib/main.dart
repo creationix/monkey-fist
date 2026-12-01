@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'game/levels.dart';
@@ -37,7 +38,23 @@ class MonkeyFistApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: monkeyTheme(highContrast: progress.highContrast),
         home: HomeScreen(progress: progress, store: store, audio: audio),
+        builder: (context, child) => _belowTitleBar(context, child!),
       ),
     );
   }
+}
+
+/// On macOS the window's title bar is transparent and the app draws under it, so
+/// the game's background reaches the top edge; this inset keeps the controls
+/// below the window buttons.
+Widget _belowTitleBar(BuildContext context, Widget child) {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.macOS) return child;
+  final mq = MediaQuery.of(context);
+  return MediaQuery(
+    data: mq.copyWith(
+      padding: mq.padding.copyWith(top: mq.padding.top + 28),
+      viewPadding: mq.viewPadding.copyWith(top: mq.viewPadding.top + 28),
+    ),
+    child: child,
+  );
 }
