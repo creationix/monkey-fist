@@ -1,0 +1,109 @@
+// Draws the app icons: the monkey fist knot, an orange one for the web game and a
+// blue one for the native (Flutter) app, so the two can be told apart when both
+// are installed. Change the art here and rerun:
+//
+//   swift tools/icon.swift   (from the repository root, on a Mac)
+//
+// The knot is an isometric cube with three rope bands on each face. Each band
+// bulges, rounded, past one edge, and its flat end meets the next face. A short
+// tail leaves the bottom corner. Points are computed on the 1024 px canvas, so
+// outlines keep one width. Everything stays within 40% of the icon's width from
+// the center: the safe zone of maskable web icons and Android's round masks.
+import AppKit
+
+struct Palette { let top, left, right, stripe, outline, backgroundTop, backgroundBottom: String }
+
+let web = Palette(top: "#ffad48", left: "#ff9a2c", right: "#ef861c", stripe: "#d26f0c", outline: "#5c2600",
+                  backgroundTop: "#1a5469", backgroundBottom: "#071821")
+let native = Palette(top: "#7ccdf7", left: "#5dbcf0", right: "#45a7e2", stripe: "#2e8bc6", outline: "#0e1f29",
+                     backgroundTop: "#1a4a60", backgroundBottom: "#071620")
+
+typealias Point = (x: Double, y: Double)
+func f(_ v: Double) -> String { String(format: "%.1f", v) }
+
+func svg(_ c: Palette) -> String {
+  let L = 290.0, front: Point = (512, 430) // the cube's edge length and its front corner
+  let e1: Point = (cos(.pi / 6), -0.5), e2: Point = (-cos(.pi / 6), -0.5), e3: Point = (0, 1)
+  let stroke = L * 0.052
+  // A point on a face: `a` along a band (0 at the shared edge, 1 at the bulging
+  // edge) and `b` across the bands (0 to 1).
+  func at(_ along: Point, _ across: Point, _ a: Double, _ b: Double) -> Point {
+    (front.x + L * (a * along.x + b * across.x), front.y + L * (a * along.y + b * across.y))
+  }
+  var art = ""
+  // The tail, behind the cube and as thick as a band.
+  let w = L * 0.27, s: Point = (front.x, front.y + L * 0.8), e: Point = (front.x + L * 0.3, front.y + L * 1.42)
+  let tail = "M\(f(s.x)) \(f(s.y)) C\(f(s.x - L * 0.02)) \(f(s.y + L * 0.35)) \(f(e.x - L * 0.2)) \(f(e.y - L * 0.05)) \(f(e.x)) \(f(e.y))"
+  art += "<path d=\"\(tail)\" fill=\"none\" stroke=\"\(c.outline)\" stroke-width=\"\(f(w + stroke))\" stroke-linecap=\"round\"/>"
+  art += "<path d=\"\(tail)\" fill=\"none\" stroke=\"\(c.left)\" stroke-width=\"\(f(w - stroke))\" stroke-linecap=\"round\"/>"
+  art += "<path d=\"\(tail)\" fill=\"none\" stroke=\"\(c.stripe)\" stroke-width=\"\(f(w * 0.6))\" stroke-dasharray=\"\(f(stroke * 0.75)) \(f(L * 0.09))\" stroke-dashoffset=\"\(f(-L * 0.25))\" opacity=\"0.75\"/>"
+  // The faces: (band direction, stacking direction, fill) for the top, left and right.
+  for (along, across, fill) in [(e1, e2, c.top), (e2, e3, c.left), (e3, e1, c.right)] {
+    for k in 0..<3 {
+      let b0 = Double(k) / 3, b1 = Double(k + 1) / 3, mid = (b0 + b1) / 2
+      var band: [Point] = [at(along, across, 0, b0), at(along, across, 1, b0)]
+      for i in 1..<24 { // the rounded end: half an ellipse past the edge
+        let t = Double(i) / 24 * .pi
+        band.append(at(along, across, 1 + 0.1 * sin(t), mid - (1.0 / 6) * cos(t)))
+      }
+      band += [at(along, across, 1, b1), at(along, across, 0, b1)]
+      let d = "M" + band.map { "\(f($0.x)) \(f($0.y))" }.joined(separator: " L") + "Z"
+      art += "<path d=\"\(d)\" fill=\"\(fill)\" stroke=\"\(c.outline)\" stroke-width=\"\(f(stroke))\" stroke-linejoin=\"round\"/>"
+      for j in 0..<5 { // stripes: the rope's twist
+        let a = 0.14 + Double(j) * 0.18
+        let p = at(along, across, a - 0.035, b0 + 0.075), q = at(along, across, a + 0.035, b1 - 0.075)
+        art += "<line x1=\"\(f(p.x))\" y1=\"\(f(p.y))\" x2=\"\(f(q.x))\" y2=\"\(f(q.y))\" stroke=\"\(c.stripe)\" stroke-width=\"\(f(stroke * 0.75))\" stroke-linecap=\"round\" opacity=\"0.75\"/>"
+      }
+    }
+  }
+  return """
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">\
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="\(c.backgroundTop)"/>\
+  <stop offset="1" stop-color="\(c.backgroundBottom)"/></linearGradient></defs>\
+  <rect width="1024" height="1024" fill="url(#bg)"/>\(art)</svg>
+  """
+}
+
+// Renders the icon at `size` px, its art filling `art` px in the middle (the rest
+// transparent), and writes a PNG. Full-size icons are opaque, as iOS requires.
+func write(_ svg: String, _ path: String, size: Int, art: Int? = nil) {
+  let image = NSImage(data: Data(svg.utf8))!
+  let alpha = art != nil
+  let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8,
+                             samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                             colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+  NSGraphicsContext.saveGraphicsState()
+  NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+  NSGraphicsContext.current!.imageInterpolation = .high
+  let a = Double(art ?? size), o = (Double(size) - a) / 2
+  image.draw(in: NSRect(x: o, y: o, width: a, height: a))
+  NSGraphicsContext.restoreGraphicsState()
+  var out = rep.cgImage!
+  if !alpha { // flatten: drop the alpha channel
+    let flat = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+                         space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+    flat.draw(out, in: CGRect(x: 0, y: 0, width: size, height: size))
+    out = flat.makeImage()!
+  }
+  try! NSBitmapImageRep(cgImage: out).representation(using: .png, properties: [:])!
+    .write(to: URL(fileURLWithPath: path))
+}
+
+let webIcon = svg(web)
+write(webIcon, "web/icons/icon-192.png", size: 192)
+write(webIcon, "web/icons/icon-512.png", size: 512)
+write(webIcon, "web/icons/apple-touch-icon.png", size: 180)
+
+let nativeIcon = svg(native)
+let ios = "flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-"
+for (name, size) in [("20x20@1x", 20), ("20x20@2x", 40), ("20x20@3x", 60), ("29x29@1x", 29), ("29x29@2x", 58),
+                     ("29x29@3x", 87), ("40x40@1x", 40), ("40x40@2x", 80), ("40x40@3x", 120), ("60x60@2x", 120),
+                     ("60x60@3x", 180), ("76x76@1x", 76), ("76x76@2x", 152), ("83.5x83.5@2x", 167), ("1024x1024@1x", 1024)] {
+  write(nativeIcon, "\(ios)\(name).png", size: size)
+}
+let res = "flutter/android/app/src/main/res/mipmap-"
+for (density, size) in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)] {
+  write(nativeIcon, "\(res)\(density)/ic_launcher.png", size: size)
+  // Adaptive foreground: 108 dp, with the art in the middle 72 dp.
+  write(nativeIcon, "\(res)\(density)/ic_launcher_foreground.png", size: size * 9 / 4, art: size * 3 / 2)
+}
