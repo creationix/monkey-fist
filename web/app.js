@@ -922,12 +922,9 @@ new ResizeObserver(resize).observe($('boardWrap'));
 start(Math.max(0, Number(params.get('level') || (save.code === H.code(opts) && save.level) || 1) - 1));
 function frame(time) { const dt = Math.min(.05, (time - lastTime) / 1000); lastTime = time; update(dt); if (drawNext || G.moving || G.activations.size || G.hintTime > 0 || G.bump || G.selected >= 0) draw(time / 1000); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
-// New versions, from revision's appUpdate (absent elsewhere, and added after this
-// script). The button loads one now and keeps this level's progress; otherwise
-// it loads when the next level starts.
-addEventListener('DOMContentLoaded', () => {
-  if (window.appUpdate) window.appUpdate.onupdatefound = () => { $('update').hidden = false; };
-});
+// New versions, from revision's appUpdate (absent elsewhere). The button loads one
+// now and keeps this level's progress; otherwise it loads when the next level starts.
+if (window.appUpdate) window.appUpdate.onupdatefound = () => { $('update').hidden = false; };
 $('update').onclick = () => {
   if (G.ended) { if (G.index + 1 < H.available(opts, chaptersFor(opts))) { G.index++; updateURL(); } }
   else if (G.level) {
