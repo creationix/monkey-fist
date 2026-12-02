@@ -81,6 +81,15 @@ testers opted in for 14 days in a row before it can publish to production.
    signs with becomes the upload key.
 4. Send testers the **opt-in link** from the track's Testers tab. They accept,
    then install Monkey Fist from the Play Store.
+
+   Closed testers must buy a paid app ("Testers must purchase paid apps when
+   participating in open or closed tests", Play Console Help 9845334), so each
+   tester also gets a **promo code**: Monetize with Play → Promo codes, a
+   paid-app promotion, up to 500 one-time codes a quarter (Help 6321495). Help
+   doesn't say whether codes redeem before the app is in production: have one
+   tester try one first. If they don't, testers buy it and are refunded in
+   Order management, without revoking, so they keep the app. Internal testers
+   install paid apps free, but don't count toward the 12.
 5. The 14 days count while at least 12 testers stay opted in. New builds can be
    uploaded to the same track at any time; testers get them as normal updates.
 
