@@ -7,7 +7,11 @@ version's GitHub release has `monkey-fist-X.Y.Z.aab`).
 ## App details
 
 - **App name** (30 characters at most): Monkey Fist
-- **App or game:** Game. **Free or paid:** Free.
+- **App or game:** Game. **Free or paid:** Paid, $0.99, with no in-app purchases
+  (Tim's decision, 2 Dec 2026). Paid can't become free-then-paid again, so this
+  is fixed. Selling needs the account's payments profile (bank and tax), and
+  makes the account a trader under the EU's Digital Services Act: its address,
+  phone and email show on EU listings.
 - **Category:** Puzzle. **Tags:** Puzzle, Logic, Casual.
 - **Website:** https://monkey-fist.revision.site/web/
 - **Email** (shown on the listing): tim@creationix.com
@@ -32,7 +36,7 @@ the right order, and clear the board in as few taps as you can.
   of levels made just for those settings. Share a set with a link.
 - Undo, hints and an auto-solve when you're stuck.
 - Gentle music and sound, high-contrast mode and adjustable speed.
-- No ads, no accounts, no tracking. Works offline.
+- No ads, no in-app purchases, no accounts, no tracking. Works offline.
 
 Every level is generated on your device from its own seed, so the Journey is the
 same for everyone, and Custom sets have no end.
