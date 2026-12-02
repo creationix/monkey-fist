@@ -160,6 +160,7 @@ jobs:
           # A missing harvest is only a warning to WiX: make sure the app is inside.
           size=$(stat -c %s dist/monkey-fist-windows.msi)
           [ "$size" -gt 5000000 ] || { echo "::error::The MSI is only $size bytes: the app's files weren't included."; exit 1; }
+          rm -f dist/*.wixpdb # WiX's debug data, not for the release
       - name: Install and uninstall the MSI
         # PowerShell, not Git Bash, which rewrites msiexec's /switches; a hang
         # fails in minutes rather than at the job's limit.
@@ -240,4 +241,4 @@ jobs:
           - macOS (not signed yet): unzip, move Monkey Fist to Applications and open it; when macOS refuses, open Settings > Privacy & Security and choose Open Anyway.
           - Windows (not signed yet): run the .msi to install it, with a Start menu shortcut and no administrator needed, or unzip the .zip and run MonkeyFist.exe; when SmartScreen warns, choose More info > Run anyway.
           - iPhone and iPad: TestFlight builds are coming."
-          gh release create "$GITHUB_REF_NAME" ./* --verify-tag --title "Monkey Fist $version" --notes "$notes"
+          gh release create "$GITHUB_REF_NAME" ./*.apk ./*.zip ./*.msi --verify-tag --title "Monkey Fist $version" --notes "$notes"
