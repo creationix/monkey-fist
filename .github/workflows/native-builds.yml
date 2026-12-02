@@ -161,16 +161,26 @@ jobs:
           size=$(stat -c %s dist/monkey-fist-windows.msi)
           [ "$size" -gt 5000000 ] || { echo "::error::The MSI is only $size bytes: the app's files weren't included."; exit 1; }
       - name: Install and uninstall the MSI
+        # PowerShell, not Git Bash, which rewrites msiexec's /switches; a hang
+        # fails in minutes rather than at the job's limit.
+        shell: pwsh
+        timeout-minutes: 5
         run: |
           # Without an administrator, it must land in the user's own programs folder.
-          msiexec //i "$(cygpath -w dist/monkey-fist-windows.msi)" //qn //l*v install.log || { tail -40 install.log; exit 1; }
-          exe="$LOCALAPPDATA/Programs/Monkey Fist/MonkeyFist.exe"
-          [ -f "$exe" ] || { echo "::error::MonkeyFist.exe isn't in %LocalAppData%\\Programs\\Monkey Fist."; grep -i -E 'INSTALLFOLDER|ALLUSERS|MSIINSTALLPERUSER' install.log | tail -20; exit 1; }
-          [ ! -e "$PROGRAMFILES/Monkey Fist" ] || { echo "::error::It installed to Program Files."; exit 1; }
-          echo "Installed to $exe"
-          msiexec //x "$(cygpath -w dist/monkey-fist-windows.msi)" //qn
-          [ ! -f "$exe" ] || { echo "::error::Uninstalling left MonkeyFist.exe behind."; exit 1; }
-          rm -f dist/*.wixpdb
+          $msi = (Resolve-Path dist/monkey-fist-windows.msi).Path
+          $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'install.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 40; throw "msiexec /i failed with $($p.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\Monkey Fist\MonkeyFist.exe'
+          if (-not (Test-Path $exe)) {
+            Select-String -Path install.log -Pattern 'INSTALLFOLDER|ALLUSERS|MSIINSTALLPERUSER' | Select-Object -Last 20
+            throw "MonkeyFist.exe isn't in %LocalAppData%\Programs\Monkey Fist."
+          }
+          if (Test-Path (Join-Path $env:ProgramFiles 'Monkey Fist')) { throw 'It installed to Program Files.' }
+          "Installed to $exe"
+          $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$msi`"", '/qn' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "msiexec /x failed with $($p.ExitCode)" }
+          if (Test-Path $exe) { throw 'Uninstalling left MonkeyFist.exe behind.' }
+          'Uninstalled'
       - uses: actions/upload-artifact@v4
         with:
           name: windows
