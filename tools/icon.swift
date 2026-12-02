@@ -147,3 +147,10 @@ for (size, png) in zip(icoSizes, pngs) {
 }
 for png in pngs { ico += png }
 try! ico.write(to: URL(fileURLWithPath: "flutter/windows/runner/resources/app_icon.ico"))
+
+// iOS launch screen: the native icon, 120 points, centred on the game's
+// background (ios/Runner/Base.lproj/LaunchScreen.storyboard).
+for (suffix, scale) in [("", 1), ("@2x", 2), ("@3x", 3)] {
+  try! rounded(nativeIcon, size: 120 * scale, side: 1, shadow: false)
+    .write(to: URL(fileURLWithPath: "flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage\(suffix).png"))
+}
