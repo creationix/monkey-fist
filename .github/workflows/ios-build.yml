@@ -26,9 +26,9 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
-      - name: Install Flutter 3.50.0
+      - name: Install Flutter 3.50.1
         run: |
-          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          git clone --depth 1 --branch 3.50.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
           echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/flutter-sdk/bin/flutter" --version
       - name: Inspect Apple toolchain
