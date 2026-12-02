@@ -2,16 +2,16 @@
 //
 //   swift tools/play-graphics.swift [phone screenshots...]   (from the repository root, on a Mac)
 //
-// - icon-512.png: the native icon full square (Play rounds the corners itself).
+// - icon-512.png: the Android icon, full square (Play rounds the corners itself).
 // - feature-graphic.png: 1024x500, the banner at the top of the listing.
 // - phone-N.png: each screenshot given, padded with the game's background to
 //   Play's limit of 2:1 (a Pixel 8 Pro's 1344x2992 is taller than that).
-// Uses the native icon drawn by tools/icon.swift (the Flutter app's 1024 icon).
+// Uses the green Android icon drawn by tools/icon.swift.
 import AppKit
 
 let out = "flutter/store/google-play"
 try! FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
-let icon = NSImage(contentsOfFile: "flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png")!
+let icon = NSImage(contentsOfFile: "flutter/android/app/src/main/ic_launcher-playstore.png")!
 let page = NSColor(srgbRed: 0x09 / 255, green: 0x1d / 255, blue: 0x27 / 255, alpha: 1)  // kBackground
 
 func png(_ size: NSSize, alpha: Bool = false, _ draw: () -> Void) -> Data {

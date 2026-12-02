@@ -1,6 +1,7 @@
-// Draws the app icons: the monkey fist knot, an orange one for the web game and a
-// blue one for the native (Flutter) app, so the two can be told apart when both
-// are installed (the desktop apps use the native one). Change the art here and rerun:
+// Draws the app icons: the monkey fist knot in one color per platform, so they
+// can be told apart when more than one is installed: orange for the web game,
+// blue for iPhone and iPad, green for Android, purple for Mac and Windows. The
+// landing page's platform cards use the same four. Change the art here and rerun:
 //
 //   swift tools/icon.swift   (from the repository root, on a Mac)
 //
@@ -15,13 +16,12 @@ struct Palette { let top, left, right, stripe, outline, backgroundTop, backgroun
 
 let web = Palette(top: "#ffad48", left: "#ff9a2c", right: "#ef861c", stripe: "#d26f0c", outline: "#5c2600",
                   backgroundTop: "#1a5469", backgroundBottom: "#071821")
-let native = Palette(top: "#7ccdf7", left: "#5dbcf0", right: "#45a7e2", stripe: "#2e8bc6", outline: "#0e1f29",
-                     backgroundTop: "#1a4a60", backgroundBottom: "#071620")
-// Two more colors, only for the landing page's platform cards.
-let green = Palette(top: "#6be6c4", left: "#37d5ac", right: "#25bf97", stripe: "#17a07c", outline: "#0b2a22",
-                    backgroundTop: "#1a5a52", backgroundBottom: "#071c19")
-let purple = Palette(top: "#c3a9fa", left: "#a987f5", right: "#916ce9", stripe: "#7552d0", outline: "#1e1236",
-                     backgroundTop: "#3a2e66", backgroundBottom: "#0f0b1f")
+let native = Palette(top: "#a6e0ff", left: "#74c9fa", right: "#55b3ef", stripe: "#2f8fcf", outline: "#06121a",
+                     backgroundTop: "#10303f", backgroundBottom: "#03090d")
+let green = Palette(top: "#8ff5d8", left: "#4ee6bd", right: "#2fd0a5", stripe: "#17a881", outline: "#04140f",
+                    backgroundTop: "#0e3530", backgroundBottom: "#020a08")
+let purple = Palette(top: "#dccbff", left: "#bb9fff", right: "#a283f5", stripe: "#7d5ad8", outline: "#0f0820",
+                     backgroundTop: "#271d4a", backgroundBottom: "#06040d")
 
 typealias Point = (x: Double, y: Double)
 func f(_ v: Double) -> String { String(format: "%.1f", v) }
@@ -111,7 +111,7 @@ write(webIcon, "web/icons/apple-touch-icon.png", size: 180)
 let faviconSVG = svg(web, favicon: true)
 try! faviconSVG.write(toFile: "web/icons/favicon.svg", atomically: true, encoding: .utf8)
 
-let nativeIcon = svg(native)
+let nativeIcon = svg(native), androidIcon = svg(green), desktopIcon = svg(purple)
 let ios = "flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-"
 for (name, size) in [("20x20@1x", 20), ("20x20@2x", 40), ("20x20@3x", 60), ("29x29@1x", 29), ("29x29@2x", 58),
                      ("29x29@3x", 87), ("40x40@1x", 40), ("40x40@2x", 80), ("40x40@3x", 120), ("60x60@2x", 120),
@@ -120,10 +120,12 @@ for (name, size) in [("20x20@1x", 20), ("20x20@2x", 40), ("20x20@3x", 60), ("29x
 }
 let res = "flutter/android/app/src/main/res/mipmap-"
 for (density, size) in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)] {
-  write(nativeIcon, "\(res)\(density)/ic_launcher.png", size: size)
+  write(androidIcon, "\(res)\(density)/ic_launcher.png", size: size)
   // Adaptive foreground: 108 dp, with the art in the middle 72 dp.
-  write(nativeIcon, "\(res)\(density)/ic_launcher_foreground.png", size: size * 9 / 4, art: size * 3 / 2)
+  write(androidIcon, "\(res)\(density)/ic_launcher_foreground.png", size: size * 9 / 4, art: size * 3 / 2)
 }
+// Google Play's 512 px listing icon, which tools/play-graphics.swift also uses.
+write(androidIcon, "flutter/android/app/src/main/ic_launcher-playstore.png", size: 512)
 
 // Desktop icons: the art in a rounded square on a transparent canvas. macOS
 // draws it at 824 of 1024 px with a soft shadow; Windows nearly fills the canvas.
@@ -147,7 +149,7 @@ func rounded(_ svg: String, size: Int, side fraction: Double, shadow: Bool) -> D
   return NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!
 }
 for size in [16, 32, 64, 128, 256, 512, 1024] {
-  try! rounded(nativeIcon, size: size, side: 824 / 1024, shadow: true)
+  try! rounded(desktopIcon, size: size, side: 824 / 1024, shadow: true)
     .write(to: URL(fileURLWithPath: "flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_\(size).png"))
 }
 
@@ -166,7 +168,7 @@ func ico(_ images: [(size: Int, png: Data)]) -> Data {
 }
 
 // Windows: the app's icon, at each size Windows asks for.
-try! ico([16, 24, 32, 48, 64, 128, 256].map { ($0, rounded(nativeIcon, size: $0, side: 0.94, shadow: false)) })
+try! ico([16, 24, 32, 48, 64, 128, 256].map { ($0, rounded(desktopIcon, size: $0, side: 0.94, shadow: false)) })
   .write(to: URL(fileURLWithPath: "flutter/windows/runner/resources/app_icon.ico"))
 
 // The favicon's .ico, beside favicon.svg: the knot alone on transparency.
@@ -193,6 +195,6 @@ for (suffix, scale) in [("", 1), ("@2x", 2), ("@3x", 3)] {
 
 // The landing page's platform cards: one knot color each.
 write(svg(web), "site/icon-web.png", size: 256)
-write(svg(native), "site/icon-app.png", size: 256)
-write(svg(green), "site/icon-android.png", size: 256)
-write(svg(purple), "site/icon-desktop.png", size: 256)
+write(nativeIcon, "site/icon-app.png", size: 256)
+write(androidIcon, "site/icon-android.png", size: 256)
+write(desktopIcon, "site/icon-desktop.png", size: 256)
