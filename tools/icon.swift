@@ -17,6 +17,11 @@ let web = Palette(top: "#ffad48", left: "#ff9a2c", right: "#ef861c", stripe: "#d
                   backgroundTop: "#1a5469", backgroundBottom: "#071821")
 let native = Palette(top: "#7ccdf7", left: "#5dbcf0", right: "#45a7e2", stripe: "#2e8bc6", outline: "#0e1f29",
                      backgroundTop: "#1a4a60", backgroundBottom: "#071620")
+// Two more colors, only for the landing page's platform cards.
+let green = Palette(top: "#6be6c4", left: "#37d5ac", right: "#25bf97", stripe: "#17a07c", outline: "#0b2a22",
+                    backgroundTop: "#1a5a52", backgroundBottom: "#071c19")
+let purple = Palette(top: "#c3a9fa", left: "#a987f5", right: "#916ce9", stripe: "#7552d0", outline: "#1e1236",
+                     backgroundTop: "#3a2e66", backgroundBottom: "#0f0b1f")
 
 typealias Point = (x: Double, y: Double)
 func f(_ v: Double) -> String { String(format: "%.1f", v) }
@@ -185,3 +190,9 @@ for (suffix, scale) in [("", 1), ("@2x", 2), ("@3x", 3)] {
   try! rounded(nativeIcon, size: 120 * scale, side: 1, shadow: false)
     .write(to: URL(fileURLWithPath: "flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage\(suffix).png"))
 }
+
+// The landing page's platform cards: one knot color each.
+write(svg(web), "site/icon-web.png", size: 256)
+write(svg(native), "site/icon-app.png", size: 256)
+write(svg(green), "site/icon-android.png", size: 256)
+write(svg(purple), "site/icon-desktop.png", size: 256)
