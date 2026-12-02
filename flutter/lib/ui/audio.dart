@@ -1,6 +1,9 @@
 // Plays the synthesized effects. Clips are rendered once (lib/game/sounds.dart),
 // written to the temporary directory and played from a small pool of players,
 // rate-limited per effect as sounds.js does. Audio failures never reach the game.
+// On Windows, where a media player starts each clip late, clips go to the
+// runner's XAudio2 voices instead (windows/runner/flutter_window.cpp, Effects)
+// and play at once.
 //
 // As sounds.js draws each effect fresh, clips vary: pops, reflections and the
 // fanfare follow the music's chord (a new song every level, a new chord every bar
@@ -12,6 +15,7 @@ import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../game/game_state.dart';
@@ -36,6 +40,10 @@ class SfxPlayer {
   /// Takes of each effect with random parts.
   static const _takes = 3;
 
+  /// Windows plays clips from memory through native voices: `load` once, `play`.
+  static const _effects = MethodChannel('monkey_fist/sfx');
+  static bool get _native => !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
+
   SfxPlayer({this.enabled = true}) {
     music.onChord = () => unawaited(_warmChord());
   }
@@ -58,6 +66,10 @@ class SfxPlayer {
 
   Future<void> _init() async {
     if (_ready || _broken) return;
+    if (_native) {
+      _ready = true;
+      return;
+    }
     try {
       await AudioPlayer.global.setAudioContext(
         AudioContextConfig(
@@ -96,12 +108,19 @@ class SfxPlayer {
     final key = _key(kind, arg, chord, t);
     // Chords change every level: keep the cache bounded.
     if (_files.length > 400) {
+      final old = [for (final k in _files.keys) if (k.contains('.')) k];
       _files.removeWhere((k, _) => k.contains('.'));
       _rendered.removeWhere((k, _) => k.contains('.'));
+      if (_native) unawaited(_effects.invokeMethod('forget', old).catchError((_) => null));
     }
     return _files.putIfAbsent(key, () async {
       try {
         final bytes = await compute(_render, (kind.index, arg, 7 + 101 * t, chord.bass, chord.melody));
+        if (_native) {
+          // The samples after the 44-byte WAV header, kept by the runner.
+          await _effects.invokeMethod('load', {'key': key, 'pcm': Uint8List.sublistView(bytes, 44)});
+          return _rendered[key] = key;
+        }
         // On macOS this folder does not exist until something creates it.
         final dir = await (await getTemporaryDirectory()).create(recursive: true);
         final f = File('${dir.path}/mf-$key.wav');
@@ -153,7 +172,7 @@ class SfxPlayer {
   Future<void> _play(Sfx kind, int arg) async {
     try {
       await _init();
-      if (_broken || _pool.isEmpty) return;
+      if (_broken || (!_native && _pool.isEmpty)) return;
       // A take not rendered yet is started for next time; this play uses one that is.
       final take = _random.nextInt(_takes);
       final chord = music.chord;
@@ -166,6 +185,10 @@ class SfxPlayer {
         path ??= await pending;
       }
       if (path == null) return;
+      if (_native) {
+        if (enabled) await _effects.invokeMethod('play', {'key': path, 'volume': _volume});
+        return;
+      }
       final p = _pool[_next];
       _next = (_next + 1) % _pool.length;
       await p.stop();

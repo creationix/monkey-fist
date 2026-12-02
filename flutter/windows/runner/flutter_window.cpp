@@ -102,6 +102,79 @@ void MusicStream::Handle(
   }
 }
 
+Effects::~Effects() {
+  for (auto* voice : voices_) {
+    if (voice) voice->DestroyVoice();
+  }
+  if (master_) master_->DestroyVoice();
+  if (audio_) audio_->Release();
+}
+
+bool Effects::Ready() {
+  if (voices_[0]) return true;
+  if (!audio_ && (FAILED(XAudio2Create(&audio_, 0, XAUDIO2_DEFAULT_PROCESSOR)) ||
+                  FAILED(audio_->CreateMasteringVoice(&master_)))) {
+    return false;
+  }
+  WAVEFORMATEX format = {};
+  format.wFormatTag = WAVE_FORMAT_PCM;
+  format.nChannels = 1;
+  format.nSamplesPerSec = 22050;
+  format.wBitsPerSample = 16;
+  format.nBlockAlign = 2;
+  format.nAvgBytesPerSec = 22050 * 2;
+  for (auto*& voice : voices_) {
+    if (FAILED(audio_->CreateSourceVoice(&voice, &format))) {
+      voice = nullptr;
+      return false;
+    }
+    voice->Start(0);
+  }
+  return true;
+}
+
+void Effects::Handle(
+    const flutter::MethodCall<flutter::EncodableValue>& call,
+    std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+  const std::string& method = call.method_name();
+  const auto* key_value = Argument(call, "key");
+  const auto* key = key_value ? std::get_if<std::string>(key_value) : nullptr;
+  if (method == "load") {
+    const auto* value = Argument(call, "pcm");
+    const auto* pcm = value ? std::get_if<std::vector<uint8_t>>(value) : nullptr;
+    if (key && pcm) clips_.emplace(*key, *pcm);
+    result->Success();
+  } else if (method == "play") {
+    auto clip = key ? clips_.find(*key) : clips_.end();
+    if (clip != clips_.end() && clip->second.size() >= 2 && Ready()) {
+      IXAudio2SourceVoice* voice = voices_[next_];
+      next_ = (next_ + 1) % 8;
+      voice->FlushSourceBuffers();
+      XAUDIO2_BUFFER buffer = {};
+      buffer.AudioBytes = static_cast<UINT32>(clip->second.size());
+      buffer.pAudioData = clip->second.data();
+      buffer.Flags = XAUDIO2_END_OF_STREAM;
+      voice->SetVolume(static_cast<float>(DoubleArgument(call, "volume", 1)));
+      voice->SubmitSourceBuffer(&buffer);
+    }
+    result->Success();
+  } else if (method == "forget") {
+    retired_.clear();
+    if (const auto* keys = std::get_if<flutter::EncodableList>(call.arguments())) {
+      for (const auto& item : *keys) {
+        const auto* name = std::get_if<std::string>(&item);
+        auto clip = name ? clips_.find(*name) : clips_.end();
+        if (clip == clips_.end()) continue;
+        retired_.push_back(std::move(clip->second));
+        clips_.erase(clip);
+      }
+    }
+    result->Success();
+  } else {
+    result->NotImplemented();
+  }
+}
+
 void STDMETHODCALLTYPE MusicStream::OnBufferEnd(void* context) {
   PostMessage(window_, kPlayed,
               static_cast<WPARAM>(reinterpret_cast<intptr_t>(context)), 0);
@@ -170,6 +243,12 @@ bool FlutterWindow::OnCreate() {
   music_channel_->SetMethodCallHandler([this](const auto& call, auto result) {
     music_->Handle(call, std::move(result));
   });
+  effects_ = std::make_unique<Effects>();
+  effects_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      messenger, "monkey_fist/sfx", &codec);
+  effects_channel_->SetMethodCallHandler([this](const auto& call, auto result) {
+    effects_->Handle(call, std::move(result));
+  });
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();
@@ -209,6 +288,8 @@ void FlutterWindow::ToggleFullscreen() {
 }
 
 void FlutterWindow::OnDestroy() {
+  effects_channel_ = nullptr;
+  effects_ = nullptr;
   music_channel_ = nullptr;
   music_ = nullptr;
   window_channel_ = nullptr;
