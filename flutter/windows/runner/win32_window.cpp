@@ -16,15 +16,13 @@ namespace {
 #define DWMWA_USE_IMMERSIVE_DARK_MODE 20
 #endif
 
-constexpr const wchar_t kWindowClassName[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
+/// Window attributes for the title bar's colors (Windows 11), by number so an
+/// older Windows SDK builds too.
+constexpr DWORD kBorderColor = 34;   // DWMWA_BORDER_COLOR
+constexpr DWORD kCaptionColor = 35;  // DWMWA_CAPTION_COLOR
+constexpr DWORD kTextColor = 36;     // DWMWA_TEXT_COLOR
 
-/// Registry key for app theme preference.
-///
-/// A value of 0 indicates apps should use dark mode. A non-zero or missing
-/// value indicates apps should use light mode.
-constexpr const wchar_t kGetPreferredBrightnessRegKey[] =
-  L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";
-constexpr const wchar_t kGetPreferredBrightnessRegValue[] = L"AppsUseLightTheme";
+constexpr const wchar_t kWindowClassName[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
 
 // The number of Win32Window objects that currently exist.
 static int g_active_window_count = 0;
@@ -273,16 +271,17 @@ void Win32Window::OnDestroy() {
 }
 
 void Win32Window::UpdateTheme(HWND const window) {
-  DWORD light_mode;
-  DWORD light_mode_size = sizeof(light_mode);
-  LSTATUS result = RegGetValue(HKEY_CURRENT_USER, kGetPreferredBrightnessRegKey,
-                               kGetPreferredBrightnessRegValue,
-                               RRF_RT_REG_DWORD, nullptr, &light_mode,
-                               &light_mode_size);
-
-  if (result == ERROR_SUCCESS) {
-    BOOL enable_dark_mode = light_mode == 0;
-    DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
-                          &enable_dark_mode, sizeof(enable_dark_mode));
-  }
+  // Monkey Fist is always dark, so its title bar is too, whatever the system
+  // theme. On Windows 11 the title bar and border take the game's panel color
+  // and the title its text color, so the bar blends into the game as the
+  // transparent title bar does on macOS; Windows 10 ignores those and keeps a
+  // plain dark title bar.
+  BOOL enable_dark_mode = TRUE;
+  DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
+                        &enable_dark_mode, sizeof(enable_dark_mode));
+  const COLORREF caption = RGB(0x10, 0x2c, 0x38);  // lib/ui/theme.dart kDialog
+  const COLORREF text = RGB(0xef, 0xf8, 0xf6);     // kText
+  DwmSetWindowAttribute(window, kCaptionColor, &caption, sizeof(caption));
+  DwmSetWindowAttribute(window, kBorderColor, &caption, sizeof(caption));
+  DwmSetWindowAttribute(window, kTextColor, &text, sizeof(text));
 }

@@ -235,7 +235,9 @@ certificate with notarization, and a Windows code-signing certificate, added to
 the workflow as secrets.
 
 On macOS the game's background runs under a transparent title bar
-(`macos/Runner/MainFlutterWindow.swift`, with the inset in `lib/main.dart`).
+(`macos/Runner/MainFlutterWindow.swift`, with the inset in `lib/main.dart`). On
+Windows 11 the title bar takes the game's colors, dark on Windows 10
+(`windows/runner/win32_window.cpp`, `UpdateTheme`).
 Music plays only on Android and iOS, whose native code streams it.
 
 ## Versions
