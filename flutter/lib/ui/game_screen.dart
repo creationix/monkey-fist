@@ -12,6 +12,7 @@ import '../game/game_state.dart';
 import '../game/levels.dart';
 import '../game/progress.dart';
 import 'audio.dart';
+import 'desktop_window.dart';
 import 'board_painter.dart';
 import 'theme.dart';
 import 'settings_screen.dart';
@@ -292,7 +293,16 @@ class _GameScreenState extends State<GameScreen>
                   Positioned(
                     right: layout.cornerRight,
                     top: layout.top,
-                    child: SettingsButton(onPressed: _settings),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (DesktopWindow.supported) ...[
+                          const FullscreenButton(),
+                          const SizedBox(width: 6),
+                        ],
+                        SettingsButton(onPressed: _settings),
+                      ],
+                    ),
                   ),
                   if (g != null) _score(g, layout),
                   if (g != null) _toolbar(g, layout),
@@ -721,7 +731,8 @@ class _Layout {
             ) +
             gap,
         14,
-        layout.scoreRight + math.max(48, scoreWidth) + gap,
+        // The corner holds Settings, and on the desktop apps fullscreen beside it.
+        layout.scoreRight + math.max(DesktopWindow.supported ? 102 : 48, scoreWidth) + gap,
         14,
       );
     } else {

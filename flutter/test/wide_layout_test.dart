@@ -9,9 +9,15 @@ import 'package:monkey_fist/ui/audio.dart';
 import 'package:monkey_fist/ui/game_screen.dart';
 
 void main() {
-  for (final (index, size) in [(119, const Size(1133, 744)), (11, const Size(1133, 744)), (99, const Size(1366, 1024))]) {
-    testWidgets('level ${index + 1} at ${size.width.toInt()}x${size.height.toInt()} keeps the board clear', (tester) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+  for (final (index, size, platform) in [
+    (119, const Size(1133, 744), TargetPlatform.iOS),
+    (11, const Size(1133, 744), TargetPlatform.iOS),
+    (99, const Size(1366, 1024), TargetPlatform.iOS),
+    (5, const Size(1100, 700), TargetPlatform.macOS), // with the fullscreen button
+    (119, const Size(1280, 720), TargetPlatform.windows),
+  ]) {
+    testWidgets('level ${index + 1} at ${size.width.toInt()}x${size.height.toInt()} on ${platform.name} keeps the board clear', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       tester.view.physicalSize = size * 2;
       tester.view.devicePixelRatio = 2;
@@ -36,6 +42,13 @@ void main() {
       final score = tester.getRect(find.textContaining('ropes left').first);
       expect(title.right, lessThanOrEqualTo(px - 8), reason: 'title $title, panel left $px');
       expect(score.left, greaterThanOrEqualTo(px + pw + 8), reason: 'score $score, panel right ${px + pw}');
+      final corner = find.byTooltip('Settings');
+      expect(tester.getRect(corner).left, greaterThanOrEqualTo(px + pw + 8), reason: 'Settings, panel right ${px + pw}');
+      final fullscreen = find.byTooltip('Fullscreen (F11)');
+      expect(fullscreen.evaluate().isNotEmpty, platform != TargetPlatform.iOS);
+      if (fullscreen.evaluate().isNotEmpty) {
+        expect(tester.getRect(fullscreen).left, greaterThanOrEqualTo(px + pw + 8), reason: 'fullscreen, panel right ${px + pw}');
+      }
     });
   }
 }

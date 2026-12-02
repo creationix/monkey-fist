@@ -5,12 +5,14 @@ import 'package:flutter/services.dart';
 import 'game/levels.dart';
 import 'game/progress.dart';
 import 'ui/audio.dart';
+import 'ui/desktop_window.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
+  DesktopWindow.init();
   final progress = await Progress.load();
   final audio = SfxPlayer(enabled: progress.sound);
   audio.setSetting(progress.soundLevel);
@@ -49,12 +51,19 @@ class MonkeyFistApp extends StatelessWidget {
 /// below the window buttons.
 Widget _belowTitleBar(BuildContext context, Widget child) {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.macOS) return child;
-  final mq = MediaQuery.of(context);
-  return MediaQuery(
-    data: mq.copyWith(
-      padding: mq.padding.copyWith(top: mq.padding.top + 28),
-      viewPadding: mq.viewPadding.copyWith(top: mq.viewPadding.top + 28),
-    ),
+  // In fullscreen there is no title bar to keep clear of.
+  return ValueListenableBuilder(
+    valueListenable: DesktopWindow.fullscreen,
+    builder: (context, full, child) {
+      final mq = MediaQuery.of(context), inset = full ? 0.0 : 28.0;
+      return MediaQuery(
+        data: mq.copyWith(
+          padding: mq.padding.copyWith(top: mq.padding.top + inset),
+          viewPadding: mq.viewPadding.copyWith(top: mq.viewPadding.top + inset),
+        ),
+        child: child!,
+      );
+    },
     child: child,
   );
 }

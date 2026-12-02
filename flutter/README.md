@@ -238,7 +238,9 @@ On macOS the game's background runs under a transparent title bar
 (`macos/Runner/MainFlutterWindow.swift`, with the inset in `lib/main.dart`). On
 Windows 11 the title bar takes the game's colors, dark on Windows 10
 (`windows/runner/win32_window.cpp`, `UpdateTheme`).
-Music plays only on Android and iOS, whose native code streams it.
+Each platform's native code streams the music the Dart code renders: AudioTrack
+on Android, AVAudioEngine on iOS and macOS, XAudio2 on Windows. The desktop apps
+have a fullscreen button beside Settings, and F11 (`lib/ui/desktop_window.dart`).
 
 ## Versions
 

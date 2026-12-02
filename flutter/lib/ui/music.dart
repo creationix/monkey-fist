@@ -38,12 +38,17 @@ class MusicPlayer with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
   }
 
-  /// Android streams to AudioTrack (MainActivity.kt), iOS to AVAudioEngine
-  /// (AppDelegate.swift).
+  /// Android streams to AudioTrack (MainActivity.kt), iOS and macOS to
+  /// AVAudioEngine (AppDelegate.swift, MainFlutterWindow.swift), Windows to
+  /// XAudio2 (flutter_window.cpp).
   bool get supported =>
       !kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.android ||
-          defaultTargetPlatform == TargetPlatform.iOS);
+      const {
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+        TargetPlatform.windows,
+      }.contains(defaultTargetPlatform);
 
   double get _volume => setting == 'full' ? 1.0 : .55;
 
