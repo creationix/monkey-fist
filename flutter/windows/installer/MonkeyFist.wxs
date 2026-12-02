@@ -10,6 +10,12 @@
   Settings > Apps for uninstalling. Every build shares the UpgradeCode below, so
   a newer installer, or another build of the same version, replaces the
   installed copy. Keep the UpgradeCode unchanged for good.
+
+  Scope="perUser" alone only turns the administrator prompt off: Program Files
+  stays C:\Program Files, which a user can't write to, and the install fails.
+  ALLUSERS=2 with MSIINSTALLPERUSER=1 is what has Windows Installer move
+  ProgramFiles6432Folder to %LocalAppData%\Programs and the Start menu to the
+  user's own, for a per-user install.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="Monkey Fist" Manufacturer="Tim Caswell" Version="$(Version)"
@@ -17,6 +23,9 @@
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of Monkey Fist is already installed." />
     <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="ALLUSERS" Value="2" />
+    <Property Id="MSIINSTALLPERUSER" Value="1" />
 
     <Icon Id="AppIcon" SourceFile="!(bindpath.Resources)\app_icon.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon" />
