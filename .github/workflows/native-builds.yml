@@ -145,6 +145,16 @@ jobs:
           mkdir -p dist "stage/Monkey Fist"
           cp -r build/windows/x64/runner/Release/. "stage/Monkey Fist/"
           (cd stage && 7z a -tzip ../dist/monkey-fist-windows.zip "Monkey Fist")
+      - name: Build the installer
+        run: |
+          # WiX v5: later versions ask some users for a maintenance fee.
+          dotnet tool install --global wix --version 5.0.2
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          version="$(sed -n 's/^version: \([0-9.]*\)+.*/\1/p' pubspec.yaml).$(git rev-list --count HEAD)"
+          wix build windows/installer/MonkeyFist.wxs -arch x64 -d "Version=$version" \
+            -bindpath "App=stage/Monkey Fist" -bindpath "Resources=windows/runner/resources" \
+            -o dist/monkey-fist-windows.msi
+          rm -f dist/*.wixpdb
       - uses: actions/upload-artifact@v4
         with:
           name: windows
@@ -184,8 +194,8 @@ jobs:
             "Built from $GITHUB_SHA (build $build). Open this page on an Android device, download monkey-fist.apk, and allow your browser to install apps when asked. It's for 64-bit ARM, which every current phone is; monkey-fist-armeabi-v7a.apk is for older 32-bit phones, and monkey-fist-x86_64.apk for emulators and Chromebooks." \
             dist/monkey-fist.apk dist/monkey-fist-armeabi-v7a.apk dist/monkey-fist-x86_64.apk
           rolling desktop-latest "macOS and Windows (latest build)" \
-            "Built from $GITHUB_SHA (build $build). Not signed yet. macOS: unzip monkey-fist-macos.zip, move Monkey Fist to Applications and open it; when macOS refuses, open Settings > Privacy & Security and choose Open Anyway. Windows: unzip monkey-fist-windows.zip and run MonkeyFist.exe in the Monkey Fist folder; when SmartScreen warns, choose More info > Run anyway." \
-            dist/monkey-fist-macos.zip dist/monkey-fist-windows.zip
+            "Built from $GITHUB_SHA (build $build). Not signed yet. macOS: unzip monkey-fist-macos.zip, move Monkey Fist to Applications and open it; when macOS refuses, open Settings > Privacy & Security and choose Open Anyway. Windows: run monkey-fist-windows.msi to install it (Start menu, no administrator needed), or unzip monkey-fist-windows.zip and run MonkeyFist.exe; when SmartScreen warns, choose More info > Run anyway." \
+            dist/monkey-fist-macos.zip dist/monkey-fist-windows.msi dist/monkey-fist-windows.zip
       - name: Publish the version's release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -194,7 +204,7 @@ jobs:
           version=${GITHUB_REF_NAME#v}
           cd dist
           mv monkey-fist.apk "monkey-fist-$version.apk"
-          for f in monkey-fist-armeabi-v7a.apk monkey-fist-x86_64.apk monkey-fist-macos.zip monkey-fist-windows.zip; do
+          for f in monkey-fist-armeabi-v7a.apk monkey-fist-x86_64.apk monkey-fist-macos.zip monkey-fist-windows.msi monkey-fist-windows.zip; do
             mv "$f" "monkey-fist-$version-${f#monkey-fist-}"
           done
           notes="Monkey Fist $version (build $(git rev-list --count HEAD)), on every platform.
@@ -202,6 +212,6 @@ jobs:
           - Web: https://monkey-fist--$(echo "$GITHUB_REF_NAME" | tr . -).revision.site/web/ is this version for good; https://monkey-fist.revision.site/web/ is always the latest.
           - Android: download monkey-fist-$version.apk below on the device, and allow your browser to install apps when asked. It's for 64-bit ARM, which every current phone is; the armeabi-v7a APK is for older 32-bit phones, and the x86_64 one for emulators and Chromebooks.
           - macOS (not signed yet): unzip, move Monkey Fist to Applications and open it; when macOS refuses, open Settings > Privacy & Security and choose Open Anyway.
-          - Windows (not signed yet): unzip and run MonkeyFist.exe; when SmartScreen warns, choose More info > Run anyway.
+          - Windows (not signed yet): run the .msi to install it, with a Start menu shortcut and no administrator needed, or unzip the .zip and run MonkeyFist.exe; when SmartScreen warns, choose More info > Run anyway.
           - iPhone and iPad: TestFlight builds are coming."
           gh release create "$GITHUB_REF_NAME" ./* --verify-tag --title "Monkey Fist $version" --notes "$notes"

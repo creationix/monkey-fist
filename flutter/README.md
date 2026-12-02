@@ -221,8 +221,12 @@ flutter build windows --release   # build/windows/x64/runner/Release/MonkeyFist.
 ```
 
 Each needs its own OS: Xcode on a Mac, Visual Studio with the C++ desktop
-workload on Windows. The workflow builds both and publishes them as zips on the
-rolling `desktop-latest` prerelease and on each version's release.
+workload on Windows. The workflow builds both and publishes them on the rolling
+`desktop-latest` prerelease and on each version's release: a zip of each app,
+and for Windows also an installer, `monkey-fist-windows.msi`. It's built with
+WiX v5 from `windows/installer/MonkeyFist.wxs`, installs for the current user
+without an administrator prompt, adds a Start menu shortcut, and replaces any
+earlier install.
 
 Neither is signed yet. macOS refuses a downloaded app until it's allowed in
 Settings → Privacy & Security → Open Anyway; Windows SmartScreen warns until

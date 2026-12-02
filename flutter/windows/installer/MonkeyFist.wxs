@@ -1,0 +1,41 @@
+<!--
+  The Windows installer (WiX v5), built by .github/workflows/native-builds.yml:
+
+    wix build windows/installer/MonkeyFist.wxs -arch x64 -d Version=1.0.0.150 ^
+      -bindpath App="<the Release folder>" -bindpath Resources=windows/runner/resources ^
+      -o monkey-fist-windows.msi
+
+  It installs for the current user, with no administrator prompt, under
+  %LocalAppData%\Programs\Monkey Fist, adds a Start menu shortcut, and appears in
+  Settings > Apps for uninstalling. Every build shares the UpgradeCode below, so
+  a newer installer, or another build of the same version, replaces the
+  installed copy. Keep the UpgradeCode unchanged for good.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Monkey Fist" Manufacturer="Tim Caswell" Version="$(Version)"
+           UpgradeCode="F13B3F35-344D-41F5-BF51-D6FA0F6E077C" Scope="perUser">
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Monkey Fist is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="!(bindpath.Resources)\app_icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://monkey-fist.revision.site/web/" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Monkey Fist">
+        <!-- MonkeyFist.exe, its DLLs and the data folder, as flutter built them. -->
+        <Files Include="!(bindpath.App)\**" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut">
+        <Shortcut Id="StartMenu" Name="Monkey Fist" Description="Untangle the ropes."
+                  Target="[INSTALLFOLDER]MonkeyFist.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\Monkey Fist" Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+  </Package>
+</Wix>
