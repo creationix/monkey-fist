@@ -151,9 +151,15 @@ jobs:
           dotnet tool install --global wix --version 5.0.2
           export PATH="$PATH:$HOME/.dotnet/tools"
           version="$(sed -n 's/^version: \([0-9.]*\)+.*/\1/p' pubspec.yaml).$(git rev-list --count HEAD)"
+          # Absolute Windows paths: WiX resolves a relative harvest path against
+          # the install folder's name and finds nothing.
           wix build windows/installer/MonkeyFist.wxs -arch x64 -d "Version=$version" \
-            -bindpath "App=stage/Monkey Fist" -bindpath "Resources=windows/runner/resources" \
+            -bindpath "App=$(cygpath -w "$PWD/stage/Monkey Fist")" \
+            -bindpath "Resources=$(cygpath -w "$PWD/windows/runner/resources")" \
             -o dist/monkey-fist-windows.msi
+          # A missing harvest is only a warning to WiX: make sure the app is inside.
+          size=$(stat -c %s dist/monkey-fist-windows.msi)
+          [ "$size" -gt 5000000 ] || { echo "::error::The MSI is only $size bytes: the app's files weren't included."; exit 1; }
           rm -f dist/*.wixpdb
       - uses: actions/upload-artifact@v4
         with:
