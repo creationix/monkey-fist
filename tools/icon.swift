@@ -21,10 +21,12 @@ let native = Palette(top: "#7ccdf7", left: "#5dbcf0", right: "#45a7e2", stripe: 
 typealias Point = (x: Double, y: Double)
 func f(_ v: Double) -> String { String(format: "%.1f", v) }
 
-func svg(_ c: Palette) -> String {
+/// `favicon`: the knot alone for a browser tab: no tail, no background, a heavier
+/// outline and no stripes, cropped close, so it holds its shape at 16 px.
+func svg(_ c: Palette, favicon: Bool = false) -> String {
   let L = 290.0, front: Point = (512, 430) // the cube's edge length and its front corner
   let e1: Point = (cos(.pi / 6), -0.5), e2: Point = (-cos(.pi / 6), -0.5), e3: Point = (0, 1)
-  let stroke = L * 0.052
+  let stroke = L * 0.052 * (favicon ? 1.9 : 1)
   // A point on a face: `a` along a band (0 at the shared edge, 1 at the bulging
   // edge) and `b` across the bands (0 to 1).
   func at(_ along: Point, _ across: Point, _ a: Double, _ b: Double) -> Point {
@@ -32,11 +34,13 @@ func svg(_ c: Palette) -> String {
   }
   var art = ""
   // The tail, behind the cube and as thick as a band.
+  if !favicon {
   let w = L * 0.27, s: Point = (front.x, front.y + L * 0.8), e: Point = (front.x + L * 0.3, front.y + L * 1.42)
   let tail = "M\(f(s.x)) \(f(s.y)) C\(f(s.x - L * 0.02)) \(f(s.y + L * 0.35)) \(f(e.x - L * 0.2)) \(f(e.y - L * 0.05)) \(f(e.x)) \(f(e.y))"
   art += "<path d=\"\(tail)\" fill=\"none\" stroke=\"\(c.outline)\" stroke-width=\"\(f(w + stroke))\" stroke-linecap=\"round\"/>"
   art += "<path d=\"\(tail)\" fill=\"none\" stroke=\"\(c.left)\" stroke-width=\"\(f(w - stroke))\" stroke-linecap=\"round\"/>"
   art += "<path d=\"\(tail)\" fill=\"none\" stroke=\"\(c.stripe)\" stroke-width=\"\(f(w * 0.6))\" stroke-dasharray=\"\(f(stroke * 0.75)) \(f(L * 0.09))\" stroke-dashoffset=\"\(f(-L * 0.25))\" opacity=\"0.75\"/>"
+  }
   // The faces: (band direction, stacking direction, fill) for the top, left and right.
   for (along, across, fill) in [(e1, e2, c.top), (e2, e3, c.left), (e3, e1, c.right)] {
     for k in 0..<3 {
@@ -49,12 +53,15 @@ func svg(_ c: Palette) -> String {
       band += [at(along, across, 1, b1), at(along, across, 0, b1)]
       let d = "M" + band.map { "\(f($0.x)) \(f($0.y))" }.joined(separator: " L") + "Z"
       art += "<path d=\"\(d)\" fill=\"\(fill)\" stroke=\"\(c.outline)\" stroke-width=\"\(f(stroke))\" stroke-linejoin=\"round\"/>"
-      for j in 0..<5 { // stripes: the rope's twist
+      for j in 0..<(favicon ? 0 : 5) { // stripes: the rope's twist
         let a = 0.14 + Double(j) * 0.18
         let p = at(along, across, a - 0.035, b0 + 0.075), q = at(along, across, a + 0.035, b1 - 0.075)
         art += "<line x1=\"\(f(p.x))\" y1=\"\(f(p.y))\" x2=\"\(f(q.x))\" y2=\"\(f(q.y))\" stroke=\"\(c.stripe)\" stroke-width=\"\(f(stroke * 0.75))\" stroke-linecap=\"round\" opacity=\"0.75\"/>"
       }
     }
+  }
+  if favicon {
+    return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"178 96 668 668\">\(art)</svg>"
   }
   return """
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">\
@@ -93,6 +100,11 @@ let webIcon = svg(web)
 write(webIcon, "web/icons/icon-192.png", size: 192)
 write(webIcon, "web/icons/icon-512.png", size: 512)
 write(webIcon, "web/icons/apple-touch-icon.png", size: 180)
+
+// Favicons: the orange knot alone. favicon.svg for browsers that take SVG, and
+// favicon.ico (16, 32 and 48 px) at the root, which browsers ask for by themselves.
+let faviconSVG = svg(web, favicon: true)
+try! faviconSVG.write(toFile: "web/icons/favicon.svg", atomically: true, encoding: .utf8)
 
 let nativeIcon = svg(native)
 let ios = "flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-"
@@ -134,19 +146,38 @@ for size in [16, 32, 64, 128, 256, 512, 1024] {
     .write(to: URL(fileURLWithPath: "flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_\(size).png"))
 }
 
-// Windows: an .ico of PNG images, one per size Windows asks for.
-let icoSizes = [16, 24, 32, 48, 64, 128, 256]
-let pngs = icoSizes.map { rounded(nativeIcon, size: $0, side: 0.94, shadow: false) }
-var ico = Data([0, 0, 1, 0, UInt8(icoSizes.count), 0])
-var offset = 6 + 16 * icoSizes.count
-func le16(_ v: Int) -> [UInt8] { [UInt8(v & 255), UInt8(v >> 8 & 255)] }
-func le32(_ v: Int) -> [UInt8] { le16(v & 0xFFFF) + le16(v >> 16) }
-for (size, png) in zip(icoSizes, pngs) {
-  ico += [UInt8(size % 256), UInt8(size % 256), 0, 0] + le16(1) + le16(32) + le32(png.count) + le32(offset)
-  offset += png.count
+// An .ico file: PNG images, one per size, as Windows and browsers read them.
+func ico(_ images: [(size: Int, png: Data)]) -> Data {
+  func le16(_ v: Int) -> [UInt8] { [UInt8(v & 255), UInt8(v >> 8 & 255)] }
+  func le32(_ v: Int) -> [UInt8] { le16(v & 0xFFFF) + le16(v >> 16) }
+  var data = Data([0, 0, 1, 0, UInt8(images.count), 0])
+  var offset = 6 + 16 * images.count
+  for (size, png) in images {
+    data += [UInt8(size % 256), UInt8(size % 256), 0, 0] + le16(1) + le16(32) + le32(png.count) + le32(offset)
+    offset += png.count
+  }
+  for (_, png) in images { data += png }
+  return data
 }
-for png in pngs { ico += png }
-try! ico.write(to: URL(fileURLWithPath: "flutter/windows/runner/resources/app_icon.ico"))
+
+// Windows: the app's icon, at each size Windows asks for.
+try! ico([16, 24, 32, 48, 64, 128, 256].map { ($0, rounded(nativeIcon, size: $0, side: 0.94, shadow: false)) })
+  .write(to: URL(fileURLWithPath: "flutter/windows/runner/resources/app_icon.ico"))
+
+// The favicon's .ico, beside favicon.svg: the knot alone on transparency.
+func transparent(_ svg: String, size: Int) -> Data {
+  let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8,
+                             samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                             colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+  NSGraphicsContext.saveGraphicsState()
+  NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+  NSGraphicsContext.current!.imageInterpolation = .high
+  NSImage(data: Data(svg.utf8))!.draw(in: NSRect(x: 0, y: 0, width: size, height: size))
+  NSGraphicsContext.restoreGraphicsState()
+  return rep.representation(using: .png, properties: [:])!
+}
+try! ico([16, 32, 48].map { ($0, transparent(faviconSVG, size: $0)) })
+  .write(to: URL(fileURLWithPath: "favicon.ico"))
 
 // iOS launch screen: the native icon, 120 points, centred on the game's
 // background (ios/Runner/Base.lproj/LaunchScreen.storyboard).
