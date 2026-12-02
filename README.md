@@ -5,6 +5,19 @@ A tap-to-untangle puzzle with colorful braided ropes on square and hexagonal gri
 **Play:** https://monkey-fist.revision.site/web/, or **[open the web game](web/)**
 from wherever this page is served.
 
+## Get the app
+
+The apps are $0.99, once, with no ads or in-app purchases; buying one is the way
+to support the game.
+
+- **iPhone and iPad:** [App Store](https://apps.apple.com/app/id6842141603)
+  (coming soon; in TestFlight now).
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.creationix.monkeyfist)
+  (coming soon; in closed testing now).
+- **Mac and Windows:** the [latest release](https://github.com/creationix/monkey-fist/releases/latest)
+  on GitHub (not signed yet: macOS asks you to allow it in Privacy & Security,
+  and Windows SmartScreen asks you to choose Run anyway).
+
 ## Install the web game
 
 The web game installs as an app that opens straight into the game and works
@@ -17,8 +30,7 @@ offline. Open the game (the link above, not this page), then:
   address bar, or choose **Install Monkey Fist** from the menu.
 
 The native apps (Android, iOS, macOS and Windows) are built from
-[`flutter/`](flutter/README.md); each release on GitHub has the Android, macOS
-and Windows downloads.
+[`flutter/`](flutter/README.md).
 
 ## Layout
 
