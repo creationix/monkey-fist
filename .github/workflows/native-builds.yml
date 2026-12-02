@@ -92,6 +92,13 @@ jobs:
           done
           # Every current phone is 64-bit ARM: the plain name is the one to send people.
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/monkey-fist.apk
+      - name: Build the App Bundle for Google Play
+        run: |
+          # Play builds each device's APK from the bundle and signs it with the app
+          # signing key it keeps; this one is signed with the upload key. Its version
+          # code is the build number itself, which only grows.
+          flutter build appbundle --release --build-number "$(git rev-list --count HEAD)"
+          cp build/app/outputs/bundle/release/app-release.aab dist/monkey-fist.aab
       - uses: actions/upload-artifact@v4
         with:
           name: android
@@ -231,6 +238,7 @@ jobs:
           version=${GITHUB_REF_NAME#v}
           cd dist
           mv monkey-fist.apk "monkey-fist-$version.apk"
+          mv monkey-fist.aab "monkey-fist-$version.aab"
           for f in monkey-fist-armeabi-v7a.apk monkey-fist-x86_64.apk monkey-fist-macos.zip monkey-fist-windows.msi monkey-fist-windows.zip; do
             mv "$f" "monkey-fist-$version-${f#monkey-fist-}"
           done
@@ -240,5 +248,6 @@ jobs:
           - Android: download monkey-fist-$version.apk below on the device, and allow your browser to install apps when asked. It's for 64-bit ARM, which every current phone is; the armeabi-v7a APK is for older 32-bit phones, and the x86_64 one for emulators and Chromebooks.
           - macOS (not signed yet): unzip, move Monkey Fist to Applications and open it; when macOS refuses, open Settings > Privacy & Security and choose Open Anyway.
           - Windows (not signed yet): run the .msi to install it, with a Start menu shortcut and no administrator needed, or unzip the .zip and run MonkeyFist.exe; when SmartScreen warns, choose More info > Run anyway.
-          - iPhone and iPad: TestFlight builds are coming."
-          gh release create "$GITHUB_REF_NAME" ./*.apk ./*.zip ./*.msi --verify-tag --title "Monkey Fist $version" --notes "$notes"
+          - iPhone and iPad: through TestFlight.
+          - Google Play: monkey-fist-$version.aab is the App Bundle to upload to the Play Console."
+          gh release create "$GITHUB_REF_NAME" ./*.apk ./*.aab ./*.zip ./*.msi --verify-tag --title "Monkey Fist $version" --notes "$notes"

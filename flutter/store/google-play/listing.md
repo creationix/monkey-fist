@@ -1,0 +1,84 @@
+# Google Play: listing and forms
+
+What the Play Console asks for, ready to paste. The graphics beside this file
+come from `tools/play-graphics.swift`; the App Bundle comes from CI (each
+version's GitHub release has `monkey-fist-X.Y.Z.aab`).
+
+## App details
+
+- **App name** (30 characters at most): Monkey Fist
+- **App or game:** Game. **Free or paid:** Free.
+- **Category:** Puzzle. **Tags:** Puzzle, Logic, Casual.
+- **Website:** https://monkey-fist.revision.site/web/
+- **Email** (shown on the listing): tim@creationix.com
+- **Privacy policy:** https://monkey-fist.revision.site/privacy.md
+
+## Short description (80 characters at most)
+
+Tap the ropes in the right order to untangle the knot. 120 levels, no ads.
+
+## Full description
+
+Monkey Fist is a calm, clever puzzle about untangling rope.
+
+Every level is a tangle of braided ropes on a square or hexagonal grid. Tap a
+rope and it slides out along its path, unless another rope is in the way. Find
+the right order, and clear the board in as few taps as you can.
+
+- 120 Journey levels in 12 chapters, from three ropes to boards of nearly forty.
+- Mirrors that turn a sliding rope, and springs that send it back.
+- Earn up to three stars on each level by matching its par.
+- Custom sets: choose the grid, the size and the difficulty, and play a new set
+  of levels made just for those settings. Share a set with a link.
+- Undo, hints and an auto-solve when you're stuck.
+- Gentle music and sound, high-contrast mode and adjustable speed.
+- No ads, no accounts, no tracking. Works offline.
+
+Every level is generated on your device from its own seed, so the Journey is the
+same for everyone, and Custom sets have no end.
+
+## Graphics
+
+- **App icon:** `icon-512.png` (512 x 512).
+- **Feature graphic:** `feature-graphic.png` (1024 x 500).
+- **Phone screenshots:** `phone-1.png` to `phone-5.png`: the levels screen,
+  levels 15, 80 and 120, and a result.
+
+## App content (Policy → App content)
+
+- **Privacy policy:** the URL above.
+- **Ads:** No, the app doesn't contain ads.
+- **App access:** All functionality is available without special access.
+- **Content rating** (the IARC questionnaire): category Game; then No to every
+  question (violence, fear, sexuality, language, controlled substances, crude
+  humor, gambling or simulated gambling, users interacting or sharing content,
+  sharing location, digital purchases). Expect Everyone / PEGI 3.
+- **Target audience:** every age group, children under 13 included (Tim's
+  decision, 2 Dec 2026): the game is for everyone. That brings Google's Families
+  policy, which the app meets: no ads, no data collected, no third-party
+  services, no links out of the app except the set link a player copies. Answer
+  the Families questions in that light; joining "Teacher Approved" is optional.
+- **Data safety:** "Does your app collect or share any of the required user data
+  types?" No. Progress and settings are stored on the device and never leave it,
+  which isn't collection. Then no data types to declare.
+- **Government apps, financial features, health, news:** No to each.
+
+## Closed testing (the 14-day test before production)
+
+A new personal developer account must run a closed test with at least 12
+testers opted in for 14 days in a row before it can publish to production.
+
+1. **Testing → Closed testing → Create track** (or use "Alpha").
+2. **Testers:** a list of email addresses, or a Google Group (easiest: testers
+   join the group themselves). Each tester's Google account must be the one on
+   their phone.
+3. **Create release:** upload `monkey-fist-X.Y.Z.aab` from the latest GitHub
+   release. Play App Signing: accept Google's managed signing key; the key CI
+   signs with becomes the upload key.
+4. Send testers the **opt-in link** from the track's Testers tab. They accept,
+   then install Monkey Fist from the Play Store.
+5. The 14 days count while at least 12 testers stay opted in. New builds can be
+   uploaded to the same track at any time; testers get them as normal updates.
+
+A copy installed from a GitHub APK can't be updated from Play: Play signs with
+its own key. Testers who sideloaded need to uninstall that copy first.
