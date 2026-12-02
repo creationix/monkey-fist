@@ -17,6 +17,6 @@ Monkey Fist doesn't collect, store or share any information about you.
 
 Monkey Fist is suitable for all ages and collects nothing from children.
 
-Questions: open an issue at https://github.com/creationix/monkey-fist/issues.
+Questions: tim@creationix.com.
 
 Last updated 2 December 2026.

@@ -9,8 +9,8 @@ no in-app purchases.
   coming soon.
 - **Android:** on [Google Play](https://play.google.com/store/apps/details?id=com.creationix.monkeyfist),
   coming soon.
-- **Mac and Windows:** the [latest release](https://github.com/creationix/monkey-fist/releases/latest)
-  on GitHub.
+- **Mac and Windows:** coming later. Until then, the web game plays in any
+  desktop browser.
 
 The apps play the same levels as the web game, made on your device, and work
 offline. Your progress stays on each device ([privacy policy](privacy.md),

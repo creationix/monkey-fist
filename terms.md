@@ -35,7 +35,6 @@ here limits rights you have under the consumer law of your country.
 
 These terms may be updated; the date below says when they last changed.
 
-Questions or problems: tim@creationix.com, or an issue at
-https://github.com/creationix/monkey-fist/issues.
+Questions or problems: tim@creationix.com.
 
 Last updated 2 December 2026.
