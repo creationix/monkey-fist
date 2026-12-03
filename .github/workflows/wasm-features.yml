@@ -1,0 +1,46 @@
+name: Wasm features
+
+# The web game has no fallback generator, so encantis/dist/core.wasm must load
+# on the oldest browser the game supports: Safari 15.4 (it needs
+# Array.prototype.at). Safari 15 has multi-value, bulk memory, reference types,
+# sign extension, saturating float-to-int and mutable globals. This fails if a
+# later compiler emits anything else, such as SIMD (Safari 16.4) or tail calls
+# (Safari 18.2). See #7.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - encantis/dist/**
+      - .github/workflows/wasm-features.yml
+  pull_request:
+    paths:
+      - encantis/dist/**
+      - .github/workflows/wasm-features.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WABT_VERSION: 1.0.42
+
+jobs:
+  safari15:
+    name: core.wasm runs on Safari 15
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install wabt
+        run: |
+          f=wabt-$WABT_VERSION-linux-x64.tar.gz
+          curl -fsSLO https://github.com/WebAssembly/wabt/releases/download/$WABT_VERSION/$f
+          curl -fsSL https://github.com/WebAssembly/wabt/releases/download/$WABT_VERSION/$f.sha256 | sed "s| .*|  $f|" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/wabt" && tar -xzf "$f" -C "$RUNNER_TEMP/wabt" --strip-components=1
+          echo "$RUNNER_TEMP/wabt/bin" >> "$GITHUB_PATH"
+      - name: Validate with only Safari 15's features
+        # wabt's defaults include newer features; each one Safari 15 lacks is turned off.
+        run: |
+          wasm-validate --disable-simd --disable-relaxed-simd --disable-exceptions --disable-tail-call \
+            --disable-memory64 --disable-multi-memory --disable-extended-const encantis/dist/core.wasm
