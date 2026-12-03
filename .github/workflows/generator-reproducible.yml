@@ -1,0 +1,91 @@
+name: Generator reproducible
+
+# The generator is tracked as its source (encantis/src) and as what it builds:
+# dist/core.wasm for the web game, c/ for the apps, and the Journey tables and
+# fixtures. This rebuilds all of it with the tools encantis/versions pins and fails,
+# naming the files, if anything differs from what's committed: a source change
+# without its rebuilt output, or an output edit the source doesn't make. Then the
+# generator's tests run on the rebuilt output. It never commits anything.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - encantis/**
+      # The Journey's inputs, and the JS rules the tests check the core against
+      # (game-engine.js and what it loads).
+      - web/grid-journey.js
+      - web/scripts/grid-journey-measurements.json
+      - web/game-engine.js
+      - web/levels.js
+      - web/mechanics.js
+      - web/hex/*.js
+      - web/random.js
+      - web/grid-generator.js
+      - web/dependency-metrics.js
+      - flutter/tool/gen_journey.cjs
+      - flutter/lib/core/journey_data.dart
+      - flutter/test/fixtures/**
+      - .github/workflows/generator-reproducible.yml
+  pull_request:
+    paths:
+      - encantis/**
+      # The Journey's inputs, and the JS rules the tests check the core against
+      # (game-engine.js and what it loads).
+      - web/grid-journey.js
+      - web/scripts/grid-journey-measurements.json
+      - web/game-engine.js
+      - web/levels.js
+      - web/mechanics.js
+      - web/hex/*.js
+      - web/random.js
+      - web/grid-generator.js
+      - web/dependency-metrics.js
+      - flutter/tool/gen_journey.cjs
+      - flutter/lib/core/journey_data.dart
+      - flutter/test/fixtures/**
+      - .github/workflows/generator-reproducible.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    name: Rebuild matches the commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the pinned Encantis and wabt
+        run: |
+          . encantis/versions
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          f=encantis-$ENCANTIS_VERSION-linux-x64.tar.gz
+          curl -fsSLO https://github.com/creationix/encantis/releases/download/v$ENCANTIS_VERSION/$f
+          curl -fsSLO https://github.com/creationix/encantis/releases/download/v$ENCANTIS_VERSION/SHA256SUMS
+          grep "  $f\$" SHA256SUMS | sha256sum -c -
+          mkdir encantis && tar -xzf "$f" -C encantis --strip-components=1
+          f=wabt-$WABT_VERSION-linux-x64.tar.gz
+          curl -fsSLO https://github.com/WebAssembly/wabt/releases/download/$WABT_VERSION/$f
+          curl -fsSL https://github.com/WebAssembly/wabt/releases/download/$WABT_VERSION/$f.sha256 | sed "s| .*|  $f|" | sha256sum -c -
+          mkdir wabt && tar -xzf "$f" -C wabt --strip-components=1
+          echo "$RUNNER_TEMP/tools/encantis" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/tools/wabt/bin" >> "$GITHUB_PATH"
+      - name: Rebuild the generator and its Journey fixtures
+        run: |
+          encantis/build.sh
+          (cd flutter && node tool/gen_journey.cjs)
+      - name: Compare with the commit
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff --stat
+            echo "::error::The generator's tracked output isn't what its source and encantis/versions build. Run encantis/build.sh and (in flutter/) node tool/gen_journey.cjs, and commit what they write."
+            exit 1
+          fi
+      - name: Test the rebuilt generator
+        run: node --test encantis/tests/*.test.cjs

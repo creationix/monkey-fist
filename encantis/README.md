@@ -21,7 +21,8 @@ for the web game and the native apps alike:
   from `brew install wabt`).
 - `versions`: the Encantis and wabt versions the output is built with. `build.sh`
   refuses any other, and CI installs these. To update, change it, run `build.sh`, and
-  commit the output with it.
+  commit the output with it. CI (`generator-reproducible.yml`) rebuilds everything with
+  these on Linux and fails if it differs from what's committed.
 - `tests/generator.test.cjs`: the Journey as measured, square levels as the JS makes
   them, every level solved at par (`node --test encantis/tests/`).
 - `tests/assist.test.cjs`: the play exports against the game's rules. `guide()` searches
