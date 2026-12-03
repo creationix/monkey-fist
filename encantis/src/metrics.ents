@@ -66,18 +66,13 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 
-def ev_none = -1:i32
 
-// Where a rope's head would go now (MoonBit's Snap, and none for a rope that has left): what
-// stops it, how far it goes first, and the rope it runs into (-1 for none).
-type Snap = (event: i32, distance: i32, blocker: i32)
-def snap_none = -1:i32     // enum: the rope has left (MoonBit's Snap? is None)
-def snap_exit = 0:i32
-def snap_blocked = 1:i32
-def snap_loop = 2:i32
-def snap_bounce = 3:i32
+// Where a rope's head would go now: nowhere, for a rope that has left; off the board; into
+// another rope after `distance` cells; round a loop; or onto a spring after `distance` cells.
+enum Snap { Gone, Leaves, Blocked(distance: i32, blocker: i32), Loops, Bounces(distance: i32) }
 
 // What analyze reports: the interaction (rounded to 4 places, as the JS's toFixed), and the
 // counts it is made of, by the JS's names: joins, mutualWaitRopes, revisitedRopes,
@@ -103,15 +98,15 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
   new_walk()
   for guard in g.w * g.h * 6 + 1 {
     let next = Pt(p.q + dq, p.r + dr)
-    return Snap(snap_exit, distance, -1) when !g.inside(next)
+    return Leaves when !g.inside(next)
     let c = g.cell(next)
-    return Snap(snap_blocked, distance, owner[c]) when g.occ[c] == s  // unchecked: c is on the board
+    return Blocked(distance, owner[c]) when g.occ[c] == s  // unchecked: c is on the board
     // a state is the cell on Hex, the cell and the way on square (MoonBit's numbers)
     let state = if g.hex { c } else { (c * 3 + dq + 1) * 3 + dr + 1 }
-    return Snap(snap_loop, 0, -1) when seen_before(state)
+    return Loops when seen_before(state)
     distance += 1
     p = next
-    return Snap(snap_bounce, distance, -1) when g.spring[c] != 0  // unchecked: on the board
+    return Bounces(distance) when g.spring[c] != 0  // unchecked: on the board
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
       if g.hex {
@@ -123,7 +118,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
       }
     }
   }
-  return Snap(snap_loop, 0, -1)
+  return Loops
 }
 
 // The snapshot of paths into out (a Snap a rope), owner being a table of the board's cells.
@@ -137,7 +132,7 @@ func snapshot(g: *mut Geo, paths: []?[]Pt, out: [*]mut Snap, owner: [*]mut i32) 
     }
   }
   for i, p in paths {  // closure: paths.map(fn(p) { ... })
-    out[i] = if let path = p { g.ray(path, s, owner) } else { Snap(snap_none, 0, -1) }
+    out[i] = if let path = p { g.ray(path, s, owner) } else { Gone }
   }
 }
 
@@ -167,20 +162,27 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
   for step, id in plan {
     break when step as i32 >= manual
     let st = g.walk(paths, id)
-    break when st.event == ev_none
+    break when st.event == Refused
     paths = replace(paths, id, st.path)
     g.snapshot(paths, after, owner)
+    // j is freed by id where id blocked it before the tap, and after it j leaves or gets further
     for j in n {
-      let a = before[j]  // unchecked: j < n
-      let b = after[j]  // unchecked: j < n
-      continue when j as i32 == id || a.event == snap_none || b.event == snap_none || a.blocker != id || b.event == snap_loop
-      if b.distance > a.distance || (b.event == snap_exit && a.event != snap_exit) {
-        let at = id as u32 * n + j  // id < n: the tap moved it
-        if related[at] == 0 {  // unchecked: id < n and j < n
-          related[at] = 1  // unchecked: as above
-          edges.push(Edge(id, j as i32))
+      continue when j as i32 == id
+      if let Blocked(distance: waited, blocker:) = before[j] {  // unchecked: j < n
+        let freed = match after[j] {  // unchecked: j < n
+          Leaves => true
+          Blocked(distance:, blocker: _) => distance > waited
+          Bounces(distance:) => distance > waited
+          Gone, Loops => false
         }
-        last_freed[j] = step as i32  // unchecked: j < n
+        if blocker == id && freed {
+          let at = id as u32 * n + j  // id < n: the tap moved it
+          if related[at] == 0 {  // unchecked: id < n and j < n
+            related[at] = 1  // unchecked: as above
+            edges.push(Edge(id, j as i32))
+          }
+          last_freed[j] = step as i32  // unchecked: j < n
+        }
       }
     }
     // id < n: the tap moved it

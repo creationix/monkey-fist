@@ -29,7 +29,7 @@
 //
 // Lifetimes, as square.ents: what a function returns is on the stack in the caller's scope,
 // and a search does its work in a scope of its own. Options: tap and minimum_taps return ?*T
-// (none where the JS gives null or throws); walk gives a Step whose event is ev_none for none
+// (none where the JS gives null or throws); walk gives a Step whose event is Refused for none
 // (an enum tag). Solved.solved is solved_yes, solved_no or solved_unknown.
 
 import "./lib/stack" (
@@ -117,12 +117,9 @@ type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mu
 enum Answer { Unknown, No, Yes }
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
+enum Event { Exit, Bounce, Slide, Refused }
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
-def ev_exit = 0:i32
-def ev_bounce = 1:i32
-def ev_slide = 2:i32
-def ev_none = -1:i32         // enum: a tap that is not allowed (MoonBit's Move? is None)
 
 // The lookup tables of a board (MoonBit's Geo): by cell, the mirror's kind (-1 for none),
 // whether a spring is there, and occ, the stamp of the last mark() on the cells ropes held.
@@ -133,11 +130,11 @@ type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]
 
 // A tap: the paths after it (none for a rope that has left), what happened, how far the head
 // went, and the route it took (the old path, then each cell the head entered).
-type Move = (paths: []?[]Pt, event: i32, distance: i32, route: []Pt)
+type Move = (paths: []?[]Pt, event: Event, distance: i32, route: []Pt)
 
-// What a tap does to its own rope: the event (ev_none where the tap is not allowed), the
+// What a tap does to its own rope: the event (Refused where the tap is not allowed), the
 // distance, and the rope's path after it (none once it has left).
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 
 // --- The board's tables ---
 
@@ -255,7 +252,7 @@ export func new_walk() {
 export func last_route() -> []Pt => route.fixed_items()
 
 // Where a tap of rope i takes it (MoonBit's Geo::tap without the position): its event, the
-// distance its head went, and its path after, on the stack. The event is ev_none where the
+// distance its head went, and its path after, on the stack. The event is Refused where the
 // tap is not allowed (the rope has left, does not move, or would never settle). The route is
 // last_route() until the next walk.
 export func walk(g: *mut Geo, paths: []?[]Pt, i: i32) -> Step => g.walk_at(paths, i, g.mark_ropes(paths))
@@ -270,8 +267,8 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
       to_route(c)
     }
     let event, distance = if g.hex { g.walk_hex(path, s) } else { g.walk_square(path, s) }
-    return Step(ev_none, 0, 0) when event == ev_none || (event == ev_slide && distance == 0)
-    return Step(ev_exit, distance, 0) when event == ev_exit
+    return Step(Refused, 0, 0) when event == Refused || (event == Slide && distance == 0)
+    return Step(Exit, distance, 0) when event == Exit
     // the rope's cells after: the route's last path.len, reversed by a spring
     let cells = route.fixed_items()
     let n = path.len
@@ -279,33 +276,33 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
     for k, c in cells[cells.len - n..] ?? cells {
       tail[k] = c
     }
-    if event == ev_bounce {
+    if event == Bounce {
       tail[0..n].reverse()
     }
     return Step(event, distance, tail[0..n])
   }
-  return Step(ev_none, 0, 0)
+  return Step(Refused, 0, 0)
 }
 
 // The square walk (mechanics.js tap): the head moves on until a rope or the edge; a mirror
 // turns it, a spring stops it (bounce). A state (cell and direction) met twice never settles.
-func walk_square(g: *Geo, path: []Pt, s: i32) -> (event: i32, distance: i32) {
+func walk_square(g: *Geo, path: []Pt, s: i32) -> (event: Event, distance: i32) {
   let d = g.direction(path)
   let dq = d.q
   let dr = d.r
   let p = last(path)
-  event = ev_slide
+  event = Slide
   distance = 0
   loop {
     let state = ((p.r * g.w + p.q) * 3 + dq + 1) * 3 + dr + 1
     if seen_before(state) {
-      event = ev_none
+      event = Refused
       return
     }
     let nq = p.q + dq
     let nr = p.r + dr
     if nq < 0 || nr < 0 || nq >= g.w || nr >= g.h {
-      event = ev_exit
+      event = Exit
       for k in path.len + 2 {  // the whole rope runs off the board
         p = Pt(p.q + dq, p.r + dr)
         to_route(p)
@@ -319,7 +316,7 @@ func walk_square(g: *Geo, path: []Pt, s: i32) -> (event: i32, distance: i32) {
     to_route(p)
     distance += 1
     if g.spring[c] != 0 {  // unchecked: on the board
-      event = ev_bounce
+      event = Bounce
       return
     }
     let m = g.mirror[c]  // unchecked: on the board
@@ -331,17 +328,17 @@ func walk_square(g: *Geo, path: []Pt, s: i32) -> (event: i32, distance: i32) {
 
 // The Hex walk (hex/mechanics.js tap): the same, but a spring is entered and reverses the rope
 // at once, and a cell entered twice never settles.
-func walk_hex(g: *Geo, path: []Pt, s: i32) -> (event: i32, distance: i32) {
+func walk_hex(g: *Geo, path: []Pt, s: i32) -> (event: Event, distance: i32) {
   let d0 = g.direction(path)
   let d = hex_dir_index(d0.q, d0.r)
   let p = last(path)
-  event = ev_slide
+  event = Slide
   distance = 0
   loop {
     let step = hex_dir(d)
     let next = Pt(p.q + step.q, p.r + step.r)
     if !g.inside(next) {
-      event = ev_exit
+      event = Exit
       for k in path.len + 2 {  // the whole rope runs off the board
         p = Pt(p.q + step.q, p.r + step.r)
         to_route(p)
@@ -354,11 +351,11 @@ func walk_hex(g: *Geo, path: []Pt, s: i32) -> (event: i32, distance: i32) {
     if g.spring[c] != 0 {  // unchecked: on the board
       to_route(next)
       distance += 1
-      event = ev_bounce
+      event = Bounce
       return
     }
     if seen_before(c) {
-      event = ev_none
+      event = Refused
       return
     }
     p = next
@@ -375,7 +372,7 @@ func walk_hex(g: *Geo, path: []Pt, s: i32) -> (event: i32, distance: i32) {
 // else the paths after, the event, the distance and the route, on the stack.
 export func tap(g: *mut Geo, paths: []?[]Pt, i: i32) -> ?*Move {
   let st = g.walk(paths, i)
-  return 0 when st.event == ev_none
+  return 0 when st.event == Refused
   let cells = last_route()
   let copy = alloc(cells.len * sizeof(Pt)) as [*]mut Pt
   for k, c in cells {
@@ -393,7 +390,7 @@ export func all_free_full(g: *mut Geo, paths: []?[]Pt) -> bool {
   let stamped = g.mark_ropes(paths)
   for i, p in paths {
     if let path = p {
-      return false when g.walk_at(paths, i as i32, stamped).event != ev_exit
+      return false when g.walk_at(paths, i as i32, stamped).event != Exit
     }
   }
   return true
@@ -478,7 +475,7 @@ func eq(a: []?[]Pt, b: []?[]Pt) -> bool {
 // --- The full-geometry search (mechanics.js / hex/mechanics.js solve) ---
 
 // A tap to try: rope i, its order, and where it goes.
-type Try = (i: i32, order: i32, event: i32, path: ?[]Pt)
+type Try = (i: i32, order: i32, path: ?[]Pt)
 func before(a: Try, b: Try) -> bool => a.order < b.order  // closure: two comparator lambdas (the sort is stable: ties keep i's order)
 
 // What the JS's search closures captured: the board, the positions seen (as their ropes'
@@ -533,15 +530,16 @@ func search(s: *mut Full, current: []?[]Pt, k: u32) -> bool {  // closure: the t
   let stamped = s.g.mark_ropes(current)
   for i in current.len {
     let st = s.g.walk_at(current, i as i32, stamped)
-    continue when st.event == ev_none
+    continue when st.event == Refused
     let order: i32 = 0
     if s.g.hex {
-      order = if i as i32 == p0 { 0 } elif st.event == ev_exit { 1 } else { 2 }
+      order = if i as i32 == p0 { 0 } elif st.event == Exit { 1 } else { 2 }
     } else {
       let rank = if s.moved[i] > 0 { s.lastk[i] } else { s.first[i] }  // unchecked: a rope
-      order = (if rank < 0 { s.unranked } else { rank }) * 3 + st.event  // exit 0, bounce 1, slide 2
+      let kind = match st.event { Exit => 0, Bounce => 1, _ => 2 }
+      order = (if rank < 0 { s.unranked } else { rank }) * 3 + kind
     }
-    tries.push(Try(i as i32, order, st.event, st.path))
+    tries.push(Try(i as i32, order, st.path))
   }
   tries.items_mut().sort(before)
   for t in tries.items() {
@@ -649,11 +647,11 @@ export func replay(g: *mut Geo, moves: []i32, paths: []?[]Pt) -> Replayed {
   }
   let taps = 0
   let automatic = false
-  let events = vec(i32, moves.len)  // reserve: an event a move
+  let events = vec(Event, moves.len)  // reserve: an event a move
   let cur = paths
   for i in moves {
     let st = g.walk(cur, i)
-    return Replayed(false, taps, events.items(), cur) when st.event == ev_none
+    return Replayed(false, taps, events.items(), cur) when st.event == Refused
     if !automatic {
       taps += 1
     }
@@ -694,7 +692,7 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
     changed = false
     for i in remaining.len {
       if let p = remaining[i] {
-        if g.walk_at(remaining, i as i32, stamped).event != ev_none {
+        if g.walk_at(remaining, i as i32, stamped).event != Refused {
           remaining.ptr[i] = 0  // unchecked: i < len
           changed = true
           stamped = g.mark_ropes(remaining)
@@ -791,7 +789,7 @@ export func minimum_taps(g: *mut Geo, fallback: []i32, budget: i32) -> ?*Par {
     for i in node.paths.len {
       let here = mark()
       let st = g.walk_at(node.paths, i as i32, stamped)
-      if st.event == ev_none {
+      if st.event == Refused {
         reset(here)
         continue
       }
@@ -822,7 +820,7 @@ test "a tap slides, leaves, and bounces off a spring" {
   let g = geo(Board(false, 4, 3, rs[0..2], [], [], []))
   let paths = some_paths(rs[0..2])
   if let m = g.tap(paths, 0) {
-    assert m.event == ev_slide && m.distance == 1
+    assert m.event == Slide && m.distance == 1
     assert m.route.len == 3
     if let p = m.paths[0] {
       assert last(p).q == 2 && last(p).r == 0 && p.len == 2
@@ -833,13 +831,13 @@ test "a tap slides, leaves, and bounces off a spring" {
     assert false
   }
   let st = g.walk(paths, 1)
-  assert st.event == ev_exit && st.distance == 5 && st.path == 0
-  assert g.walk(paths, 2).event == ev_none
+  assert st.event == Exit && st.distance == 5 && st.path == 0
+  assert g.walk(paths, 2).event == Refused
   assert !g.all_free_full(paths)
   assert g.tracked()
   let sg = geo(Board(false, 4, 3, rs[0..2], [], spring_at, []))
   let b = sg.walk(paths, 0)
-  assert b.event == ev_bounce && b.distance == 1
+  assert b.event == Bounce && b.distance == 1
   if let p = b.path {
     assert p.len == 2 && p.ptr[0].q == 2 && p.ptr[1].q == 1
   } else {

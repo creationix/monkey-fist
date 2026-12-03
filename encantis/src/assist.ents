@@ -49,11 +49,11 @@ type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, sprin
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 enum Answer { Unknown, No, Yes }
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
-def ev_none = -1:i32
 
 // --- guide ---
 
@@ -68,7 +68,7 @@ export func guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> So
   for i in prefer {
     if let p = current[i as u32] {
       let st = g.walk(current, i)
-      break when st.event == ev_none
+      break when st.event == Refused
       moves.push(i)
       current = replace(current, i, st.path)
     }

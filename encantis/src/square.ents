@@ -25,8 +25,8 @@
 //
 // Options: sq_board, sq_fewest_player_taps return ?*T, sq_tracks and sq_postpone_exits
 // ?[]T, and sq_player_taps returns -1 for none (`// enum:`). Solved.solved is the tri-state
-// solved_yes, solved_no, solved_unknown (MoonBit's Bool?), and events are ev_exit,
-// ev_bounce, ev_slide.
+// solved_yes, solved_no, solved_unknown (MoonBit's Bool?), and events are Exit,
+// Bounce, Slide.
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -91,10 +91,8 @@ type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
 // What sq_replay did: whether the board emptied, the player taps, an event per tap, and
 // the paths as they were left.
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
-def ev_exit = 0:i32
-def ev_bounce = 1:i32
-def ev_slide = 2:i32
+enum Event { Exit, Bounce, Slide, Refused }
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 def gone_at = 32767:i32   // relax(): where a rope that has left is (GONE)
 def none = 1000000:i32    // the rank of a rope the preferred order does not name (1e6)
@@ -699,7 +697,7 @@ export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *S
 // Everything is in the caller's scope.
 export func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> Replayed {
   let b = sq_board_exn(paths, w, h, m)
-  let events = vec(i32, taps.len)
+  let events = vec(Event, taps.len)
   let count = 0
   let released = false
   for i in taps {
@@ -711,7 +709,7 @@ export func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors
       count += 1
     }
     b.place(i, to)
-    events.push(if to < 0 { ev_exit } else { ev_slide })
+    events.push(if to < 0 { Exit } else { Slide })
     if b.all_free() {
       released = true
     }

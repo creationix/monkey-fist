@@ -123,10 +123,11 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
                  occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
 type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth: f64, mirrors: []Mirror,
@@ -142,8 +143,6 @@ type FeatureStats = (used_mirrors: i32, used_springs: i32, manual_mirrors: i32, 
 type SlideStats = (slides: i32, bounces: i32, repeated: i32, automatic: i32, any_slide: bool)
 type Complexity = (interaction: f64, joins: i32, mutual: i32, revisited: i32, branching: i32, largest: i32)
 
-def ev_none = -1:i32
-def ev_bounce = 1:i32
 
 // What the builder said of a board (grid-generator.js's constructionStats): the knots it meant
 // (intendedSlides) and the traps it made, the certificate's deepest layer and its summed layers
@@ -406,8 +405,8 @@ func bounce_step(g: *mut Geo, plan: []i32, at: Pt) -> i32 {
   for step in played.taps as u32 {
     let i = plan.ptr[step]  // unchecked: the replay made this many taps of plan
     let st = g.walk(paths, i)
-    if st.event == ev_bounce && same(last(last_route()), at) {
-      return if g.walk(start, i).event == ev_bounce { -1 } else { step as i32 }
+    if st.event == Bounce && same(last(last_route()), at) {
+      return if g.walk(start, i).event == Bounce { -1 } else { step as i32 }
     }
     paths = replace(paths, i, st.path)
   }
@@ -425,8 +424,8 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
   let plan = b.plan
   for step, i in plan {
     let st = g.walk(paths, i)
-    return 0 when st.event == ev_none
-    if st.event == ev_bounce && same(last(last_route()), cell) {
+    return 0 when st.event == Refused
+    if st.event == Bounce && same(last(last_route()), cell) {
       // plan with tap i again after step, then plan with it again at the end
       let n = plan.len
       let a = alloc((n + 1) * 4) as [*]mut i32
@@ -556,7 +555,7 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       let i = board.plan.ptr[step]  // unchecked: the replay made this many taps
       let len = if let was = paths[i as u32] { was.len } else { 0 }
       let st = g.walk(paths, i)
-      assert st.event != ev_none  // the replay took this tap (MoonBit's unwrap)
+      assert st.event != Refused  // the replay took this tap (MoonBit's unwrap)
       if let beyond = last_route()[len..] {
         for c in beyond {  // closure: routes.push(...move.route.slice(len))
           routes.push(c)

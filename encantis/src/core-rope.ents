@@ -47,12 +47,11 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
-def ev_none = -1:i32
-def ev_slide = 2:i32
 
 // The core (MoonBit's Core, with what the JS's result also carries): the two ropes, each rope's
 // stops (how far along it has slid at each of its slides in the plan), the plan, its par and
@@ -224,8 +223,8 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
     let paths = start
     for i in proven.plan {
       let st = g.walk(paths, i)
-      return 0 when st.event == ev_none
-      if st.event == ev_slide {
+      return 0 when st.event == Refused
+      if st.event == Slide {
         offsets[i] += st.distance  // unchecked: a rope of the pair
         lists[i].push(offsets[i])  // unchecked: a rope of the pair
       }

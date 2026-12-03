@@ -36,7 +36,7 @@
 //
 // Options: hex_compile and hex_fewest_player_taps return ?*T, hex_postpone_exits ?[]i32
 // (`// enum:`). Solved.solved is the tri-state solved_yes, solved_no, solved_unknown
-// (MoonBit's Bool?), and events are ev_exit, ev_slide.
+// (MoonBit's Bool?), and events are Exit, Slide.
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -104,9 +104,8 @@ type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
 // What hex_replay did: whether the board emptied, the player taps, an event per tap, and the
 // paths as they were left (square.ents's Replayed).
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
-def ev_exit = 0:i32
-def ev_slide = 2:i32
+enum Event { Exit, Bounce, Slide, Refused }
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 def none = 1000000:i32    // the rank of a rope the fallback does not name (1e6), and a dead key's depth
 
@@ -460,7 +459,7 @@ export func frozen(b: *HexBoard) -> []i32 {
 // caller's scope.
 export func hex_replay(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: []?[]Pt) -> Replayed {
   let b = hex_compile_exn(w, h, mirrors, paths)
-  let events = vec(i32, moves.len)
+  let events = vec(Event, moves.len)
   let taps = 0
   let automatic = false
   for i in moves {
@@ -470,7 +469,7 @@ export func hex_replay(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: [
       taps += 1
     }
     b.place(i, target)
-    events.push(if target < 0 { ev_exit } else { ev_slide })
+    events.push(if target < 0 { Exit } else { Slide })
     if b.free() {
       automatic = true
     }

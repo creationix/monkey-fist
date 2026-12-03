@@ -78,14 +78,11 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
-def ev_none = -1:i32
-def ev_exit = 0:i32
-def ev_bounce = 1:i32
-def ev_slide = 2:i32
 
 // The par search's budget (score's default in the JS), minimum_taps's on spinner boards of at most
 // a dozen ropes, and that dozen.
@@ -193,7 +190,7 @@ export func trivial(g: *mut Geo) -> bool {
     let tap = mark()
     defer reset(tap)
     let st = g.walk(start, i as i32)
-    continue when st.event == ev_none
+    continue when st.event == Refused
     return true when g.all_free(replace(start, i as i32, st.path))
   }
   return false
@@ -223,7 +220,7 @@ export func features_used(g: *mut Geo) -> bool {
   for i in g.b.plan {
     let len = length(paths, i)
     let st = g.walk(paths, i)
-    return false when st.event == ev_none
+    return false when st.event == Refused
     for k, p in last_route() {  // the cells the head entered
       if k >= len && g.inside(p) {
         let c = g.cell(p)
@@ -252,7 +249,7 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
     let by_hand: u8 = if (step as i32) < manual { 4 } else { 0 }
     let len = length(paths, i)
     let st = g.walk(paths, i)
-    return 0 when st.event == ev_none
+    return 0 when st.event == Refused
     let route = last_route()
     let prev = Pt(0, 0)
     for k, p in route {
@@ -279,7 +276,7 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
       }
       prev = p
     }
-    if st.event == ev_bounce {
+    if st.event == Bounce {
       used[g.cell(last(route))] |= 2 | (by_hand << 1)  // unchecked: a spring is on the board
     }
     paths = replace(paths, i, st.path)
@@ -306,7 +303,7 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
   let s = SlideStats(0, 0, 0, 0, false)
   for k, e in played.events {
     let manual = (k as i32) < par
-    if e == ev_slide {
+    if e == Slide {
       s.any_slide = true
       if manual {
         s.slides += 1
@@ -314,9 +311,9 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
           actions[i] += 1  // unchecked: a rope the replay moved
         }
       }
-    } elif e == ev_bounce && manual {
+    } elif e == Bounce && manual {
       s.bounces += 1
-    } elif e == ev_exit && !manual {
+    } elif e == Exit && !manual {
       s.automatic += 1
     }
   }
@@ -410,7 +407,7 @@ export func score(g: *mut Geo, skip: bool) -> Par {
 // --- Casual play ---
 
 // A legal tap in casual play: the rope, and where it goes.
-type Choice = (i: i32, event: i32, path: ?[]Pt)
+type Choice = (i: i32, path: ?[]Pt)
 
 // The casual player's win rate over `games` games drawn from r: each turn an exit if there is
 // one, else any legal tap, at random. On the kernels without spinners; with them each game is
@@ -448,10 +445,10 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
       let stamped = g.mark_ropes(paths)
       for i in n {  // closure: paths.flatMap((p, i) => ...) and moves.filter(m => m.event == 'exit')
         let st = g.walk_at(paths, i as i32, stamped)
-        if st.event != ev_none {
-          moves.push(Choice(i as i32, st.event, st.path))
-          if st.event == ev_exit {
-            exits.push(Choice(i as i32, st.event, st.path))
+        if st.event != Refused {
+          moves.push(Choice(i as i32, st.path))
+          if st.event == Exit {
+            exits.push(Choice(i as i32, st.path))
           }
         }
       }
