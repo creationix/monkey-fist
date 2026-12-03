@@ -1,7 +1,7 @@
 # Get Monkey Fist
 
 Monkey Fist is free to play in your browser at
-[monkey-fist.revision.site/web](https://monkey-fist.revision.site/web/). If you enjoy
+[monkey-fist.creationix.com/web](https://monkey-fist.creationix.com/web/). If you enjoy
 it, buying the app is the way to support it: it's $0.99, once, with no ads and
 no in-app purchases.
 

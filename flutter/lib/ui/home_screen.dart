@@ -16,7 +16,7 @@ import 'game_screen.dart';
 import 'theme.dart';
 import 'settings_screen.dart';
 
-const _site = 'https://creationix.github.io/monkey-fist/';
+const _site = 'https://monkey-fist.creationix.com/web/';
 const _grids = {'M': 'Square + hex', 'S': 'Square only', 'H': 'Hex only'};
 
 /// The header's one-line description of a set.

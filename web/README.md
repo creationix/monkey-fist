@@ -3,7 +3,7 @@
 A tap-to-untangle puzzle with colorful braided ropes on square and hexagonal grids.
 No build step, dependencies, accounts, or network requests during play.
 
-**Play:** https://monkey-fist.revision.site/web/
+**Play:** https://monkey-fist.creationix.com/web/
 
 ## One journey, both grids
 
@@ -224,7 +224,7 @@ blocking depth, knots, traps and sliding while keeping the chosen dimensions
 fixed, and packing continues into small gaps while preserving the solution
 certificate.
 
-The historical [`mechanics playground`](https://monkey-fist.revision.site/web/experiments/mechanics/)
+The historical [`mechanics playground`](https://monkey-fist.creationix.com/web/experiments/mechanics/)
 is still available as a separate sandbox. Its older gate/wall fixtures and pure
 kernel tests remain useful; those features are not part of generated gameplay.
 The [generator background](docs/generation.md) retains the original square
@@ -275,7 +275,8 @@ The game is this folder (`web/` in the repository), and it runs on revision, not
 local server: revision's live session serves the working tree at
 `https://monkey-fist---<id>.revision.site/web/` as you save, a pushed branch is at
 `https://monkey-fist--<branch>.revision.site/web/`, and `git push revision main`
-publishes https://monkey-fist.revision.site/web/. `encantis` here links to the
+publishes https://monkey-fist.creationix.com/web/ (also at
+`monkey-fist.revision.site`). `encantis` here links to the
 repository's `encantis/` folder, which holds the generator the game loads
 (`dist/core.wasm`). Revision also serves the service worker (at `/_revision/`) that
 offline play and the offline tests need.

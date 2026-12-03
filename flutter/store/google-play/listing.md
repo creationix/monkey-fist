@@ -13,9 +13,9 @@ version's GitHub release has `monkey-fist-X.Y.Z.aab`).
   makes the account a trader under the EU's Digital Services Act: its address,
   phone and email show on EU listings.
 - **Category:** Puzzle. **Tags:** Puzzle, Logic, Casual.
-- **Website:** https://monkey-fist.revision.site/web/
+- **Website:** https://monkey-fist.creationix.com/web/
 - **Email** (shown on the listing): tim@creationix.com
-- **Privacy policy:** https://monkey-fist.revision.site/privacy.md
+- **Privacy policy:** https://monkey-fist.creationix.com/privacy.md
 
 ## Short description (80 characters at most)
 

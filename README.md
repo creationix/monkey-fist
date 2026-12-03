@@ -2,7 +2,7 @@
 
 A tap-to-untangle puzzle with colorful braided ropes on square and hexagonal grids.
 
-**Play:** https://monkey-fist.revision.site/web/, or **[open the web game](web/)**
+**Play:** https://monkey-fist.creationix.com/web/, or **[open the web game](web/)**
 from wherever this page is served.
 
 ## Get the app
@@ -51,7 +51,8 @@ Encantis port's working branch, with its checks against the JS, is
 `claude/moonbit-port`.
 
 The web game is published on [revision](https://revision.studio): `git push revision main`
-serves it at https://monkey-fist.revision.site/web/ (see AGENTS.md). Releases are
+serves it at https://monkey-fist.creationix.com/web/, its own domain (also
+https://monkey-fist.revision.site/web/; see AGENTS.md). Releases are
 tagged with `tools/release.sh`, one version for the web game and the native apps
 (see [flutter/README.md](flutter/README.md#versions)). Workflows in
 `.github/workflows` build the Android, macOS and Windows apps and check that the
