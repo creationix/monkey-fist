@@ -233,19 +233,6 @@ func square_dir(d: i32) -> Pt => square_dirs[(d & 3) as u32#4]
 
 // --- The woven candidate ---
 
-// The mirrors of ms whose cell is marked in used, on the stack (mirrors.filter(...)).
-func kept_mirrors(hex: bool, w: i32, ms: []Mirror, used: [*]u8) -> []Mirror {
-  let out = alloc(ms.len * sizeof(Mirror)) as [*]mut Mirror
-  let n: u32 = 0
-  for m in ms {  // closure: mirrors.filter(m => used.has(indexOf(grid, W, m.cell)))
-    if used[index_of(hex, w, m.cell)] != 0 {  // unchecked: a mirror is on the board
-      out[n] = m
-      n += 1
-    }
-  }
-  return out[0..n]
-}
-
 // A woven board of w columns and height rows at difficulty d (woven()): mirror_count mirrors placed
 // first (off the core's ways out, so its proven stops still hold), then hex_build or weave_run, and
 // only the mirrors some rope's way out turns on are kept. On colossal maps (long_ropes) longer ropes
@@ -291,72 +278,80 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
     istops = c.stops
     iplan = c.plan
   }
-  return woven_hex(w, height, d, rng, long_ropes, length, mirrors, iropes, istops, iplan) when hex
-  return woven_square(w, height, d, rng, style, long_ropes, length, mirrors, iropes, istops, iplan)
-}
 
-// woven()'s Hex half: hex_build with the knots and traps of the difficulty and the area.
-func woven_hex(w: i32, height: i32, d: f64, rng: *mut Rng, long_ropes: bool, length: i32, mirrors: []Mirror,
-               iropes: [][]Pt, istops: [][]i32, iplan: ?[]i32) -> ?*Board {
-  let area = w * height
-  let strength = d / 100.0
-  let out = alloc(sizeof(Board)) as *mut Board
-  let used = zeroed(area as u32) as [*]mut u8
-  let kf = f64(knots_for(d))
-  let share = min(1.0, f64(area) / 150.0)
-  let knots = max(max(if area >= 30 && d >= 20.0 { 1 } else { 0 },
-                      round_i(f64(area) / (if long_ropes { 50.0 } else { 32.0 }) * strength * strength)),
-                  if long_ropes { 0 } else { round_i(kf * share * 0.7) })
-  let traps = if long_ropes { 0 } else { round_i(kf * share) }
-  let cfg = alloc(sizeof(HexCfg)) as *mut HexCfg
-  cfg.* = HexCfg(w, height, round_i(d * 0.59), 0.99, length, strength * 8.0, mirrors, knots, traps,
-                 iropes, istops, iplan)
-  if let raw = hex_build(rng, cfg) {
-    if mirrors.len > 0 {
-      for c in hex_turning(w, height, mirrors, some_paths(raw.ropes)) {
-        used[c] = 1  // unchecked: a turning cell is on the board
+  // The mirrors whose cell is marked in used, on the stack (mirrors.filter(...)).
+  func kept(used: [*]u8) -> []Mirror {
+    let out = alloc(mirrors.len * sizeof(Mirror)) as [*]mut Mirror
+    let n: u32 = 0
+    for m in mirrors {
+      if used[index_of(hex, w, m.cell)] != 0 {  // unchecked: a mirror is on the board
+        out[n] = m
+        n += 1
       }
     }
-    out.* = Board(true, w, height, raw.ropes, kept_mirrors(true, w, mirrors, used), [], raw.plan)
-    woven_built = Built(raw.slides, raw.traps, raw.depth, raw.cost, iropes.len as i32)
-    return out
+    return out[0..n]
   }
-  return 0
-}
 
-// woven()'s square half: weave_run with the style's rope lengths (long ropes on colossal maps).
-func woven_square(w: i32, height: i32, d: f64, rng: *mut Rng, style: Style, long_ropes: bool, length: i32,
-                  mirrors: []Mirror, iropes: [][]Pt, istops: [][]i32, iplan: ?[]i32) -> ?*Board {
-  let area = w * height
-  let strength = d / 100.0
-  let out = alloc(sizeof(Board)) as *mut Board
-  let used = zeroed(area as u32) as [*]mut u8
-  let knots = if long_ropes { round_i(f64(area) / 40.0 * strength) } else { knots_for(d) }
-  let traps = if long_ropes { round_i(f64(area) / 70.0 * strength) } else { knots_for(d) }
-  let laid = alloc(sizeof(Board)) as *mut Board
-  laid.* = Board(false, w, height, [], mirrors, [], [])
-  let mmap = sq_mirrors(laid)
-  let lo = if long_ropes { 6 } else { style.len_lo }
-  let hi = if long_ropes { length } else { max(style.len_lo, len_hi_of(style, min(w, height))) }
-  let cfg = WeaveCfg(w, height, lo, hi, if long_ropes { 2 } else { style.min_len }, style.straight, 0.99,
-                     strength * 8.0, knots, traps, if long_ropes { 5 } else { 3 }, mmap, iropes, istops, iplan)
-  if let raw = weave_run(rng, cfg) {
-    if mirrors.len > 0 {
-      if let tracks = sq_tracks(some_paths(raw.ropes), w, height, mmap) {
-        for t in tracks {
-          for c in t {
-            used[c] = 1  // unchecked: a track is on the board
-          }
+  // The Hex board: hex_build with the knots and traps of the difficulty and the area.
+  func hex_board() -> ?*Board {
+    let out = alloc(sizeof(Board)) as *mut Board
+    let used = zeroed(area as u32) as [*]mut u8
+    let kf = f64(knots_for(d))
+    let share = min(1.0, f64(area) / 150.0)
+    let knots = max(max(if area >= 30 && d >= 20.0 { 1 } else { 0 },
+                        round_i(f64(area) / (if long_ropes { 50.0 } else { 32.0 }) * strength * strength)),
+                    if long_ropes { 0 } else { round_i(kf * share * 0.7) })
+    let traps = if long_ropes { 0 } else { round_i(kf * share) }
+    let cfg = alloc(sizeof(HexCfg)) as *mut HexCfg
+    cfg.* = HexCfg(w, height, round_i(d * 0.59), 0.99, length, strength * 8.0, mirrors, knots, traps,
+                   iropes, istops, iplan)
+    if let raw = hex_build(rng, cfg) {
+      if mirrors.len > 0 {
+        for c in hex_turning(w, height, mirrors, some_paths(raw.ropes)) {
+          used[c] = 1  // unchecked: a turning cell is on the board
         }
-      } else {
-        assert false  // a woven board's ways out pass no cell twice (MoonBit's unwrap)
       }
+      out.* = Board(true, w, height, raw.ropes, kept(used), [], raw.plan)
+      woven_built = Built(raw.slides, raw.traps, raw.depth, raw.cost, iropes.len as i32)
+      return out
     }
-    out.* = Board(false, w, height, raw.ropes, kept_mirrors(false, w, mirrors, used), [], raw.taps)
-    woven_built = Built(-1, raw.traps, -1, -1, iropes.len as i32)
-    return out
+    return 0
   }
-  return 0
+
+  // The square board: weave_run with the style's rope lengths (long ropes on colossal maps).
+  func square_board() -> ?*Board {
+    let out = alloc(sizeof(Board)) as *mut Board
+    let used = zeroed(area as u32) as [*]mut u8
+    let knots = if long_ropes { round_i(f64(area) / 40.0 * strength) } else { knots_for(d) }
+    let traps = if long_ropes { round_i(f64(area) / 70.0 * strength) } else { knots_for(d) }
+    let laid = alloc(sizeof(Board)) as *mut Board
+    laid.* = Board(false, w, height, [], mirrors, [], [])
+    let mmap = sq_mirrors(laid)
+    let lo = if long_ropes { 6 } else { style.len_lo }
+    let hi = if long_ropes { length } else { max(style.len_lo, len_hi_of(style, min(w, height))) }
+    let cfg = WeaveCfg(w, height, lo, hi, if long_ropes { 2 } else { style.min_len }, style.straight, 0.99,
+                       strength * 8.0, knots, traps, if long_ropes { 5 } else { 3 }, mmap, iropes, istops, iplan)
+    if let raw = weave_run(rng, cfg) {
+      if mirrors.len > 0 {
+        if let tracks = sq_tracks(some_paths(raw.ropes), w, height, mmap) {
+          for t in tracks {
+            for c in t {
+              used[c] = 1  // unchecked: a track is on the board
+            }
+          }
+        } else {
+          assert false  // a woven board's ways out pass no cell twice
+        }
+      }
+      out.* = Board(false, w, height, raw.ropes, kept(used), [], raw.taps)
+      woven_built = Built(-1, raw.traps, -1, -1, iropes.len as i32)
+      return out
+    }
+    return 0
+  }
+
+  return hex_board() when hex
+  return square_board()
 }
 
 // --- Spinners ---
@@ -493,32 +488,6 @@ func try_cells(board: *Board, cells: []Pt) -> ?*Board {
   return found
 }
 
-// The cells of group on the board, off blocked and not seen before (now seen), shuffled with rng
-// (fresh). On the stack.
-func fresh(g: *Geo, group: []Pt, blocked: [*]u8, seen: [*]mut u8, rng: *mut Rng) -> []Pt {
-  let cells = alloc(group.len * sizeof(Pt)) as [*]mut Pt
-  let n: u32 = 0
-  for p in group {  // closure: group.filter(p => ... && seen.add(key(p)))
-    if g.inside(p) {
-      let c = g.cell(p)
-      if blocked[c] == 0 && seen[c] == 0 {  // unchecked: inside
-        seen[c] = 1  // unchecked: inside
-        cells[n] = p
-        n += 1
-      }
-    }
-  }
-  let i = n as i32 - 1
-  while i > 0 {
-    let j = rng.below(i + 1)
-    let t = cells[i as u32]
-    cells[i as u32] = cells[j as u32]
-    cells[j as u32] = t
-    i -= 1
-  }
-  return cells[0..n]
-}
-
 // start with count spinners added one by one (addSpinners): each on a cell the plan's manual taps
 // pass first, else on another cell of some rope's way out, where a solution must bounce a rope off
 // it. None where one cannot be placed. In the caller's scope.
@@ -565,9 +534,34 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       paths = replace(paths, i, st.path)
     }
     let seen = zeroed((board.w * board.h) as u32) as [*]mut u8
-    let placed = try_cells(board, fresh(g, routes.items(), blocked, seen, rng))
+    // The cells of group on the board, off blocked and not seen before (now seen), shuffled.
+    // On the stack.
+    func fresh(group: []Pt) -> []Pt {
+      let cells = alloc(group.len * sizeof(Pt)) as [*]mut Pt
+      let k: u32 = 0
+      for p in group {  // closure: group.filter(p => ... && seen.add(key(p)))
+        if g.inside(p) {
+          let c = g.cell(p)
+          if blocked[c] == 0 && seen[c] == 0 {  // unchecked: inside
+            seen[c] = 1  // unchecked: inside
+            cells[k] = p
+            k += 1
+          }
+        }
+      }
+      let top = k as i32 - 1
+      while top > 0 {
+        let j = rng.below(top + 1)
+        let t = cells[top as u32]
+        cells[top as u32] = cells[j as u32]
+        cells[j as u32] = t
+        top -= 1
+      }
+      return cells[0..k]
+    }
+    let placed = try_cells(board, fresh(routes.items()))
     if placed == 0 {
-      placed = try_cells(board, fresh(g, ways_out(board), blocked, seen, rng))
+      placed = try_cells(board, fresh(ways_out(board)))
     }
     if let b = placed {
       board = b
