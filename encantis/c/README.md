@@ -1,7 +1,7 @@
 # core: an Encantis program as a C library
 
-Written by `encantis lib --checks bounds` (encantis 0.5.0, 1.0.42).
-`core.c` and `core.h` are the program, translated from its wasm module by wabt's wasm2c;
+Written by `encantis lib --checks bounds` (encantis 0.6.0, 1.0.42).
+`core.c` and `core.h` are the program, translated from its release wasm module (as `encantis wasm --release` writes it) by wabt's wasm2c;
 the `wasm-rt*` files are wasm2c's runtime, set up at the top of `wasm-rt.h` for the checks
 chosen. `core-ffi.h` and `core-ffi.c` are the same exports as plain functions for an FFI.
 Compile the C files with the program (`cc -O2 -c core.c wasm-rt-exceptions-impl.c wasm-rt-impl.c wasm-rt-mem-impl.c core-ffi.c`), link with `-lm`
@@ -14,14 +14,16 @@ a program.
 
 ```c
 core_ffi* p = core_ffi_new();          // NULL if it could not be made
-uint32_t r = core_<export>(p, ...);    // 0 if the call trapped
-if (core_ffi_trap(p) != 0) {          // the trap of the instance's last call, 0 for none
+uint32_t r = core_<export>(p, ...);    // 0 if the call trapped, or an earlier one did
+if (core_ffi_trap(p) != 0) {          // the instance's first trap, 0 for none
   /* core_ffi_trap_text(code) says why; delete the instance and make a new one */
 }
 core_ffi_delete(p);
 ```
 
-Each export catches its own trap, so a trap never ends the process. The runtime is set up on
+Each export catches its own trap, so a trap never ends the process. A trap stays with the
+instance: each later call returns 0 without running, so one check after a series of calls sees
+a trap in any of them. The runtime is set up on
 the first call from each thread; before a thread that called in ends, call
 `core_ffi_thread_end()` on it, which frees what was set up for it (a signal stack with guard
 pages). Use an instance from one thread at a time. A Dart isolate that makes its own instance

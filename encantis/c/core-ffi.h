@@ -3,8 +3,10 @@
  *
  * core_ffi_new() makes an instance (NULL if that fails); each export is a
  * function of the instance and the export's own arguments. A call that traps
- * returns 0, and core_ffi_trap() says why (0 when the last call of the
- * instance did not trap); after a trap, make a new instance. An instance is
+ * returns 0, and core_ffi_trap() says why (0 while the instance has not
+ * trapped). The trap stays: every later call of the instance returns 0
+ * without running, so checking once after many calls is enough; delete the
+ * instance and make a new one to go on. An instance is
  * used by one thread at a time; each thread that calls one is set up for the
  * runtime on its first call.
  */
@@ -29,7 +31,7 @@ typedef struct core_ffi core_ffi;
 
 CORE_FFI_API core_ffi* core_ffi_new(void);
 CORE_FFI_API void core_ffi_delete(core_ffi* p);
-/* The trap of the instance's last call: 0 for none, else wasm2c's trap code */
+/* The instance's trap: 0 for none, else wasm2c's code for its first trap */
 CORE_FFI_API int32_t core_ffi_trap(const core_ffi* p);
 /* What a trap code means, in English */
 CORE_FFI_API const char* core_ffi_trap_text(int32_t trap);
