@@ -512,8 +512,9 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
 // --- The fewest taps ---
 
 // The player taps of a solution: once no rope blocks another the rest is automatic.
-// -1 if the taps do not clear the board, or one does not move its rope.
-export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> i32 {
+// Fails if the taps do not clear the board, or one does not move its rope.
+enum Taps { Fails, Clears(i32) }
+export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> Taps {
   let scope = mark()
   defer reset(scope)
   let b = sq_board_exn(paths, w, h, m)
@@ -523,7 +524,7 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
     assert i >= 0 && i < b.n
     continue when b.off[i] < 0
     let to = b.slide_to(i)
-    return -1 when to == b.off[i]  // enum: none
+    return Fails when to == b.off[i]
     if !released {
       count += 1
     }
@@ -532,8 +533,8 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
       released = true
     }
   }
-  return -1 when b.left > 0  // enum: none
-  return count
+  return Fails when b.left > 0
+  return Clears(count)
 }
 
 // The search of sq_fewest_player_taps.
@@ -612,8 +613,7 @@ func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of s
 // whose taps it tries first). `budget` caps the positions looked at (0: 6,000). None
 // if `known` is not a solution. The plan is in the caller's scope.
 export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, budget: i32, m: *SqMirrors) -> ?*Par {
-  let count = sq_player_taps(paths, w, h, known, m)
-  return 0 when count < 0
+  let count = if let Clears(t) = sq_player_taps(paths, w, h, known, m) { t } else { return 0 }
   let par = alloc(sizeof(Par)) as *mut Par
   let moves = vec(i32, known.len + paths.len)  // reserve: fewer taps than known's, then the free ropes
   let scope = mark()
@@ -651,8 +651,7 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
 // that lowers the player taps (two passes at most). None if taps is not a solution.
 // The taps are in the caller's scope.
 export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> ?[]i32 {
-  let count = sq_player_taps(paths, w, h, taps, m)
-  return 0 when count < 0
+  let count = if let Clears(t) = sq_player_taps(paths, w, h, taps, m) { t } else { return 0 }
   let n = taps.len
   let best = alloc(n * 4) as [*]mut i32
   let trial = alloc(n * 4) as [*]mut i32
@@ -674,13 +673,14 @@ export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *S
           trial[k as u32 + j] = x
         }
         trial[n - 1] = i
-        let c = sq_player_taps(paths, w, h, trial[0..n], m)
-        if c >= 0 && c < count {
-          let was_best = best
-          best = trial
-          trial = was_best
-          count = c
-          improved = true
+        if let Clears(c) = sq_player_taps(paths, w, h, trial[0..n], m) {
+          if c < count {
+            let was_best = best
+            best = trial
+            trial = was_best
+            count = c
+            improved = true
+          }
         }
       }
       k -= 1
@@ -827,8 +827,8 @@ test "a rope in another's way" {
   let s = sq_solve(paths, 3, 3, 0, [], m)
   assert s.solved == Yes && s.nodes == 2  // the empty board is not counted
   assert s.moves.len == 2 && (s.moves[0] ?? -1) == 1 && (s.moves[1] ?? -1) == 0
-  assert sq_player_taps(paths, 3, 3, s.moves, m) == 1
-  assert sq_player_taps(paths, 3, 3, [0:i32, 1], m) == -1
+  assert if let Clears(t) = sq_player_taps(paths, 3, 3, s.moves, m) { t == 1 } else { false }
+  assert if let Fails = sq_player_taps(paths, 3, 3, [0:i32, 1], m) { true } else { false }
   let r = sq_replay(paths, 3, 3, s.moves, m)
   assert r.solved && r.taps == 1 && r.events.len == 2
   if let f = sq_fewest_player_taps(paths, 3, 3, s.moves, 0, m) {

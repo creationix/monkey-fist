@@ -719,12 +719,13 @@ func copy_paths(paths: []?[]Pt) -> []mut ?[]Pt {
 
 // --- The fewest player taps (game-engine.js minimumTaps) ---
 
-// The player taps of plan from the board's start, or -1 where it does not clear the board.
-func plan_taps(g: *mut Geo, plan: []i32) -> i32 {
+// The player taps of plan from the board's start, if it clears the board.
+enum Taps { Fails, Clears(i32) }
+func plan_taps(g: *mut Geo, plan: []i32) -> Taps {
   let scope = mark()
   defer reset(scope)
   let r = g.replay_plan(plan)
-  return if r.solved { r.taps } else { -1 }
+  return if r.solved { Clears(r.taps) } else { Fails }
 }
 
 // A position in the queue: its paths, the node it came from, the rope tapped, and its depth.
@@ -735,8 +736,7 @@ type Node = (paths: []?[]Pt, parent: i32, rope: i32, depth: i32)
 // JS throws). Gives up after budget positions with the fallback, not exact. The plan is in the
 // caller's scope.
 export func minimum_taps(g: *mut Geo, fallback: []i32, budget: i32) -> ?*Par {
-  let taps = g.plan_taps(fallback)
-  return 0 when taps < 0
+  let taps = if let Clears(t) = g.plan_taps(fallback) { t } else { return 0 }
   let n = g.b.ropes.len
   let room = fallback.len.max(taps as u32 + n)
   let plan = alloc(room * 4) as [*]mut i32

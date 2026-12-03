@@ -477,21 +477,20 @@ export func hex_replay(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: [
   return Replayed(b.left == 0, taps, events.items(), b.paths_now())
 }
 
-// The player taps of moves where they clear the board, else -1: hex_replay, in a scope of its
-// own.
-func solved_taps(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: []?[]Pt) -> i32 {
+// The player taps of moves, if they clear the board: hex_replay, in a scope of its own.
+enum Taps { Fails, Clears(i32) }
+func solved_taps(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: []?[]Pt) -> Taps {
   let scope = mark()
   defer reset(scope)
   let r = hex_replay(w, h, mirrors, moves, paths)
-  return if r.solved { r.taps } else { -1 }  // enum: none
+  return if r.solved { Clears(r.taps) } else { Fails }
 }
 
 // Moves exits the rest of the solution does not need to the automatic release, while that
 // lowers the player taps (two passes at most). None if plan does not clear the board. The plan
 // is in the caller's scope.
 export func hex_postpone_exits(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, plan: []i32) -> ?[]i32 {
-  let taps = solved_taps(w, h, mirrors, plan, paths)
-  return 0 when taps < 0
+  let taps = if let Clears(t) = solved_taps(w, h, mirrors, plan, paths) { t } else { return 0 }
   let n = plan.len
   let best = alloc(n * 4) as [*]mut i32
   let trial = alloc(n * 4) as [*]mut i32
@@ -513,13 +512,14 @@ export func hex_postpone_exits(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt
           trial[k as u32 + j] = x
         }
         trial[n - 1] = i
-        let t = solved_taps(w, h, mirrors, trial[0..n], paths)
-        if t >= 0 && t < taps {
-          let was_best = best
-          best = trial
-          trial = was_best
-          taps = t
-          improved = true
+        if let Clears(t) = solved_taps(w, h, mirrors, trial[0..n], paths) {
+          if t < taps {
+            let was_best = best
+            best = trial
+            trial = was_best
+            taps = t
+            improved = true
+          }
         }
       }
       k -= 1
@@ -746,8 +746,7 @@ func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of h
 // board (the JS throws, MoonBit aborts). The plan is in the caller's scope; where nothing
 // shorter is found it is fallback itself.
 export func hex_fewest_player_taps(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, fallback: []i32, budget: i32) -> ?*Par {
-  let verified = solved_taps(w, h, mirrors, fallback, paths)
-  return 0 when verified < 0
+  let verified = if let Clears(t) = solved_taps(w, h, mirrors, fallback, paths) { t } else { return 0 }
   let par = alloc(sizeof(Par)) as *mut Par
   let moves = vec(i32, fallback.len + paths.len)  // reserve: fewer taps than fallback's, then the free ropes
   let scope = mark()
