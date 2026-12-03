@@ -12,18 +12,17 @@ on:
     branches: [main]
     paths:
       - encantis/dist/**
+      - encantis/versions
       - .github/workflows/wasm-features.yml
   pull_request:
     paths:
       - encantis/dist/**
+      - encantis/versions
       - .github/workflows/wasm-features.yml
   workflow_dispatch:
 
 permissions:
   contents: read
-
-env:
-  WABT_VERSION: 1.0.42
 
 jobs:
   safari15:
@@ -33,7 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install wabt
+        # The version encantis/versions pins.
         run: |
+          . encantis/versions
           f=wabt-$WABT_VERSION-linux-x64.tar.gz
           curl -fsSLO https://github.com/WebAssembly/wabt/releases/download/$WABT_VERSION/$f
           curl -fsSL https://github.com/WebAssembly/wabt/releases/download/$WABT_VERSION/$f.sha256 | sed "s| .*|  $f|" | sha256sum -c -

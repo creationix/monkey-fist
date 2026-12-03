@@ -61,11 +61,25 @@ void core_ffi_thread_end(void) {
   thread_ready = 0;
 }
 
+/* What instantiating allocated before it trapped (a data or element segment
+ * that does not fit). Its memories and tables are allocated one by one, into
+ * an instance that starts zeroed, so one with no data was not allocated, and
+ * is not freed (wasm2c_core_free() frees each; with guard pages, a wabt that
+ * frees a memory that was never mapped unmaps its reservation from address 0). */
+static void free_started(w2c_core* m) {
+  if (m->w2c_memory.data) wasm_rt_free_memory(&m->w2c_memory);
+}
+
 core_ffi* core_ffi_new(void) {
   ready();
+  /* volatile: set before wasm_rt_impl_try(), a setjmp, and read after a trap */
   core_ffi* volatile p = calloc(1, sizeof(core_ffi));
   if (!p) return NULL;
-  if (wasm_rt_impl_try() != WASM_RT_TRAP_NONE) return NULL; /* a trap while starting: left as it is */
+  if (wasm_rt_impl_try() != WASM_RT_TRAP_NONE) {
+    free_started(&p->m);
+    free(p);
+    return NULL;
+  }
   wasm2c_core_instantiate(&p->m);
   return p;
 }
@@ -86,18 +100,21 @@ uint64_t core_ffi_memory_size(core_ffi* p) { return w2c_core_memory(&p->m)->size
 
 void core_in_reset(core_ffi* p) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) w2c_core_in_reset(&p->m);
 }
 
 void core_in_push(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) w2c_core_in_push(&p->m, a0);
 }
 
 uint32_t core_out_len(core_ffi* p) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_out_len(&p->m);
@@ -106,6 +123,7 @@ uint32_t core_out_len(core_ffi* p) {
 
 uint32_t core_out_get(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_out_get(&p->m, a0);
@@ -114,6 +132,7 @@ uint32_t core_out_get(core_ffi* p, uint32_t a0) {
 
 double core_outf_get(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile double r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_outf_get(&p->m, a0);
@@ -122,6 +141,7 @@ double core_outf_get(core_ffi* p, uint32_t a0) {
 
 uint32_t core_generate(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_generate(&p->m, a0);
@@ -130,6 +150,7 @@ uint32_t core_generate(core_ffi* p, uint32_t a0) {
 
 uint32_t core_generate_spec(core_ffi* p, uint32_t a0, uint32_t a1, uint32_t a2, double a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_generate_spec(&p->m, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
@@ -138,6 +159,7 @@ uint32_t core_generate_spec(core_ffi* p, uint32_t a0, uint32_t a1, uint32_t a2, 
 
 double core_measure(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile double r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_measure(&p->m, a0);
@@ -146,6 +168,7 @@ double core_measure(core_ffi* p, uint32_t a0) {
 
 double core_target_challenge(core_ffi* p, double a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile double r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_target_challenge(&p->m, a0);
@@ -154,6 +177,7 @@ double core_target_challenge(core_ffi* p, double a0) {
 
 double core_win_ceiling(core_ffi* p, double a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile double r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_win_ceiling(&p->m, a0);
@@ -162,12 +186,14 @@ double core_win_ceiling(core_ffi* p, double a0) {
 
 void core_guide(core_ffi* p) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) w2c_core_guide(&p->m);
 }
 
 uint32_t core_knotted(core_ffi* p) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_knotted(&p->m);
@@ -176,12 +202,14 @@ uint32_t core_knotted(core_ffi* p) {
 
 void core_features(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) w2c_core_features(&p->m, a0);
 }
 
 double core_bench_casual(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile double r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_bench_casual(&p->m, a0);
@@ -190,6 +218,7 @@ double core_bench_casual(core_ffi* p, uint32_t a0) {
 
 uint32_t core_bench_par(core_ffi* p) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_bench_par(&p->m);
@@ -198,6 +227,7 @@ uint32_t core_bench_par(core_ffi* p) {
 
 uint32_t core_bench_solve(core_ffi* p, uint32_t a0) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_bench_solve(&p->m, a0);
@@ -206,6 +236,7 @@ uint32_t core_bench_solve(core_ffi* p, uint32_t a0) {
 
 uint32_t core_stack_peak(core_ffi* p) {
   ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
   volatile uint32_t r = 0;
   p->trap = (int32_t)wasm_rt_impl_try();
   if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_stack_peak(&p->m);

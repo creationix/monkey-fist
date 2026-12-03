@@ -31,10 +31,10 @@ typedef struct w2c_core {
   u32 w2c_g3;
   u32 w2c_g4;
   u32 w2c_g5;
-  u32 w2c_g6;
+  f64 w2c_g6;
   f64 w2c_g7;
   f64 w2c_g8;
-  f64 w2c_g9;
+  u32 w2c_g9;
   u32 w2c_g10;
   u32 w2c_g11;
   u32 w2c_g12;
@@ -78,18 +78,18 @@ typedef struct w2c_core {
   u32 w2c_g50;
   u32 w2c_g51;
   u32 w2c_g52;
-  u32 w2c_g53;
-  u32 w2c_g54;
-  u32 w2c_g55;
-  u32 w2c_g56;
+  f64 w2c_g53;
+  f64 w2c_g54;
+  f64 w2c_g55;
+  f64 w2c_g56;
   u32 w2c_g57;
   u32 w2c_g58;
   u32 w2c_g59;
   u32 w2c_g60;
-  f64 w2c_g61;
-  f64 w2c_g62;
-  f64 w2c_g63;
-  f64 w2c_g64;
+  u32 w2c_g61;
+  u32 w2c_g62;
+  u32 w2c_g63;
+  u32 w2c_g64;
   u32 w2c_g65;
   u32 w2c_g66;
   u32 w2c_g67;
@@ -132,48 +132,12 @@ typedef struct w2c_core {
   u32 w2c_g104;
   u32 w2c_g105;
   u32 w2c_g106;
-  u32 w2c_g107;
-  u32 w2c_g108;
-  u32 w2c_g109;
-  u32 w2c_g110;
-  u32 w2c_g111;
-  u32 w2c_g112;
-  u32 w2c_g113;
-  u32 w2c_g114;
-  u32 w2c_g115;
   wasm_rt_memory_t w2c_memory;
 } w2c_core;
 
 void wasm2c_core_instantiate(w2c_core*);
 void wasm2c_core_free(w2c_core*);
 wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t result_count, ...);
-
-#ifndef wasm_multi_iiiiiiiiiiii
-#define wasm_multi_iiiiiiiiiiii wasm_multi_iiiiiiiiiiii
-struct wasm_multi_iiiiiiiiiiii {
-  u32 i0;
-  u32 i1;
-  u32 i2;
-  u32 i3;
-  u32 i4;
-  u32 i5;
-  u32 i6;
-  u32 i7;
-  u32 i8;
-  u32 i9;
-  u32 i10;
-  u32 i11;
-};
-#endif  /* wasm_multi_iiiiiiiiiiii */
-
-#ifndef wasm_multi_iii
-#define wasm_multi_iii wasm_multi_iii
-struct wasm_multi_iii {
-  u32 i0;
-  u32 i1;
-  u32 i2;
-};
-#endif  /* wasm_multi_iii */
 
 #ifndef wasm_multi_ii
 #define wasm_multi_ii wasm_multi_ii
@@ -183,23 +147,14 @@ struct wasm_multi_ii {
 };
 #endif  /* wasm_multi_ii */
 
-#ifndef wasm_multi_iiidiiiiiiii
-#define wasm_multi_iiidiiiiiiii wasm_multi_iiidiiiiiiii
-struct wasm_multi_iiidiiiiiiii {
+#ifndef wasm_multi_iii
+#define wasm_multi_iii wasm_multi_iii
+struct wasm_multi_iii {
   u32 i0;
   u32 i1;
   u32 i2;
-  f64 d3;
-  u32 i4;
-  u32 i5;
-  u32 i6;
-  u32 i7;
-  u32 i8;
-  u32 i9;
-  u32 i10;
-  u32 i11;
 };
-#endif  /* wasm_multi_iiidiiiiiiii */
+#endif  /* wasm_multi_iii */
 
 #ifndef wasm_multi_iiii
 #define wasm_multi_iiii wasm_multi_iiii
@@ -211,32 +166,17 @@ struct wasm_multi_iiii {
 };
 #endif  /* wasm_multi_iiii */
 
-#ifndef wasm_multi_jiii
-#define wasm_multi_jiii wasm_multi_jiii
-struct wasm_multi_jiii {
-  u64 j0;
-  u32 i1;
-  u32 i2;
-  u32 i3;
-};
-#endif  /* wasm_multi_jiii */
-
-#ifndef wasm_multi_iiiiiiiiiii
-#define wasm_multi_iiiiiiiiiii wasm_multi_iiiiiiiiiii
-struct wasm_multi_iiiiiiiiiii {
+#ifndef wasm_multi_iiiiii
+#define wasm_multi_iiiiii wasm_multi_iiiiii
+struct wasm_multi_iiiiii {
   u32 i0;
   u32 i1;
   u32 i2;
   u32 i3;
   u32 i4;
   u32 i5;
-  u32 i6;
-  u32 i7;
-  u32 i8;
-  u32 i9;
-  u32 i10;
 };
-#endif  /* wasm_multi_iiiiiiiiiii */
+#endif  /* wasm_multi_iiiiii */
 
 #ifndef wasm_multi_iiiiiiiiiiiiiii
 #define wasm_multi_iiiiiiiiiiiiiii wasm_multi_iiiiiiiiiiiiiii
@@ -258,6 +198,23 @@ struct wasm_multi_iiiiiiiiiiiiiii {
   u32 i14;
 };
 #endif  /* wasm_multi_iiiiiiiiiiiiiii */
+
+#ifndef wasm_multi_iiiiiiiiiii
+#define wasm_multi_iiiiiiiiiii wasm_multi_iiiiiiiiiii
+struct wasm_multi_iiiiiiiiiii {
+  u32 i0;
+  u32 i1;
+  u32 i2;
+  u32 i3;
+  u32 i4;
+  u32 i5;
+  u32 i6;
+  u32 i7;
+  u32 i8;
+  u32 i9;
+  u32 i10;
+};
+#endif  /* wasm_multi_iiiiiiiiiii */
 
 #ifndef wasm_multi_iiiiiiiiiiiiidddiiiiiiii
 #define wasm_multi_iiiiiiiiiiiiidddiiiiiiii wasm_multi_iiiiiiiiiiiiidddiiiiiiii
@@ -300,6 +257,24 @@ struct wasm_multi_iiiii {
 };
 #endif  /* wasm_multi_iiiii */
 
+#ifndef wasm_multi_iiidiiiiiiii
+#define wasm_multi_iiidiiiiiiii wasm_multi_iiidiiiiiiii
+struct wasm_multi_iiidiiiiiiii {
+  u32 i0;
+  u32 i1;
+  u32 i2;
+  f64 d3;
+  u32 i4;
+  u32 i5;
+  u32 i6;
+  u32 i7;
+  u32 i8;
+  u32 i9;
+  u32 i10;
+  u32 i11;
+};
+#endif  /* wasm_multi_iiidiiiiiiii */
+
 #ifndef wasm_multi_idiiidddiiiii
 #define wasm_multi_idiiidddiiiii wasm_multi_idiiidddiiiii
 struct wasm_multi_idiiidddiiiii {
@@ -318,30 +293,6 @@ struct wasm_multi_idiiidddiiiii {
   u32 i12;
 };
 #endif  /* wasm_multi_idiiidddiiiii */
-
-#ifndef wasm_multi_iiiiii
-#define wasm_multi_iiiiii wasm_multi_iiiiii
-struct wasm_multi_iiiiii {
-  u32 i0;
-  u32 i1;
-  u32 i2;
-  u32 i3;
-  u32 i4;
-  u32 i5;
-};
-#endif  /* wasm_multi_iiiiii */
-
-#ifndef wasm_multi_diiiii
-#define wasm_multi_diiiii wasm_multi_diiiii
-struct wasm_multi_diiiii {
-  f64 d0;
-  u32 i1;
-  u32 i2;
-  u32 i3;
-  u32 i4;
-  u32 i5;
-};
-#endif  /* wasm_multi_diiiii */
 
 /* export: 'memory' */
 wasm_rt_memory_t* w2c_core_memory(w2c_core* instance);

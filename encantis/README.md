@@ -6,7 +6,8 @@ for the web game and the native apps alike:
 - **Web:** compiled to plain WebAssembly with no imports. `dist/core.wasm` is tracked,
   since the game has no build step; the web game loads it through `web/encantis`, a
   link to this folder.
-- **Native apps:** the same program as C, from `encantis lib`. `c/` is tracked, so
+- **Native apps:** the same program as C, from `encantis lib --release`: the wasm2c translation of
+  the same release build as `dist/core.wasm`. `c/` is tracked, so
   building the apps doesn't need Encantis or wabt; `flutter/hook/build.dart` compiles
   it into each app, and `flutter/lib/core/generator.dart` calls it through dart:ffi.
 
@@ -16,8 +17,11 @@ for the web game and the native apps alike:
   no other generator: `web/grid-generator.js`, the JS it was ported from, is used
   only in Node, by the Journey builder and the tests.
 - `build.sh`: writes the Journey table, runs each module's inline tests and builds
-  `dist/core.wasm` and `c/` (`ENCANTIS` names the compiler, 0.5.0 or later; `c/` needs
-  wabt's `wasm2c`, from `brew install wabt`).
+  `dist/core.wasm` and `c/` (`ENCANTIS` names the compiler; `c/` needs wabt's `wasm2c`,
+  from `brew install wabt`).
+- `versions`: the Encantis and wabt versions the output is built with. `build.sh`
+  refuses any other, and CI installs these. To update, change it, run `build.sh`, and
+  commit the output with it.
 - `tests/generator.test.cjs`: the Journey as measured, square levels as the JS makes
   them, every level solved at par (`node --test encantis/tests/`).
 - `tests/assist.test.cjs`: the play exports against the game's rules. `guide()` searches
