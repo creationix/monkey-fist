@@ -34,19 +34,21 @@ The native apps (Android, iOS, macOS and Windows) are built from
 
 ## Layout
 
-The game has two front ends, and a generator port, that share one design and
-generate the same levels:
+The game has two front ends that share one design:
 
 - [`web/`](web/README.md): the browser game in plain JavaScript, with no build
-  step. It is the reference for rules and generation.
+  step. It is the reference for the rules.
 - [`flutter/`](flutter/README.md): the native app for Android, iOS, iPadOS,
   macOS and Windows, with the generator ported to Dart.
-- [`moonbit/`](moonbit/README.md): the generator in MoonBit, compiled to
-  WebAssembly. The web game loads it through `web/moonbit`, a link to this folder.
+- [`encantis/`](encantis/README.md): the web game's generator in Encantis,
+  compiled to WebAssembly. The game loads it through `web/encantis`, a link to
+  this folder.
 
 Native ports in Swift and Kotlin were tried and paused, since Flutter felt
 snappier on a real iPad. They are kept on the `ios-swift` and `android-kotlin`
-branches.
+branches. The generator was in MoonBit before Encantis; it is in the history, and the
+Encantis port's working branch, with its checks against the JS, is
+`claude/moonbit-port`.
 
 The web game is published on [revision](https://revision.studio): `git push revision main`
 serves it at https://monkey-fist.revision.site/web/ (see AGENTS.md). Releases are

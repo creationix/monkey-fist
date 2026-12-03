@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const G = require('../game-engine');
+const C = require('../../encantis/web/generator.js').local(); // the game's generator, for Journey levels
 const F = require('../grid-generator');
 const key = p => p.q+','+p.r;
 
@@ -62,7 +63,7 @@ test('later mechanic tiles are used by the final manual solution, not placed as 
     assert.ok(index >= 0, `later ${grid} levels mix the mechanics`); selected.add(index);
   }
   for (const index of selected) {
-    const metadata = levels[index], b = G.generate({ ...G.DEFAULT,index });
+    const metadata = levels[index], b = C.generate({ ...G.DEFAULT,index });
     const replayed = G.replay(b,b.plan); assert.equal(replayed.solved,true); assert.equal(replayed.taps,b.par);
     assert.deepEqual([b.W,b.H],[metadata.W,metadata.H]); assert.ok(b.coverage >= .8);
     const observed = observedUse(b), reported = F.featureStats(b,b.plan,b.par,G);
@@ -81,7 +82,7 @@ test('the opening is seeded, varied, compact and nontrivial without pinned layou
   assert.ok(new Set(opening.map(b=>b.W+'x'+b.H)).size>=2);
   assert.equal(new Set(opening.map(b=>b.layoutKey)).size,10);
   for (let index = 0; index < 10; index++) {
-    const metadata = opening[index], b = G.generate({ ...G.DEFAULT,index });
+    const metadata = opening[index], b = C.generate({ ...G.DEFAULT,index });
     assert.equal(metadata.journeySeed,G.DEFAULT.seed);
     assert.equal(Object.hasOwn(metadata,'introSource'),false);
     assert.ok(index<5?b.ropes.length<=5:b.ropes.length>=5&&b.ropes.length<=7,'five ropes at most in the introductions, five to seven in the next five'); assert.ok(b.W*b.H<=48);
@@ -92,7 +93,7 @@ test('the opening is seeded, varied, compact and nontrivial without pinned layou
     assert.equal(b.layoutKey,metadata.layoutKey); assert.equal(G.layoutKey(b),metadata.layoutKey);
     if(metadata.requireSlide) assert.ok(b.slideStats.manualSlides>0);
   }
-  const again=G.generate({...G.DEFAULT,index:0});
+  const again=C.generate({...G.DEFAULT,index:0});
   assert.equal(again.layoutKey,opening[0].layoutKey);
 });
 

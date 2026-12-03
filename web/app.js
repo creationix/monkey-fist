@@ -1,4 +1,4 @@
-/* global MFGame, MFHex, MFAudio, MFRopeArt, MFInput, MFMoonBit */
+/* global MFGame, MFHex, MFAudio, MFRopeArt, MFInput, MFEncantis */
 'use strict';
 const H = MFGame, $ = id => document.getElementById(id), canvas = $('board'), mainContext = canvas.getContext('2d');
 let ctx = mainContext;
@@ -131,11 +131,11 @@ function weave(options) {
     };
     const cancel = () => finish(null);
     pendingGeneration = cancel;
-    // Generate on the main thread (MoonBit's generator, as in the worker): for every
+    // Generate on the main thread (the Encantis generator, as in the worker): for every
     // later board too if workers do not load.
     const local = broken => {
       cleanup(); if (broken) workersWork = false;
-      retryTimer = setTimeout(() => { if (!settled) MFMoonBit.generate(options, H.generate).then(level => finish(level), e => finish(null, e)); }, 0);
+      retryTimer = setTimeout(() => { if (!settled) MFEncantis.generate(options).then(level => finish(level), e => finish(null, e)); }, 0);
     };
     const failed = broken => {
       if (settled) return;
@@ -966,6 +966,6 @@ function resume(level) {
   notice('Updated. Your progress is kept.'); return true;
 }
 // Offline support: revision's worker keeps each version's files, minus these folders.
-const SKIP = 'tests/,experiments/,scripts/,docs/,moonbit/src/,moonbit/scripts/,moonbit/bench/,moonbit/tests/';
+const SKIP = 'tests/,experiments/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
 navigator.serviceWorker?.register('/_revision/sw.js?skip=' + SKIP, { scope: location.pathname.replace(/[^/]*$/, '') }).catch(() => {});
 window.__game = { G, start, tap, undo, hint, autoSolve, update, draw, screen, get options() { return opts; }, save, get sound() { return gameAudio.sound; }, get music() { return gameAudio.music; } };

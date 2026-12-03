@@ -2,7 +2,7 @@
 // The Dart core must regenerate every Journey level and the custom sample exactly
 // as the JS reference: same layoutKey, par and rope count (and plan/exact for the
 // custom sample). Expected values: scripts/grid-journey-measurements.json (via
-// tool/gen_journey.cjs) and the MoonBit port's tests/custom-expected.json.
+// tool/gen_journey.cjs) and test/fixtures/custom_expected.json.
 //
 // Run: dart test test/core   (or flutter test test/core)
 import 'dart:convert';

@@ -10,7 +10,7 @@
   const F = node ? require('./grid-generator.js') : root.MFGridGenerator;
   const K = node ? require('./grid-journey.js') : root.MFGridJourney;
   // Bump when generated boards change, so saved scores no longer apply.
-  const GRID_VERSION = 8;
+  const GRID_VERSION = 9;
   const DEFAULT = { kind: 'journey', seed: 'MONKEYFIST', grid: 'mixed', count: 120, min: 1, max: 100, width: 10, height: 14, mirrors: true, springs: true };
   const GRIDS = { square: 'S', hex: 'H', mixed: 'M' }, GRID_NAMES = { S: 'square', H: 'hex', M: 'mixed' };
   const cleanSeed = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12) || 'MONKEYFIST';
