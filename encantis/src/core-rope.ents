@@ -1,12 +1,11 @@
-// The repeated-slide core of gridgen.mbt (grid-generator.js repeatedCore at 9e69e3a): two ropes
+// The repeated-slide core of grid-generator.js (repeatedCore): two ropes
 // laid by hand so that one must slide, and slide again, before the other can leave, at a depth
 // that grows with the difficulty. The pair is turned and flipped every way that fits the board,
 // placed at random, and one placing is chosen; its proven plan (solve, then minimum_taps) gives
 // each rope's stops, which the builders then keep.
 //
-// The draws are the JS's, in its order, and nothing here departs from it (the owner allows the
-// generation to differ; this costs nothing to keep exact, so check-g5's capture oracle compares
-// it with the JS call for call).
+// The draws are the JS's, in its order, and nothing here departs from it: it costs nothing to
+// keep exact.
 //
 // repeated_core leaves its result and its working lists (the placings, the solve's moves, about
 // 20 KB) on the stack in the caller's scope. None where nothing fits, or the pair does not solve.
@@ -53,7 +52,7 @@ type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
 
-// The core (MoonBit's Core, with what the JS's result also carries): the two ropes, each rope's
+// The core, with what the JS's result carries: the two ropes, each rope's
 // stops (how far along it has slid at each of its slides in the plan), the plan, its par and
 // whether that is exact, and the depth laid.
 type Core = (ropes: [][]Pt, stops: [][]i32, plan: []i32, par: i32, exact: bool, depth: i32)
@@ -63,7 +62,7 @@ type Placing = (a: []Pt, b: []Pt)
 
 // p turned `turn` times (a sixth of a turn on Hex, a quarter on square), after its q and r are
 // swapped when flip is set.
-func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {  // closure: [a, b].map(path => path.map(p => ...)), the turning lambda
+func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {
   let q = p.q
   let r = p.r
   if flip {
@@ -87,7 +86,7 @@ func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {  // closure: [a, b]
 // rope, turned and flipped, then moved by (dq, dr), on the stack. (On Hex the placing's columns
 // are measured with each row's offset, floor((r - r0 + row) / 2), but moved without it, as the
 // JS moves them.)
-func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> []Pt {  // closure: path.map(p => ...)
+func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> []Pt {
   let out = alloc(rope.len * sizeof(Pt)) as [*]mut Pt
   for k, p in rope {
     let t = turned(p, turn, flip, hex)
@@ -216,7 +215,7 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
     let stops = alloc(2 * sizeof([]i32)) as [*]mut []i32
     let offsets = alloc(2 * 4) as [*]mut i32
     let lists = alloc(2 * sizeof(*mut Vec(i32))) as [*]mut *mut Vec(i32)
-    for k in 2 {  // closure: chosen.map(_ => [])
+    for k in 2 {
       offsets[k] = 0
       lists[k] = vec(i32, proven.plan.len)  // reserve: a stop a tap at most
     }

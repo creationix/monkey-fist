@@ -1,7 +1,6 @@
 // Sets and maps keyed by a list of words: the visited sets of the searches.
 //
-// MoonBit keys them by strings: key_of(offsets) and Geo::key(paths), one char per
-// word, in a Map[String, _]. Here the key is the words themselves, hashed in
+// The key is the words themselves, hashed in
 // place (FNV-1a over the words, then mixed): no string is built. A key that is
 // added is copied into a pool. Both the slots and the pool are taken from the
 // stack when the set is made, for as many keys and words as the caller reserves,

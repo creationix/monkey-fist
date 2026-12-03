@@ -1,11 +1,11 @@
-// The numbers ABI of src/gen (gen.mbt) and the bench_* hooks of src/api (api.mbt), as plain
+// The numbers ABI of the generator and its bench_* hooks, as plain
 // functions: core.ents exports them under their ABI names. Every function here starts by clearing the stack, so a trap in an earlier
 // call never leaves it unusable.
 //
-// The current level (gen.mbt's `current`, which measure and bench_* read) is kept as its own
+// The current level (which measure and bench_* read) is kept as its own
 // level words, put_level's, copied into a static buffer once a level is made: a later guide or
 // features call, which writes the output words, leaves it as it is, and so does a generate that
-// makes nothing (as in MoonBit, where only a level made replaces it). Its board is read back as
+// makes nothing (only a level made replaces it). Its board is read back as
 // views of those words (read_level).
 
 import "./lib/stack" (

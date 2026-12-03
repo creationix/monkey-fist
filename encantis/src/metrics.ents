@@ -1,8 +1,8 @@
-// metrics.mbt of the MoonBit core (dependency-metrics.js at 9e69e3a): the causal relationships seen
+// dependency-metrics.js: the causal relationships seen
 // while the manual part of a verified solution is played, and how much they interlock. analyze() is
 // Q.analyze(board, plan, manual, G): the generator's selection reads its interaction; it also gives
 // the counts interaction is made of (joins, mutual waits, revisited ropes, branching depth, the
-// largest coupled group), which the JS reports under those names and MoonBit leaves unnamed. The
+// largest coupled group), which the JS reports under those names. The
 // JS's other descriptive counts (edges, forks, depth, ...) select nothing, and are not here.
 //
 // A snapshot is, for each rope still there, where its head would go now: off the board, into a
@@ -14,8 +14,8 @@
 //
 // Everything is in analyze's own scope, and what it returns is a value. The graph is built as
 // lists in two passes (count, then fill: one array of all the targets and an index of where each
-// node's start), for the ropes and then for the components. Tarjan's visit, a recursive local
-// function in the JS and in MoonBit, is a top-level recursion over a context (Tarjan). reach is a
+// node's start), for the ropes and then for the components. Tarjan's visit is a recursive
+// nested function, as in the JS. reach is a
 // k x k table of bytes (the JS's bitmask BigInts). The JS's Sets of relations are a n x n table of
 // bytes and a list in the order they were found.
 
@@ -101,7 +101,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
     return Leaves when !g.inside(next)
     let c = g.cell(next)
     return Blocked(distance, owner[c]) when g.occ[c] == s  // unchecked: c is on the board
-    // a state is the cell on Hex, the cell and the way on square (MoonBit's numbers)
+    // a state is the cell on Hex, the cell and the way on square (mech.ents's numbers)
     let state = if g.hex { c } else { (c * 3 + dq + 1) * 3 + dr + 1 }
     return Loops when seen_before(state)
     distance += 1
@@ -131,7 +131,7 @@ func snapshot(g: *mut Geo, paths: []?[]Pt, out: [*]mut Snap, owner: [*]mut i32) 
       }
     }
   }
-  for i, p in paths {  // closure: paths.map(fn(p) { ... })
+  for i, p in paths {
     out[i] = if let path = p { g.ray(path, s, owner) } else { Gone }
   }
 }
@@ -200,7 +200,6 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
 }
 
 // The lists of edges by from (by_from) or by to, each in the order the edges come: count, then fill.
-// closure: MoonBit's three Array::makei(_, _ => []) of lists pushed to (dependents, prerequisites, arcs)
 func lists(edges: []Edge, n: i32, by_from: bool) -> Lists {
   let at = zeroed((n as u32 + 1) * 4) as [*]mut i32
   let list = alloc(edges.len * 4) as [*]mut i32
@@ -225,7 +224,7 @@ func lists(edges: []Edge, n: i32, by_from: bool) -> Lists {
 // Node v's list.
 func of(l: Lists, v: i32) -> []i32 => l.list[l.at[v]..l.at[v + 1]]  // unchecked: v is a node
 
-// graphMetrics of dependency-metrics.js (MoonBit's graph_interaction), from the relations found in
+// graphMetrics of dependency-metrics.js, from the relations found in
 // order, on n ropes, revisited of which went back to a rope after another freed it.
 func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let un = n as u32
@@ -317,7 +316,6 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     q += 1
   }
   // reach[a * k + x]: x can be reached from a, for the transitive reduction
-  // closure: Array::makei(k, _ => FixedArray::make(k, false))
   let reach = zeroed(uk * uk) as [*]mut u8
   let qi = qn as i32 - 1
   while qi >= 0 {
@@ -338,7 +336,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   for a in uk {
     let next = arcs.of(a as i32)
     let first = arcs.at[a] as u32
-    for e, c in next {  // closure: arcs[a].filter(c => !arcs[a].iter().any(x => x != c && reach[x][c]))
+    for e, c in next {
       let implied = false
       for x in next {
         if x != c && reach[x * k + c] != 0 {
@@ -356,7 +354,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let internal = zeroed(uk * 4) as [*]mut i32
   for i in un {
     let same = 0
-    for j in pre.of(i as i32) {  // closure: prerequisites[i].filter(j => component[j] == component[i]).length
+    for j in pre.of(i as i32) {
       if comp[j] == comp[i] {
         same += 1
       }
@@ -368,7 +366,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let joins = 0
   let junctions = alloc(uk * 4) as [*]mut i32
   let branch = alloc(uk * 4) as [*]mut i32
-  for c in uk {  // closure: Array::makei(k, i => ...) and FixedArray::makei(k, i => junctions[i])
+  for c in uk {
     if incoming[c] >= 2 {
       joins += 1
     }

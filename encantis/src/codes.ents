@@ -1,6 +1,5 @@
-// engine.mbt of the MoonBit core (game-engine.js) but generate: set codes, the
-// specification of a level, and the layout key; and gridgen.mbt's target_challenge
-// and win_ceiling.
+// The set codes of game-engine.js, the specification of a level and the layout
+// key; and target_challenge and win_ceiling of grid-generator.js.
 //
 // Text is bytes. A code arrives as UTF-16 code units (i32s) and is narrowed to
 // bytes only after it is trimmed and upper-cased. The code, the seed of a custom
@@ -49,7 +48,7 @@ type SetOpts = (journey: bool, grid: u8, min: i32, max: i32, w: i32, h: i32, cou
 data journey_code = "J3-MONKEYFIST"
 data flag_sets: *[8][]u8 = ["N", "M", "S", "MS", "C", "MC", "SC", "MSC"]
 
-// journey_opts of engine.mbt
+// The options of the Journey.
 export func journey_opts() -> SetOpts => SetOpts(true, 'M', 1, 100, 10, 14, 120, true, true, false, "MONKEYFIST")
 
 // --- Codes ---
@@ -75,8 +74,8 @@ export func code(comptime S: type, s: S, o: *SetOpts, comptime put: (S, u8) -> S
   return s.put('-').text(o.seed, put)
 }
 
-// t as a whole number of lo to hi digits, or -1 (digits of engine.mbt).
-func digits(t: []u8, lo: u32, hi: u32) -> i32 {  // enum: -1 for none
+// t as a whole number of lo to hi digits, or -1.
+func digits(t: []u8, lo: u32, hi: u32) -> i32 {
   return -1 when t.len < lo || t.len > hi
   let v: i32 = 0
   for c in t {
@@ -98,11 +97,10 @@ func part(t: []u8, k: u32) -> (s: []u8, next: u32) {
 }
 
 // parseCode: a Journey or U3 custom set code, or none. The code is UTF-16 code
-// units. As MoonBit's String::trim and to_upper do, it is trimmed of tabs, line
-// ends and spaces only, and upper-cased in ASCII only, so that a code unit past
-// ASCII is never part of a valid code (the JS trims every JS space and upper-cases
-// U+0131 to I and U+017F to S, and so takes a few codes MoonBit refuses: the oracle
-// counts them). The opts and their seed are on the stack.
+// units. It is trimmed of tabs, line ends and spaces only, and upper-cased in ASCII
+// only, so that a code unit past ASCII is never part of a valid code (the JS trims
+// every JS space and upper-cases U+0131 to I and U+017F to S, and so takes a few
+// codes more). The opts and their seed are on the stack.
 export func parse_code(units: []i32) -> ?*SetOpts {
   let lo: u32 = 0
   let hi = units.len
@@ -164,7 +162,7 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   return o
 }
 
-// The characters String::trim takes away by default.
+// The characters a code is trimmed of.
 func is_space(c: i32) -> bool => c == ' ' || c == '\t' || c == '\n' || c == '\r'
 
 func has_byte(t: []u8, b: u8) -> bool {
@@ -257,7 +255,7 @@ export func layout_key(comptime S: type, s: S, b: Board, comptime put: (S, u8) -
   return s.base36(h.plain, false, put).put('-').base36(h.prefixed, false, put)
 }
 
-// --- Selection targets (gridgen.mbt) ---
+// --- Selection targets (grid-generator.js) ---
 
 export func target_challenge(d: f64) -> f64 => 0.5 + 9.5 * pow(max(0.0, min(100.0, d)) / 100.0, 1.3)
 

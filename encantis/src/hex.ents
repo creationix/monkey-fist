@@ -1,42 +1,36 @@
-// hex.mbt of the MoonBit core, lines 1 to 668: Hex geometry, the ways out, and the compact
-// offset kernels of hex/engine.js at 9e69e3a, for Hex boards without spinners. Axial q/r
-// coordinates; a cell index is an offset column, r * w + q + floor(r / 2). (hex_intentions and
-// hex_build, the rest of hex.mbt, are G4's: hexbuild.ents.)
+// Hex geometry, the ways out, and the compact offset kernels of hex/engine.js, for Hex boards
+// without spinners. Axial q/r coordinates; a cell index is an offset column,
+// r * w + q + floor(r / 2). (The Hex builder is hexbuild.ents.)
 //
 // A rope can only occupy cells of its own track: its body, then its way out as fixed mirrors
 // bend it. So a board is one offset per rope. A board is a HexBoard behind a *mut, made on the
 // stack by hex_compile: several are alive at once (the generator holds one while casual play
-// compiles others, and G4's builder compiles one per candidate). Its tables are many-pointers,
+// compiles others, and the builder compiles one per candidate). Its tables are many-pointers,
 // so indexing them is not checked: every cell index comes from a track, and every rope index
 // from 0..n, a plan a replay has checked, or a guard. Hot reads carry `// unchecked:`.
 //
 // These are not square.ents's kernels with other geometry, and do not share code with them:
 // hex_solve keeps a seen set and a preferred prefix and counts its budget otherwise than
 // sq_solve; relaxed() works in place where relax() double-buffers; the replay counts its taps
-// otherwise. What is shared is keys.ents (the visited sets), board.ents's SqMirrors (MoonBit's
-// hex uses its type too) and has_dup, and the layout of the tables.
+// otherwise. What is shared is keys.ents (the visited sets), board.ents's SqMirrors and
+// has_dup, and the layout of the tables.
 //
-// A search keeps what its JS closure captured in a context struct behind a *mut (Solve,
-// Fewest), and is a top-level recursive function over it (`// closure:`). Each search node
-// takes a scope for its list of tries, freed on return (defer). What outlives a node, the moves
-// found and the positions seen, is made before the search with all its room (`// reserve:`).
-// The positions seen are keys.ents sets keyed by the offsets themselves (MoonBit's
-// key_of(offsets) strings).
+// A search is a nested function over its caller's locals, as the JS's closures are. Each
+// search node takes a scope for its list of tries, freed on return (defer). What outlives a
+// node, the moves found and the positions seen, is made before the search with all its room
+// (`// reserve:`). The positions seen are keys.ents sets keyed by the offsets themselves.
 //
-// The kernels take the paths of a position ([]?[]Pt: none where a rope has left), as
-// hex_compile, hex_replay and hex_solve do in MoonBit. MoonBit's hex_postpone_exits,
-// hex_casual_wins, hex_fewest_player_taps and hex_turning take the ropes and call
-// some_paths(ropes) first: here the caller does, so that they work from any position, as the
-// JS's do when given a level whose ropes are a position's paths.
+// The kernels take the paths of a position ([]?[]Pt: none where a rope has left), so that
+// they work from any position, as the JS's do when given a level whose ropes are a position's
+// paths.
 //
 // Lifetimes. A function that returns a list builds it in its caller's scope: hex_compile,
 // hex_mirrors, b.paths_now, b.frozen and hex_replay leave what they make there too; hex_solve,
 // hex_fewest_player_taps, hex_postpone_exits and hex_turning make their result there and do
 // the rest in a scope of their own. Functions that return a number leave nothing.
 //
-// Options: hex_compile and hex_fewest_player_taps return ?*T, hex_postpone_exits ?[]i32
-// (`// enum:`). Solved.solved is the tri-state solved_yes, solved_no, solved_unknown
-// (MoonBit's Bool?), and events are Exit, Slide.
+// hex_compile and hex_fewest_player_taps return ?*T and hex_postpone_exits ?[]i32, 0 for
+// none. Solved.solved is an Answer (Yes, No, or Unknown when the budget ran out).
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -99,7 +93,7 @@ enum Answer { Unknown, No, Yes }
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // What hex_fewest_player_taps found: a plan, its player taps, whether the search finished,
-// and the positions it looked at (the JS's nodes; MoonBit drops them).
+// and the positions it looked at (the JS's nodes).
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
 // What hex_replay did: whether the board emptied, the player taps, an event per tap, and the
@@ -120,7 +114,6 @@ func table(n: i32, v: i32) -> [*]mut i32 {
 // --- Geometry ---
 
 // The six directions, (dq, dr) by index, in the JS's order (DIRS).
-// comptime-n: the [D]Pt rows of one grid kernel generic over D (4 on square, 6 on Hex)
 data dirs: *[6]Pt = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
 
 // Whether p is on a board of w columns and h rows.
@@ -152,8 +145,7 @@ export func hex_dir_index(dq: i32, dr: i32) -> i32 {
   return -1
 }
 
-// d as a direction index. Traps on anything but 0 to 5, as the JS does (DIRS[d] is undefined)
-// and MoonBit does (hex_dq[d] is out of bounds).
+// d as a direction index. Traps on anything but 0 to 5, as the JS does (DIRS[d] is undefined).
 func dir(d: i32) -> u32#6 {
   let k = d as u32
   if k >= 6 {
@@ -163,7 +155,7 @@ func dir(d: i32) -> u32#6 {
   return k
 }
 
-// Direction d (0 to 5) as a step: MoonBit's (hex_dq[d], hex_dr[d]). Traps on any other d.
+// Direction d (0 to 5) as a step. Traps on any other d.
 export func hex_dir(d: i32) -> Pt => dirs[dir(d)]
 
 // hex_reflect on a direction index.
@@ -217,7 +209,7 @@ export func ray_track(w: i32, h: i32, head: i32, d0: i32, m: *SqMirrors, out: *m
       if e != d {
         turned = true
         if let t = turns {
-          if !contains(t.items(), c) {  // closure: turns?.add(c), a Set
+          if !contains(t.items(), c) {  // turns?.add(c) of the JS, a Set
             t.push(c)
           }
         }
@@ -274,7 +266,7 @@ export func hex_compile(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> ?*
     tracks[i] = []
     if let path = p {
       let track = vec(i32, path.len + 8)
-      for c in path {  // closure: path.map(p => hex_cell(p, w))
+      for c in path {
         let cell = hex_cell(c, w)
         // occupied and at are written at the body's cells unchecked (below, and in place); off
         // the board that would write over the stack, where the JS's typed arrays ignore it
@@ -369,7 +361,7 @@ export func free(b: *HexBoard) -> bool {
 }
 
 // The paths on the board, none where a rope has left, in the caller's scope (pathsNow()).
-export func paths_now(b: *HexBoard) -> []?[]Pt {  // closure: two Array::makei lambdas
+export func paths_now(b: *HexBoard) -> []?[]Pt {
   let out = alloc((b.n as u32) * sizeof(?[]Pt)) as [*]mut ?[]Pt
   for i in b.n {
     let o = b.offsets[i]
@@ -533,7 +525,7 @@ export func hex_postpone_exits(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt
 
 // A tap to try: rope i to offset target, tried in order of rank, then of i.
 type Try = (i: i32, target: i32, rank: i32)
-func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.i < b.i)  // closure: 2 comparator lambdas
+func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.i < b.i)
 
 // Room for a search's positions: keys of n words, one per node at most.
 func reserve(budget: i32, n: i32) -> (keys: u32, words: u32) {
@@ -554,7 +546,6 @@ export func hex_solve(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, budget:
   defer reset(scope)
   let b = hex_compile_exn(w, h, mirrors, paths)
   // reserve: a key per node
-  // comptime-n: in an arena of its own (a second Stack(n)) the keys could grow as found
   let seen = keyset(i32, room.keys, room.words)
   let nodes = 0
   let exhausted = false
@@ -609,7 +600,7 @@ export func hex_solve(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, budget:
 
 // The casual player of levels.js: taps a rope that can leave if there is one, otherwise any
 // rope that can move, at random. The share of `games` it wins. Each game compiles the board
-// again, as MoonBit and the JS do.
+// again, as the JS does.
 export func hex_casual_wins(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, r: *mut Rng, games: i32) -> f64 {
   let n = paths.len
   let exits = vec(i32, n)  // reserve: one per rope, emptied each tap
@@ -669,7 +660,7 @@ export func hex_casual_wins(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, r
 // A solution with as few player taps as can be found: a search that deepens one tap at a time
 // from a lower bound up to the player taps of `fallback` (a solution in hand, whose order ranks
 // the taps tried). `budget` caps the positions looked at. None if fallback does not clear the
-// board (the JS throws, MoonBit aborts). The plan is in the caller's scope; where nothing
+// board (the JS throws). The plan is in the caller's scope; where nothing
 // shorter is found it is fallback itself.
 export func hex_fewest_player_taps(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, fallback: []i32, budget: i32) -> ?*Par {
   let verified = if let Clears(t) = solved_taps(w, h, mirrors, fallback, paths) { t } else { return 0 }
@@ -689,7 +680,6 @@ export func hex_fewest_player_taps(w: i32, h: i32, mirrors: []Mirror, paths: []?
   }
   let room = reserve(budget, n)
   // reserve: a key per node
-  // comptime-n: as hex_solve's
   let tried = keymap(i32, i32, room.keys, room.words)
   let blockers = alloc(n as u32) as [*]mut u8
   let nodes = 0

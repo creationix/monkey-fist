@@ -1,11 +1,11 @@
-// types.mbt of the MoonBit core, Spec and Level of gridgen.mbt, and the shared
-// parts of square.mbt every grid uses: SqMirrors and has_dup.
+// The types every module shares (boards, specs, levels), and the square mirror
+// tables and has_dup that every grid uses.
 //
 // The canonical type block below is copied, unchanged, into every module that
 // uses these types: a type is structural and is not imported (reference 7.1),
 // and its field order is its identity. Copy it; never retype it.
 //
-// A path is a []Pt. A position, MoonBit's Array[Path?], is a []?[]Pt: per rope its
+// A path is a []Pt. A position is a []?[]Pt: per rope its
 // path, or none once the rope has left.
 
 import "./lib/stack" (
@@ -68,18 +68,18 @@ export func last(p: []Pt) -> Pt {
 
 // --- SqMirrors ---
 
-// No mirrors on any cell (SqMirrors::empty).
+// No mirrors on any cell.
 export func no_mirrors() -> *mut SqMirrors {
   let m = alloc(sizeof(SqMirrors)) as *mut SqMirrors
   m.* = SqMirrors(alloc(0) as [*]mut i32, 0, vec(i32, 1))
   return m
 }
 
-// The mirrors of square board b (SqMirrors::of_board). Its keys have room for every
+// The mirrors of square board b. Its keys have room for every
 // cell, so set_at never grows them.
 export func sq_mirrors(b: *Board) -> *mut SqMirrors {
   let cells = b.w * b.h
-  assert cells >= 0  // FixedArray::make panics too; cells * 4 would wrap
+  assert cells >= 0  // cells * 4 would wrap
   let m = alloc(sizeof(SqMirrors)) as *mut SqMirrors
   let slope = alloc((cells as u32) * 4) as [*]mut i32
   for c in cells as u32 {

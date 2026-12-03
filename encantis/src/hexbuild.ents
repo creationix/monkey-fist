@@ -1,5 +1,4 @@
-// hex.mbt of the MoonBit core, lines 669 to 1238: the Hex woven builder of hex/engine.js at
-// 9e69e3a. hex_intentions replays a board with the cells each rope must stop at, and measures
+// The Hex woven builder of hex/engine.js. hex_intentions replays a board with the cells each rope must stop at, and measures
 // how deeply the ropes wait on one another; hex_build lays a level backwards from the solved
 // board with that replay as its certificate: pairs of ropes that must wait on each other
 // (knots), ropes with a short gap ahead that loses the board if slid into (traps), then long
@@ -7,9 +6,9 @@
 //
 // Builder state. In the JS, build is one function whose seven closures (free, ray, shape,
 // aimAt, noteTurns, tryTrap and intentions' step) share its locals. Here those locals are
-// module globals, set up again by every call (`// closure:`): one builder runs at a time, as
-// for weave.ents. intentions' step keeps its locals in a context struct instead (Intent),
-// because hex_intentions is also called on its own.
+// module globals, set up again by every call: one builder runs at a time, as for weave.ents.
+// intentions' step is a nested function of the replay instead, because hex_intentions is also
+// called on its own.
 //
 // Memory is the bump stack, in scopes:
 //   the caller's  what hex_build returns: the ropes' cells (pool), the rope list and the plan,
@@ -23,13 +22,12 @@
 // and are written in a step, so they are given all their room up front (`// reserve:`): the
 // ropes never share a cell, so they hold at most area cells and area / 2 ropes.
 //
-// Options: shape and the replays return ?*T in the caller's scope; an aim is a head of -1 for
-// none (`// enum:`, MoonBit's (Int32, Int32)?).
+// shape and the replays return ?*T in the caller's scope, 0 for none.
 //
 // Draws. With set_draw_exact(true) hex_build draws exactly as the JS does, and builds the JS's
-// boards from the same state (check-hexbuild.cjs compares them). By default it departs from the
-// JS in two places, each of which draws less and leaves the law of what is built unchanged (the
-// same distribution, another realisation; quality-hexbuild.cjs compares the levels):
+// boards from the same state. By default it departs from the JS in two places, each of which
+// draws less and leaves the law of what is built unchanged (the same distribution, another
+// realisation):
 //   D1  a knot's second rope is given up as soon as its way out misses the first rope, before
 //       its body is grown: the attempt fails then whatever the body (shape's `must`);
 //   D2  a shape's random head is drawn from the law of the JS's 24 tries (random_head): none
@@ -92,18 +90,18 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
                  occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
 
-// What a replay with stops gives (HexIntent; MoonBit keeps moves and cost): the moves in the
+// What a replay with stops gives: the moves in the
 // order made, the summed layers of the exits, the deepest layer, and the slides made.
 type HexIntent = (moves: []i32, cost: i32, depth: i32, slides: i32)
 
-// What hex_build is asked for (HexCfg). initial_ropes is the repeated-slide core, from tail to
+// What hex_build is asked for. initial_ropes is the repeated-slide core, from tail to
 // head (empty without one); initial_stops gives per core rope the offsets it stops at;
 // initial_plan is the core's certificate, or none.
 type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth: f64, mirrors: []Mirror,
                knots: i32, traps: i32, initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
 
-// What hex_build made (HexBuilt): the ropes from tail to head, the certificate, and beside
-// MoonBit's two fields what the JS's result also says: the stops (per rope the head cells it
+// What hex_build made: the ropes from tail to head, the certificate, and what the JS's
+// result also says: the stops (per rope the head cells it
 // stops at), the knots made (slides), the traps made, and the certified replay's deepest layer
 // and summed exit layers (stats.depth, and stats.averageDepth times the rope count).
 type HexBuilt = (ropes: [][]Pt, stops: [][]i32, plan: []i32, slides: i32, traps: i32, depth: i32, cost: i32)
@@ -257,15 +255,14 @@ global held: i32 = 0                  // how many of them a knot's first rope ho
 global knots: i32 = 0
 global traps: i32 = 0
 
-// A candidate rope (HexShape): its cells from tail to head as cell indices (ids) and as points
+// A candidate rope: its cells from tail to head as cell indices (ids) and as points
 // (path), the cells ahead of its head (ray), and the mirrors its way out turns on (turns).
 type Shape = (ids: []i32, path: []Pt, ray: []i32, turns: []i32)
 
 // Where a shape must start: anywhere, or at this head, leaving in direction dir.
 enum Aim { Anywhere, At(head: i32, dir: i32) }
 
-// The six-direction lists of shape and aim_at (MoonBit's choices and dirs, an Array each).
-// comptime-n: FixedVec(6, i32) in static data, its bound in its type
+// The six-direction lists of shape and aim_at, in static data.
 data choice_cells = mut [0:i32; 6]
 data choices: FixedVec(6, i32) = mut (0, choice_cells)
 data dir_cells = mut [0:i32; 6]
@@ -317,7 +314,7 @@ func copied(src: [*]i32, n: u32) -> [*]mut i32 {
 // The board of base and a shape as one more rope (its cells, then its way out: the track
 // compile() would make, for a shape's head is never a mirror), in the caller's scope. base's
 // tracks are shared and its tables copied, so playing the new board leaves base as it was. The
-// per-candidate compile of the JS (and MoonBit), without compiling the laid ropes again.
+// per-candidate compile of the JS, without compiling the laid ropes again.
 func with_shape(base: *HexBoard, s: *Shape) -> *mut HexBoard {
   let n = base.n as u32
   let cells = area as u32
@@ -492,7 +489,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
       if nc >= 0 && occ[nc] < 0 && wall[nc] == 0 && mine[nc] != st {
         choices.fixed_push(d as i32)
         if d as i32 == previous {
-          straight = true  // closure: options.contains(previous)
+          straight = true
         }
       }
     }
@@ -506,7 +503,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
   }
   let ids = alloc(n * 4) as [*]mut i32
   let path = alloc(n * sizeof(Pt)) as [*]mut Pt
-  for j in n {  // closure: body.rev_in_place(), then body.map(c => points[c])
+  for j in n {
     let cell = body[n - 1 - j]
     ids[j] = cell
     path[j] = hex_point(cell, bw)
@@ -517,7 +514,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
 }
 
 // Whether some cell of xs is in ys (xs.some(c => ys.includes(c))).
-func crosses(xs: []i32, ys: []i32) -> bool {  // closure: a lambda in any()
+func crosses(xs: []i32, ys: []i32) -> bool {
   for c in xs {
     return true when ys.contains(c)
   }
@@ -547,7 +544,7 @@ func lay_core() -> bool {
     }
     let start = pool.len
     assert start + path.len <= pool.cap  // reserve: the core's own cells
-    for p in path {  // closure: path.copy()
+    for p in path {
       pool.push(p)
     }
     ropes.push(pool.ptr[start..pool.len])
@@ -557,7 +554,7 @@ func lay_core() -> bool {
       let offs = cfg.initial_stops[i] ?? no_stops()
       let cells = alloc(offs.len * 4) as [*]mut i32
       let track = core.tracks[i]  // unchecked: a rope
-      for j, o in offs {  // closure: offs.map(o => core.tracks[i][o + core.lengths[i] - 1])
+      for j, o in offs {
         cells[j] = track[o + core.lengths[i] - 1] ?? -1  // an offset off the track is no stop
       }
       rope_stops.push(cells[0..offs.len])
@@ -578,7 +575,7 @@ func lay_core() -> bool {
     }
   }
   covered = distinct
-  for s in rope_stops.items() {  // closure: stops.filter(s => s.length > 0).length
+  for s in rope_stops.items() {
     if s.len > 0 {
       knots += 1
     }
@@ -647,7 +644,7 @@ func aim_at() -> Aim {
   defer reset(scope)
   let ms = cfg.mirrors
   let idle = vec(Mirror, ms.len)
-  for m in ms {  // closure: mirrors.filter(m => !turned_by[hex_cell(m.cell, w)])
+  for m in ms {
     if turned_by[hex_cell(m.cell, bw)] == 0 {
       idle.push(m)
     }
@@ -656,7 +653,7 @@ func aim_at() -> Aim {
   let m = gen.one_of(idle.items())
   let c = hex_cell(m.cell, bw)
   dirs.fixed_clear()
-  for e in 6 {  // closure: [0, 1, 2, 3, 4, 5].filter(e => e % 3 != m.kind % 3)
+  for e in 6 {
     if (e as i32) % 3 != m.kind % 3 {
       dirs.fixed_push(e as i32)
     }
@@ -751,7 +748,7 @@ func try_trap(board: *HexBoard) -> bool {
       spots.push(spot)
       if blocker < board.n {
         let fatal = board.on_way_out(blocker, cell)
-        for x in way.ptr[0..gap as u32] {  // closure: cells.iter().any(x => wo[x])
+        for x in way.ptr[0..gap as u32] {
           fatal = fatal || board.on_way_out(blocker, x)
         }
         if fatal {
@@ -801,7 +798,7 @@ func try_trap(board: *HexBoard) -> bool {
 // --- The builder ---
 
 // Whether hex_build draws as the JS does (true), or may draw less where that cannot change what
-// it builds (false, the default): the departures of DX-LOG's G4 section.
+// it builds (false, the default): departures D1 and D2 above.
 export func set_draw_exact(on: bool) {
   draw_exact = on
 }
@@ -849,7 +846,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
   rope_stops = vec([]i32, rope_room)
   stop1 = table(rope_room as i32, -1)
   nb = alloc((cells * 6) as u32 * 4) as [*]mut i32
-  for k in cells {  // closure: Array::makei(area, c => FixedArray::makei(6, d => ...))
+  for k in cells {
     let pk = hex_point(k as i32, w)
     for d in 6 {
       let dv = hex_dir(d as i32)
@@ -964,7 +961,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
     out.* = HexBuilt(out_ropes[0..count], out_stops[0..count], out_plan.items(), knots, traps, certified.depth, certified.cost)
     return out
   }
-  assert false  // Hex weaving certificate failed (MoonBit aborts, the JS throws)
+  assert false  // Hex weaving certificate failed (the JS throws)
   return 0
 }
 

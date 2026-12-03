@@ -1,5 +1,4 @@
-// mech.mbt of the MoonBit core: full-geometry movement for both grids (mechanics.js and
-// hex/mechanics.js at 9e69e3a): every tap and its route, mirrors turning a rope, springs
+// Full-geometry movement for both grids (mechanics.js and hex/mechanics.js): every tap and its route, mirrors turning a rope, springs
 // (spinners) reversing it, and the bounded full-path searches; plus the routing of
 // game-engine.js, which sends a board without springs to the offset kernels (square.ents,
 // hex.ents) and every other board here.
@@ -13,7 +12,7 @@
 // distance and the rope's path after, the only thing it puts on the stack. tap() is the
 // game's: it adds the position after (a copy of the outer list, 8 bytes a rope) and a copy of
 // the route. The searches use walk_at(), which taps every rope of a position on one stamp of
-// its cells (the JS and MoonBit stamp them for each tap), and copy the position only for the
+// its cells (the JS stamps them for each tap), and copy the position only for the
 // tap they follow.
 //
 // Positions seen. The depth-first search (solve_full) numbers each path a rope takes (the same
@@ -21,10 +20,9 @@
 // keeps a position as its ropes' numbers, one u32 word a rope, in a keys.ents set. A child differs
 // from its parent in one rope, so only that rope's path is looked up. Both are reserved before the
 // search: (budget + 1) positions of n words, and the start's paths plus one path a position looked
-// at, each at most the longest rope. (G5 kept every position's cells, (budget + 1) times the
-// start's words: 13 MB on a 40x40 board at budget 4000, and past the 16 MiB stack at the game's
-// auto-solve budget, 5000, or on a 48x48 board with spinners at 4000. G5's review.) The
-// breadth-first search (minimum_taps) keeps every position in its queue anyway, so its set
+// at, each at most the longest rope. (Every position's cells, (budget + 1) times the start's
+// words, would be 13 MB on a 40x40 board at budget 4000, and past the 16 MiB stack at the
+// game's auto-solve budget, 5000.) The breadth-first search (minimum_taps) keeps every position in its queue anyway, so its set
 // (lib/set) holds the positions themselves, hashed and compared rope by rope: no copies.
 //
 // Lifetimes, as square.ents: what a function returns is on the stack in the caller's scope,
@@ -121,7 +119,7 @@ enum Event { Exit, Bounce, Slide, Refused }
 type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 
-// The lookup tables of a board (MoonBit's Geo): by cell, the mirror's kind (-1 for none),
+// The lookup tables of a board: by cell, the mirror's kind (-1 for none),
 // whether a spring is there, and occ, the stamp of the last mark() on the cells ropes held.
 // kernels: whether the board runs on the offset kernels, Unknown until worked out. sqm: the
 // square kernels' mirrors (none on Hex).
@@ -138,7 +136,7 @@ type Step = (event: Event, distance: i32, path: ?[]Pt)
 
 // --- The board's tables ---
 
-// The tables of board b, on the stack in the caller's scope (Geo::new).
+// The tables of board b, on the stack in the caller's scope.
 export func geo(b: Board) -> *mut Geo {
   let area = b.w * b.h
   assert area >= 0 && area < 0x10000000  // area * 4 must not wrap
@@ -182,8 +180,8 @@ export func direction(g: *Geo, path: []Pt) -> Pt {
   return Pt(tq, tr)
 }
 
-// Stamps the cells of every rope still there, with a stamp of its own (mark() of MoonBit's tap,
-// which marks them again for each tap). The stamp, for walk_at.
+// Stamps the cells of every rope still there, with a stamp of its own (the JS's tap marks
+// them again for each tap). The stamp, for walk_at.
 export func mark_ropes(g: *mut Geo, paths: []?[]Pt) -> i32 {
   g.stamp += 1
   let s = g.stamp
@@ -210,7 +208,7 @@ export func replace(paths: []?[]Pt, i: i32, p: ?[]Pt) -> []?[]Pt {
 // The scratch of a walk. A head never enters the same cell twice in one direction, so the
 // states seen are at most 4 a cell on square (one a cell on Hex), and the route is the path,
 // those steps, and an exit's path.len + 2: 6 * max_area + 2 at most.
-// comptime-n: the bound is in the type (FixedVec(n, T)), and every push is checked by it
+// The bound is in the type (FixedVec(n, T)), and every push is checked by it.
 data route_cells: *mut [13826]Pt = mut [(0, 0); 13826]
 data route: FixedVec(13826, Pt) = mut (0, route_cells)
 
@@ -218,12 +216,10 @@ func to_route(p: Pt) {
   assert route.fixed_push(p)  // a cell past the bound above: not a board this game makes
 }
 
-// The states the walk has seen: by state number (on square MoonBit's ((cell * 3 + dq + 1) * 3 +
-// dr + 1), under 9 a cell; on Hex the cell), the number of the walk that saw it last. The JS
-// keeps a Set of them and MoonBit a list it searches; this is the same set, one load a look.
-// (The plan kept the list for parity of work; after parity it went: 6 to 11% of a search on the
-// bench boards, and no walk is quadratic in its steps any more.) metrics.ents's snapshot rays
-// use the same table (new_walk, then seen_before), as G6 added the exports.
+// The states the walk has seen: by state number (on square (cell * 3 + dq + 1) * 3 + dr + 1,
+// under 9 a cell; on Hex the cell), the number of the walk that saw it last. The JS keeps a
+// Set of them; this is the same set, one load a look. metrics.ents's snapshot rays use the
+// same table (new_walk, then seen_before).
 data seen_at = mut [0:i32; 20736]
 global walks: i32 = 0
 
@@ -251,7 +247,7 @@ export func new_walk() {
 // next walk.
 export func last_route() -> []Pt => route.fixed_items()
 
-// Where a tap of rope i takes it (MoonBit's Geo::tap without the position): its event, the
+// Where a tap of rope i takes it, without the position after: its event, the
 // distance its head went, and its path after, on the stack. The event is Refused where the
 // tap is not allowed (the rope has left, does not move, or would never settle). The route is
 // last_route() until the next walk.
@@ -368,7 +364,7 @@ func walk_hex(g: *Geo, path: []Pt, s: i32) -> (event: Event, distance: i32) {
   }
 }
 
-// A tap of rope i, as the game makes it (MoonBit's Geo::tap): none where it is not allowed;
+// A tap of rope i, as the game makes it: none where it is not allowed;
 // else the paths after, the event, the distance and the route, on the stack.
 export func tap(g: *mut Geo, paths: []?[]Pt, i: i32) -> ?*Move {
   let st = g.walk(paths, i)
@@ -458,9 +454,9 @@ func key_word(w: i32) {
 
 // A tap to try: rope i, its order, and where it goes.
 type Try = (i: i32, order: i32, path: ?[]Pt)
-func before(a: Try, b: Try) -> bool => a.order < b.order  // closure: two comparator lambdas (the sort is stable: ties keep i's order)
+func before(a: Try, b: Try) -> bool => a.order < b.order  // the sort is stable: ties keep i's order
 
-// The full-geometry search from paths (Geo::solve_full): depth first, never twice through a
+// The full-geometry search from paths (solve of mechanics.js): depth first, never twice through a
 // position, at most budget positions. On square the taps of the preferred order come first
 // (by each rope's first place in it, and by its last once it has moved), then ropes that leave,
 // bounce, slide; on Hex the next preferred tap first, then ropes that leave. The moves are in

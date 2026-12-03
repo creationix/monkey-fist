@@ -1,4 +1,4 @@
-// The generator half of gridgen.mbt (grid-generator.js at 9e69e3a): the mirrors placed before a
+// The generator half of grid-generator.js: the mirrors placed before a
 // board is woven (place_mirrors), the woven candidate (woven: the config, then hex_build or
 // weave_run, with a repeated-slide core on alternate hard attempts), the spinners added to it
 // (add_spinners with ways_out, with_spinner, search_spinner and bounce_step), and grid_generate,
@@ -7,11 +7,10 @@
 //
 // Exactness. Everything here draws as the JS does, in its order (the shuffles of add_spinners, the
 // mirrors, the style roll, the casual seeds): it costs nothing to keep. What the levels differ in
-// comes from below: hex_build's default mode (G4's departures D1 and D2, set_draw_exact(false)),
+// comes from below: hex_build's default mode (its departures D1 and D2, set_draw_exact(false)),
 // which changes every Hex level. With set_draw_exact(true) the generator is the JS's, level for
-// level (test/g7.wasm and the parity run). add_spinners keeps the JS's eager candidates: all 16
-// with_spinner boards and all 8 search_spinner boards are made even after one fits (REPORT 5.1),
-// so that its time compares with MoonBit's; the first that fits is the one kept, as there.
+// level. add_spinners keeps the JS's eager candidates: all 16 with_spinner boards and all 8
+// search_spinner boards are made even after one fits; the first that fits is the one kept.
 //
 // Memory. An attempt is a scope of its own: the candidate, its tables and every measurement are
 // freed when the attempt ends. The best level so far outlives it as its own level words
@@ -149,7 +148,7 @@ type Complexity = (interaction: f64, joins: i32, mutual: i32, revisited: i32, br
 // (intendedSlides) and the traps it made, the certificate's deepest layer and its summed layers
 // (depth, and averageDepth times the ropes), and how many ropes came from the repeated-slide core
 // (seededRopes). -1 where weave_run does not say (a square board's knots, depth and cost). Of the
-// candidate woven last, and of the level grid_generate made last (built(): the quality oracle).
+// candidate woven last, and of the level grid_generate made last (built()).
 type Built = (knots: i32, traps: i32, depth: i32, cost: i32, seeded: i32)
 global woven_built: Built = (knots: 0, traps: 0, depth: 0, cost: 0, seeded: 0)
 global level_built: Built = (knots: 0, traps: 0, depth: 0, cost: 0, seeded: 0)
@@ -169,7 +168,7 @@ func same(a: Pt, b: Pt) -> bool => a.q == b.q && a.r == b.r
 // The cell index of p on a board of width w (indexOf of grid-generator.js).
 func index_of(hex: bool, w: i32, p: Pt) -> i32 => if hex { hex_cell(p, w) } else { p.r * w + p.q }
 
-// The board b with other springs and plan, on the stack (MoonBit's with_springs and with_plan).
+// The board b with another plan, on the stack.
 func with_plan(b: Board, plan: []i32) -> *mut Board {
   let out = alloc(sizeof(Board)) as *mut Board
   out.* = b
@@ -199,7 +198,7 @@ export func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut 
   let scope = mark()
   defer reset(scope)
   let cells = vec(Pt, area)  // reserve: every cell
-  for i in area {  // closure: all.filter(p => ...)
+  for i in area {  // all.filter(p => ...) in the JS
     let p = if hex { hex_point(i as i32, w) } else { Pt(i as i32 % w, i as i32 / w) }
     let column = p.q + (if hex { floor_div(p.r, 2) } else { 0 })
     if column > 0 && column < w - 1 && p.r > 0 && p.r < height - 1 && avoid[i] == 0 {  // unchecked: i < area
@@ -219,7 +218,7 @@ export func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut 
     n += 1
     near[at] = 1  // unchecked: a cell of the board
     // the neighbours of a cell off the edge are on the board
-    for d in (if hex { 6 } else { 4 }) {  // closure: dirs(grid).forEach(d => near.add(...))
+    for d in (if hex { 6 } else { 4 }) {  // dirs(grid).forEach(d => near.add(...)) in the JS
       let s = if hex { hex_dir(d as i32) } else { square_dir(d as i32) }
       near[index_of(hex, w, Pt(pick.q + s.q, pick.r + s.r))] = 1  // unchecked: on the board
     }
@@ -255,16 +254,14 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
             avoid[x] = 1  // unchecked: a track is on the board
           }
         }
-      } else {
-        if let core_tracks = sq_tracks(some_paths(c.ropes), w, height, no_mirrors()) {  // elif let: bugs/07
-          for t in core_tracks {
-            for y in t {
-              avoid[y] = 1  // unchecked: a track is on the board
-            }
+      } elif let core_tracks = sq_tracks(some_paths(c.ropes), w, height, no_mirrors()) {
+        for t in core_tracks {
+          for y in t {
+            avoid[y] = 1  // unchecked: a track is on the board
           }
-        } else {
-          assert false  // the core's ways out pass no cell twice (MoonBit's unwrap)
         }
+      } else {
+        assert false  // the core's ways out pass no cell twice
       }
     }
     mirrors = place_mirrors(hex, w, height, mirror_count, rng, avoid)
@@ -363,27 +360,25 @@ func ways_out(board: *Board) -> []Pt {
   let w = board.w
   if board.hex {
     let b = hex_compile_exn(w, board.h, board.mirrors, some_paths(board.ropes))
-    for i, rope in board.ropes {  // closure: tracks.flatMap((track, i) => track.slice(...))
+    for i, rope in board.ropes {  // tracks.flatMap((track, i) => track.slice(...)) in the JS
       if let beyond = b.tracks[i][rope.len..] {  // unchecked: a rope of the board
         for c in beyond {
           out.push(hex_point(c, w))
         }
       }
     }
-  } else {
-    if let tracks = sq_tracks(some_paths(board.ropes), w, board.h, sq_mirrors(board)) {  // elif let: bugs/07
-      for k, path in board.ropes {
-        if let t = tracks[k] {
-          if let rest = t[path.len..] {
-            for c2 in rest {
-              out.push(Pt(c2 % w, c2 / w))
-            }
+  } elif let tracks = sq_tracks(some_paths(board.ropes), w, board.h, sq_mirrors(board)) {
+    for k, path in board.ropes {
+      if let t = tracks[k] {
+        if let rest = t[path.len..] {
+          for c2 in rest {
+            out.push(Pt(c2 % w, c2 / w))
           }
         }
       }
-    } else {
-      assert false  // a valid board's ways out pass no cell twice (MoonBit's unwrap)
     }
+  } else {
+    assert false  // a valid board's ways out pass no cell twice
   }
   return out.items()
 }
@@ -432,7 +427,7 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
       }
       a[step + 1] = i
       z[n] = i
-      for p in 2 {  // closure: for (const plan of [a, z])
+      for p in 2 {
         let tried = if p == 0 { a[0..n + 1] } else { z[0..n + 1] }
         if g.bounce_step(tried, cell) == step as i32 {
           b.plan = tried
@@ -466,7 +461,7 @@ func search_spinner(board: *Board, cell: Pt) -> ?*Board {
 // is kept with its scope; the others are freed.
 func try_cells(board: *Board, cells: []Pt) -> ?*Board {
   let found: ?*Board = 0
-  for k in min(16, cells.len) {  // closure: cells.slice(0, 16).map(cell => withSpinner(...)).find(Boolean)
+  for k in min(16, cells.len) {  // cells.slice(0, 16).map(cell => withSpinner(...)).find(Boolean) in the JS
     let scope = mark()
     let b = with_spinner(board, cells.ptr[k])  // unchecked: k < cells.len
     if found == 0 && b != 0 {
@@ -476,7 +471,7 @@ func try_cells(board: *Board, cells: []Pt) -> ?*Board {
     }
   }
   return found when found != 0
-  for j in min(8, cells.len) {  // closure: cells.slice(0, 8).map(cell => searchSpinner(...)).find(Boolean)
+  for j in min(8, cells.len) {  // cells.slice(0, 8).map(cell => searchSpinner(...)).find(Boolean) in the JS
     let searched = mark()
     let sb = search_spinner(board, cells.ptr[j])  // unchecked: j < cells.len
     if found == 0 && sb != 0 {
@@ -525,9 +520,9 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       let i = board.plan.ptr[step]  // unchecked: the replay made this many taps
       let len = if let was = paths[i as u32] { was.len } else { 0 }
       let st = g.walk(paths, i)
-      assert st.event != Refused  // the replay took this tap (MoonBit's unwrap)
+      assert st.event != Refused  // the replay took this tap
       if let beyond = last_route()[len..] {
-        for c in beyond {  // closure: routes.push(...move.route.slice(len))
+        for c in beyond {
           routes.push(c)
         }
       }
@@ -539,7 +534,7 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
     func fresh(group: []Pt) -> []Pt {
       let cells = alloc(group.len * sizeof(Pt)) as [*]mut Pt
       let k: u32 = 0
-      for p in group {  // closure: group.filter(p => ... && seen.add(key(p)))
+      for p in group {  // group.filter(p => ... && seen.add(key(p))) in the JS
         if g.inside(p) {
           let c = g.cell(p)
           if blocked[c] == 0 && seen[c] == 0 {  // unchecked: inside

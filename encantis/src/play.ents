@@ -1,20 +1,20 @@
-// The measuring half of gridgen.mbt (grid-generator.js at 9e69e3a): what the generator checks and
+// The measuring half of grid-generator.js: what the generator checks and
 // measures of a candidate board. coverage, valid and regional look at the board; features_used,
 // feature_stats, slide_stats, trivial and postpone play its plan (or its first taps); score finds
 // its par (the square or Hex offset kernels' fewest-taps search where it has no spinners, else the
 // spinners' postponement and minimum_taps); casual_rate plays it as a casual player would, on the
 // kernels or, with spinners, tap by tap on the full geometry. slide_stats is the measurement
-// grid_generate makes inline (MoonBit's and the JS's): the slides, bounces, repeated ropes and
+// the JS's generate makes inline: the slides, bounces, repeated ropes and
 // automatic exits of a plan.
 //
 // Everything here is a rule or a measurement of a given board, so it is exact: the JS's answers, and
-// casual_rate draws exactly as the JS does (G6's oracle counts the draws).
+// casual_rate draws exactly as the JS does.
 //
 // The functions take the board's tables (mech.ents's Geo, which holds the board): g.valid(),
 // g.score(skip), g.casual_rate(r, games). What they return is a value, or (score's and postpone's
 // plans, feature_stats's result) on the stack in the caller's scope; their work is in scopes of
-// their own. Options: feature_stats returns ?*FeatureStats, none where a tap of the plan is not
-// allowed (MoonBit's FeatureStats?).
+// their own. feature_stats returns ?*FeatureStats, 0 where a tap of the plan is not
+// allowed.
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -156,7 +156,7 @@ export func regional(b: Board) -> bool {
   return true when b.w < 8 || b.h < 8
   let scope = mark()
   defer reset(scope)
-  let area = zeroed(16) as *mut [4]i32  // comptime-n: a [4]i32 that a run-time index could reach in registers
+  let area = zeroed(16) as *mut [4]i32
   let used = zeroed(16) as *mut [4]i32
   for c in b.w * b.h {
     let at = if b.hex { hex_point(c as i32, b.w) } else { Pt(c as i32 % b.w, c as i32 / b.w) }
@@ -167,7 +167,7 @@ export func regional(b: Board) -> bool {
       used[b.zone(p)] += 1
     }
   }
-  for k in 4 {  // closure: area.every((n, i) => used[i] / n >= .55)
+  for k in 4 {  // area.every((n, i) => used[i] / n >= .55) in the JS
     return false when !(f64(used[k]) / f64(area[k]) >= 0.55)
   }
   return true
@@ -186,7 +186,7 @@ export func trivial(g: *mut Geo) -> bool {
   let scope = mark()
   defer reset(scope)
   let start = some_paths(g.b.ropes)
-  for i in n {  // closure: b.ropes.some((path, i) => ...)
+  for i in n {  // b.ropes.some((path, i) => ...) in the JS
     let tap = mark()
     defer reset(tap)
     let st = g.walk(start, i as i32)
@@ -281,7 +281,7 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
     }
     paths = replace(paths, i, st.path)
   }
-  let counts = zeroed(16) as *mut [4]i32  // closure: four a.iter().filter(x => x).count()
+  let counts = zeroed(16) as *mut [4]i32
   for at in area {
     let u = used[at]
     for bit in 4 {
@@ -317,7 +317,7 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
       s.automatic += 1
     }
   }
-  for i in g.b.ropes.len {  // closure: Array.from(actions).filter(count => count >= 2).length
+  for i in g.b.ropes.len {  // Array.from(actions).filter(count => count >= 2).length in the JS
     if actions[i] >= 2 {
       s.repeated += 1
     }
@@ -378,8 +378,8 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
 // Par: the fewest player taps found, with its plan and whether it is proven. skip (colossal maps)
 // takes the board's plan as it is. Without spinners the offset kernels search from the plan with
 // its needless exits postponed; with them the exits are postponed by replay, then minimum_taps
-// searches on boards of at most a dozen ropes. The board's plan must clear it (else MoonBit
-// aborts and the JS throws: this traps). The plan is in the caller's scope.
+// searches on boards of at most a dozen ropes. The board's plan must clear it (else the JS
+// throws: this traps). The plan is in the caller's scope.
 export func score(g: *mut Geo, skip: bool) -> Par {
   let b = g.b
   return Par(b.plan, g.taps_of(b.plan), false, 0) when skip
@@ -443,7 +443,7 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
       exits.clear()
       let paths = cur[0..n]
       let stamped = g.mark_ropes(paths)
-      for i in n {  // closure: paths.flatMap((p, i) => ...) and moves.filter(m => m.event == 'exit')
+      for i in n {  // paths.flatMap((p, i) => ...) and moves.filter(m => m.event == 'exit') in the JS
         let st = g.walk_at(paths, i as i32, stamped)
         if st.event != Refused {
           moves.push(Choice(i as i32, st.path))

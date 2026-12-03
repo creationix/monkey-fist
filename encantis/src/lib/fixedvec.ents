@@ -1,5 +1,5 @@
 // Copied from lib/fixedvec.ents of Encantis (github.com/creationix/encantis) at commit
-// 8f459f1b04de1e315cf9786702028710b2ecb676 (origin/main). Unchanged. (G4: hexbuild.ents's six-direction lists.)
+// 8f459f1b04de1e315cf9786702028710b2ecb676 (origin/main). Unchanged.
 //
 // A vector of at most n elements that never grows, for a known maximum (the
 // moves of a position, the neighbours of a cell): no copying, and the
