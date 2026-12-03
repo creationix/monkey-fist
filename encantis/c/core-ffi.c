@@ -160,10 +160,18 @@ double core_win_ceiling(core_ffi* p, double a0) {
   return r;
 }
 
-void core_guide(core_ffi* p, uint32_t a0) {
+void core_guide(core_ffi* p) {
   ready();
   p->trap = (int32_t)wasm_rt_impl_try();
-  if (p->trap == WASM_RT_TRAP_NONE) w2c_core_guide(&p->m, a0);
+  if (p->trap == WASM_RT_TRAP_NONE) w2c_core_guide(&p->m);
+}
+
+uint32_t core_knotted(core_ffi* p) {
+  ready();
+  volatile uint32_t r = 0;
+  p->trap = (int32_t)wasm_rt_impl_try();
+  if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_knotted(&p->m);
+  return r;
 }
 
 void core_features(core_ffi* p, uint32_t a0) {

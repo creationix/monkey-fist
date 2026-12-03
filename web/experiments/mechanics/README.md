@@ -5,7 +5,7 @@ main game. The existing level format, generator, saves, and shipped solver are u
 
 ## Play the experiments
 
-Open [the playground](https://creationix.github.io/monkey-fist/experiments/mechanics/).
+Open [the playground](https://monkey-fist.creationix.com/web/experiments/mechanics/).
 It includes eight introductory puzzles and four frozen generated examples, with mirrors,
 key gates, spring blocks, and combinations of all three. Moves animate along their actual
 routes; spring contact reverses the whole rope. Hint, Restart, and unlimited Undo are available.

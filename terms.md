@@ -1,7 +1,7 @@
 # Monkey Fist terms of use
 
 These terms cover the Monkey Fist apps for Android, iPhone, iPad, Mac and Windows,
-and the web game at monkey-fist.revision.site. Monkey Fist is made and sold by Tim
+and the web game at monkey-fist.creationix.com. Monkey Fist is made and sold by Tim
 Caswell.
 
 ## Buying the game
@@ -21,7 +21,7 @@ Caswell.
 - Play it for your own enjoyment. Don't resell, redistribute or rebrand the apps.
 - Custom set links you share are yours to share.
 - Your progress is kept only on your device (see the
-  [privacy policy](https://monkey-fist.revision.site/privacy.md)). If it's lost,
+  [privacy policy](https://monkey-fist.creationix.com/privacy.md)). If it's lost,
   for example when an app is uninstalled, it can't be recovered.
 
 ## No warranty

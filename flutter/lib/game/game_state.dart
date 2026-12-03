@@ -496,19 +496,15 @@ class GameState {
     paths = next;
     if (!m.automatic) {
       plan = previousPlan.isNotEmpty && previousPlan[0] == m.i ? previousPlan.sublist(1) : <int>[];
-      lost = false;
       auto = board.allFree(geo, paths);
     }
-    if (ropesLeft > 0) {
-      var any = false;
-      for (var k = 0; k < paths.length; k++) {
-        if (paths[k] != null && geo.tap(paths, k) != null) {
-          any = true;
-          break;
-        }
-      }
-      if (!any) lost = true;
+    // Knotted only while no rope can move, after any move, the game's own too:
+    // one set while ropes were in flight must not outlast them.
+    var any = false;
+    for (var k = 0; k < paths.length && !any; k++) {
+      any = paths[k] != null && geo.tap(paths, k) != null;
     }
+    lost = ropesLeft > 0 && !any;
     if (!m.automatic && !auto && !lost && plan.isEmpty) {
       _seekPlan(previousPlan.where((k) => paths[k] != null).toList(), 900);
     }
@@ -566,12 +562,16 @@ class GameState {
     _say('Undo · +1 tap');
   }
 
+  /// How far Hint and Solve search for a route when there is no plan. The same
+  /// for both, so Hint never says there is no route where Solve finds one.
+  static const int routeBudget = 5000;
+
   bool get canHint => !auto && !ended && !lost;
 
   void showHint() {
     if (!canHint) return;
     if (plan.isEmpty) {
-      _seekPlan(<int>[], 900);
+      _seekPlan(<int>[], routeBudget);
       if (plan.isEmpty) {
         _say('No route found.');
         return;
@@ -599,7 +599,7 @@ class GameState {
         ? [for (var i = 0; i < paths.length; i++) if (paths[i] != null) i]
         : List<int>.of(plan);
     if (p.isEmpty || !board.replay(geo, p, paths).solved) {
-      _seekPlan(<int>[], 5000);
+      _seekPlan(<int>[], routeBudget);
       p = List<int>.of(plan);
       if (p.isEmpty) {
         _say('No route found.');
