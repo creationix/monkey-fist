@@ -1,6 +1,5 @@
-// Shared board types and the JS semantics the generator depends on: 32-bit
-// wrapping hashes (mulberry32, FNV-1a), Math.round, floor division, a stable
-// sort and Number(x.toFixed(n)). Pure Dart: no Flutter imports.
+// Shared board types, and the JS semantics the solvers depend on: floor division
+// and a stable sort. Pure Dart: no Flutter imports.
 
 /// A cell. Square boards read q as x and r as y; Hex boards use axial q/r.
 class Pt {
@@ -58,66 +57,11 @@ bool allGone(List<Path?> paths) {
 
 Pt lastPt(Path p) => p[p.length - 1];
 
-// ---------------------------------------------------------------- random
-
-const int _m32 = 0xFFFFFFFF;
-
-/// Math.imul for unsigned 32-bit inputs, as an unsigned 32-bit result. Split so
-/// no intermediate product needs more than 53 bits (safe on any Dart platform).
-int imul32(int a, int b) {
-  a &= _m32;
-  b &= _m32;
-  final aHi = a >> 16, aLo = a & 0xFFFF;
-  final bHi = b >> 16, bLo = b & 0xFFFF;
-  final mid = ((aHi * bLo + aLo * bHi) & 0xFFFF) << 16;
-  return (mid + aLo * bLo) & _m32;
-}
-
-/// mulberry32 from random.js, bit for bit. The state is kept as an unsigned 32-bit int.
-class Rng {
-  int a;
-  Rng(int seed) : a = seed & _m32;
-  double next() {
-    a = (a + 0x6D2B79F5) & _m32;
-    final x = a;
-    var t = imul32(x ^ (x >> 15), 1 | x);
-    t = ((t + imul32(t ^ (t >> 7), 61 | t)) & _m32) ^ t;
-    return ((t ^ (t >> 14)) & _m32) / 4294967296.0;
-  }
-
-  /// Math.floor(rng() * n).
-  int below(int n) => (next() * n).floor();
-}
-
-/// FNV-1a over UTF-16 code units, as hashString in random.js (unsigned 32-bit).
-int hashString(String s) {
-  var h = 0x811c9dc5;
-  for (var i = 0; i < s.length; i++) {
-    h = imul32(h ^ s.codeUnitAt(i), 0x01000193);
-  }
-  return h;
-}
-
-Rng rngOf(String s) => Rng(hashString(s));
-
-/// Number.prototype.toString(36) for an unsigned 32-bit value.
-String base36(int u) => u.toRadixString(36);
-
-/// Math.round: halves round up, toward +Infinity.
-int jsRound(double x) {
-  final f = x.floorToDouble();
-  return x - f >= 0.5 ? f.toInt() + 1 : f.toInt();
-}
-
 /// Math.floor(a / b) for b > 0.
 int floorDiv(int a, int b) => a >= 0 ? a ~/ b : -((-a + b - 1) ~/ b);
 
-/// Number(x.toFixed(digits)). Dart's toStringAsFixed uses the same
-/// double-conversion algorithm as V8, so this is exact.
-double toFixed(double x, int digits) => double.parse(x.toStringAsFixed(digits));
-
 /// Array.prototype.sort is stable in V8 (TimSort). Dart's List.sort is not, so
-/// every sort that the generator's output depends on goes through this.
+/// every sort that a solver's answer depends on goes through this, as in the web game.
 void ssort<T>(List<T> a, int Function(T, T) cmp) {
   final n = a.length;
   if (n < 2) return;
@@ -174,7 +118,6 @@ void _mergeSort<T>(List<T> a, List<T> buf, int lo, int hi, int Function(T, T) cm
 
 int imin(int a, int b) => a < b ? a : b;
 int imax(int a, int b) => a > b ? a : b;
-double dmin(double a, double b) => a < b ? a : b;
 double dmax(double a, double b) => a > b ? a : b;
 
 /// Index of the first occurrence of x in a at or after `from`, or -1.
@@ -186,15 +129,6 @@ int indexFrom(List<int> a, int x, int from) {
 }
 
 bool containsInt(List<int> a, int x) => indexFrom(a, x, 0) >= 0;
-
-/// [...new Set(a)]: first occurrences, in order.
-List<int> unique(List<int> a) {
-  final out = <int>[];
-  for (final x in a) {
-    if (!containsInt(out, x)) out.add(x);
-  }
-  return out;
-}
 
 /// A key for a list of small ints (>= -1), for visited sets.
 String keyOf(List<int> a) {

@@ -12,7 +12,7 @@ import 'package:test/test.dart';
 
 GameState _board(List<List<Pt>> ropes, {List<Mirror> mirrors = const [], List<Pt> springs = const []}) {
   final board = Board(hex: false, w: 8, h: 8, ropes: ropes, mirrors: mirrors, springs: springs, plan: const []);
-  return GameState(Level(board, 4, true, 0, 0, 0, ''))..resize(600, 600, top: 92, bottom: 94);
+  return GameState(Level(board, 4, true, ''))..resize(600, 600, top: 92, bottom: 94);
 }
 
 double _angle(Vec v) => math.atan2(v.y, v.x);

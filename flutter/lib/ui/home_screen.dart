@@ -707,7 +707,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _levelButton(int i, bool open, Best? best, bool current) {
     final scheme = Theme.of(context).colorScheme;
     final hc = widget.progress.highContrast;
-    final hex = levelSpec(draft, i).hex;
+    final hex = levelHex(draft, i);
     return Opacity(
       opacity: open ? 1 : (hc ? .65 : .45),
       child: Semantics(

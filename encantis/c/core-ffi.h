@@ -1,0 +1,66 @@
+/* core-ffi.h: the program's exports as plain C functions, for an FFI
+ * (dart:ffi, JNI, Swift, ctypes) or C. Written by encantis lib.
+ *
+ * core_ffi_new() makes an instance (NULL if that fails); each export is a
+ * function of the instance and the export's own arguments. A call that traps
+ * returns 0, and core_ffi_trap() says why (0 when the last call of the
+ * instance did not trap); after a trap, make a new instance. An instance is
+ * used by one thread at a time; each thread that calls one is set up for the
+ * runtime on its first call.
+ */
+#ifndef CORE_FFI_H_
+#define CORE_FFI_H_
+
+#include <stdint.h>
+
+#if defined(_WIN32) && defined(CORE_FFI_DLL)
+#define CORE_FFI_API __declspec(dllexport)
+#elif defined(__GNUC__) || defined(__clang__)
+#define CORE_FFI_API __attribute__((visibility("default")))
+#else
+#define CORE_FFI_API
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct core_ffi core_ffi;
+
+CORE_FFI_API core_ffi* core_ffi_new(void);
+CORE_FFI_API void core_ffi_delete(core_ffi* p);
+/* The trap of the instance's last call: 0 for none, else wasm2c's trap code */
+CORE_FFI_API int32_t core_ffi_trap(const core_ffi* p);
+/* What a trap code means, in English */
+CORE_FFI_API const char* core_ffi_trap_text(int32_t trap);
+/* Frees what the runtime set up for the calling thread. Call it before a
+ * thread that called in ends (a worker, an isolate's thread), when its
+ * instances are no longer used; a later call on the thread sets it up again. */
+CORE_FFI_API void core_ffi_thread_end(void);
+/* The program's memory: pointers and slices it gives are offsets into it.
+ * The address can change when the memory grows. */
+CORE_FFI_API uint8_t* core_ffi_memory(core_ffi* p);
+CORE_FFI_API uint64_t core_ffi_memory_size(core_ffi* p);
+
+CORE_FFI_API void core_in_reset(core_ffi* p);
+CORE_FFI_API void core_in_push(core_ffi* p, uint32_t a0);
+CORE_FFI_API uint32_t core_out_len(core_ffi* p);
+CORE_FFI_API uint32_t core_out_get(core_ffi* p, uint32_t a0);
+CORE_FFI_API double core_outf_get(core_ffi* p, uint32_t a0);
+CORE_FFI_API uint32_t core_generate(core_ffi* p, uint32_t a0);
+CORE_FFI_API uint32_t core_generate_spec(core_ffi* p, uint32_t a0, uint32_t a1, uint32_t a2, double a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9);
+CORE_FFI_API double core_measure(core_ffi* p, uint32_t a0);
+CORE_FFI_API double core_target_challenge(core_ffi* p, double a0);
+CORE_FFI_API double core_win_ceiling(core_ffi* p, double a0);
+CORE_FFI_API void core_guide(core_ffi* p, uint32_t a0);
+CORE_FFI_API void core_features(core_ffi* p, uint32_t a0);
+CORE_FFI_API double core_bench_casual(core_ffi* p, uint32_t a0);
+CORE_FFI_API uint32_t core_bench_par(core_ffi* p);
+CORE_FFI_API uint32_t core_bench_solve(core_ffi* p, uint32_t a0);
+CORE_FFI_API uint32_t core_stack_peak(core_ffi* p);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

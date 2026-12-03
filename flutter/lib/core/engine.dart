@@ -1,12 +1,13 @@
-// game-engine.js: set codes, level specifications, layout keys and generate().
-import 'gridgen.dart';
+// game-engine.js: set codes, which levels are Hex, and generate(), which the
+// Encantis core does (generator.dart).
+import 'generator.dart';
 import 'journey_data.dart';
-import 'util.dart';
 
-export 'gridgen.dart' show Level, Spec;
+export 'generator.dart' show Level, generateCode;
 
-/// Bump when generated boards change, so saved scores no longer apply.
-const int gridVersion = 8;
+/// Bump when generated boards change, so saved scores no longer apply. The web
+/// game's GRID_VERSION: the boards are the same.
+const int gridVersion = 9;
 
 class SetOpts {
   final bool journey;
@@ -146,60 +147,15 @@ SetOpts? parseCode(String text) {
       seed: m[8]!);
 }
 
-Spec levelSpec(SetOpts o, int index) {
-  final i = imax(0, imin(o.count - 1, index));
-  if (o.journey) return journeySpecs[i];
-  final hex = o.grid == 'H' ? true : (o.grid == 'S' ? false : i % 2 == 1);
-  return Spec(
-    hex: hex,
-    w: o.w,
-    h: o.h,
-    difficulty: o.min + (o.max - o.min) * i / imax(1, o.count - 1),
-    mirrors: o.mirrors,
-    springs: o.springs,
-    seed: base36(hashString('grid/3/${setCode(o)}/$i')).toUpperCase(),
-    colossal: o.colossal,
-  );
+/// Whether level index of a set is on a Hex grid (spec() in game-engine.js).
+bool levelHex(SetOpts o, int index) {
+  final i = index.clamp(0, o.count - 1);
+  if (o.journey) return journeyHex[i];
+  return o.grid == 'H' || (o.grid == 'M' && i % 2 == 1);
 }
 
-/// The layout hash: FNV-1a over the same JSON text game-engine.js hashes.
-String layoutKey(Board b) {
-  final sb = StringBuffer();
-  sb.write(b.hex ? '["hex",' : '["square",');
-  sb.write('${b.w},${b.h},[');
-  for (var i = 0; i < b.ropes.length; i++) {
-    if (i > 0) sb.write(',');
-    sb.write('[');
-    final path = b.ropes[i];
-    for (var j = 0; j < path.length; j++) {
-      if (j > 0) sb.write(',');
-      sb.write('[${path[j].q},${path[j].r}]');
-    }
-    sb.write(']');
-  }
-  sb.write('],[');
-  for (var i = 0; i < b.mirrors.length; i++) {
-    if (i > 0) sb.write(',');
-    final m = b.mirrors[i];
-    final kind = b.hex ? '${m.kind}' : (m.kind == 0 ? '"/"' : r'"\\"');
-    sb.write('[${m.cell.q},${m.cell.r},$kind]');
-  }
-  sb.write('],[');
-  for (var i = 0; i < b.springs.length; i++) {
-    if (i > 0) sb.write(',');
-    sb.write('[${b.springs[i].q},${b.springs[i].r}]');
-  }
-  sb.write(']]');
-  final data = sb.toString();
-  return '${base36(hashString(data))}-${base36(hashString('layout:$data'))}';
-}
-
-Level? generate(SetOpts o, int index) {
-  final l = gridGenerate(levelSpec(o, index));
-  if (l == null) return null;
-  l.layoutKey = layoutKey(l.board);
-  return l;
-}
+/// Level index of the set, or null if no board fits.
+Level? generate(SetOpts o, int index) => generateCode(setCode(o), index);
 
 /// game-engine.js available(): how many Journey levels are open.
 int journeyAvailable(int chapters) => (chapters.clamp(1, 12)) * 10;
@@ -210,10 +166,4 @@ int journeyUnlock(int chapters, int index) {
   final next = index ~/ 10 + 2;
   final best = chapters > next ? chapters : next;
   return best > 12 ? 12 : best;
-}
-
-/// generate() from a set code, for isolates (plain arguments in, a Level out).
-Level? generateCode(String code, int index) {
-  final o = parseCode(code);
-  return o == null ? null : generate(o, index);
 }

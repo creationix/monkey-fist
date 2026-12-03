@@ -2,9 +2,9 @@
 
 A native version of the Monkey Fist rope puzzle: one Dart/Flutter codebase for
 Android phones and tablets, iPhone and iPad, Macs and Windows PCs. It plays the same 120 Journey levels
-and the same Custom sets as the web game. Every level is regenerated on the
-device from its seed with a Dart port of the generator, and it matches the
-JavaScript output exactly.
+and the same Custom sets as the web game. Every level is generated on the
+device from its seed by the web game's own generator: the Encantis core in
+`../encantis`, built into the app as C, so the boards are the web game's exactly.
 
 All six web songs are synthesized offline, with the same score, grooves, seeded
 melody variations, four arrangements, and quieter thinking passages.
@@ -15,7 +15,7 @@ results, or when the app is backgrounded. Bars stream over the
 AVAudioEngine on iOS (mixing with other audio, like the effects); one bar plays
 while the next waits. No music files are downloaded or bundled.
 
-See [REPORT.md](REPORT.md) for what was ported, parity results and timings.
+See [REPORT.md](REPORT.md) for the original port, when the generator was in Dart.
 
 The app has the same three screens as the web game, laid out the same way:
 **Levels** (Journey or Custom, your stars, Play or Continue, and the levels), the
@@ -48,16 +48,15 @@ screens, landscape and larger text.
 
 ```
 flutter/
-  lib/core/      the generator, pure Dart (no Flutter imports; runs under `dart test`)
-    util.dart        Pt/Board types, mulberry32, FNV-1a, Math.round, stable sort, toFixed
+  hook/build.dart  compiles the generator, ../encantis/c, into the app (native assets)
+  lib/core/      the rules, pure Dart (no Flutter imports; runs under `dart test`)
+    generator.dart   the generator through dart:ffi, and its boards as Levels
+    util.dart        Pt/Board types, floor division, stable sort
     square.dart      square offset kernels (levels.js)
-    weave.dart       square woven builder (levels.js)
-    hex.dart         Hex kernels and Hex woven builder (hex/engine.js)
+    hex.dart         Hex kernels (hex/engine.js)
     mech.dart        full-geometry taps, mirrors, spinners, solvers (mechanics.js, hex/mechanics.js)
-    metrics.dart     dependency metrics: the interaction score (dependency-metrics.js)
-    gridgen.dart     grid generator (grid-generator.js)
-    engine.dart      set codes, level specs, layoutKey, generate, unlocks (game-engine.js)
-    journey_data.dart  the 120 Journey specs, generated from ../web/grid-journey.js
+    engine.dart      set codes, which levels are Hex, generate, unlocks (game-engine.js)
+    journey_data.dart  which Journey levels are Hex, generated from ../web/grid-journey.js
   lib/game/      game logic, pure Dart except progress.dart
     game_state.dart  taps, queued motions, traffic, undo, hints, auto-solve, stars, camera,
                      hit-testing, spring folds, mirror turns and feature fades (as drawn)
@@ -73,7 +72,9 @@ flutter/
 
 ## Run
 
-You need the Flutter SDK (stable; developed with Flutter 3.50 / Dart 3.14).
+You need the Flutter SDK (stable; developed with Flutter 3.50 / Dart 3.14), and a
+C compiler for the platform, which each platform's tools below include: Flutter
+compiles the generator into the app as it builds.
 
 ```sh
 cd flutter
@@ -85,7 +86,7 @@ flutter run            # a connected device or a running emulator/simulator
 
 ```sh
 cd flutter
-dart test test/core    # generator parity (120 Journey levels + 15 custom sets) and game logic
+dart test test/core    # the web game's boards (120 Journey levels + 15 custom sets) and game logic
 flutter test           # everything, including widget, rendering and storage tests
 ```
 
@@ -96,16 +97,15 @@ the rendered boards and app screenshots from the tests as PNGs:
 MF_RENDER_DIR=/tmp/mf flutter test test/render_test.dart test/app_test.dart
 ```
 
-Benchmark the generator on its own, JIT and AOT:
+Benchmark the generator on its own:
 
 ```sh
 dart run tool/bench.dart
-dart compile exe tool/bench.dart -o /tmp/mf-bench && /tmp/mf-bench
 ```
 
-If `grid-journey.js` or the generator changes in the web game, regenerate the
-Journey table and the expected values with `node tool/gen_journey.cjs`, then port
-the generator change and run the parity tests.
+If `grid-journey.js` or the generator changes, run `encantis/build.sh` (which
+writes `encantis/c`), regenerate the Journey table and the expected values with
+`node tool/gen_journey.cjs`, then run the parity tests.
 
 ## Build for Android
 

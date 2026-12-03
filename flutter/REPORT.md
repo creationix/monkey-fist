@@ -1,5 +1,8 @@
 # Monkey Fist in Flutter: port report
 
+> The Dart generator this report describes was replaced by the Encantis core,
+> built as C (see README.md). The rest of the app is as described.
+
 **Short answer.** The whole generator core is ported to pure Dart and reproduces
 the JavaScript game exactly: all 120 Journey levels and the 15-case custom sample
 match (layoutKey, par, rope count, and for the custom sample also the plan and
