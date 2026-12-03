@@ -281,11 +281,15 @@ Open http://localhost:4173/. `encantis` here links to the repository's
 `encantis/` folder, which holds the generator the game loads (`dist/core.wasm`).
 `git push revision main` publishes it at https://monkey-fist.revision.site/web/,
 and revision's live session serves the working tree as you save. Tests use Node and Playwright with
-Chromium:
+Chromium, against the live session (or a pushed branch's address):
 
 ```sh
-MF_TEST_URL=http://127.0.0.1:4173/ node --test tests/*.test.cjs experiments/mechanics/*.test.cjs
+MF_TEST_URL=https://monkey-fist---<id>.revision.site/web/ node --test tests/*.test.cjs experiments/mechanics/*.test.cjs
 ```
+
+The local server above has no service worker (revision serves it, at `/_revision/`), so
+the offline reload in `unified-game.test.cjs` waits there until it times out; the other
+tests pass on it.
 
 Set `CHROMIUM_PATH` if Chromium is not at `/usr/bin/chromium`.
 The automated tests replay all 120 journey levels,
