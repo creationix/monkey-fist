@@ -46,7 +46,8 @@ poorly fitted construction.
 
 ### A coherent opening and progression
 
-Keep the opening small, readable, and varied, normally with at most five ropes.
+Keep the opening small, readable, and varied: five introductions with at most five
+ropes, then five slightly larger boards with five to seven.
 Use the original game's successful small-board pacing. Mix square and Hex
 puzzles according to challenge; changing grid type must not restart difficulty.
 
@@ -267,16 +268,30 @@ Later chapters keep the plain-rules interlude between featured puzzles and
 finish on a featured puzzle.
 
 Every level, the opening ten included, is built from the master seed. The
-builder plans each position's kind, size and difficulty (rising smoothly from
-20 to 100 after the introductions), tries several derived seeds (the
+builder plans each position's kind, size and difficulty, tries several derived seeds (the
 generator enforces every rule above; the builder only adds that no map repeats
-and that introductions have at most five ropes), re-measures them with more casual
+and the chapter 1 rope limits), re-measures them with more casual
 games, and keeps the one closest to the position's target challenge. Within a
 chapter, levels run from lowest to highest measured challenge. If no seed works
 at the planned size, the board steps toward 12 × 16. Each level records its
 `slot`, `journeySeed` and `seedAttempt`, and its map seed is a hash of those
 alone, so `--seed` builds a different deterministic campaign and no layout or
 seed is listed in the source.
+
+Boards grow in steps, so the jump from the introductions isn't too big:
+
+| Chapter | Board area | Example sizes | Difficulty |
+|---|---|---|---|
+| 1, levels 1–5 | 20–30 cells, 5 ropes at most | 4 × 5, 5 × 6 | 1 to 40 |
+| 1, levels 6–10 | 30–42, 5 to 7 ropes | 5 × 6 to 6 × 7 | 35 to 55 |
+| 2 | 40–56 | 6 × 7 to 7 × 8 | 40 to 60 |
+| 3 | 56–80 | 7 × 8 to 8 × 10 | 50 to 70 |
+| 4–12 | 80–118, growing to 144–190 | 9 × 12 to 12 × 16 | 50 to 100 |
+
+Chapters 2 and 3 are set hard for their size, so the mid-size boards are real
+puzzles with fewer ropes, not a warm-up (a tester found the step from chapter
+1's four ropes straight to twenty too big). From chapter 4 difficulty starts
+where chapter 3's middle was and climbs to the end.
 
 From chapter 4, enabled mechanics require at least three actually turning
 mirrors or two distinct actually used spinners. The checks inspect the final

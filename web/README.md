@@ -11,8 +11,9 @@ The default journey has 120 deterministic, procedurally generated levels. Every
 level, including the opening ten, is derived from the `MONKEYFIST` seed; none is
 hand-picked:
 
-- Opening puzzles mix square and Hex grids, use at most five ropes, and
-  gradually add partial-slide dependencies.
+- Opening puzzles mix square and Hex grids: five introductions with at most five
+  ropes, then five slightly larger boards with five to seven. They gradually add
+  partial-slide dependencies, and chapters 2 and 3 step up to mid-size boards.
 - Later boards remain moderate, at most 12 columns by 16 rows. Difficulty comes
   from interacting blocking dependencies, not steadily larger boards or longer
   single chains. Boards stay packed instead of growing sparse strips.

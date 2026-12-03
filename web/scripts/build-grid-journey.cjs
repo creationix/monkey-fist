@@ -42,18 +42,27 @@ function chapterKinds(chapter) {
   const kinds = chapter === 1 ? 'PPPPPPPPPP' : chapter === 2 ? 'PPPPMMMMBS' : chapter === 3 ? 'PPMMMSSBBB' : 'PMMMSSBBBB';
   return chapter === 1 ? [...kinds] : shuffle([...kinds], rngFor('kinds/' + chapter));
 }
-// Difficulty rises smoothly over the whole Journey; within a chapter it rises with the slot.
-const difficultyAt = i => i < 10 ? 1 + 39 * (i % 5) / 4 : 20 + 80 * Math.pow((i - 10) / 109, 1.05);
+// Difficulty rises over the whole Journey; within a chapter it rises with the slot.
+// Chapters 2 and 3 are mid-size boards between the introductions and the full
+// boards, set hard for their size so they're puzzles rather than a short warm-up;
+// from chapter 4 the boards grow and difficulty climbs on from there to the end.
+// Chapter 1: five introductions (difficulty 1 to 40), then five slightly larger boards (35 to 55).
+const difficultyAt = i => i < 5 ? 1 + 39 * i / 4 : i < 10 ? 35 + 20 * (i - 5) / 4 : i < 20 ? 40 + 20 * (i - 10) / 9 : i < 30 ? 50 + 20 * (i - 20) / 9
+  : 50 + 50 * Math.pow((i - 30) / 89, 1.05);
 function sizeFor(chapter, slot, kind, grid) {
   const rng = rngFor('size/' + chapter + '/' + slot + '/' + kind + '/' + grid);
-  if (chapter === 1) return grid === 'hex' ? [pick(rng, 4, 5), pick(rng, 5, 6)] : [4, pick(rng, 5, 6)]; // five ropes at most
+  if (chapter === 1 && slot < 5) return grid === 'hex' ? [pick(rng, 4, 5), pick(rng, 5, 6)] : [4, pick(rng, 5, 6)]; // five ropes at most
+  if (chapter === 1) return grid === 'hex' ? [pick(rng, 5, 6), pick(rng, 6, 7)] : [5, pick(rng, 6, 7)]; // seven ropes at most
   // Woven boards grow only gently; difficulty comes from knots, traps and mirrors.
-  const lo = 64 + 8 * (chapter - 2), hi = Math.min(192, 100 + 9 * (chapter - 2));
+  // Areas: chapter 2 40-56 cells (6 x 7 to 7 x 8), chapter 3 56-80, then from 80-118
+  // in chapter 4 up to 144-190 in chapter 12.
+  const [lo, hi, minW, maxW, minH] = chapter === 2 ? [40, 56, 6, 7, 6] : chapter === 3 ? [56, 80, 7, 8, 7]
+    : [80 + 8 * (chapter - 4), Math.min(192, 118 + 9 * (chapter - 4)), kind === 'P' ? 7 : 8, 12, 8];
   for (let tries = 0; tries < 200; tries++) {
-    const W = pick(rng, kind === 'P' ? 7 : 8, 12), H = pick(rng, Math.max(W, 8), 16);
+    const W = pick(rng, minW, maxW), H = pick(rng, Math.max(W, minH), 16);
     if (W * H >= lo && W * H <= hi) return [W, H];
   }
-  return [10, 12];
+  return chapter === 2 ? [7, 8] : chapter === 3 ? [8, 9] : [10, 12];
 }
 function plan() {
   const specs = [];
@@ -61,7 +70,7 @@ function plan() {
     const kinds = chapterKinds(chapter);
     for (let slot = 0; slot < 10; slot++) {
       const i = (chapter - 1) * 10 + slot, kind = kinds[slot], mirrors = kind === 'M' || kind === 'B', springs = kind === 'S' || kind === 'B';
-      const grid = chapter === 1 ? slot < 5 ? 'square' : 'hex' : slot % 2 ? 'hex' : 'square';
+      const grid = slot % 2 ? 'hex' : 'square'; // alternating, five of each
       const [W, H] = sizeFor(chapter, slot, kind, grid), difficulty = Number(difficultyAt(i).toFixed(3));
       if (W > 12 || H > 16) throw Error('Journey exceeds moderate grid bounds');
       const spec = { grid, W, H, difficulty, mirrors, springs, chapter, slot, journeySeed: options.seed, seedAttempt: 0,
@@ -86,16 +95,19 @@ function measure(b) {
 //
 // The generator enforces every rule a board must meet (dimensions, coverage in each
 // quarter, replayed par, mechanics used by hand, slide requirements). The Journey
-// adds two of its own: no map appears twice, and introductions have at most five ropes.
+// adds two of its own: no map appears twice, and chapter 1 has at most five ropes in its
+// first five levels, and five to seven in the rest.
 function acceptable(spec, candidate, levels) {
   const key = G.layoutKey(candidate);
-  return !levels.some(level => level.layoutKey === key) && !(spec.chapter === 1 && candidate.ropes.length > 5);
+  return !levels.some(level => level.layoutKey === key) && !(spec.chapter === 1 && (candidate.ropes.length > (spec.slot < 5 ? 5 : 7) || spec.slot >= 5 && candidate.ropes.length < 5));
 }
 // Within a chapter, levels run from the lowest measured challenge to the highest.
 // From chapter 4 the one plain-rules level sits between featured ones, so every
 // chapter still ends on a featured puzzle.
 const byChallenge = (a, b) => a.play.challenge - b.play.challenge || a.par - b.par || a.ropeCount - b.ropeCount || a.seed.localeCompare(b.seed);
 function orderChapter(chapter, cards) {
+  // Chapter 1's introductions come before its larger boards, each half in order of challenge.
+  if (chapter === 1) return [...cards.slice(0, 5).sort(byChallenge), ...cards.slice(5).sort(byChallenge)];
   cards.sort(byChallenge);
   if (chapter < 4) return cards;
   const plain = cards.filter(b => kindOf(b) === 'P'), featured = cards.filter(b => kindOf(b) !== 'P');

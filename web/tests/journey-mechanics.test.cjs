@@ -84,7 +84,7 @@ test('the opening is seeded, varied, compact and nontrivial without pinned layou
     const metadata = opening[index], b = G.generate({ ...G.DEFAULT,index });
     assert.equal(metadata.journeySeed,G.DEFAULT.seed);
     assert.equal(Object.hasOwn(metadata,'introSource'),false);
-    assert.ok(b.ropes.length<=5); assert.ok(b.W*b.H<=48);
+    assert.ok(index<5?b.ropes.length<=5:b.ropes.length>=5&&b.ropes.length<=7,'five ropes at most in the introductions, five to seven in the next five'); assert.ok(b.W*b.H<=48);
     assert.equal(b.mirrors.length,0); assert.equal(b.springs.length,0);
     assert.equal(G.allFree(b,b.ropes),false,'an opening board starts with an actual blocked rope');
     assert.ok(b.par*3>=b.ropes.length);
