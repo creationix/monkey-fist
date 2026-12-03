@@ -110,6 +110,13 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
     feature[g.cell(p)] = (nm + k) as i32  // unchecked: a spring is on the board
   }
   let reached = zeroed(total) as [*]mut u8
+  // Feature f is reached: kept in the order reached, once.
+  func note(f: i32) {
+    if reached[f] == 0 {  // unchecked: a feature index
+      reached[f] = 1
+      live.push(f)
+    }
+  }
   let visited: i32 = 0
   for original in paths {
     if let start = original {
@@ -143,7 +150,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         let at_head = g.cell(head)
         let kind = g.mirror[at_head]  // unchecked: the head is on the board
         if kind >= 0 {
-          reached.note(live, feature[at_head])  // unchecked: the head is on the board
+          note(feature[at_head])  // unchecked: the head is on the board
           if g.hex {
             let d = hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6)
             dq = d.q
@@ -164,7 +171,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         break when cells[0..n].contains(at as u32)
         let f = feature[at]  // unchecked: next is on the board
         if f >= 0 {
-          reached.note(live, f)
+          note(f)
         }
         return everything when live.len == total  // every feature reached: the JS gives them all, in index order
         // the path one step on: its tail cell off, next on; a spring reverses it
@@ -182,14 +189,6 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
     }
   }
   return live.items()
-}
-
-// Feature f is reached: kept in the order reached, once.
-func note(reached: [*]mut u8, live: *mut Vec(i32), f: i32) {
-  if reached[f] == 0 {  // unchecked: a feature index
-    reached[f] = 1
-    live.push(f)
-  }
 }
 
 // --- Tests ---

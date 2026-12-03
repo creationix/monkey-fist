@@ -398,38 +398,6 @@ export func all_free_full(g: *mut Geo, paths: []?[]Pt) -> bool {
 
 // --- Positions as keys ---
 
-// A position as u16 words: per rope 0 once it has left, else its length + 1 and its cells
-// (MoonBit's Geo::key, one char a word there). Injective. In scratch, until the next key.
-// (solve_full no longer keys by it, since G5's review: it numbers each rope's path in the same
-// scratch, state_of below.)
-data key_cells = mut [0:u16; 6912]
-global key_n: u32 = 0
-
-func key_word(w: i32) {
-  assert w >= 0 && w < 65536
-  if let p = &key_cells[key_n] {
-    p.* = w as u16
-    key_n += 1
-  } else {
-    assert false  // a position of more words than 3 a cell: not a board this game makes
-  }
-}
-
-export func key_of(g: *Geo, paths: []?[]Pt) -> []u16 {
-  key_n = 0
-  for p in paths {
-    if let path = p {
-      key_word(path.len as i32 + 1)
-      for c in path {
-        key_word(g.cell(c))
-      }
-    } else {
-      key_word(0)
-    }
-  }
-  return key_cells[0..key_n] ?? key_cells
-}
-
 // A position's hash and equality, for the lib/set of minimum_taps (the set calls them for its
 // key type): rope by rope, its cells. Ropes that did not move share their path, so a path
 // compares as the same slice first.
@@ -474,90 +442,23 @@ func eq(a: []?[]Pt, b: []?[]Pt) -> bool {
 
 // --- The full-geometry search (mechanics.js / hex/mechanics.js solve) ---
 
+// The scratch a path is keyed in: the rope, then its cells, as u16 words.
+data key_cells = mut [0:u16; 6912]
+global key_n: u32 = 0
+
+func key_word(w: i32) {
+  assert w >= 0 && w < 65536
+  if let p = &key_cells[key_n] {
+    p.* = w as u16
+    key_n += 1
+  } else {
+    assert false  // a path of more words than 3 a cell: not a board this game makes
+  }
+}
+
 // A tap to try: rope i, its order, and where it goes.
 type Try = (i: i32, order: i32, path: ?[]Pt)
 func before(a: Try, b: Try) -> bool => a.order < b.order  // closure: two comparator lambdas (the sort is stable: ties keep i's order)
-
-// What the JS's search closures captured: the board, the positions seen (as their ropes'
-// numbers), the numbers of the paths met, the current position's numbers and how many there are,
-// the moves so far, the ranks by rope of the preferred order on square (first and last place of
-// each rope in it, -1 for none) and how often each rope has moved, the preferred order, and
-// the counts.
-type Full = (g: *mut Geo, visited: *mut KeySet(u32), states: *mut KeyMap(u16, u32), ids: [*]mut u32, count: u32,
-             moves: *mut Vec(i32), first: [*]mut i32, lastk: [*]mut i32,
-             moved: [*]mut i32, prefer: []i32, unranked: i32, nodes: i32, budget: i32, unknown: bool)
-
-// The number of rope i's path p: 0 once it has left; else the number it got when first met
-// (the rope and its cells as u16 words, in key_of's scratch).
-func state_of(s: *mut Full, i: i32, p: ?[]Pt) -> u32 {
-  if let path = p {
-    key_n = 0
-    key_word(i)
-    for c in path {
-      key_word(s.g.cell(c))
-    }
-    let key = key_cells[0..key_n] ?? key_cells
-    if let at = s.states.ref_key(key) {
-      return at.*
-    }
-    s.count += 1
-    s.states.set_key(key, s.count)
-    return s.count
-  }
-  return 0
-}
-
-// The depth-first search from current. k: how much of the preferred order the Hex search has
-// followed (preferred[0] is prefer[k]).
-func search(s: *mut Full, current: []?[]Pt, k: u32) -> bool {  // closure: the two recursive local functions of solve_full, one here
-  return true when all_gone(current)
-  // the JS counts a position not seen, and adds it only within the budget: so add it at once
-  // while within, and past the budget only look. The caller has numbered current's ropes.
-  let key = s.ids[0..current.len]
-  if s.nodes < s.budget {
-    return false when !s.visited.add_key(key)
-    s.nodes += 1
-  } else {
-    return false when s.visited.has_key(key)
-    s.nodes += 1
-    s.unknown = true
-    return false
-  }
-  let scope = mark()
-  defer reset(scope)
-  let p0 = s.prefer[k] ?? -1
-  let tries = vec(Try, current.len)  // reserve: a try a rope
-  let stamped = s.g.mark_ropes(current)
-  for i in current.len {
-    let st = s.g.walk_at(current, i as i32, stamped)
-    continue when st.event == Refused
-    let order: i32 = 0
-    if s.g.hex {
-      order = if i as i32 == p0 { 0 } elif st.event == Exit { 1 } else { 2 }
-    } else {
-      let rank = if s.moved[i] > 0 { s.lastk[i] } else { s.first[i] }  // unchecked: a rope
-      let kind = match st.event { Exit => 0, Bounce => 1, _ => 2 }
-      order = (if rank < 0 { s.unranked } else { rank }) * 3 + kind
-    }
-    tries.push(Try(i as i32, order, st.path))
-  }
-  tries.items_mut().sort(before)
-  for t in tries.items() {
-    let inner = mark()
-    defer reset(inner)
-    s.moves.push(t.i)
-    s.moved[t.i] += 1  // unchecked: a rope
-    let was = s.ids[t.i]  // unchecked: a rope
-    s.ids[t.i] = s.state_of(t.i, t.path)  // unchecked: a rope
-    let next = replace(current, t.i, t.path)
-    return true when s.search(next, if t.i == p0 { k + 1 } else { k })
-    s.ids[t.i] = was  // unchecked: a rope
-    s.moved[t.i] -= 1  // unchecked: a rope
-    s.moves.pop()
-    return false when s.unknown
-  }
-  return false
-}
 
 // The full-geometry search from paths (Geo::solve_full): depth first, never twice through a
 // position, at most budget positions. On square the taps of the preferred order come first
@@ -593,19 +494,98 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
       cells += path.len
     }
   }
-  let s = alloc(sizeof(Full)) as *mut Full
-  s.* = Full(g, keyset(u32, keys, keys * n), keymap(u16, u32, n + keys + 1, n + cells + (keys + 1) * (longest + 1)),
-             alloc(n * 4) as [*]mut u32, 0, moves, first, lastk, zeroed(n * 4) as [*]mut i32, prefer,
-             (n * 4) as i32, 0, budget, false)
-  for i, p in paths {
-    s.ids[i] = s.state_of(i as i32, p)  // unchecked: i < n
+  // The positions seen, as their ropes' path numbers; the numbers of the paths met; the
+  // current position's numbers and how many paths are numbered; how often each rope has moved.
+  let visited = keyset(u32, keys, keys * n)
+  let states = keymap(u16, u32, n + keys + 1, n + cells + (keys + 1) * (longest + 1))
+  let ids = alloc(n * 4) as [*]mut u32
+  let count: u32 = 0
+  let moved = zeroed(n * 4) as [*]mut i32
+  let unranked = (n * 4) as i32  // the rank of a rope the preferred order does not name
+  let nodes = 0
+  let unknown = false
+
+  // The number of rope i's path p: 0 once it has left; else the number it got when first met
+  // (the rope and its cells as u16 words, in scratch).
+  func state_of(i: i32, p: ?[]Pt) -> u32 {
+    if let path = p {
+      key_n = 0
+      key_word(i)
+      for c in path {
+        key_word(g.cell(c))
+      }
+      let key = key_cells[0..key_n] ?? key_cells
+      if let at = states.ref_key(key) {
+        return at.*
+      }
+      count += 1
+      states.set_key(key, count)
+      return count
+    }
+    return 0
   }
-  let ok = s.search(paths, 0)
-  let state = if ok { Yes } elif s.unknown { Unknown } else { No }
+
+  // The depth-first search from current, whose ropes are numbered in ids. k: how much of the
+  // preferred order the Hex search has followed (its next preferred tap is prefer[k]).
+  func search(current: []?[]Pt, k: u32) -> bool {
+    return true when all_gone(current)
+    // the JS counts a position not seen, and adds it only within the budget: so add it at once
+    // while within, and past the budget only look
+    let key = ids[0..current.len]
+    if nodes < budget {
+      return false when !visited.add_key(key)
+      nodes += 1
+    } else {
+      return false when visited.has_key(key)
+      nodes += 1
+      unknown = true
+      return false
+    }
+    let node = mark()
+    defer reset(node)
+    let p0 = prefer[k] ?? -1
+    let tries = vec(Try, current.len)  // reserve: a try a rope
+    let stamped = g.mark_ropes(current)
+    for i in current.len {
+      let st = g.walk_at(current, i as i32, stamped)
+      continue when st.event == Refused
+      let order: i32 = 0
+      if g.hex {
+        order = if i as i32 == p0 { 0 } elif st.event == Exit { 1 } else { 2 }
+      } else {
+        let rank = if moved[i] > 0 { lastk[i] } else { first[i] }  // unchecked: a rope
+        let kind = match st.event { Exit => 0, Bounce => 1, _ => 2 }
+        order = (if rank < 0 { unranked } else { rank }) * 3 + kind
+      }
+      tries.push(Try(i as i32, order, st.path))
+    }
+    tries.items_mut().sort(before)
+    for t in tries.items() {
+      let inner = mark()
+      defer reset(inner)
+      moves.push(t.i)
+      moved[t.i] += 1  // unchecked: a rope
+      let was = ids[t.i]  // unchecked: a rope
+      ids[t.i] = state_of(t.i, t.path)  // unchecked: a rope
+      let next = replace(current, t.i, t.path)
+      return true when search(next, if t.i == p0 { k + 1 } else { k })
+      ids[t.i] = was  // unchecked: a rope
+      moved[t.i] -= 1  // unchecked: a rope
+      moves.pop()
+      return false when unknown
+    }
+    return false
+  }
+
+  for i, p in paths {
+    ids[i] = state_of(i as i32, p)  // unchecked: i < n
+  }
+  let ok = search(paths, 0)
+  let state = if ok { Yes } elif unknown { Unknown } else { No }
   if !ok {
     moves.len = 0
   }
-  return Solved(state, moves.items(), s.nodes)
+  return Solved(state, moves.items(), nodes)
 }
 
 // --- game-engine.js: the routing to the kernels ---

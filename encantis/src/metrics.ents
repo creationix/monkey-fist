@@ -225,61 +225,61 @@ func lists(edges: []Edge, n: i32, by_from: bool) -> Lists {
 // Node v's list.
 func of(l: Lists, v: i32) -> []i32 => l.list[l.at[v]..l.at[v + 1]]  // unchecked: v is a node
 
-// What Tarjan's visit captured: the graph, the numbering, the stack, and the components found, as
-// their members in the order they were popped (component c is members[starts[c]..starts[c + 1]]).
-type Tarjan = (dep: Lists, next: i32, index: [*]mut i32, low: [*]mut i32, on: [*]mut u8,
-               stack: [*]mut i32, top: u32, comp: [*]mut i32, k: i32, members: [*]mut i32, count: i32, starts: [*]mut i32)
-
-func visit(t: *mut Tarjan, v: i32) {  // closure: the recursive local function visit
-  t.index[v] = t.next  // unchecked: v is a node, as every index below
-  t.low[v] = t.next
-  t.next += 1
-  t.stack[t.top] = v
-  t.top += 1
-  t.on[v] = 1
-  for x in t.dep.of(v) {
-    if t.index[x] < 0 {
-      t.visit(x)
-      t.low[v] = min(t.low[v], t.low[x])
-    } elif t.on[x] != 0 {
-      t.low[v] = min(t.low[v], t.index[x])
-    }
-  }
-  return when t.low[v] != t.index[v]
-  t.starts[t.k] = t.count
-  loop {
-    t.top -= 1
-    let x = t.stack[t.top]
-    t.on[x] = 0
-    t.comp[x] = t.k
-    t.members[t.count] = x
-    t.count += 1
-    break when x == v
-  }
-  t.k += 1
-}
-
 // graphMetrics of dependency-metrics.js (MoonBit's graph_interaction), from the relations found in
 // order, on n ropes, revisited of which went back to a rope after another freed it.
 func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let un = n as u32
   let dep = lists(edges, n, true)
   let pre = lists(edges, n, false)
-  // Tarjan's strongly connected components
+  // Tarjan's strongly connected components: the numbering, the stack, and the components found,
+  // as their members in the order they were popped (component c is members[starts[c]..starts[c + 1]])
   let index = alloc(un * 4) as [*]mut i32
   index[0..un] = -1
-  let t = alloc(sizeof(Tarjan)) as *mut Tarjan
-  t.* = Tarjan(dep, 0, index, alloc(un * 4) as [*]mut i32, zeroed(un) as [*]mut u8, alloc(un * 4) as [*]mut i32, 0,
-               alloc(un * 4) as [*]mut i32, 0, alloc(un * 4) as [*]mut i32, 0, alloc((un + 1) * 4) as [*]mut i32)
+  let numbered: i32 = 0
+  let low = alloc(un * 4) as [*]mut i32
+  let on = zeroed(un) as [*]mut u8
+  let stack = alloc(un * 4) as [*]mut i32
+  let top: u32 = 0
+  let comp = alloc(un * 4) as [*]mut i32
+  let k: i32 = 0
+  let members = alloc(un * 4) as [*]mut i32
+  let count: i32 = 0
+  let starts = alloc((un + 1) * 4) as [*]mut i32
+  func visit(v: i32) {
+    index[v] = numbered  // unchecked: v is a node, as every index below
+    low[v] = numbered
+    numbered += 1
+    stack[top] = v
+    top += 1
+    on[v] = 1
+    for x in dep.of(v) {
+      if index[x] < 0 {
+        visit(x)
+        low[v] = min(low[v], low[x])
+      } elif on[x] != 0 {
+        low[v] = min(low[v], index[x])
+      }
+    }
+    return when low[v] != index[v]
+    starts[k] = count
+    loop {
+      top -= 1
+      let x = stack[top]
+      on[x] = 0
+      comp[x] = k
+      members[count] = x
+      count += 1
+      break when x == v
+    }
+    k += 1
+  }
   for i in un {
     if index[i] < 0 {
-      t.visit(i as i32)
+      visit(i as i32)
     }
   }
-  let k = t.k
   let uk = k as u32
-  t.starts[uk] = n
-  let comp = t.comp
+  starts[uk] = n
   // the arcs between components, each once, in the order met
   let arc_seen = zeroed(uk * uk) as [*]mut u8
   let arc_list = vec(Edge, 8)  // grows in this scope only
@@ -389,9 +389,9 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let mutual = 0
   let branching = 0
   for c in uk {
-    let members = t.starts[c + 1] - t.starts[c]
-    if members > 1 {
-      mutual += members
+    let m = starts[c + 1] - starts[c]  // the component's ropes
+    if m > 1 {
+      mutual += m
     }
     branching = max(branching, branch[c])
   }

@@ -580,10 +580,6 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
 
 // --- The generator ---
 
-// What an attempt is measured against: the spec and the targets, and the best level so far.
-type Attempts = (s: *Spec, target: f64, ceiling: f64, hardness: f64, min_coverage: f64,
-                 best_value: f64, best: []i32, spare: [*]mut i32, wins: f64, challenge: f64, coverage: f64, built: Built)
-
 // The level of spec s (generate() of grid-generator.js): up to ten woven candidates (three on
 // colossal maps), each with its spinners, checked by the generator's rules, measured by play
 // (par, the forced work of the par solution, the casual win rate) and scored against the
@@ -609,9 +605,74 @@ export func grid_generate(s: *Spec) -> ?*Level {
     min(round_i(f64(w * height) / 14.0), if s.hex { 2 * min_m + 2 } else { min_m + 2 + round_i(2.0 * strength) })
   }
   let sample_limit = if colossal { 3 } else { 10 }
-  let a = alloc(sizeof(Attempts)) as *mut Attempts
-  a.* = Attempts(s, target_challenge(d), win_ceiling(d), max(0.0, (d - 40.0) / 60.0),
-                 if w * height <= 48 { 0.8 } else { 0.85 }, -1.0e300, [], keep_a as [*]mut i32, 0.0, 0.0, 0.0, woven_built)
+  // What a candidate is measured against
+  let target = target_challenge(d)
+  let ceiling = win_ceiling(d)
+  let hardness = max(0.0, (d - 40.0) / 60.0)
+  let min_coverage = if w * height <= 48 { 0.8 } else { 0.85 }
+  // The best level so far: its value, its words, and what it measured. Its words are in one of
+  // two static buffers; the other, the spare, is written when a better one comes.
+  let best_value = -1.0e300
+  let best: []i32 = []
+  let spare = keep_a as [*]mut i32
+  let best_wins = 0.0
+  let best_challenge = 0.0
+  let best_coverage = 0.0
+  let best_built = woven_built
+
+  // Checks candidate b of attempt by the generator's rules, measures it and keeps it if it is
+  // the best so far. Whether the search should stop (a colossal map's first candidate, or one
+  // dense and on target).
+  func measure(b: *Board, attempt: i32) -> bool {
+    let g = geo(b.*)
+    return false when b.w != s.w || b.h != s.h || b.ropes.len < 2 || !g.valid() || g.all_free(some_paths(b.ropes))
+    return false when (s.mirrors && b.mirrors.len == 0) || (s.springs && b.springs.len == 0)
+    let density = coverage(b.*)
+    return false when density < min_coverage || !regional(b.*)
+    return false when !g.replay_plan(b.plan).solved || !g.features_used()
+    let result = g.score(colossal)
+    let mech: ?*FeatureStats = if b.mirrors.len > 0 || b.springs.len > 0 { g.feature_stats(result.plan, result.par) } else { 0 }
+    let nm = b.mirrors.len as i32
+    let ns = b.springs.len as i32
+    if let m = mech {
+      return false when nm < s.min_mirrors || ns < s.min_springs || m.used_mirrors != nm || m.used_springs != ns ||
+        m.manual_mirrors < s.min_mirrors || m.manual_springs < s.min_springs
+    }
+    let st = g.slide_stats(result.plan, result.par)
+    return false when (s.require_slide || density < 0.85) && !st.any_slide
+    return false when result.par * 3 < b.ropes.len as i32 || g.trivial()
+    let inter = if colossal { 0.0 } else { g.analyze(result.plan, result.par).interaction }
+    let wins = 1.0
+    if !colossal {
+      let seed = fnv().text("casual/", hash_byte).text(s.seed, hash_byte).text("/", hash_byte).dec(attempt, hash_byte)
+      wins = g.casual_rate(rng(seed), if ns > 0 { 10 } else { 32 })
+    }
+    let work = f64(st.slides + st.bounces)
+    let challenge = work + 6.0 * (1.0 - wins)
+    let value = density * 3.0 - abs(challenge - target) * 0.5 - max(0.0, wins - ceiling) * 4.0 +
+      (if colossal { 0.0 } else { hardness * inter * 0.25 })
+    if value > best_value {
+      best_value = value
+      let l = alloc(sizeof(Level)) as *mut Level
+      l.* = Level(with_plan(b.*, result.plan).*, result.par, result.exact, density, wins, challenge,
+                  st.slides, st.bounces, st.repeated, st.automatic, -1, -1, -1, -1)
+      if let m = mech {
+        l.used_mirrors = m.used_mirrors
+        l.used_springs = m.used_springs
+        l.manual_mirrors = m.manual_mirrors
+        l.manual_springs = m.manual_springs
+      }
+      // into the spare buffer, which then holds the best; the other becomes the spare
+      best = keep_level(l, spare, keep_room)
+      spare = if spare == keep_a as [*]mut i32 { keep_b as [*]mut i32 } else { keep_a as [*]mut i32 }
+      best_wins = wins
+      best_challenge = challenge
+      best_coverage = density
+      best_built = woven_built
+    }
+    return colossal || (density >= 0.9 && abs(challenge - target) <= 0.5 && wins <= ceiling)
+  }
+
   for attempt in sample_limit {
     let scope = mark()
     defer reset(scope)
@@ -625,71 +686,16 @@ export func grid_generate(s: *Spec) -> ?*Level {
       }
     }
     if let b = cand {
-      break when a.measure(b, attempt as i32, colossal)
+      break when measure(b, attempt as i32)
     }
   }
-  return 0 when a.best.len == 0
-  level_built = a.built
-  out.* = read_level(a.best)
-  out.wins = a.wins
-  out.challenge = a.challenge
-  out.coverage = a.coverage
+  return 0 when best.len == 0
+  level_built = best_built
+  out.* = read_level(best)
+  out.wins = best_wins
+  out.challenge = best_challenge
+  out.coverage = best_coverage
   return out
-}
-
-// Checks candidate b of attempt by the generator's rules, measures it and keeps it if it is the
-// best so far. Whether the search should stop (a colossal map's first candidate, or one dense and
-// on target).
-func measure(a: *mut Attempts, b: *Board, attempt: i32, colossal: bool) -> bool {  // closure: the body of generate()'s loop
-  let s = a.s
-  let g = geo(b.*)
-  return false when b.w != s.w || b.h != s.h || b.ropes.len < 2 || !g.valid() || g.all_free(some_paths(b.ropes))
-  return false when (s.mirrors && b.mirrors.len == 0) || (s.springs && b.springs.len == 0)
-  let density = coverage(b.*)
-  return false when density < a.min_coverage || !regional(b.*)
-  return false when !g.replay_plan(b.plan).solved || !g.features_used()
-  let result = g.score(colossal)
-  let mech: ?*FeatureStats = if b.mirrors.len > 0 || b.springs.len > 0 { g.feature_stats(result.plan, result.par) } else { 0 }
-  let nm = b.mirrors.len as i32
-  let ns = b.springs.len as i32
-  if let m = mech {
-    return false when nm < s.min_mirrors || ns < s.min_springs || m.used_mirrors != nm || m.used_springs != ns ||
-      m.manual_mirrors < s.min_mirrors || m.manual_springs < s.min_springs
-  }
-  let st = g.slide_stats(result.plan, result.par)
-  return false when (s.require_slide || density < 0.85) && !st.any_slide
-  return false when result.par * 3 < b.ropes.len as i32 || g.trivial()
-  let inter = if colossal { 0.0 } else { g.analyze(result.plan, result.par).interaction }
-  let wins = 1.0
-  if !colossal {
-    let seed = fnv().text("casual/", hash_byte).text(s.seed, hash_byte).text("/", hash_byte).dec(attempt, hash_byte)
-    wins = g.casual_rate(rng(seed), if ns > 0 { 10 } else { 32 })
-  }
-  let work = f64(st.slides + st.bounces)
-  let challenge = work + 6.0 * (1.0 - wins)
-  let value = density * 3.0 - abs(challenge - a.target) * 0.5 - max(0.0, wins - a.ceiling) * 4.0 +
-    (if colossal { 0.0 } else { a.hardness * inter * 0.25 })
-  if value > a.best_value {
-    a.best_value = value
-    let l = alloc(sizeof(Level)) as *mut Level
-    l.* = Level(with_plan(b.*, result.plan).*, result.par, result.exact, density, wins, challenge,
-                st.slides, st.bounces, st.repeated, st.automatic, -1, -1, -1, -1)
-    if let m = mech {
-      l.used_mirrors = m.used_mirrors
-      l.used_springs = m.used_springs
-      l.manual_mirrors = m.manual_mirrors
-      l.manual_springs = m.manual_springs
-    }
-    // into the spare buffer, which then holds the best; the other becomes the spare
-    let words = keep_level(l, a.spare, keep_room)
-    a.spare = if a.spare == keep_a as [*]mut i32 { keep_b as [*]mut i32 } else { keep_a as [*]mut i32 }
-    a.best = words
-    a.wins = wins
-    a.challenge = challenge
-    a.coverage = density
-    a.built = woven_built
-  }
-  return colossal || (density >= 0.9 && abs(challenge - a.target) <= 0.5 && wins <= a.ceiling)
 }
 
 // --- Tests ---

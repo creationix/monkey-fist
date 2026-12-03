@@ -118,70 +118,6 @@ func table(n: i32, v: i32) -> [*]mut i32 {
 
 // --- Replays with stops ---
 
-// The state of one replay (intentions() of the JS): the board, the stops, and by rope the
-// stops passed (done) and the layer it last moved at (moved_at); by cell the layer at which it
-// was last left empty (released).
-type Intent = (b: *mut HexBoard, stops: [][]i32, done: [*]mut i32, released: [*]mut i32, moved_at: [*]mut i32,
-               moves: *mut Vec(i32), cost: i32, depth: i32, slides: i32)
-
-// Taps rope i if it moves where its stops say: to its next stop's cell, or out once its stops
-// are passed. Its layer is one more than the deepest of what it waited on: the cells it passes
-// and the rope it stops against. False, with nothing changed, otherwise.
-func step(s: *mut Intent, i: i32) -> bool {  // closure: step() of intentions
-  let b = s.b
-  return false when i < 0 || i >= b.n
-  let from = b.offsets[i]  // unchecked: i < n
-  return false when from < 0
-  // inline: b.to(i), with the tables in locals (most steps tried move nothing)
-  let whole = b.tracks[i]  // unchecked: i < n
-  let track = whole.ptr  // unchecked: the indices below are on the track
-  let total = whole.len as i32
-  let length = b.lengths[i]
-  let occupied_now = b.occupied
-  let p = from + length
-  while p < total && occupied_now[track[p]] < 0 {
-    p += 1
-  }
-  let target = if p == total { -1 } else { p - length }
-  return false when target == from
-  let expected = s.stops[i] ?? []  // a rope with no stops given has none
-  let k = s.done[i]  // unchecked: a rope
-  let stop = expected[k] ?? -1  // -1: no stop left, so it must leave
-  if stop >= 0 {
-    return false when target < 0 || track[target + length - 1] != stop
-  } elif target != -1 {
-    return false
-  }
-  let released = s.released
-  let layer = s.moved_at[i]
-  let end = if target < 0 { total } else { target + length }
-  for j in (end - from - length) as u32 {
-    layer = max(layer, released[track[from + length + j as i32]])
-  }
-  if target >= 0 {
-    let owner = occupied_now[track[end]]
-    if owner >= 0 {
-      layer = max(layer, s.moved_at[owner])  // unchecked: a rope
-    }
-    s.slides += 1
-  }
-  layer += 1
-  s.moved_at[i] = layer
-  s.depth = max(s.depth, layer)
-  let stop_at = if target < 0 { from + length } else { min(from + length, target) }
-  for c in track[from as u32..stop_at as u32] {  // unchecked: the rope's cells
-    released[c] = layer
-  }
-  b.place(i, target)
-  s.done[i] = k + 1
-  assert s.moves.len < s.moves.cap  // reserve: a move per stop and one more per rope
-  s.moves.push(i)
-  if target < 0 {
-    s.cost += layer
-  }
-  return true
-}
-
 // Replays the board of these paths with the given stops (per rope the head cells it must
 // stop at, in order, then it leaves): by the certificate's moves if given, each of which must
 // move as its stops say; else tapping every rope that can, from the last to the first, until
@@ -194,21 +130,86 @@ export func hex_intentions(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, st
 func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]i32) -> ?*HexIntent {
   let n = b.n
   let room = n as u32
-  for s in stops {
-    room += s.len
+  for st in stops {
+    room += st.len
   }
-  let s = alloc(sizeof(Intent)) as *mut Intent
-  s.* = Intent(b, stops, table(n, 0), table(cells, 0), table(n, 0), vec(i32, room), 0, 0, 0)
+  // By rope the stops passed and the layer it last moved at; by cell the layer at which it was
+  // last left empty; the moves made, and the summed layers of the exits, the deepest layer and
+  // the slides.
+  let done = table(n, 0)
+  let released = table(cells, 0)
+  let moved_at = table(n, 0)
+  let moves = vec(i32, room)
+  let cost = 0
+  let depth = 0
+  let slides = 0
+
+  // Taps rope i if it moves where its stops say: to its next stop's cell, or out once its stops
+  // are passed. Its layer is one more than the deepest of what it waited on: the cells it passes
+  // and the rope it stops against. False, with nothing changed, otherwise.
+  func step(i: i32) -> bool {
+    return false when i < 0 || i >= n
+    let from = b.offsets[i]  // unchecked: i < n
+    return false when from < 0
+    // inline: b.to(i), with the tables in locals (most steps tried move nothing)
+    let whole = b.tracks[i]  // unchecked: i < n
+    let track = whole.ptr  // unchecked: the indices below are on the track
+    let total = whole.len as i32
+    let length = b.lengths[i]
+    let occupied_now = b.occupied
+    let p = from + length
+    while p < total && occupied_now[track[p]] < 0 {
+      p += 1
+    }
+    let target = if p == total { -1 } else { p - length }
+    return false when target == from
+    let expected = stops[i] ?? []  // a rope with no stops given has none
+    let k = done[i]  // unchecked: a rope
+    let stop = expected[k] ?? -1  // -1: no stop left, so it must leave
+    if stop >= 0 {
+      return false when target < 0 || track[target + length - 1] != stop
+    } elif target != -1 {
+      return false
+    }
+    let layer = moved_at[i]
+    let end = if target < 0 { total } else { target + length }
+    for j in (end - from - length) as u32 {
+      layer = max(layer, released[track[from + length + j as i32]])
+    }
+    if target >= 0 {
+      let owner = occupied_now[track[end]]
+      if owner >= 0 {
+        layer = max(layer, moved_at[owner])  // unchecked: a rope
+      }
+      slides += 1
+    }
+    layer += 1
+    moved_at[i] = layer
+    depth = max(depth, layer)
+    let stop_at = if target < 0 { from + length } else { min(from + length, target) }
+    for c in track[from as u32..stop_at as u32] {  // unchecked: the rope's cells
+      released[c] = layer
+    }
+    b.place(i, target)
+    done[i] = k + 1
+    assert moves.len < moves.cap  // reserve: a move per stop and one more per rope
+    moves.push(i)
+    if target < 0 {
+      cost += layer
+    }
+    return true
+  }
+
   if let cert = certificate {
     for i in cert {
-      return 0 when !s.step(i)
+      return 0 when !step(i)
     }
   } else {
     let changed = true
     while changed && b.left > 0 {
       changed = false
       for k in n {
-        if s.step(n - 1 - k as i32) {
+        if step(n - 1 - k as i32) {
           changed = true
         }
       }
@@ -216,7 +217,7 @@ func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]
   }
   return 0 when b.left > 0
   let out = alloc(sizeof(HexIntent)) as *mut HexIntent
-  out.* = HexIntent(s.moves.items(), s.cost, s.depth, s.slides)
+  out.* = HexIntent(moves.items(), cost, depth, slides)
   return out
 }
 

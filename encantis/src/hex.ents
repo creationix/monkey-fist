@@ -542,53 +542,6 @@ func reserve(budget: i32, n: i32) -> (keys: u32, words: u32) {
   words = keys * (n as u32)
 }
 
-// The search of hex_solve: its board, the positions seen, the taps so far, the preferred
-// order.
-type Solve = (b: *mut HexBoard, seen: *mut KeySet(i32), moves: *mut Vec(i32), prefer: []i32,
-              nodes: i32, budget: i32, exhausted: bool)
-
-// One node of the depth-first search, with the preferred order from prefer[preferred] on (the
-// JS's preferred.slice(1) is preferred + 1).
-func search(s: *mut Solve, preferred: u32) -> bool {  // closure: search() of hex_solve
-  let b = s.b
-  return true when b.left == 0
-  let key = b.offsets[0..b.n as u32]
-  return false when s.seen.has_key(key)
-  s.nodes += 1
-  if s.nodes > s.budget {
-    s.exhausted = true
-    return false
-  }
-  s.seen.add_key(key)
-  return false when b.dead()
-  // The JS's comparator puts the preferred rope p0 first, then the ropes that leave, then the
-  // slides, in the order found: as a rank in each try (-1, 0, 1), a stable sort gives the same
-  // order and the comparator captures nothing.
-  let p0 = s.prefer[preferred] ?? -1
-  let scope = mark()
-  defer reset(scope)
-  let tries = vec(Try, b.n as u32)
-  for i in b.n {
-    let target = b.to(i as i32)
-    if target != -2 && target != b.offsets[i] {
-      let rank = if (i as i32) == p0 { -1 } elif target < 0 { 0 } else { 1 }
-      tries.push(Try(i as i32, target, rank))
-    }
-  }
-  tries.items_mut().sort(first)
-  for t in tries.items() {
-    let from = b.offsets[t.i]
-    b.place(t.i, t.target)
-    assert s.moves.len < s.moves.cap  // reserve: moves outlives the node
-    s.moves.push(t.i)
-    return true when s.search(if t.i == p0 { preferred + 1 } else { preferred })
-    b.place(t.i, from)
-    s.moves.pop()
-    break when s.exhausted
-  }
-  return false
-}
-
 // An order of taps that clears the board: a depth-first search that gives up on positions
 // with a rope that can never leave (relaxed), follows `prefer` while it can, then tries ropes
 // that can leave before slides, and never looks at a position twice. `budget` caps the
@@ -600,13 +553,56 @@ export func hex_solve(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, budget:
   let scope = mark()
   defer reset(scope)
   let b = hex_compile_exn(w, h, mirrors, paths)
-  let s = alloc(sizeof(Solve)) as *mut Solve
   // reserve: a key per node
   // comptime-n: in an arena of its own (a second Stack(n)) the keys could grow as found
-  s.* = Solve(b, keyset(i32, room.keys, room.words), moves, prefer, 0, budget, false)
-  let ok = s.search(0)
-  let state = if ok { Yes } elif s.exhausted { Unknown } else { No }
-  return Solved(state, moves.items(), s.nodes)  // a search that fails takes back every move
+  let seen = keyset(i32, room.keys, room.words)
+  let nodes = 0
+  let exhausted = false
+
+  // One node of the depth-first search, with the preferred order from prefer[preferred] on (the
+  // JS's preferred.slice(1) is preferred + 1).
+  func search(preferred: u32) -> bool {
+    return true when b.left == 0
+    let key = b.offsets[0..b.n as u32]
+    return false when seen.has_key(key)
+    nodes += 1
+    if nodes > budget {
+      exhausted = true
+      return false
+    }
+    seen.add_key(key)
+    return false when b.dead()
+    // The JS's comparator puts the preferred rope p0 first, then the ropes that leave, then the
+    // slides, in the order found: as a rank in each try (-1, 0, 1), a stable sort gives the same
+    // order and the comparator captures nothing.
+    let p0 = prefer[preferred] ?? -1
+    let node = mark()
+    defer reset(node)
+    let tries = vec(Try, b.n as u32)
+    for i in b.n {
+      let target = b.to(i as i32)
+      if target != -2 && target != b.offsets[i] {
+        let rank = if (i as i32) == p0 { -1 } elif target < 0 { 0 } else { 1 }
+        tries.push(Try(i as i32, target, rank))
+      }
+    }
+    tries.items_mut().sort(first)
+    for t in tries.items() {
+      let from = b.offsets[t.i]
+      b.place(t.i, t.target)
+      assert moves.len < moves.cap  // reserve: moves outlives the node
+      moves.push(t.i)
+      return true when search(if t.i == p0 { preferred + 1 } else { preferred })
+      b.place(t.i, from)
+      moves.pop()
+      break when exhausted
+    }
+    return false
+  }
+
+  let ok = search(0)
+  let state = if ok { Yes } elif exhausted { Unknown } else { No }
+  return Solved(state, moves.items(), nodes)  // a search that fails takes back every move
 }
 
 // --- Casual play ---
@@ -670,76 +666,6 @@ export func hex_casual_wins(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, r
 
 // --- The fewest taps ---
 
-// The search of hex_fewest_player_taps.
-type Fewest = (b: *mut HexBoard, tried: *mut KeyMap(i32, i32), moves: *mut Vec(i32), rank: [*]i32, later: [*]i32,
-               blockers: [*]mut u8, nodes: i32, budget: i32, exhausted: bool)
-
-// Every rope standing in another's way out must move before all are free: a lower bound on
-// the player taps left.
-func bound(s: *Fewest) -> i32 {  // closure: bound() of hex_fewest_player_taps
-  let b = s.b
-  let blockers = s.blockers
-  let occupied = b.occupied
-  blockers[0..b.n as u32] = 0
-  let count = 0
-  for i in b.n {
-    let o = b.offsets[i]
-    if o >= 0 {
-      let track = b.tracks[i]  // unchecked: a rope
-      for c in track.ptr[(o + b.lengths[i]) as u32..track.len] {
-        let owner = occupied[c]  // unchecked: a cell of the board
-        if owner >= 0 && blockers[owner] == 0 {
-          blockers[owner] = 1
-          count += 1
-        }
-      }
-    }
-  }
-  return count
-}
-
-// One node of the deepening search: can the board be freed with `remaining` player taps?
-func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of hex_fewest_player_taps
-  let b = s.b
-  return true when b.free()
-  return false when remaining == 0 || s.bound() > remaining
-  s.nodes += 1
-  if s.nodes > s.budget {
-    s.exhausted = true
-    return false
-  }
-  let key = b.offsets[0..b.n as u32]
-  return false when s.tried.get_key(key, -1) >= remaining
-  if b.dead() {
-    s.tried.set_key(key, none)
-    return false
-  }
-  let scope = mark()
-  defer reset(scope)
-  let choices = vec(Try, b.n as u32)
-  for i in b.n {
-    let target = b.to(i as i32)
-    let o = b.offsets[i]
-    if target != -2 && target != o {
-      // a rope that has moved is ranked by its last tap in the fallback, else by its first
-      choices.push(Try(i as i32, target, if o != 0 { s.later[i] } else { s.rank[i] }))
-    }
-  }
-  choices.items_mut().sort(first)
-  for t in choices.items() {
-    let from = b.offsets[t.i]
-    b.place(t.i, t.target)
-    assert s.moves.len < s.moves.cap  // reserve: moves outlives the node
-    s.moves.push(t.i)
-    return true when s.deepen(remaining - 1)
-    s.moves.pop()
-    b.place(t.i, from)
-    return false when s.exhausted
-  }
-  s.tried.set_key(key, remaining)
-  return false
-}
-
 // A solution with as few player taps as can be found: a search that deepens one tap at a time
 // from a lower bound up to the player taps of `fallback` (a solution in hand, whose order ranks
 // the taps tried). `budget` caps the positions looked at. None if fallback does not clear the
@@ -762,13 +688,79 @@ export func hex_fewest_player_taps(w: i32, h: i32, mirrors: []Mirror, paths: []?
     later[id] = step as i32
   }
   let room = reserve(budget, n)
-  let s = alloc(sizeof(Fewest)) as *mut Fewest
   // reserve: a key per node
   // comptime-n: as hex_solve's
-  s.* = Fewest(b, keymap(i32, i32, room.keys, room.words), moves, rank, later, alloc(n as u32) as [*]mut u8, 0, budget, false)
-  let taps = max(1, s.bound())
-  while taps < verified && !s.exhausted {
-    if s.deepen(taps) {
+  let tried = keymap(i32, i32, room.keys, room.words)
+  let blockers = alloc(n as u32) as [*]mut u8
+  let nodes = 0
+  let exhausted = false
+
+  // Every rope standing in another's way out must move before all are free: a lower bound on
+  // the player taps left.
+  func bound() -> i32 {
+    let occupied = b.occupied
+    blockers[0..n as u32] = 0
+    let count = 0
+    for i in n {
+      let o = b.offsets[i]
+      if o >= 0 {
+        let track = b.tracks[i]  // unchecked: a rope
+        for c in track.ptr[(o + b.lengths[i]) as u32..track.len] {
+          let owner = occupied[c]  // unchecked: a cell of the board
+          if owner >= 0 && blockers[owner] == 0 {
+            blockers[owner] = 1
+            count += 1
+          }
+        }
+      }
+    }
+    return count
+  }
+
+  // One node of the deepening search: can the board be freed with `remaining` player taps?
+  func deepen(remaining: i32) -> bool {
+    return true when b.free()
+    return false when remaining == 0 || bound() > remaining
+    nodes += 1
+    if nodes > budget {
+      exhausted = true
+      return false
+    }
+    let key = b.offsets[0..n as u32]
+    return false when tried.get_key(key, -1) >= remaining
+    if b.dead() {
+      tried.set_key(key, none)
+      return false
+    }
+    let node = mark()
+    defer reset(node)
+    let choices = vec(Try, n as u32)
+    for i in n {
+      let target = b.to(i as i32)
+      let o = b.offsets[i]
+      if target != -2 && target != o {
+        // a rope that has moved is ranked by its last tap in the fallback, else by its first
+        choices.push(Try(i as i32, target, if o != 0 { later[i] } else { rank[i] }))
+      }
+    }
+    choices.items_mut().sort(first)
+    for t in choices.items() {
+      let from = b.offsets[t.i]
+      b.place(t.i, t.target)
+      assert moves.len < moves.cap  // reserve: moves outlives the node
+      moves.push(t.i)
+      return true when deepen(remaining - 1)
+      moves.pop()
+      b.place(t.i, from)
+      return false when exhausted
+    }
+    tried.set_key(key, remaining)
+    return false
+  }
+
+  let taps = max(1, bound())
+  while taps < verified && !exhausted {
+    if deepen(taps) {
       let manual = moves.len as i32
       // each rope left is free: these taps are the automatic release
       for i in n {
@@ -776,12 +768,12 @@ export func hex_fewest_player_taps(w: i32, h: i32, mirrors: []Mirror, paths: []?
           moves.push(i as i32)
         }
       }
-      par.* = Par(moves.items(), manual, true, s.nodes)
+      par.* = Par(moves.items(), manual, true, nodes)
       return par
     }
     taps += 1
   }
-  par.* = Par(fallback, verified, !s.exhausted, s.nodes)
+  par.* = Par(fallback, verified, !exhausted, nodes)
   return par
 }
 

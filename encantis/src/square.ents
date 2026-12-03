@@ -431,52 +431,6 @@ func ranks(n: i32, order: []i32, rank: [*]mut i32, later: [*]mut i32) {
   }
 }
 
-// The search of sq_solve: its board, the positions found hopeless, the taps so far.
-type Solve = (b: *mut SqBoard, hopeless: *mut KeySet(i32), moves: *mut Vec(i32), rank: [*]i32, later: [*]i32,
-              nodes: i32, limit: i32, gave_up: bool)
-
-// One node of the depth-first search.
-func search(s: *mut Solve) -> bool {  // closure: search() of sq_solve
-  let b = s.b
-  return true when b.left == 0
-  s.nodes += 1
-  if s.nodes > s.limit {
-    s.gave_up = true
-    return false
-  }
-  let key = b.off[0..b.n as u32]
-  return false when s.hopeless.has_key(key)
-  if b.relax() > 0 {
-    s.hopeless.add_key(key)
-    return false
-  }
-  let scope = mark()
-  defer reset(scope)
-  let tries = vec(Try, b.n as u32)
-  for i in b.n {
-    let o = b.off[i]
-    continue when o < 0
-    let to = b.slide_to(i as i32)
-    if to != o {
-      let r = if o != 0 { s.later[i] } else { s.rank[i] }
-      tries.push(Try(i as i32, to, r * 2 + (if to < 0 { 0 } else { 1 })))
-    }
-  }
-  tries.items_mut().sort(first)
-  for t in tries.items() {
-    let from = b.off[t.i]
-    b.place(t.i, t.to)
-    assert s.moves.len < s.moves.cap  // reserve: moves outlives the node
-    s.moves.push(t.i)
-    return true when s.search()
-    s.moves.pop()
-    b.place(t.i, from)
-    return false when s.gave_up
-  }
-  s.hopeless.add_key(key)
-  return false
-}
-
 // Room for a search's positions: keys of n words, one per node at most.
 func reserve(limit: i32, n: i32) -> (keys: u32, words: u32) {
   keys = (max(limit, 0) + 1) as u32
@@ -498,15 +452,58 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
   let rank = table(b.n, none)
   let later = table(b.n, none)
   ranks(b.n, prefer, rank, later)
-  let s = alloc(sizeof(Solve)) as *mut Solve
   // reserve: a hopeless key per node
   // comptime-n: in an arena of its own (a second Stack(n)) the keys could grow as found,
   // instead of taking room for the whole budget up front: 17.8 MB, past the stack, at the
   // default budget on a 223-rope board.
-  s.* = Solve(b, keyset(i32, room.keys, room.words), moves, rank, later, 0, limit, false)
-  let ok = s.search()
-  let state = if ok { Yes } elif s.gave_up { Unknown } else { No }
-  return Solved(state, moves.items(), s.nodes)
+  let hopeless = keyset(i32, room.keys, room.words)
+  let nodes = 0
+  let gave_up = false
+
+  // One node of the depth-first search.
+  func search() -> bool {
+    return true when b.left == 0
+    nodes += 1
+    if nodes > limit {
+      gave_up = true
+      return false
+    }
+    let key = b.off[0..b.n as u32]
+    return false when hopeless.has_key(key)
+    if b.relax() > 0 {
+      hopeless.add_key(key)
+      return false
+    }
+    let node = mark()
+    defer reset(node)
+    let tries = vec(Try, b.n as u32)
+    for i in b.n {
+      let o = b.off[i]
+      continue when o < 0
+      let to = b.slide_to(i as i32)
+      if to != o {
+        let r = if o != 0 { later[i] } else { rank[i] }
+        tries.push(Try(i as i32, to, r * 2 + (if to < 0 { 0 } else { 1 })))
+      }
+    }
+    tries.items_mut().sort(first)
+    for t in tries.items() {
+      let from = b.off[t.i]
+      b.place(t.i, t.to)
+      assert moves.len < moves.cap  // reserve: moves outlives the node
+      moves.push(t.i)
+      return true when search()
+      moves.pop()
+      b.place(t.i, from)
+      return false when gave_up
+    }
+    hopeless.add_key(key)
+    return false
+  }
+
+  let ok = search()
+  let state = if ok { Yes } elif gave_up { Unknown } else { No }
+  return Solved(state, moves.items(), nodes)
 }
 
 // --- The fewest taps ---
@@ -537,77 +534,6 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
   return Clears(count)
 }
 
-// The search of sq_fewest_player_taps.
-type Fewest = (b: *mut SqBoard, tried: *mut KeyMap(i32, i32), moves: *mut Vec(i32), rank: [*]i32, later: [*]i32,
-               blockers: [*]mut u8, nodes: i32, limit: i32, gave_up: bool)
-
-// Every rope standing in another's way out must move before all are free: a lower
-// bound on the player taps left.
-func bound(s: *Fewest) -> i32 {  // closure: bound() of sq_fewest_player_taps
-  let b = s.b
-  let blockers = s.blockers
-  let occ = b.occ
-  blockers[0..b.n as u32] = 0
-  let total = 0
-  for i in b.n {
-    let o = b.off[i]
-    if o >= 0 {
-      let seq = b.seq[i]  // unchecked: a rope
-      for c in seq.ptr[(o + b.len[i]) as u32..seq.len] {
-        let z = occ[c]  // unchecked: a cell of the board
-        if z >= 0 && blockers[z] == 0 {
-          blockers[z] = 1
-          total += 1
-        }
-      }
-    }
-  }
-  return total
-}
-
-// One node of the deepening search: can the board be freed with `remaining` taps?
-func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of sq_fewest_player_taps
-  let b = s.b
-  return true when b.all_free()
-  return false when remaining == 0 || s.bound() > remaining
-  s.nodes += 1
-  if s.nodes > s.limit {
-    s.gave_up = true
-    return false
-  }
-  let key = b.off[0..b.n as u32]
-  return false when s.tried.get_key(key, -1) >= remaining
-  if b.relax() > 0 {
-    s.tried.set_key(key, none)
-    return false
-  }
-  let scope = mark()
-  defer reset(scope)
-  let choices = vec(Try, b.n as u32)
-  for i in b.n {
-    let o = b.off[i]
-    if o >= 0 {
-      let to = b.slide_to(i as i32)
-      if to != o {
-        choices.push(Try(i as i32, to, if o != 0 { s.later[i] } else { s.rank[i] }))
-      }
-    }
-  }
-  choices.items_mut().sort(first)
-  for t in choices.items() {
-    let from = b.off[t.i]
-    b.place(t.i, t.to)
-    assert s.moves.len < s.moves.cap  // reserve: moves outlives the node
-    s.moves.push(t.i)
-    return true when s.deepen(remaining - 1)
-    s.moves.pop()
-    b.place(t.i, from)
-    return false when s.gave_up
-  }
-  s.tried.set_key(key, remaining)
-  return false
-}
-
 // A solution with as few player taps as can be found: a search that deepens one tap at
 // a time from a lower bound, up to the player taps of `known` (a solution in hand,
 // whose taps it tries first). `budget` caps the positions looked at (0: 6,000). None
@@ -624,13 +550,80 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
   let later = table(b.n, none)
   ranks(b.n, known, rank, later)
   let room = reserve(limit, b.n)
-  let s = alloc(sizeof(Fewest)) as *mut Fewest
   // reserve: a key per node
   // comptime-n: as sq_solve's (2.2 MB at 2,500 on 223 ropes)
-  s.* = Fewest(b, keymap(i32, i32, room.keys, room.words), moves, rank, later, alloc(b.n as u32) as [*]mut u8, 0, limit, false)
-  let k = max(if b.left > 0 { 1 } else { 0 }, s.bound())
-  while k < count && !s.gave_up {
-    if s.deepen(k) {
+  let tried = keymap(i32, i32, room.keys, room.words)
+  let blockers = alloc(b.n as u32) as [*]mut u8
+  let nodes = 0
+  let gave_up = false
+
+  // Every rope standing in another's way out must move before all are free: a lower
+  // bound on the player taps left.
+  func bound() -> i32 {
+    let occ = b.occ
+    blockers[0..b.n as u32] = 0
+    let total = 0
+    for i in b.n {
+      let o = b.off[i]
+      if o >= 0 {
+        let seq = b.seq[i]  // unchecked: a rope
+        for c in seq.ptr[(o + b.len[i]) as u32..seq.len] {
+          let z = occ[c]  // unchecked: a cell of the board
+          if z >= 0 && blockers[z] == 0 {
+            blockers[z] = 1
+            total += 1
+          }
+        }
+      }
+    }
+    return total
+  }
+
+  // One node of the deepening search: can the board be freed with `remaining` taps?
+  func deepen(remaining: i32) -> bool {
+    return true when b.all_free()
+    return false when remaining == 0 || bound() > remaining
+    nodes += 1
+    if nodes > limit {
+      gave_up = true
+      return false
+    }
+    let key = b.off[0..b.n as u32]
+    return false when tried.get_key(key, -1) >= remaining
+    if b.relax() > 0 {
+      tried.set_key(key, none)
+      return false
+    }
+    let node = mark()
+    defer reset(node)
+    let choices = vec(Try, b.n as u32)
+    for i in b.n {
+      let o = b.off[i]
+      if o >= 0 {
+        let to = b.slide_to(i as i32)
+        if to != o {
+          choices.push(Try(i as i32, to, if o != 0 { later[i] } else { rank[i] }))
+        }
+      }
+    }
+    choices.items_mut().sort(first)
+    for t in choices.items() {
+      let from = b.off[t.i]
+      b.place(t.i, t.to)
+      assert moves.len < moves.cap  // reserve: moves outlives the node
+      moves.push(t.i)
+      return true when deepen(remaining - 1)
+      moves.pop()
+      b.place(t.i, from)
+      return false when gave_up
+    }
+    tried.set_key(key, remaining)
+    return false
+  }
+
+  let k = max(if b.left > 0 { 1 } else { 0 }, bound())
+  while k < count && !gave_up {
+    if deepen(k) {
       let manual = moves.len as i32
       // each rope left is free: these taps are the automatic release
       for i in b.n {
@@ -638,12 +631,12 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
           moves.push(i as i32)
         }
       }
-      par.* = Par(moves.items(), manual, true, s.nodes)
+      par.* = Par(moves.items(), manual, true, nodes)
       return par
     }
     k += 1
   }
-  par.* = Par(known, count, !s.gave_up, s.nodes)
+  par.* = Par(known, count, !gave_up, nodes)
   return par
 }
 
