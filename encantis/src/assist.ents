@@ -221,7 +221,7 @@ test "the preferred order clears the board with no search" {
   let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
   rs[0] = rope_a
   rs[1] = rope_b
-  let g = geo(Board(false, 4, 3, rs[0..2], (alloc(0) as [*]Mirror)[0..0], (alloc(0) as [*]Pt)[0..0], order[0..0]))
+  let g = geo(Board(false, 4, 3, rs[0..2], [], [], order[0..0]))
   let s = g.guide(some_paths(rs[0..2]), 900, order)
   assert s.solved == solved_yes && s.nodes == 0 && s.moves.len == 2
 }

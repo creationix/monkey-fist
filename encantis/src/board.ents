@@ -41,9 +41,6 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 
 // --- Paths and positions ---
 
-// The none of a position's rope.
-export func gone() -> ?[]Pt => (0 as [*]Pt, 0:u32)  // enum: an option written by hand
-
 // Every rope still there: a position for ropes.
 export func some_paths(ropes: [][]Pt) -> []?[]Pt {
   let p = alloc(ropes.len * 8) as [*]mut ?[]Pt
@@ -142,8 +139,8 @@ test "a position, and its ropes gone" {
   let paths = some_paths(ropes[0..2])
   assert !all_gone(paths)
   let p = alloc(16) as [*]mut ?[]Pt
-  p[0] = gone()
-  p[1] = gone()
+  p[0] = 0
+  p[1] = 0
   assert all_gone(p[0..2])
   if let q = paths[0] {
     assert last(q).r == 4
@@ -157,7 +154,7 @@ test "mirrors keep the order they were set in" {
   mirrors[0] = Mirror(Pt(2, 1), 1)
   mirrors[1] = Mirror(Pt(0, 0), 0)
   let b = alloc(sizeof(Board)) as *mut Board
-  b.* = Board(false, 4, 3, (alloc(0) as [*][]Pt)[0..0], mirrors[0..2], (alloc(0) as [*]Pt)[0..0], (alloc(0) as [*]i32)[0..0])
+  b.* = Board(false, 4, 3, [], mirrors[0..2], [], [])
   let m = sq_mirrors(b)
   assert m.size() == 2
   assert m.at(6) == 1 && m.at(0) == 0 && m.at(1) == -1

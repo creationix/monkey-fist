@@ -36,7 +36,6 @@ import "./random" (
   "index_from" func index_from(comptime T: type, xs: []T, x: T, from: u32) -> i32
 )
 import "./board" (
-  "gone" func gone() -> ?[]Pt
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
   "last" func last(p: []Pt) -> Pt
 )
@@ -467,7 +466,7 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
         }
         cur[c.i] = own[0..path.len]  // unchecked: a rope
       } else {
-        cur[c.i] = gone()  // unchecked: a rope
+        cur[c.i] = 0  // unchecked: a rope
         left -= 1
       }
       reset(taps)
@@ -509,8 +508,7 @@ func board_of(r0: []Pt, r1: []Pt) -> Board {
   let rs = alloc(2 * sizeof ([]Pt)) as [*]mut []Pt
   rs[0] = r0
   rs[1] = r1
-  let none: []Pt = (alloc(0) as [*]Pt)[0..0]
-  return Board(false, 4, 3, rs[0..2], (alloc(0) as [*]Mirror)[0..0], none, (alloc(0) as [*]i32)[0..0])
+  return Board(false, 4, 3, rs[0..2], [], [], [])
 }
 
 test "a board's own measures" {

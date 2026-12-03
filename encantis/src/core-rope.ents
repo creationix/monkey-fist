@@ -208,10 +208,9 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
   ropes[0] = chosen.a
   ropes[1] = chosen.b
   let pair = ropes[0..2]
-  let empty: []Pt = (alloc(0) as [*]Pt)[0..0]
-  let g = geo(Board(hex, w, height, pair, (alloc(0) as [*]Mirror)[0..0], empty, (alloc(0) as [*]i32)[0..0]))
+  let g = geo(Board(hex, w, height, pair, [], [], []))
   let start = some_paths(pair)
-  let solution = g.solve(start, 2000, (alloc(0) as [*]i32)[0..0])
+  let solution = g.solve(start, 2000, [])
   return 0 when solution.solved != solved_yes
   if let proven = g.minimum_taps(solution.moves, 20000) {
     // each rope's stops along the proven plan: how far it has slid after each of its slides

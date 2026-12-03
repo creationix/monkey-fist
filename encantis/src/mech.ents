@@ -65,7 +65,6 @@ import "./random" (
   "reverse" func reverse(comptime T: type, xs: []mut T)
 )
 import "./board" (
-  "gone" func gone() -> ?[]Pt
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
   "all_gone" func all_gone(paths: []?[]Pt) -> bool
   "last" func last(p: []Pt) -> Pt
@@ -698,7 +697,7 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
     for i in remaining.len {
       if let p = remaining[i] {
         if g.walk_at(remaining, i as i32, stamped).event != ev_none {
-          remaining.ptr[i] = gone()  // unchecked: i < len
+          remaining.ptr[i] = 0  // unchecked: i < len
           changed = true
           stamped = g.mark_ropes(remaining)
         }
@@ -822,8 +821,7 @@ test "a tap slides, leaves, and bounces off a spring" {
   let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
   rs[0] = rope_a
   rs[1] = rope_b
-  let empty: []Pt = (alloc(0) as [*]Pt)[0..0]
-  let g = geo(Board(false, 4, 3, rs[0..2], (alloc(0) as [*]Mirror)[0..0], empty, (alloc(0) as [*]i32)[0..0]))
+  let g = geo(Board(false, 4, 3, rs[0..2], [], [], []))
   let paths = some_paths(rs[0..2])
   if let m = g.tap(paths, 0) {
     assert m.event == ev_slide && m.distance == 1
@@ -841,7 +839,7 @@ test "a tap slides, leaves, and bounces off a spring" {
   assert g.walk(paths, 2).event == ev_none
   assert !g.all_free_full(paths)
   assert g.tracked()
-  let sg = geo(Board(false, 4, 3, rs[0..2], (alloc(0) as [*]Mirror)[0..0], spring_at, (alloc(0) as [*]i32)[0..0]))
+  let sg = geo(Board(false, 4, 3, rs[0..2], [], spring_at, []))
   let b = sg.walk(paths, 0)
   assert b.event == ev_bounce && b.distance == 1
   if let p = b.path {

@@ -285,7 +285,7 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
   }
   let iropes: [][]Pt = []
   let istops: [][]i32 = []
-  let iplan: ?[]i32 = 0  // enum: none, or the core's plan
+  let iplan: ?[]i32 = 0
   if let c = core {
     iropes = c.ropes
     istops = c.stops

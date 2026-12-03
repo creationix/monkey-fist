@@ -17,9 +17,6 @@
 import "./lib/stack" (
   "alloc" func alloc(n: u32) -> u32
 )
-import "./board" (
-  "gone" func gone() -> ?[]Pt
-)
 import "./codes" (
   "layout_key" func layout_key(comptime S: type, s: S, b: Board, comptime put: (S, u8) -> S) -> S
 )
@@ -198,7 +195,7 @@ export func read_position() -> (board: Board, paths: []?[]Pt, prefer: []i32) {
   let ps = alloc(np * 8) as [*]mut ?[]Pt
   for i in np {
     let p = r.cells()
-    ps[i] = if p.len == 0 { gone() } else { p }
+    ps[i] = if p.len == 0 { 0 } else { p }
   }
   paths = ps[0..np]
   prefer = r.ints()

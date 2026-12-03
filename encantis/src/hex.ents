@@ -62,7 +62,6 @@ import "./random" (
   "contains" func contains(comptime T: type, xs: []T, x: T) -> bool
 )
 import "./board" (
-  "gone" func gone() -> ?[]Pt
   "last" func last(p: []Pt) -> Pt
   "at" func slope_at(m: *SqMirrors, c: i32) -> i32
   "set_at" func set_at(m: *mut SqMirrors, c: i32, s: i32)
@@ -291,7 +290,7 @@ export func hex_compile(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> ?*
       }
       if bent.size() > 0 {
         let head = track.ptr[path.len - 1]  // unchecked: the body's last cell
-        return 0 as ?*mut HexBoard when !ray_track(w, h, head, exit_index(w, path, bent), bent, track, 0 as ?*mut Vec(i32))  // enum: none
+        return 0 when !ray_track(w, h, head, exit_index(w, path, bent), bent, track, 0)
       } else {
         let dq, dr = head_dir(path)
         let hd = last(path)
@@ -378,7 +377,7 @@ export func paths_now(b: *HexBoard) -> []?[]Pt {  // closure: two Array::makei l
   for i in b.n {
     let o = b.offsets[i]
     if o < 0 {
-      out[i] = gone()
+      out[i] = 0
     } else {
       let l = b.lengths[i] as u32
       let ps = alloc(l * sizeof(Pt)) as [*]mut Pt
@@ -495,7 +494,7 @@ func solved_taps(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: []?[]Pt
 // is in the caller's scope.
 export func hex_postpone_exits(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, plan: []i32) -> ?[]i32 {
   let taps = solved_taps(w, h, mirrors, plan, paths)
-  return (0 as [*]i32, 0:u32) when taps < 0  // enum: the none of a ?[]i32
+  return 0 when taps < 0
   let n = plan.len
   let best = alloc(n * 4) as [*]mut i32
   let trial = alloc(n * 4) as [*]mut i32
@@ -751,7 +750,7 @@ func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of h
 // shorter is found it is fallback itself.
 export func hex_fewest_player_taps(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, fallback: []i32, budget: i32) -> ?*Par {
   let verified = solved_taps(w, h, mirrors, fallback, paths)
-  return 0 as ?*Par when verified < 0  // enum: none
+  return 0 when verified < 0
   let par = alloc(sizeof(Par)) as *mut Par
   let moves = vec(i32, fallback.len + paths.len)  // reserve: fewer taps than fallback's, then the free ropes
   let scope = mark()
@@ -811,13 +810,11 @@ func paths_of(words: []i32, lens: []i32) -> []?[]Pt {
   let out = alloc(lens.len * sizeof(?[]Pt)) as [*]mut ?[]Pt
   let at: u32 = 0
   for i, l in lens {
-    out[i] = if l == 0 { gone() } else { pts[at..at + l as u32] }
+    out[i] = if l == 0 { 0 } else { pts[at..at + l as u32] }
     at += l as u32
   }
   return out[0..lens.len]
 }
-
-func no_mirrors() -> []Mirror => (alloc(0) as [*]Mirror)[0..0]
 
 test "a rope in another's way" {
   let scope = mark()
@@ -825,24 +822,23 @@ test "a rope in another's way" {
   // on a 3 x 3 board: rope 0 on (0, 1), (1, 1), heading +q into rope 1 on (2, 2), (2, 1),
   // which heads -r off the board
   let paths = paths_of([0:i32, 1, 1, 1, 1, 2, 2, 1], [2:i32, 2])
-  let none_m = no_mirrors()
-  let b = hex_compile_exn(3, 3, none_m, paths)
+  let b = hex_compile_exn(3, 3, [], paths)
   assert b.n == 2 && b.left == 2
   assert b.to(0) == 0 && b.to(1) == -1 && b.to(2) == -2 && b.to(-1) == -2
   assert !b.free() && !b.dead() && b.frozen().len == 0
   b.place(1, -1)
   assert b.left == 1 && b.free() && b.to(0) == -1 && b.to(1) == -2
-  let s = hex_solve(3, 3, none_m, paths, 100, [])
+  let s = hex_solve(3, 3, [], paths, 100, [])
   assert s.solved == solved_yes && s.nodes == 2  // the empty board is not counted
   assert s.moves.len == 2 && (s.moves[0] ?? -1) == 1 && (s.moves[1] ?? -1) == 0
-  let r = hex_replay(3, 3, none_m, s.moves, paths)
+  let r = hex_replay(3, 3, [], s.moves, paths)
   assert r.solved && r.taps == 1 && r.events.len == 2
-  if let f = hex_fewest_player_taps(3, 3, none_m, paths, s.moves, 100) {
+  if let f = hex_fewest_player_taps(3, 3, [], paths, s.moves, 100) {
     assert f.par == 1 && f.exact
   } else {
     assert false
   }
-  assert hex_fewest_player_taps(3, 3, none_m, paths, [0:i32, 1], 100) == 0
+  assert hex_fewest_player_taps(3, 3, [], paths, [0:i32, 1], 100) == 0
 }
 
 test "a mirror turns a way out" {

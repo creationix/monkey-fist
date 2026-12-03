@@ -1383,7 +1383,7 @@ test "weave gives the board the JS gives" {
   defer reset(scope)
   let r = alloc(sizeof(Rng)) as *mut Rng
   r.* = Rng(1776415523)
-  let cfg = WeaveCfg(4, 4, 4, 8, 2, 0.35, 0.99, 6.24, 9, 9, 3, no_mirrors(), [], [], (0 as [*]i32, 0:u32))
+  let cfg = WeaveCfg(4, 4, 4, 8, 2, 0.35, 0.99, 6.24, 9, 9, 3, no_mirrors(), [], [], 0)
   let before = mark()
   if let wv = weave_run(r, cfg) {
     assert wv.knots == 0 && wv.traps == 0
