@@ -11,7 +11,7 @@
 // previous saved progress back at the end.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const [udid, base = 'https://monkey-fist.revision.site/web/'] = process.argv.slice(2);
+const [udid, base = 'https://monkey-fist.creationix.com/web/'] = process.argv.slice(2);
 if (!udid) throw new Error('usage: node tools/playtest/web.mjs <device UDID> [url]');
 const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
 const JOURNEY = 'J3-MONKEYFIST', OUT = 'build/playtest/web';

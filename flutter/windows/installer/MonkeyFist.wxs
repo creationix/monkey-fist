@@ -29,7 +29,7 @@
 
     <Icon Id="AppIcon" SourceFile="!(bindpath.Resources)\app_icon.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon" />
-    <Property Id="ARPURLINFOABOUT" Value="https://monkey-fist.revision.site/web/" />
+    <Property Id="ARPURLINFOABOUT" Value="https://monkey-fist.creationix.com/web/" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="Monkey Fist">

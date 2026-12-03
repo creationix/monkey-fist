@@ -245,7 +245,7 @@ jobs:
           done
           notes="Monkey Fist $version (build $(git rev-list --count HEAD)), on every platform.
 
-          - Web: https://monkey-fist--$(echo "$GITHUB_REF_NAME" | tr . -).revision.site/web/ is this version for good; https://monkey-fist.revision.site/web/ is always the latest.
+          - Web: https://monkey-fist--$(echo "$GITHUB_REF_NAME" | tr . -).revision.site/web/ is this version for good; https://monkey-fist.creationix.com/web/ is always the latest.
           - Android: download monkey-fist-$version.apk below on the device, and allow your browser to install apps when asked. It's for 64-bit ARM, which every current phone is; the armeabi-v7a APK is for older 32-bit phones, and the x86_64 one for emulators and Chromebooks.
           - macOS (not signed yet): unzip, move Monkey Fist to Applications and open it; when macOS refuses, open Settings > Privacy & Security and choose Open Anyway.
           - Windows (not signed yet): run the .msi to install it, with a Start menu shortcut and no administrator needed, or unzip the .zip and run MonkeyFist.exe; when SmartScreen warns, choose More info > Run anyway.
