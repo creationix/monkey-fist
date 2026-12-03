@@ -58,13 +58,14 @@ Each is one page. Read it before the work it's about, not all of them at the sta
 ## Monkey Fist
 
 See README.md for the layout: `web/` (the browser game, plain JavaScript, no
-build step), `flutter/` (the native apps) and `moonbit/` (the generator,
-compiled to WebAssembly, with its output tracked in `moonbit/dist/`).
+build step), `flutter/` (the native apps) and `encantis/` (the web game's
+generator, compiled to WebAssembly, with its output tracked in
+`encantis/dist/`; `encantis/build.sh` builds it).
 
 - The whole repository is served, so the game is at `<url>/web/`, and `<url>/`
   shows README.md. The web app's manifest scope is `web/`, so the installed
   app opens straight to the game.
-- `web/moonbit` is a symlink to `../moonbit`, which revision follows.
+- `web/encantis` is a symlink to `../encantis`, which revision follows.
 - The game is published only on revision (no GitHub Pages). Offline support is
   revision's worker, registered at the end of `web/app.js` with a skip list for
   tests and docs. Asset URLs carry no `?v=` numbers: revision's caching works by

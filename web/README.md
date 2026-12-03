@@ -277,8 +277,8 @@ The game is this folder (`web/` in the repository). Run these commands here:
 python -m http.server 4173
 ```
 
-Open http://localhost:4173/. `moonbit` here links to the repository's
-`moonbit/` folder, which holds the compiled MoonBit generator the game loads.
+Open http://localhost:4173/. `encantis` here links to the repository's
+`encantis/` folder, which holds the generator the game loads (`dist/core.wasm`).
 `git push revision main` publishes it at https://monkey-fist.revision.site/web/,
 and revision's live session serves the working tree as you save. Tests use Node and Playwright with
 Chromium:

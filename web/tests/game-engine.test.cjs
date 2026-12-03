@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const G = require('../game-engine.js');
+const C = require('../../encantis/web/generator.js').local(); // the game's generator, for Journey levels
 const { FLIP } = require('./fixtures.cjs');
 
 function verify(board) {
@@ -58,7 +59,7 @@ test('Journey spinners have varied approaches and wait on another rope on both g
   const distances = { square: new Set(), hex: new Set() };
   for (let index = 0; index < G.DEFAULT.count; index++) {
     if (!G.spec(G.DEFAULT, index).springs) continue;
-    const b = G.generate({ ...G.DEFAULT, index }); let paths = b.ropes, blocked = 0, bounces = 0; const users = new Map();
+    const b = C.generate({ ...G.DEFAULT, index }); let paths = b.ropes, blocked = 0, bounces = 0; const users = new Map();
     for (const i of b.plan) {
       const move = G.tap(b, paths, i);
       if (move.event === 'bounce') {

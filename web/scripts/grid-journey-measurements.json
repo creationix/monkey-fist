@@ -1,5 +1,35 @@
 [
   {
+    "grid": "hex",
+    "W": 5,
+    "H": 6,
+    "difficulty": 10.75,
+    "mirrors": false,
+    "springs": false,
+    "chapter": 1,
+    "slot": 1,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 0,
+    "seed": "2A4CMP",
+    "par": 1,
+    "ropeCount": 3,
+    "coverage": 0.9667,
+    "play": {
+      "casualWins": 1,
+      "work": 0,
+      "challenge": 0
+    },
+    "targetChallenge": 1.023,
+    "slideStats": {
+      "manualSlides": 0,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "layoutKey": "n9vygd-34oein",
+    "openingChallenge": 0
+  },
+  {
     "grid": "square",
     "W": 4,
     "H": 5,
@@ -20,81 +50,13 @@
       "challenge": 0
     },
     "targetChallenge": 0.524,
-    "complexity": {
-      "edges": 1,
-      "essentialEdges": 1,
-      "joins": 0,
-      "forks": 0,
-      "depth": 2,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 2,
-      "interaction": 0,
-      "revisitedRopes": 0,
-      "partialSlides": 0,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.75
-    },
     "slideStats": {
       "manualSlides": 0,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "layoutKey": "77pph5-mbs1bv",
-    "openingChallenge": 0
-  },
-  {
-    "grid": "hex",
-    "W": 5,
-    "H": 6,
-    "difficulty": 10.75,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 1,
-    "slot": 1,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
-    "seed": "2A4CMP",
-    "par": 2,
-    "ropeCount": 4,
-    "coverage": 0.9667,
-    "play": {
-      "casualWins": 1,
-      "work": 0,
-      "challenge": 0
-    },
-    "targetChallenge": 1.023,
-    "complexity": {
-      "edges": 3,
-      "essentialEdges": 2,
-      "joins": 0,
-      "forks": 0,
-      "depth": 3,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 3,
-      "interaction": 0,
-      "revisitedRopes": 0,
-      "partialSlides": 0,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.5
-    },
-    "slideStats": {
-      "manualSlides": 0,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "layoutKey": "1f1xhp9-b3fzan",
     "openingChallenge": 0
   },
   {
@@ -118,33 +80,44 @@
       "challenge": 2
     },
     "targetChallenge": 1.711,
-    "complexity": {
-      "edges": 6,
-      "essentialEdges": 6,
-      "joins": 1,
-      "forks": 1,
-      "depth": 5,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 4.775,
-      "revisitedRopes": 0,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "layoutKey": "173c636-ecy4ng",
     "openingChallenge": 2
+  },
+  {
+    "grid": "hex",
+    "W": 5,
+    "H": 5,
+    "difficulty": 30.25,
+    "mirrors": false,
+    "springs": false,
+    "chapter": 1,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 13,
+    "seed": "7I0IJP",
+    "par": 3,
+    "ropeCount": 4,
+    "coverage": 0.88,
+    "play": {
+      "casualWins": 0.7292,
+      "work": 1,
+      "challenge": 2.625
+    },
+    "targetChallenge": 2.508,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "layoutKey": "9ue2xe-8q3n5s",
+    "openingChallenge": 2.625
   },
   {
     "grid": "square",
@@ -168,82 +141,14 @@
       "challenge": 3.563
     },
     "targetChallenge": 3.387,
-    "complexity": {
-      "edges": 4,
-      "essentialEdges": 4,
-      "joins": 0,
-      "forks": 1,
-      "depth": 3,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 4,
-      "interaction": 1.75,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "layoutKey": "17gz59o-1szwr0i",
     "openingChallenge": 3.563
-  },
-  {
-    "grid": "hex",
-    "W": 5,
-    "H": 5,
-    "difficulty": 30.25,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 1,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "seed": "1E9HVT9",
-    "par": 4,
-    "ropeCount": 5,
-    "coverage": 0.96,
-    "play": {
-      "casualWins": 0.5625,
-      "work": 1,
-      "challenge": 3.625
-    },
-    "targetChallenge": 2.508,
-    "complexity": {
-      "edges": 4,
-      "essentialEdges": 4,
-      "joins": 0,
-      "forks": 1,
-      "depth": 3,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 4,
-      "interaction": 1.232,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.2
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "layoutKey": "1h2zu02-1kvb21k",
-    "openingChallenge": 3.625
   },
   {
     "grid": "hex",
@@ -255,44 +160,25 @@
     "chapter": 1,
     "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
-    "seed": "1D986P8",
+    "seedAttempt": 7,
+    "seed": "1C59RXC",
     "par": 6,
     "ropeCount": 7,
     "coverage": 0.9143,
     "play": {
-      "casualWins": 0.6875,
+      "casualWins": 0.6979,
       "work": 1,
-      "challenge": 2.875
+      "challenge": 2.813
     },
     "targetChallenge": 2.927,
-    "complexity": {
-      "edges": 6,
-      "essentialEdges": 5,
-      "joins": 0,
-      "forks": 1,
-      "depth": 4,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 0.8286,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.2857142857142857
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
-    "layoutKey": "b01d0q-103res",
-    "openingChallenge": 2.875
+    "layoutKey": "1lybn3d-10gu55z",
+    "openingChallenge": 2.813
   },
   {
     "grid": "square",
@@ -315,29 +201,10 @@
       "challenge": 3.563
     },
     "targetChallenge": 3.387,
-    "complexity": {
-      "edges": 8,
-      "essentialEdges": 6,
-      "joins": 0,
-      "forks": 1,
-      "depth": 5,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 6,
-      "interaction": 1.1667,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.16666666666666666
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "layoutKey": "19763yu-17sey1o",
@@ -353,44 +220,25 @@
     "chapter": 1,
     "slot": 7,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 14,
-    "seed": "1NUPF2S",
-    "par": 5,
+    "seedAttempt": 3,
+    "seed": "QI78WE",
+    "par": 4,
     "ropeCount": 5,
-    "coverage": 0.8857,
+    "coverage": 0.9143,
     "play": {
-      "casualWins": 0.5313,
+      "casualWins": 0.5208,
       "work": 1,
-      "challenge": 3.813
+      "challenge": 3.875
     },
     "targetChallenge": 3.864,
-    "complexity": {
-      "edges": 6,
-      "essentialEdges": 5,
-      "joins": 0,
-      "forks": 0,
-      "depth": 5,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 1.4,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 1
+      "automaticRopes": 2
     },
-    "layoutKey": "14hyemy-1b4mju0",
-    "openingChallenge": 3.813
+    "layoutKey": "4wslo-1kwfjia",
+    "openingChallenge": 3.875
   },
   {
     "grid": "square",
@@ -414,29 +262,10 @@
       "challenge": 4.125
     },
     "targetChallenge": 4.358,
-    "complexity": {
-      "edges": 6,
-      "essentialEdges": 5,
-      "joins": 0,
-      "forks": 1,
-      "depth": 3,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 1.05,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.16666666666666666
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "layoutKey": "wbyjwm-z9yyvc",
@@ -452,45 +281,26 @@
     "chapter": 1,
     "slot": 9,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 9,
+    "seedAttempt": 5,
     "requireSlide": true,
-    "seed": "1S2C3LQ",
-    "par": 5,
+    "seed": "1QYDOTU",
+    "par": 4,
     "ropeCount": 5,
-    "coverage": 0.8857,
+    "coverage": 0.8286,
     "play": {
-      "casualWins": 0.3021,
+      "casualWins": 0.3542,
       "work": 1,
-      "challenge": 5.188
+      "challenge": 4.875
     },
     "targetChallenge": 4.867,
-    "complexity": {
-      "edges": 6,
-      "essentialEdges": 5,
-      "joins": 0,
-      "forks": 0,
-      "depth": 5,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 1.4,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.2
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 1
+      "automaticRopes": 2
     },
-    "layoutKey": "x63pvw-xi5wmy",
-    "openingChallenge": 5.188
+    "layoutKey": "x18c1g-pmtg22",
+    "openingChallenge": 4.875
   },
   {
     "grid": "square",
@@ -513,80 +323,13 @@
       "challenge": 3.25
     },
     "targetChallenge": 3.387,
-    "complexity": {
-      "edges": 14,
-      "essentialEdges": 10,
-      "joins": 0,
-      "forks": 2,
-      "depth": 7,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 10,
-      "interaction": 0.7,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.1
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "layoutKey": "1ysk8vj-79orpt"
-  },
-  {
-    "grid": "hex",
-    "W": 6,
-    "H": 7,
-    "difficulty": 46.667,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 2,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
-    "seed": "T5JQBZ",
-    "par": 5,
-    "ropeCount": 6,
-    "coverage": 0.9048,
-    "play": {
-      "casualWins": 0.5104,
-      "work": 1,
-      "challenge": 3.938
-    },
-    "targetChallenge": 4.027,
-    "complexity": {
-      "edges": 5,
-      "essentialEdges": 5,
-      "joins": 0,
-      "forks": 0,
-      "depth": 5,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 1.05,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.16666666666666666
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "layoutKey": "1h5pv55-1hakjq3"
   },
   {
     "grid": "square",
@@ -610,29 +353,10 @@
       "challenge": 3.938
     },
     "targetChallenge": 3.81,
-    "complexity": {
-      "edges": 7,
-      "essentialEdges": 7,
-      "joins": 0,
-      "forks": 1,
-      "depth": 6,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 7,
-      "interaction": 1.7143,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "mechanicStats": {
@@ -642,6 +366,35 @@
       "manualSprings": 0
     },
     "layoutKey": "1nhqksi-1frgx28"
+  },
+  {
+    "grid": "hex",
+    "W": 6,
+    "H": 7,
+    "difficulty": 46.667,
+    "mirrors": false,
+    "springs": false,
+    "chapter": 2,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 4,
+    "seed": "SBKX92",
+    "par": 6,
+    "ropeCount": 6,
+    "coverage": 0.9524,
+    "play": {
+      "casualWins": 0.4896,
+      "work": 1,
+      "challenge": 4.063
+    },
+    "targetChallenge": 4.027,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 1
+    },
+    "layoutKey": "1ilfp5-1q3k2gb"
   },
   {
     "grid": "square",
@@ -665,29 +418,10 @@
       "challenge": 4.188
     },
     "targetChallenge": 4.247,
-    "complexity": {
-      "edges": 7,
-      "essentialEdges": 7,
-      "joins": 0,
-      "forks": 1,
-      "depth": 4,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 6,
-      "interaction": 0.7438,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.125
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -697,54 +431,6 @@
       "manualSprings": 0
     },
     "layoutKey": "p28xcd-tgx7kj"
-  },
-  {
-    "grid": "hex",
-    "W": 7,
-    "H": 7,
-    "difficulty": 51.111,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 2,
-    "slot": 5,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
-    "seed": "S7W7L7",
-    "par": 9,
-    "ropeCount": 9,
-    "coverage": 0.9388,
-    "play": {
-      "casualWins": 0.4375,
-      "work": 1,
-      "challenge": 4.375
-    },
-    "targetChallenge": 4.47,
-    "complexity": {
-      "edges": 8,
-      "essentialEdges": 7,
-      "joins": 0,
-      "forks": 0,
-      "depth": 7,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 7,
-      "interaction": 0.6741,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.3333333333333333
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 1
-    },
-    "layoutKey": "c56wyc-qb22le"
   },
   {
     "grid": "square",
@@ -768,29 +454,10 @@
       "challenge": 4.688
     },
     "targetChallenge": 4.696,
-    "complexity": {
-      "edges": 15,
-      "essentialEdges": 11,
-      "joins": 1,
-      "forks": 2,
-      "depth": 8,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 10,
-      "interaction": 3.025,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "mechanicStats": {
@@ -804,6 +471,64 @@
   {
     "grid": "hex",
     "W": 6,
+    "H": 7,
+    "difficulty": 60,
+    "mirrors": false,
+    "springs": false,
+    "chapter": 2,
+    "slot": 9,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 4,
+    "seed": "18OFG2K",
+    "par": 5,
+    "ropeCount": 7,
+    "coverage": 0.881,
+    "play": {
+      "casualWins": 0.3542,
+      "work": 1,
+      "challenge": 4.875
+    },
+    "targetChallenge": 5.39,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 3
+    },
+    "layoutKey": "ymh2gk-zmixhe"
+  },
+  {
+    "grid": "hex",
+    "W": 7,
+    "H": 7,
+    "difficulty": 51.111,
+    "mirrors": false,
+    "springs": false,
+    "chapter": 2,
+    "slot": 5,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 3,
+    "seed": "TVTTR1",
+    "par": 7,
+    "ropeCount": 9,
+    "coverage": 0.9388,
+    "play": {
+      "casualWins": 0.5104,
+      "work": 2,
+      "challenge": 4.938
+    },
+    "targetChallenge": 4.47,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 4
+    },
+    "layoutKey": "1mefp14-1l59dwm"
+  },
+  {
+    "grid": "hex",
+    "W": 6,
     "H": 9,
     "difficulty": 42.222,
     "mirrors": false,
@@ -811,41 +536,22 @@
     "chapter": 2,
     "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
+    "seedAttempt": 0,
     "minSprings": 1,
-    "seed": "6XS0MC",
-    "par": 10,
-    "ropeCount": 8,
-    "coverage": 0.8679,
+    "seed": "5TTLUG",
+    "par": 7,
+    "ropeCount": 6,
+    "coverage": 0.9245,
     "play": {
-      "casualWins": 0.7083,
-      "work": 3,
-      "challenge": 4.75
+      "casualWins": 0.5,
+      "work": 2,
+      "challenge": 5
     },
     "targetChallenge": 3.597,
-    "complexity": {
-      "edges": 8,
-      "essentialEdges": 7,
-      "joins": 0,
-      "forks": 0,
-      "depth": 6,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 6,
-      "interaction": 1.4875,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 1,
-      "initialExits": 2,
-      "initialExitFraction": 0.25
-    },
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 1,
       "manualBounces": 1,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 1
     },
     "mechanicStats": {
@@ -854,7 +560,7 @@
       "manualMirrors": 0,
       "manualSprings": 1
     },
-    "layoutKey": "eqz3xc-1srab4e"
+    "layoutKey": "1w18zop-a9ipg7"
   },
   {
     "grid": "square",
@@ -878,29 +584,10 @@
       "challenge": 5.188
     },
     "targetChallenge": 5.156,
-    "complexity": {
-      "edges": 13,
-      "essentialEdges": 11,
-      "joins": 3,
-      "forks": 2,
-      "depth": 8,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 9,
-      "interaction": 4.7,
-      "revisitedRopes": 0,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.3
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -913,54 +600,6 @@
   },
   {
     "grid": "hex",
-    "W": 6,
-    "H": 7,
-    "difficulty": 60,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 2,
-    "slot": 9,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 1,
-    "seed": "17UGMZN",
-    "par": 5,
-    "ropeCount": 6,
-    "coverage": 0.8095,
-    "play": {
-      "casualWins": 0.2813,
-      "work": 1,
-      "challenge": 5.313
-    },
-    "targetChallenge": 5.39,
-    "complexity": {
-      "edges": 6,
-      "essentialEdges": 5,
-      "joins": 0,
-      "forks": 1,
-      "depth": 4,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 5,
-      "interaction": 1.05,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.16666666666666666
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "layoutKey": "3u4kh2-1t4c2c8"
-  },
-  {
-    "grid": "hex",
     "W": 7,
     "H": 8,
     "difficulty": 55.556,
@@ -969,51 +608,32 @@
     "chapter": 2,
     "slot": 7,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 8,
+    "seedAttempt": 6,
     "minMirrors": 2,
     "minSprings": 1,
-    "seed": "F6EMIE",
-    "par": 8,
+    "seed": "HYANG4",
+    "par": 6,
     "ropeCount": 7,
-    "coverage": 0.9245,
+    "coverage": 0.8654,
     "play": {
-      "casualWins": 0.5833,
-      "work": 3,
+      "casualWins": 0.4167,
+      "work": 2,
       "challenge": 5.5
     },
     "targetChallenge": 4.925,
-    "complexity": {
-      "edges": 10,
-      "essentialEdges": 8,
-      "joins": 2,
-      "forks": 2,
-      "depth": 5,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 7,
-      "interaction": 5.1071,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.2857142857142857
-    },
     "slideStats": {
       "manualSlides": 1,
-      "manualBounces": 2,
+      "manualBounces": 1,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
+      "automaticRopes": 3
     },
     "mechanicStats": {
-      "usedMirrors": 2,
+      "usedMirrors": 3,
       "usedSprings": 1,
-      "manualMirrors": 2,
+      "manualMirrors": 3,
       "manualSprings": 1
     },
-    "layoutKey": "1o0qjj2-gbxdwk"
+    "layoutKey": "74opp6-r3slv8"
   },
   {
     "grid": "square",
@@ -1038,29 +658,10 @@
       "challenge": 4.25
     },
     "targetChallenge": 4.81,
-    "complexity": {
-      "edges": 21,
-      "essentialEdges": 18,
-      "joins": 2,
-      "forks": 5,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 18,
-      "interaction": 1.7083,
-      "revisitedRopes": 0,
-      "partialSlides": 0,
-      "bounces": 1,
-      "initialExits": 2,
-      "initialExitFraction": 0.1111111111111111
-    },
     "slideStats": {
       "manualSlides": 0,
       "manualBounces": 1,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -1073,6 +674,42 @@
   },
   {
     "grid": "hex",
+    "W": 7,
+    "H": 8,
+    "difficulty": 56.667,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 3,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 0,
+    "minMirrors": 2,
+    "seed": "1FJ15LH",
+    "par": 7,
+    "ropeCount": 7,
+    "coverage": 0.9231,
+    "play": {
+      "casualWins": 0.5,
+      "work": 2,
+      "challenge": 5
+    },
+    "targetChallenge": 5.04,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "mechanicStats": {
+      "usedMirrors": 4,
+      "usedSprings": 0,
+      "manualMirrors": 4,
+      "manualSprings": 0
+    },
+    "layoutKey": "e2lyg2-1itid5w"
+  },
+  {
+    "grid": "hex",
     "W": 8,
     "H": 9,
     "difficulty": 52.222,
@@ -1081,50 +718,31 @@
     "chapter": 3,
     "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
+    "seedAttempt": 1,
     "minMirrors": 2,
-    "seed": "S1T4EP",
+    "seed": "R7UBBS",
     "par": 9,
-    "ropeCount": 11,
-    "coverage": 0.8986,
+    "ropeCount": 9,
+    "coverage": 0.8696,
     "play": {
-      "casualWins": 0.5313,
+      "casualWins": 0.5,
       "work": 2,
-      "challenge": 4.813
+      "challenge": 5
     },
     "targetChallenge": 4.583,
-    "complexity": {
-      "edges": 14,
-      "essentialEdges": 11,
-      "joins": 0,
-      "forks": 2,
-      "depth": 7,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 9,
-      "interaction": 0.9719,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.09090909090909091
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 2
     },
     "mechanicStats": {
       "usedMirrors": 3,
       "usedSprings": 0,
-      "manualMirrors": 2,
+      "manualMirrors": 3,
       "manualSprings": 0
     },
-    "layoutKey": "f0nmon-tgxa51"
+    "layoutKey": "1iqxg3o-1iyuj42"
   },
   {
     "grid": "square",
@@ -1149,29 +767,10 @@
       "challenge": 5
     },
     "targetChallenge": 5.273,
-    "complexity": {
-      "edges": 18,
-      "essentialEdges": 16,
-      "joins": 2,
-      "forks": 3,
-      "depth": 10,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 14,
-      "interaction": 2.9322,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 1,
-      "initialExits": 3,
-      "initialExitFraction": 0.17647058823529413
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 1,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -1192,97 +791,23 @@
     "chapter": 3,
     "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
+    "seedAttempt": 4,
     "minMirrors": 2,
-    "seed": "FQLMQY",
-    "par": 8,
-    "ropeCount": 7,
-    "coverage": 0.9231,
+    "seed": "ECNMA3",
+    "par": 9,
+    "ropeCount": 8,
+    "coverage": 0.9057,
     "play": {
-      "casualWins": 0.4792,
-      "work": 2,
-      "challenge": 5.125
+      "casualWins": 0.6042,
+      "work": 3,
+      "challenge": 5.375
     },
     "targetChallenge": 5.508,
-    "complexity": {
-      "edges": 12,
-      "essentialEdges": 8,
-      "joins": 0,
-      "forks": 1,
-      "depth": 6,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 7,
-      "interaction": 2,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 3,
       "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 1
-    },
-    "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 0,
-      "manualMirrors": 3,
-      "manualSprings": 0
-    },
-    "layoutKey": "loio3n-1f0fvw5"
-  },
-  {
-    "grid": "hex",
-    "W": 7,
-    "H": 8,
-    "difficulty": 56.667,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 3,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "minMirrors": 2,
-    "seed": "1EZ1Y7J",
-    "par": 8,
-    "ropeCount": 9,
-    "coverage": 0.8868,
-    "play": {
-      "casualWins": 0.4792,
-      "work": 2,
-      "challenge": 5.125
-    },
-    "targetChallenge": 5.04,
-    "complexity": {
-      "edges": 12,
-      "essentialEdges": 10,
-      "joins": 2,
-      "forks": 3,
-      "depth": 7,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 8,
-      "interaction": 4.55,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.1111111111111111
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
+      "repeatedRopes": 1,
+      "automaticRopes": 2
     },
     "mechanicStats": {
       "usedMirrors": 3,
@@ -1290,7 +815,7 @@
       "manualMirrors": 2,
       "manualSprings": 0
     },
-    "layoutKey": "5tsr2s-ovtce2"
+    "layoutKey": "cc53hj-16uljnp"
   },
   {
     "grid": "square",
@@ -1315,29 +840,10 @@
       "challenge": 5.5
     },
     "targetChallenge": 4.358,
-    "complexity": {
-      "edges": 12,
-      "essentialEdges": 11,
-      "joins": 0,
-      "forks": 2,
-      "depth": 6,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 11,
-      "interaction": 0.6818,
-      "revisitedRopes": 0,
-      "partialSlides": 1,
-      "bounces": 1,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 1,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -1369,29 +875,10 @@
       "challenge": 5.5
     },
     "targetChallenge": 5.746,
-    "complexity": {
-      "edges": 15,
-      "essentialEdges": 13,
-      "joins": 1,
-      "forks": 2,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 10,
-      "interaction": 1.7148,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.07692307692307693
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 1,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "layoutKey": "14qqrwn-1iyj4t1"
@@ -1406,43 +893,24 @@
     "chapter": 3,
     "slot": 7,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "seed": "12UQ48R",
-    "par": 11,
-    "ropeCount": 10,
-    "coverage": 0.9683,
+    "seedAttempt": 0,
+    "seed": "13EPBMP",
+    "par": 9,
+    "ropeCount": 9,
+    "coverage": 0.873,
     "play": {
-      "casualWins": 0.5104,
+      "casualWins": 0.5521,
       "work": 3,
-      "challenge": 5.938
+      "challenge": 5.688
     },
     "targetChallenge": 5.987,
-    "complexity": {
-      "edges": 11,
-      "essentialEdges": 9,
-      "joins": 0,
-      "forks": 2,
-      "depth": 7,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 9,
-      "interaction": 0.846,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.2
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 1,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
+      "automaticRopes": 3
     },
-    "layoutKey": "uta98q-f4ecs4"
+    "layoutKey": "fcqu4t-15e0hpz"
   },
   {
     "grid": "hex",
@@ -1454,42 +922,23 @@
     "chapter": 3,
     "slot": 9,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
+    "seedAttempt": 2,
     "minSprings": 1,
-    "seed": "GE4C5V",
-    "par": 11,
-    "ropeCount": 9,
-    "coverage": 0.9524,
+    "seed": "GY3JJT",
+    "par": 10,
+    "ropeCount": 8,
+    "coverage": 0.9206,
     "play": {
-      "casualWins": 0.4167,
-      "work": 3,
+      "casualWins": 0.5833,
+      "work": 4,
       "challenge": 6.5
     },
     "targetChallenge": 6.475,
-    "complexity": {
-      "edges": 10,
-      "essentialEdges": 10,
-      "joins": 2,
-      "forks": 0,
-      "depth": 7,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 9,
-      "interaction": 4.9722,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 1,
-      "initialExits": 3,
-      "initialExitFraction": 0.3333333333333333
-    },
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 3,
       "manualBounces": 1,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 1
+      "repeatedRopes": 1,
+      "automaticRopes": 2
     },
     "mechanicStats": {
       "usedMirrors": 0,
@@ -1497,7 +946,7 @@
       "manualMirrors": 0,
       "manualSprings": 1
     },
-    "layoutKey": "3p087l-10sqzij"
+    "layoutKey": "87rop-1i5lva3"
   },
   {
     "grid": "square",
@@ -1521,29 +970,10 @@
       "challenge": 9.5
     },
     "targetChallenge": 6.23,
-    "complexity": {
-      "edges": 24,
-      "essentialEdges": 20,
-      "joins": 4,
-      "forks": 4,
-      "depth": 10,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 15,
-      "interaction": 5.6167,
-      "revisitedRopes": 4,
-      "partialSlides": 6,
-      "bounces": 1,
-      "initialExits": 2,
-      "initialExitFraction": 0.13333333333333333
-    },
     "slideStats": {
       "manualSlides": 6,
       "manualBounces": 1,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -1553,6 +983,42 @@
       "manualSprings": 1
     },
     "layoutKey": "184hae0-1cflmhq"
+  },
+  {
+    "grid": "hex",
+    "W": 8,
+    "H": 10,
+    "difficulty": 50.449,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 4,
+    "slot": 1,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 6,
+    "minMirrors": 3,
+    "seed": "1I21MWO",
+    "par": 9,
+    "ropeCount": 11,
+    "coverage": 0.8684,
+    "play": {
+      "casualWins": 0.4688,
+      "work": 1,
+      "challenge": 4.188
+    },
+    "targetChallenge": 4.403,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 3
+    },
+    "mechanicStats": {
+      "usedMirrors": 4,
+      "usedSprings": 0,
+      "manualMirrors": 3,
+      "manualSprings": 0
+    },
+    "layoutKey": "qksiyy-1ta4qto"
   },
   {
     "grid": "square",
@@ -1576,29 +1042,10 @@
       "challenge": 4.25
     },
     "targetChallenge": 4.452,
-    "complexity": {
-      "edges": 41,
-      "essentialEdges": 32,
-      "joins": 6,
-      "forks": 6,
-      "depth": 17,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 10,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 25,
-      "interaction": 4.3611,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 6,
-      "initialExitFraction": 0.21428571428571427
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -1631,29 +1078,10 @@
       "challenge": 4.813
     },
     "targetChallenge": 4.358,
-    "complexity": {
-      "edges": 24,
-      "essentialEdges": 22,
-      "joins": 6,
-      "forks": 6,
-      "depth": 12,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 10,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 13,
-      "interaction": 4.6039,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.125
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -1663,62 +1091,6 @@
       "manualSprings": 0
     },
     "layoutKey": "danu5z-1tzijzd"
-  },
-  {
-    "grid": "hex",
-    "W": 8,
-    "H": 12,
-    "difficulty": 51.423,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 4,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "ODAMRJ",
-    "par": 11,
-    "ropeCount": 10,
-    "coverage": 0.8778,
-    "play": {
-      "casualWins": 0.6667,
-      "work": 3,
-      "challenge": 5
-    },
-    "targetChallenge": 4.502,
-    "complexity": {
-      "edges": 17,
-      "essentialEdges": 9,
-      "joins": 0,
-      "forks": 0,
-      "depth": 10,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 10,
-      "interaction": 0,
-      "revisitedRopes": 0,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 1,
-      "initialExitFraction": 0.1
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 2,
-      "manualMirrors": 3,
-      "manualSprings": 2
-    },
-    "layoutKey": "1uhqv3c-1omy1u"
   },
   {
     "grid": "square",
@@ -1741,142 +1113,13 @@
       "challenge": 4.438
     },
     "targetChallenge": 4.656,
-    "complexity": {
-      "edges": 24,
-      "essentialEdges": 17,
-      "joins": 2,
-      "forks": 5,
-      "depth": 5,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 14,
-      "interaction": 1.9657,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.11764705882352941
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 7
     },
     "layoutKey": "1qzrtqn-d7to49"
-  },
-  {
-    "grid": "hex",
-    "W": 8,
-    "H": 10,
-    "difficulty": 50.449,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 4,
-    "slot": 1,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
-    "minMirrors": 3,
-    "seed": "1JPZ92I",
-    "par": 8,
-    "ropeCount": 10,
-    "coverage": 0.8533,
-    "play": {
-      "casualWins": 0.4896,
-      "work": 2,
-      "challenge": 5.063
-    },
-    "targetChallenge": 4.403,
-    "complexity": {
-      "edges": 13,
-      "essentialEdges": 10,
-      "joins": 0,
-      "forks": 1,
-      "depth": 6,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 9,
-      "interaction": 1.128,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.2
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
-    },
-    "mechanicStats": {
-      "usedMirrors": 5,
-      "usedSprings": 0,
-      "manualMirrors": 3,
-      "manualSprings": 0
-    },
-    "layoutKey": "1rzsmbu-m2v3gw"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 10,
-    "difficulty": 54.509,
-    "mirrors": false,
-    "springs": true,
-    "chapter": 4,
-    "slot": 9,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
-    "minSprings": 2,
-    "seed": "8KFBBZ",
-    "par": 10,
-    "ropeCount": 11,
-    "coverage": 0.9082,
-    "play": {
-      "casualWins": 0.5417,
-      "work": 3,
-      "challenge": 5.75
-    },
-    "targetChallenge": 4.817,
-    "complexity": {
-      "edges": 10,
-      "essentialEdges": 10,
-      "joins": 1,
-      "forks": 1,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 8,
-      "interaction": 1.7583,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.2727272727272727
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "1jdbrfu-1qrrjuo"
   },
   {
     "grid": "hex",
@@ -1888,51 +1131,105 @@
     "chapter": 4,
     "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
+    "seedAttempt": 4,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "F7C6T",
-    "par": 11,
-    "ropeCount": 11,
-    "coverage": 0.9247,
+    "seed": "57QHU",
+    "par": 14,
+    "ropeCount": 12,
+    "coverage": 0.8511,
     "play": {
-      "casualWins": 0.5417,
-      "work": 3,
-      "challenge": 5.75
+      "casualWins": 0.8333,
+      "work": 4,
+      "challenge": 5
     },
     "targetChallenge": 4.604,
-    "complexity": {
-      "edges": 15,
-      "essentialEdges": 11,
-      "joins": 1,
-      "forks": 3,
-      "depth": 7,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 9,
-      "interaction": 2.2779,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.2727272727272727
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
     },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "cbo548-l58fo6"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 10,
+    "difficulty": 54.509,
+    "mirrors": false,
+    "springs": true,
+    "chapter": 4,
+    "slot": 9,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 4,
+    "minSprings": 2,
+    "seed": "7QGI92",
+    "par": 12,
+    "ropeCount": 12,
+    "coverage": 0.9592,
+    "play": {
+      "casualWins": 0.625,
+      "work": 3,
+      "challenge": 5.25
+    },
+    "targetChallenge": 4.817,
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
-      "usedMirrors": 4,
+      "usedMirrors": 0,
       "usedSprings": 2,
-      "manualMirrors": 4,
+      "manualMirrors": 0,
       "manualSprings": 2
     },
-    "layoutKey": "1f8dx2v-14547w5"
+    "layoutKey": "1i1a0jx-z63uin"
+  },
+  {
+    "grid": "hex",
+    "W": 8,
+    "H": 12,
+    "difficulty": 51.423,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 4,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 3,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "NTBFDL",
+    "par": 14,
+    "ropeCount": 13,
+    "coverage": 0.9213,
+    "play": {
+      "casualWins": 0.7083,
+      "work": 4,
+      "challenge": 5.75
+    },
+    "targetChallenge": 4.502,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 3
+    },
+    "mechanicStats": {
+      "usedMirrors": 5,
+      "usedSprings": 2,
+      "manualMirrors": 5,
+      "manualSprings": 2
+    },
+    "layoutKey": "1f54u9h-wn8jvj"
   },
   {
     "grid": "hex",
@@ -1948,39 +1245,20 @@
     "minMirrors": 3,
     "minSprings": 2,
     "seed": "1B0MUWI",
-    "par": 12,
+    "par": 11,
     "ropeCount": 12,
-    "coverage": 0.8692,
+    "coverage": 0.8598,
     "play": {
-      "casualWins": 0.3333,
+      "casualWins": 0.4167,
       "work": 3,
-      "challenge": 7
+      "challenge": 6.5
     },
     "targetChallenge": 4.709,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 11,
-      "joins": 0,
-      "forks": 2,
-      "depth": 8,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 11,
-      "interaction": 0.7521,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.16666666666666666
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
+      "automaticRopes": 4
     },
     "mechanicStats": {
       "usedMirrors": 3,
@@ -1988,7 +1266,7 @@
       "manualMirrors": 3,
       "manualSprings": 2
     },
-    "layoutKey": "1malnrh-kqqcnr"
+    "layoutKey": "chgj9v-2b7mpl"
   },
   {
     "grid": "square",
@@ -2013,29 +1291,10 @@
       "challenge": 7.5
     },
     "targetChallenge": 4.763,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 20,
-      "joins": 2,
-      "forks": 7,
-      "depth": 9,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 18,
-      "interaction": 2.4083,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.15789473684210525
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -2068,29 +1327,10 @@
       "challenge": 10
     },
     "targetChallenge": 4.552,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 16,
-      "joins": 0,
-      "forks": 3,
-      "depth": 13,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 0.6741,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.1111111111111111
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -2100,6 +1340,42 @@
       "manualSprings": 2
     },
     "layoutKey": "1fgp03d-qru2b"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 11,
+    "difficulty": 56.634,
+    "mirrors": false,
+    "springs": true,
+    "chapter": 5,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 1,
+    "minSprings": 2,
+    "seed": "DVGTGG",
+    "par": 9,
+    "ropeCount": 9,
+    "coverage": 0.9074,
+    "play": {
+      "casualWins": 0.7083,
+      "work": 3,
+      "challenge": 4.75
+    },
+    "targetChallenge": 5.037,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 3
+    },
+    "mechanicStats": {
+      "usedMirrors": 0,
+      "usedSprings": 2,
+      "manualMirrors": 0,
+      "manualSprings": 2
+    },
+    "layoutKey": "p2rz5t-1wwjj5j"
   },
   {
     "grid": "square",
@@ -2124,29 +1400,10 @@
       "challenge": 4.75
     },
     "targetChallenge": 4.871,
-    "complexity": {
-      "edges": 37,
-      "essentialEdges": 31,
-      "joins": 2,
-      "forks": 5,
-      "depth": 15,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 31,
-      "interaction": 1.9165,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.125
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -2179,29 +1436,10 @@
       "challenge": 5.063
     },
     "targetChallenge": 5.32,
-    "complexity": {
-      "edges": 35,
-      "essentialEdges": 31,
-      "joins": 5,
-      "forks": 6,
-      "depth": 13,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 28,
-      "interaction": 4.0357,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.10714285714285714
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -2235,29 +1473,10 @@
       "challenge": 5.25
     },
     "targetChallenge": 5.206,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 14,
-      "joins": 3,
-      "forks": 4,
-      "depth": 7,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 13,
-      "interaction": 3.6731,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.15384615384615385
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 1
     },
     "mechanicStats": {
@@ -2267,61 +1486,6 @@
       "manualSprings": 2
     },
     "layoutKey": "1ohdg1c-1xpt5fu"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 12,
-    "difficulty": 58.792,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 5,
-    "slot": 7,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
-    "minMirrors": 3,
-    "seed": "11PVEDB",
-    "par": 11,
-    "ropeCount": 15,
-    "coverage": 0.9043,
-    "play": {
-      "casualWins": 0.4167,
-      "work": 2,
-      "challenge": 5.5
-    },
-    "targetChallenge": 5.263,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 13,
-      "joins": 1,
-      "forks": 2,
-      "depth": 9,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 12,
-      "interaction": 1.8847,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 5,
-      "initialExitFraction": 0.3333333333333333
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 6
-    },
-    "mechanicStats": {
-      "usedMirrors": 5,
-      "usedSprings": 0,
-      "manualMirrors": 4,
-      "manualSprings": 0
-    },
-    "layoutKey": "gv1bue-skv6g4"
   },
   {
     "grid": "square",
@@ -2344,32 +1508,49 @@
       "challenge": 5.5
     },
     "targetChallenge": 4.981,
-    "complexity": {
-      "edges": 20,
-      "essentialEdges": 16,
-      "joins": 2,
-      "forks": 3,
-      "depth": 10,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 13,
-      "interaction": 2.3365,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.23529411764705882
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "layoutKey": "1y6dy3n-1mdthw5"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 12,
+    "difficulty": 58.792,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 5,
+    "slot": 7,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 2,
+    "minMirrors": 3,
+    "seed": "129ULR9",
+    "par": 13,
+    "ropeCount": 13,
+    "coverage": 0.9123,
+    "play": {
+      "casualWins": 0.4479,
+      "work": 2,
+      "challenge": 5.313
+    },
+    "targetChallenge": 5.263,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "mechanicStats": {
+      "usedMirrors": 6,
+      "usedSprings": 0,
+      "manualMirrors": 5,
+      "manualSprings": 0
+    },
+    "layoutKey": "11q1m9-xggqb"
   },
   {
     "grid": "square",
@@ -2393,29 +1574,10 @@
       "challenge": 5.875
     },
     "targetChallenge": 5.092,
-    "complexity": {
-      "edges": 27,
-      "essentialEdges": 23,
-      "joins": 4,
-      "forks": 5,
-      "depth": 10,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 16,
-      "interaction": 3.5969,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.14285714285714285
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 1
     },
     "mechanicStats": {
@@ -2436,161 +1598,31 @@
     "chapter": 5,
     "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
+    "seedAttempt": 3,
     "minSprings": 2,
-    "seed": "1PBL4JT",
-    "par": 18,
-    "ropeCount": 16,
-    "coverage": 0.9153,
+    "seed": "1OHMBGW",
+    "par": 13,
+    "ropeCount": 11,
+    "coverage": 0.9237,
     "play": {
-      "casualWins": 0.75,
-      "work": 5,
-      "challenge": 6.5
+      "casualWins": 0.5,
+      "work": 3,
+      "challenge": 6
     },
     "targetChallenge": 5.149,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 17,
-      "joins": 3,
-      "forks": 3,
-      "depth": 9,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 13,
-      "interaction": 3.8273,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.25
-    },
-    "slideStats": {
-      "manualSlides": 3,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "b2v6nc-pzlmke"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 11,
-    "difficulty": 56.634,
-    "mirrors": false,
-    "springs": true,
-    "chapter": 5,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
-    "minSprings": 2,
-    "seed": "E5GF5F",
-    "par": 13,
-    "ropeCount": 12,
-    "coverage": 0.9722,
-    "play": {
-      "casualWins": 0.5417,
-      "work": 4,
-      "challenge": 6.75
-    },
-    "targetChallenge": 5.037,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 12,
-      "joins": 1,
-      "forks": 2,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 10,
-      "interaction": 2.2875,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.25
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "2u0iou-8eldus"
-  },
-  {
-    "grid": "hex",
-    "W": 9,
-    "H": 10,
-    "difficulty": 59.881,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 5,
-    "slot": 9,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 10,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "9AQZ86",
-    "par": 10,
-    "ropeCount": 11,
-    "coverage": 0.8824,
-    "play": {
-      "casualWins": 0.3333,
-      "work": 3,
-      "challenge": 7
-    },
-    "targetChallenge": 5.378,
-    "complexity": {
-      "edges": 10,
-      "essentialEdges": 7,
-      "joins": 0,
-      "forks": 3,
-      "depth": 5,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 8,
-      "interaction": 0.1521,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.36363636363636365
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 1
     },
     "mechanicStats": {
-      "usedMirrors": 3,
+      "usedMirrors": 0,
       "usedSprings": 2,
-      "manualMirrors": 3,
+      "manualMirrors": 0,
       "manualSprings": 2
     },
-    "layoutKey": "t8u0sl-njf6uf"
+    "layoutKey": "1nnmiyb-8bokz9"
   },
   {
     "grid": "hex",
@@ -2602,43 +1634,24 @@
     "chapter": 5,
     "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
+    "seedAttempt": 4,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "AWMNQV",
-    "par": 12,
-    "ropeCount": 14,
-    "coverage": 0.9674,
+    "seed": "ACNGCX",
+    "par": 13,
+    "ropeCount": 11,
+    "coverage": 0.913,
     "play": {
-      "casualWins": 0.2083,
-      "work": 3,
-      "challenge": 7.75
+      "casualWins": 0.5417,
+      "work": 4,
+      "challenge": 6.75
     },
     "targetChallenge": 4.926,
-    "complexity": {
-      "edges": 17,
-      "essentialEdges": 12,
-      "joins": 1,
-      "forks": 3,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 12,
-      "interaction": 1.5837,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.21428571428571427
-    },
     "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 2,
+      "manualSlides": 0,
+      "manualBounces": 4,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
+      "automaticRopes": 2
     },
     "mechanicStats": {
       "usedMirrors": 6,
@@ -2646,7 +1659,44 @@
       "manualMirrors": 6,
       "manualSprings": 2
     },
-    "layoutKey": "rb2y-u6dlj4"
+    "layoutKey": "rz1dwg-v1tj6q"
+  },
+  {
+    "grid": "hex",
+    "W": 9,
+    "H": 10,
+    "difficulty": 59.881,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 5,
+    "slot": 9,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 5,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "CDU3BQ",
+    "par": 13,
+    "ropeCount": 10,
+    "coverage": 0.869,
+    "play": {
+      "casualWins": 0.625,
+      "work": 5,
+      "challenge": 7.25
+    },
+    "targetChallenge": 5.378,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "mechanicStats": {
+      "usedMirrors": 4,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "p6zf1r-6z3785"
   },
   {
     "grid": "square",
@@ -2670,29 +1720,10 @@
       "challenge": 5.938
     },
     "targetChallenge": 5.79,
-    "complexity": {
-      "edges": 34,
-      "essentialEdges": 28,
-      "joins": 4,
-      "forks": 6,
-      "depth": 11,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 24,
-      "interaction": 3.1642,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.11538461538461539
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "mechanicStats": {
@@ -2702,6 +1733,42 @@
       "manualSprings": 0
     },
     "layoutKey": "1fgdcha-mpyreo"
+  },
+  {
+    "grid": "hex",
+    "W": 9,
+    "H": 13,
+    "difficulty": 64.29,
+    "mirrors": false,
+    "springs": true,
+    "chapter": 6,
+    "slot": 7,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 4,
+    "minSprings": 2,
+    "seed": "1YDVS46",
+    "par": 13,
+    "ropeCount": 11,
+    "coverage": 0.9043,
+    "play": {
+      "casualWins": 0.6667,
+      "work": 4,
+      "challenge": 6
+    },
+    "targetChallenge": 5.849,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 3,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "mechanicStats": {
+      "usedMirrors": 0,
+      "usedSprings": 2,
+      "manualMirrors": 0,
+      "manualSprings": 2
+    },
+    "layoutKey": "197q4sk-1c4dtji"
   },
   {
     "grid": "square",
@@ -2725,29 +1792,10 @@
       "challenge": 6
     },
     "targetChallenge": 5.552,
-    "complexity": {
-      "edges": 30,
-      "essentialEdges": 26,
-      "joins": 4,
-      "forks": 6,
-      "depth": 13,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 22,
-      "interaction": 3.9091,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.09090909090909091
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 1,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -2780,29 +1828,10 @@
       "challenge": 6.188
     },
     "targetChallenge": 5.436,
-    "complexity": {
-      "edges": 37,
-      "essentialEdges": 32,
-      "joins": 6,
-      "forks": 7,
-      "depth": 17,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 10,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 26,
-      "interaction": 4.3185,
-      "revisitedRopes": 1,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.1111111111111111
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -2815,50 +1844,31 @@
   },
   {
     "grid": "hex",
-    "W": 9,
-    "H": 13,
-    "difficulty": 64.29,
+    "W": 10,
+    "H": 10,
+    "difficulty": 63.181,
     "mirrors": false,
     "springs": true,
     "chapter": 6,
-    "slot": 7,
+    "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
+    "seedAttempt": 3,
     "minSprings": 2,
-    "seed": "1YXUZI4",
+    "seed": "1CQ39SH",
     "par": 13,
-    "ropeCount": 13,
-    "coverage": 0.913,
+    "ropeCount": 11,
+    "coverage": 0.9592,
     "play": {
-      "casualWins": 0.75,
-      "work": 5,
+      "casualWins": 0.5833,
+      "work": 4,
       "challenge": 6.5
     },
-    "targetChallenge": 5.849,
-    "complexity": {
-      "edges": 19,
-      "essentialEdges": 16,
-      "joins": 3,
-      "forks": 4,
-      "depth": 7,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 12,
-      "interaction": 4.5399,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 1,
-      "initialExitFraction": 0.07692307692307693
-    },
+    "targetChallenge": 5.73,
     "slideStats": {
-      "manualSlides": 3,
+      "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
+      "automaticRopes": 2
     },
     "mechanicStats": {
       "usedMirrors": 0,
@@ -2866,63 +1876,7 @@
       "manualMirrors": 0,
       "manualSprings": 2
     },
-    "layoutKey": "bg3t8a-1c2q34"
-  },
-  {
-    "grid": "hex",
-    "W": 9,
-    "H": 11,
-    "difficulty": 65.404,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 6,
-    "slot": 9,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 1,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "12CYH3J",
-    "par": 11,
-    "ropeCount": 12,
-    "coverage": 0.8936,
-    "play": {
-      "casualWins": 0.4583,
-      "work": 4,
-      "challenge": 7.25
-    },
-    "targetChallenge": 5.97,
-    "complexity": {
-      "edges": 13,
-      "essentialEdges": 11,
-      "joins": 1,
-      "forks": 1,
-      "depth": 7,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 11,
-      "interaction": 2.2167,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.25
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
-    },
-    "mechanicStats": {
-      "usedMirrors": 3,
-      "usedSprings": 2,
-      "manualMirrors": 3,
-      "manualSprings": 2
-    },
-    "layoutKey": "rqpgyx-1o6sr9f"
+    "layoutKey": "xrla3-1bwmnbx"
   },
   {
     "grid": "square",
@@ -2945,143 +1899,13 @@
       "challenge": 6.688
     },
     "targetChallenge": 5.91,
-    "complexity": {
-      "edges": 29,
-      "essentialEdges": 24,
-      "joins": 5,
-      "forks": 5,
-      "depth": 13,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 19,
-      "interaction": 4.6301,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.19047619047619047
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "layoutKey": "s654yc-1478xpq"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 10,
-    "difficulty": 63.181,
-    "mirrors": false,
-    "springs": true,
-    "chapter": 6,
-    "slot": 5,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 1,
-    "minSprings": 2,
-    "seed": "1C642EJ",
-    "par": 17,
-    "ropeCount": 15,
-    "coverage": 0.9388,
-    "play": {
-      "casualWins": 0.4583,
-      "work": 4,
-      "challenge": 7.25
-    },
-    "targetChallenge": 5.73,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 15,
-      "joins": 2,
-      "forks": 0,
-      "depth": 12,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 14,
-      "interaction": 3.024,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.26666666666666666
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "1syvt08-t6lgc2"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 10,
-    "difficulty": 62.076,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 6,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "1MWN3JC",
-    "par": 11,
-    "ropeCount": 10,
-    "coverage": 0.883,
-    "play": {
-      "casualWins": 0.25,
-      "work": 3,
-      "challenge": 7.5
-    },
-    "targetChallenge": 5.611,
-    "complexity": {
-      "edges": 13,
-      "essentialEdges": 10,
-      "joins": 0,
-      "forks": 0,
-      "depth": 10,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 10,
-      "interaction": 0.7,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 0,
-      "initialExitFraction": 0
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 2,
-      "manualMirrors": 4,
-      "manualSprings": 2
-    },
-    "layoutKey": "bs714o-18h8p0i"
   },
   {
     "grid": "hex",
@@ -3093,51 +1917,106 @@
     "chapter": 6,
     "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
+    "seedAttempt": 2,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "X0MN1",
+    "seed": "N10Y2",
     "par": 15,
-    "ropeCount": 15,
-    "coverage": 0.9115,
+    "ropeCount": 12,
+    "coverage": 0.8783,
     "play": {
-      "casualWins": 0.375,
-      "work": 4,
-      "challenge": 7.75
+      "casualWins": 0.75,
+      "work": 5,
+      "challenge": 6.5
     },
     "targetChallenge": 5.494,
-    "complexity": {
-      "edges": 20,
-      "essentialEdges": 14,
-      "joins": 1,
-      "forks": 3,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 13,
-      "interaction": 1.633,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.13333333333333333
-    },
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 2
+    },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "k8h9g7-1o8hnk5"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 10,
+    "difficulty": 62.076,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 6,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 7,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "1OAL407",
+    "par": 11,
+    "ropeCount": 11,
+    "coverage": 0.9247,
+    "play": {
+      "casualWins": 0.375,
+      "work": 3,
+      "challenge": 6.75
+    },
+    "targetChallenge": 5.611,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 3
     },
     "mechanicStats": {
       "usedMirrors": 5,
       "usedSprings": 2,
-      "manualMirrors": 5,
+      "manualMirrors": 3,
       "manualSprings": 2
     },
-    "layoutKey": "bvogrs-q7p2u2"
+    "layoutKey": "45ofwc-1rmnji"
+  },
+  {
+    "grid": "hex",
+    "W": 9,
+    "H": 11,
+    "difficulty": 65.404,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 6,
+    "slot": 9,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 7,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "11SZ9PL",
+    "par": 13,
+    "ropeCount": 10,
+    "coverage": 0.8617,
+    "play": {
+      "casualWins": 0.5417,
+      "work": 5,
+      "challenge": 7.75
+    },
+    "targetChallenge": 5.97,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 2
+    },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "1l7ucv-1l93dsd"
   },
   {
     "grid": "square",
@@ -3162,29 +2041,10 @@
       "challenge": 8
     },
     "targetChallenge": 5.67,
-    "complexity": {
-      "edges": 41,
-      "essentialEdges": 36,
-      "joins": 8,
-      "forks": 10,
-      "depth": 11,
-      "branchingDepth": 5,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 27,
-      "interaction": 4.4195,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 5,
-      "initialExitFraction": 0.16129032258064516
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -3217,29 +2077,10 @@
       "challenge": 5.625
     },
     "targetChallenge": 6.277,
-    "complexity": {
-      "edges": 38,
-      "essentialEdges": 32,
-      "joins": 2,
-      "forks": 5,
-      "depth": 17,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 28,
-      "interaction": 2.3929,
-      "revisitedRopes": 1,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.03571428571428571
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 6
     },
     "mechanicStats": {
@@ -3249,62 +2090,6 @@
       "manualSprings": 0
     },
     "layoutKey": "r9bxmq-123g6cs"
-  },
-  {
-    "grid": "hex",
-    "W": 9,
-    "H": 16,
-    "difficulty": 68.766,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 7,
-    "slot": 5,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "1VLLI5Z",
-    "par": 20,
-    "ropeCount": 19,
-    "coverage": 0.8978,
-    "play": {
-      "casualWins": 0.7083,
-      "work": 4,
-      "challenge": 5.75
-    },
-    "targetChallenge": 6.339,
-    "complexity": {
-      "edges": 24,
-      "essentialEdges": 18,
-      "joins": 2,
-      "forks": 3,
-      "depth": 12,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 2.156,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 3,
-      "initialExits": 4,
-      "initialExitFraction": 0.21052631578947367
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 3,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
-    },
-    "mechanicStats": {
-      "usedMirrors": 5,
-      "usedSprings": 2,
-      "manualMirrors": 5,
-      "manualSprings": 2
-    },
-    "layoutKey": "84d6ip-1o2a9kf"
   },
   {
     "grid": "hex",
@@ -3319,47 +2104,28 @@
     "seedAttempt": 0,
     "minMirrors": 3,
     "seed": "1IGF7FB",
-    "par": 16,
+    "par": 12,
     "ropeCount": 15,
-    "coverage": 0.8833,
+    "coverage": 0.8862,
     "play": {
-      "casualWins": 0.4688,
-      "work": 3,
-      "challenge": 6.188
+      "casualWins": 0.2813,
+      "work": 2,
+      "challenge": 6.313
     },
     "targetChallenge": 6.092,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 19,
-      "joins": 2,
-      "forks": 4,
-      "depth": 12,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 9,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 12,
-      "interaction": 3.2927,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.2
-    },
     "slideStats": {
-      "manualSlides": 3,
+      "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
+      "automaticRopes": 5
     },
     "mechanicStats": {
-      "usedMirrors": 6,
+      "usedMirrors": 3,
       "usedSprings": 0,
-      "manualMirrors": 4,
+      "manualMirrors": 3,
       "manualSprings": 0
     },
-    "layoutKey": "1pspsnx-18u5o6z"
+    "layoutKey": "1sbuz8o-r1x2he"
   },
   {
     "grid": "square",
@@ -3383,29 +2149,10 @@
       "challenge": 6.688
     },
     "targetChallenge": 6.031,
-    "complexity": {
-      "edges": 37,
-      "essentialEdges": 32,
-      "joins": 5,
-      "forks": 7,
-      "depth": 14,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 26,
-      "interaction": 3.2585,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.13793103448275862
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -3415,6 +2162,80 @@
       "manualSprings": 0
     },
     "layoutKey": "wuph6u-ltvutk"
+  },
+  {
+    "grid": "hex",
+    "W": 9,
+    "H": 12,
+    "difficulty": 67.642,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 7,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 7,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "7NE1PW",
+    "par": 15,
+    "ropeCount": 14,
+    "coverage": 0.9126,
+    "play": {
+      "casualWins": 0.6667,
+      "work": 5,
+      "challenge": 7
+    },
+    "targetChallenge": 6.215,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 4
+    },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "566g3h-82zvfz"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 13,
+    "difficulty": 69.894,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 7,
+    "slot": 7,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 1,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "J7QOAQ",
+    "par": 17,
+    "ropeCount": 17,
+    "coverage": 0.9355,
+    "play": {
+      "casualWins": 0.5833,
+      "work": 5,
+      "challenge": 7.5
+    },
+    "targetChallenge": 6.463,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 5
+    },
+    "mechanicStats": {
+      "usedMirrors": 4,
+      "usedSprings": 2,
+      "manualMirrors": 4,
+      "manualSprings": 2
+    },
+    "layoutKey": "9dxyo3-ra03yh"
   },
   {
     "grid": "square",
@@ -3438,29 +2259,10 @@
       "challenge": 7.5
     },
     "targetChallenge": 6.526,
-    "complexity": {
-      "edges": 41,
-      "essentialEdges": 34,
-      "joins": 6,
-      "forks": 9,
-      "depth": 16,
-      "branchingDepth": 4,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 27,
-      "interaction": 4.4259,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 1,
-      "initialExitFraction": 0.037037037037037035
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -3470,6 +2272,35 @@
       "manualSprings": 2
     },
     "layoutKey": "asouba-4o7w4s"
+  },
+  {
+    "grid": "hex",
+    "W": 8,
+    "H": 16,
+    "difficulty": 71.025,
+    "mirrors": false,
+    "springs": false,
+    "chapter": 7,
+    "slot": 9,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 2,
+    "seed": "84U2RP",
+    "par": 14,
+    "ropeCount": 18,
+    "coverage": 0.8984,
+    "play": {
+      "casualWins": 0.2396,
+      "work": 2,
+      "challenge": 6.563
+    },
+    "targetChallenge": 6.589,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 6
+    },
+    "layoutKey": "12x5bwo-jcn77m"
   },
   {
     "grid": "square",
@@ -3494,29 +2325,10 @@
       "challenge": 7.75
     },
     "targetChallenge": 6.153,
-    "complexity": {
-      "edges": 25,
-      "essentialEdges": 21,
-      "joins": 2,
-      "forks": 2,
-      "depth": 10,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 3,
-      "largestCoupledGroup": 17,
-      "interaction": 1.8428,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.17391304347826086
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 1,
-      "interleavedRopes": 3,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -3529,99 +2341,32 @@
   },
   {
     "grid": "hex",
-    "W": 8,
+    "W": 9,
     "H": 16,
-    "difficulty": 71.025,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 7,
-    "slot": 9,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "seed": "84U2RP",
-    "par": 15,
-    "ropeCount": 14,
-    "coverage": 0.9297,
-    "play": {
-      "casualWins": 0.4479,
-      "work": 3,
-      "challenge": 6.313
-    },
-    "targetChallenge": 6.589,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 14,
-      "joins": 1,
-      "forks": 2,
-      "depth": 7,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 3,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 7,
-      "interaction": 2.0625,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.14285714285714285
-    },
-    "slideStats": {
-      "manualSlides": 3,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "layoutKey": "xhz2w2-1x0puzg"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 13,
-    "difficulty": 69.894,
+    "difficulty": 68.766,
     "mirrors": true,
     "springs": true,
     "chapter": 7,
-    "slot": 7,
+    "slot": 5,
     "journeySeed": "MONKEYFIST",
     "seedAttempt": 2,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "IXR2LR",
-    "par": 16,
-    "ropeCount": 17,
-    "coverage": 0.871,
+    "seed": "1V1MAS1",
+    "par": 19,
+    "ropeCount": 19,
+    "coverage": 0.9058,
     "play": {
       "casualWins": 0.1667,
       "work": 4,
       "challenge": 9
     },
-    "targetChallenge": 6.463,
-    "complexity": {
-      "edges": 32,
-      "essentialEdges": 24,
-      "joins": 4,
-      "forks": 7,
-      "depth": 11,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 4.3057,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.11764705882352941
-    },
+    "targetChallenge": 6.339,
     "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
+      "manualSlides": 1,
+      "manualBounces": 3,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
+      "automaticRopes": 4
     },
     "mechanicStats": {
       "usedMirrors": 4,
@@ -3629,7 +2374,7 @@
       "manualMirrors": 4,
       "manualSprings": 2
     },
-    "layoutKey": "kium45-kvn8vz"
+    "layoutKey": "zd0fol-gwt2hf"
   },
   {
     "grid": "square",
@@ -3653,29 +2398,10 @@
       "challenge": 9
     },
     "targetChallenge": 6.401,
-    "complexity": {
-      "edges": 25,
-      "essentialEdges": 19,
-      "joins": 3,
-      "forks": 4,
-      "depth": 13,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 17,
-      "interaction": 3.6787,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.16666666666666666
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "mechanicStats": {
@@ -3685,62 +2411,6 @@
       "manualSprings": 2
     },
     "layoutKey": "i1f5hq-74mywo"
-  },
-  {
-    "grid": "hex",
-    "W": 9,
-    "H": 12,
-    "difficulty": 67.642,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 7,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "87D93U",
-    "par": 12,
-    "ropeCount": 10,
-    "coverage": 0.8824,
-    "play": {
-      "casualWins": 0.2083,
-      "work": 5,
-      "challenge": 9.75
-    },
-    "targetChallenge": 6.215,
-    "complexity": {
-      "edges": 18,
-      "essentialEdges": 13,
-      "joins": 3,
-      "forks": 2,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 10,
-      "interaction": 5.025,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 1,
-      "initialExitFraction": 0.1
-    },
-    "slideStats": {
-      "manualSlides": 3,
-      "manualBounces": 2,
-      "repeatedRopes": 1,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
-    },
-    "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 2,
-      "manualMirrors": 4,
-      "manualSprings": 2
-    },
-    "layoutKey": "81zggr-o1eu8h"
   },
   {
     "grid": "square",
@@ -3764,29 +2434,10 @@
       "challenge": 6.313
     },
     "targetChallenge": 6.907,
-    "complexity": {
-      "edges": 43,
-      "essentialEdges": 38,
-      "joins": 6,
-      "forks": 8,
-      "depth": 14,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 33,
-      "interaction": 3.7777,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.11764705882352941
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -3807,106 +2458,67 @@
     "chapter": 8,
     "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
+    "seedAttempt": 4,
     "minMirrors": 3,
-    "seed": "1OLYVRN",
-    "par": 12,
-    "ropeCount": 13,
-    "coverage": 0.9035,
+    "seed": "1PZWW8I",
+    "par": 14,
+    "ropeCount": 12,
+    "coverage": 0.8621,
     "play": {
-      "casualWins": 0.2292,
-      "work": 2,
-      "challenge": 6.625
+      "casualWins": 0.5208,
+      "work": 4,
+      "challenge": 6.875
     },
     "targetChallenge": 6.716,
-    "complexity": {
-      "edges": 15,
-      "essentialEdges": 12,
-      "joins": 1,
-      "forks": 3,
-      "depth": 7,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 11,
-      "interaction": 1.8067,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.15384615384615385
-    },
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 4,
       "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
+      "repeatedRopes": 1,
+      "automaticRopes": 2
     },
     "mechanicStats": {
-      "usedMirrors": 6,
+      "usedMirrors": 4,
       "usedSprings": 0,
-      "manualMirrors": 5,
+      "manualMirrors": 4,
       "manualSprings": 0
     },
-    "layoutKey": "15jd8dj-1yrlzdt"
+    "layoutKey": "fwi8qk-1jb048u"
   },
   {
     "grid": "hex",
     "W": 9,
     "H": 16,
-    "difficulty": 74.433,
+    "difficulty": 73.294,
     "mirrors": true,
-    "springs": true,
+    "springs": false,
     "chapter": 8,
-    "slot": 5,
+    "slot": 3,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
+    "seedAttempt": 1,
     "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "A0UQKH",
+    "seed": "21PFSF",
     "par": 15,
-    "ropeCount": 16,
-    "coverage": 0.9118,
+    "ropeCount": 15,
+    "coverage": 0.8786,
     "play": {
-      "casualWins": 0.5417,
-      "work": 4,
-      "challenge": 6.75
+      "casualWins": 0.3333,
+      "work": 3,
+      "challenge": 7
     },
-    "targetChallenge": 6.972,
-    "complexity": {
-      "edges": 18,
-      "essentialEdges": 16,
-      "joins": 0,
-      "forks": 2,
-      "depth": 8,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 15,
-      "interaction": 0.8422,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 1,
-      "initialExitFraction": 0.0625
-    },
+    "targetChallenge": 6.843,
     "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
+      "manualSlides": 3,
+      "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
+      "automaticRopes": 3
     },
     "mechanicStats": {
-      "usedMirrors": 6,
-      "usedSprings": 2,
-      "manualMirrors": 3,
-      "manualSprings": 2
+      "usedMirrors": 4,
+      "usedSprings": 0,
+      "manualMirrors": 4,
+      "manualSprings": 0
     },
-    "layoutKey": "1ue0a00-fgcw1a"
+    "layoutKey": "qji8s8-bu41sy"
   },
   {
     "grid": "square",
@@ -3929,142 +2541,13 @@
       "challenge": 6.625
     },
     "targetChallenge": 6.652,
-    "complexity": {
-      "edges": 26,
-      "essentialEdges": 22,
-      "joins": 1,
-      "forks": 4,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 21,
-      "interaction": 1.5144,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 1,
-      "initialExitFraction": 0.045454545454545456
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "layoutKey": "rgv480-1gchudq"
-  },
-  {
-    "grid": "hex",
-    "W": 9,
-    "H": 16,
-    "difficulty": 73.294,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 8,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "minMirrors": 3,
-    "seed": "2BP1HE",
-    "par": 14,
-    "ropeCount": 17,
-    "coverage": 0.8993,
-    "play": {
-      "casualWins": 0.1875,
-      "work": 2,
-      "challenge": 6.875
-    },
-    "targetChallenge": 6.843,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 15,
-      "joins": 2,
-      "forks": 1,
-      "depth": 9,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 14,
-      "interaction": 2.564,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 6,
-      "initialExitFraction": 0.35294117647058826
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
-    },
-    "mechanicStats": {
-      "usedMirrors": 5,
-      "usedSprings": 0,
-      "manualMirrors": 4,
-      "manualSprings": 0
-    },
-    "layoutKey": "1px0bku-f197pk"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 12,
-    "difficulty": 75.575,
-    "mirrors": false,
-    "springs": true,
-    "chapter": 8,
-    "slot": 7,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
-    "minSprings": 2,
-    "seed": "EWW4U4",
-    "par": 13,
-    "ropeCount": 17,
-    "coverage": 0.9407,
-    "play": {
-      "casualWins": 0.2917,
-      "work": 3,
-      "challenge": 7.25
-    },
-    "targetChallenge": 7.101,
-    "complexity": {
-      "edges": 15,
-      "essentialEdges": 13,
-      "joins": 1,
-      "forks": 2,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 11,
-      "interaction": 1.1766,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 5,
-      "initialExitFraction": 0.29411764705882354
-    },
-    "slideStats": {
-      "manualSlides": 1,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 7
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "16ygc7p-10xu1qr"
   },
   {
     "grid": "hex",
@@ -4076,43 +2559,97 @@
     "chapter": 8,
     "slot": 9,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 7,
+    "seedAttempt": 0,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "1NHUZVR",
-    "par": 19,
-    "ropeCount": 16,
-    "coverage": 0.888,
+    "seed": "1MNW6SU",
+    "par": 11,
+    "ropeCount": 11,
+    "coverage": 0.8952,
     "play": {
-      "casualWins": 0.625,
-      "work": 5,
+      "casualWins": 0.4583,
+      "work": 4,
       "challenge": 7.25
     },
     "targetChallenge": 7.231,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 13,
-      "joins": 0,
-      "forks": 1,
-      "depth": 6,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 3,
-      "largestCoupledGroup": 6,
-      "interaction": 0.625,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 5,
-      "initialExitFraction": 0.3125
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 4
     },
+    "mechanicStats": {
+      "usedMirrors": 4,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "v9c00x-125iwz3"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 12,
+    "difficulty": 75.575,
+    "mirrors": false,
+    "springs": true,
+    "chapter": 8,
+    "slot": 7,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 0,
+    "minSprings": 2,
+    "seed": "DSXQ28",
+    "par": 12,
+    "ropeCount": 14,
+    "coverage": 0.8644,
+    "play": {
+      "casualWins": 0.4583,
+      "work": 4,
+      "challenge": 7.25
+    },
+    "targetChallenge": 7.101,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 6
+    },
+    "mechanicStats": {
+      "usedMirrors": 0,
+      "usedSprings": 2,
+      "manualMirrors": 0,
+      "manualSprings": 2
+    },
+    "layoutKey": "jmil6z-wxlytt"
+  },
+  {
+    "grid": "hex",
+    "W": 9,
+    "H": 16,
+    "difficulty": 74.433,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 8,
+    "slot": 5,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 2,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "AAUC9G",
+    "par": 16,
+    "ropeCount": 14,
+    "coverage": 0.8921,
+    "play": {
+      "casualWins": 0.5833,
+      "work": 5,
+      "challenge": 7.5
+    },
+    "targetChallenge": 6.972,
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
+      "automaticRopes": 3
     },
     "mechanicStats": {
       "usedMirrors": 3,
@@ -4120,7 +2657,7 @@
       "manualMirrors": 3,
       "manualSprings": 2
     },
-    "layoutKey": "1afrasq-1ac7k88"
+    "layoutKey": "a509gl-976qwz"
   },
   {
     "grid": "square",
@@ -4145,29 +2682,10 @@
       "challenge": 7.5
     },
     "targetChallenge": 7.036,
-    "complexity": {
-      "edges": 25,
-      "essentialEdges": 22,
-      "joins": 4,
-      "forks": 5,
-      "depth": 12,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 18,
-      "interaction": 4.5833,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.1111111111111111
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -4200,29 +2718,10 @@
       "challenge": 8.5
     },
     "targetChallenge": 7.166,
-    "complexity": {
-      "edges": 18,
-      "essentialEdges": 14,
-      "joins": 2,
-      "forks": 4,
-      "depth": 9,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 12,
-      "interaction": 3.151,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.21428571428571427
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -4256,29 +2755,10 @@
       "challenge": 9.25
     },
     "targetChallenge": 6.779,
-    "complexity": {
-      "edges": 24,
-      "essentialEdges": 19,
-      "joins": 3,
-      "forks": 3,
-      "depth": 10,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 18,
-      "interaction": 3.625,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.2222222222222222
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -4312,29 +2792,10 @@
       "challenge": 7
     },
     "targetChallenge": 7.56,
-    "complexity": {
-      "edges": 26,
-      "essentialEdges": 18,
-      "joins": 2,
-      "forks": 5,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 17,
-      "interaction": 1.5243,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 3,
-      "initialExits": 4,
-      "initialExitFraction": 0.2
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 3,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -4347,58 +2808,39 @@
   },
   {
     "grid": "hex",
-    "W": 11,
-    "H": 12,
-    "difficulty": 79.014,
+    "W": 10,
+    "H": 13,
+    "difficulty": 77.865,
     "mirrors": true,
     "springs": false,
     "chapter": 9,
-    "slot": 3,
+    "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
+    "seedAttempt": 5,
     "minMirrors": 3,
-    "seed": "T3FPIT",
+    "seed": "1GZ51EA",
     "par": 16,
-    "ropeCount": 17,
-    "coverage": 0.8527,
+    "ropeCount": 14,
+    "coverage": 0.8571,
     "play": {
-      "casualWins": 0.125,
-      "work": 2,
-      "challenge": 7.25
+      "casualWins": 0.4896,
+      "work": 4,
+      "challenge": 7.063
     },
-    "targetChallenge": 7.494,
-    "complexity": {
-      "edges": 16,
-      "essentialEdges": 15,
-      "joins": 1,
-      "forks": 2,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 14,
-      "interaction": 1.7028,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 5,
-      "initialExitFraction": 0.29411764705882354
-    },
+    "targetChallenge": 7.362,
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 4,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
+      "automaticRopes": 2
     },
     "mechanicStats": {
-      "usedMirrors": 3,
+      "usedMirrors": 4,
       "usedSprings": 0,
-      "manualMirrors": 3,
+      "manualMirrors": 4,
       "manualSprings": 0
     },
-    "layoutKey": "1wjxxwq-1dz3s2o"
+    "layoutKey": "1djxcdf-oohv61"
   },
   {
     "grid": "square",
@@ -4422,29 +2864,10 @@
       "challenge": 7.313
     },
     "targetChallenge": 7.297,
-    "complexity": {
-      "edges": 36,
-      "essentialEdges": 28,
-      "joins": 4,
-      "forks": 4,
-      "depth": 16,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 22,
-      "interaction": 3.43,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.11538461538461539
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -4478,29 +2901,10 @@
       "challenge": 7.5
     },
     "targetChallenge": 7.693,
-    "complexity": {
-      "edges": 30,
-      "essentialEdges": 23,
-      "joins": 3,
-      "forks": 5,
-      "depth": 11,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 23,
-      "interaction": 2.9511,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.13043478260869565
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -4523,96 +2927,58 @@
     "journeySeed": "MONKEYFIST",
     "seedAttempt": 1,
     "seed": "RVSL32",
-    "par": 19,
-    "ropeCount": 20,
-    "coverage": 0.9167,
+    "par": 15,
+    "ropeCount": 15,
+    "coverage": 0.8542,
     "play": {
-      "casualWins": 0.1458,
+      "casualWins": 0.2083,
       "work": 3,
-      "challenge": 8.125
+      "challenge": 7.75
     },
     "targetChallenge": 7.895,
-    "complexity": {
-      "edges": 27,
-      "essentialEdges": 24,
-      "joins": 4,
-      "forks": 4,
-      "depth": 14,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 10,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 19,
-      "interaction": 4.559,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.1
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 3
     },
-    "layoutKey": "r6yjxs-1hqh6aa"
+    "layoutKey": "1qpfuu3-qnvbb5"
   },
   {
     "grid": "hex",
-    "W": 10,
-    "H": 13,
-    "difficulty": 77.865,
+    "W": 11,
+    "H": 12,
+    "difficulty": 79.014,
     "mirrors": true,
     "springs": false,
     "chapter": 9,
-    "slot": 1,
+    "slot": 3,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
+    "seedAttempt": 5,
     "minMirrors": 3,
-    "seed": "1H94N39",
-    "par": 16,
-    "ropeCount": 16,
-    "coverage": 0.88,
+    "seed": "R5IHO0",
+    "par": 12,
+    "ropeCount": 17,
+    "coverage": 0.8583,
     "play": {
-      "casualWins": 0.0729,
+      "casualWins": 0.0521,
       "work": 2,
-      "challenge": 7.563
+      "challenge": 7.688
     },
-    "targetChallenge": 7.362,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 17,
-      "joins": 1,
-      "forks": 4,
-      "depth": 11,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 13,
-      "interaction": 2.191,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.1875
-    },
+    "targetChallenge": 7.494,
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
+      "automaticRopes": 7
     },
     "mechanicStats": {
       "usedMirrors": 5,
       "usedSprings": 0,
-      "manualMirrors": 5,
+      "manualMirrors": 4,
       "manualSprings": 0
     },
-    "layoutKey": "n0pqe9-1t0mqen"
+    "layoutKey": "jexfii-k74pd8"
   },
   {
     "grid": "hex",
@@ -4624,43 +2990,24 @@
     "chapter": 9,
     "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
+    "seedAttempt": 5,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "102VQ9",
-    "par": 15,
-    "ropeCount": 16,
-    "coverage": 0.9304,
+    "seed": "Q3A1A",
+    "par": 14,
+    "ropeCount": 12,
+    "coverage": 0.887,
     "play": {
       "casualWins": 0.375,
       "work": 4,
       "challenge": 7.75
     },
     "targetChallenge": 7.627,
-    "complexity": {
-      "edges": 17,
-      "essentialEdges": 14,
-      "joins": 1,
-      "forks": 2,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 12,
-      "interaction": 1.5938,
-      "revisitedRopes": 1,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.1875
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
+      "automaticRopes": 2
     },
     "mechanicStats": {
       "usedMirrors": 3,
@@ -4668,7 +3015,7 @@
       "manualMirrors": 3,
       "manualSprings": 2
     },
-    "layoutKey": "1lqwzna-7ebyr4"
+    "layoutKey": "mz1w8-kze5ru"
   },
   {
     "grid": "hex",
@@ -4680,43 +3027,24 @@
     "chapter": 9,
     "slot": 7,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
+    "seedAttempt": 0,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "15HR56K",
-    "par": 16,
-    "ropeCount": 16,
-    "coverage": 0.9054,
+    "seed": "14NSC3N",
+    "par": 17,
+    "ropeCount": 18,
+    "coverage": 0.8716,
     "play": {
-      "casualWins": 0.375,
-      "work": 4,
-      "challenge": 7.75
+      "casualWins": 0.5,
+      "work": 5,
+      "challenge": 8
     },
     "targetChallenge": 7.76,
-    "complexity": {
-      "edges": 19,
-      "essentialEdges": 16,
-      "joins": 1,
-      "forks": 3,
-      "depth": 10,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 12,
-      "interaction": 1.5672,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.125
-    },
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 6
     },
     "mechanicStats": {
       "usedMirrors": 4,
@@ -4724,7 +3052,7 @@
       "manualMirrors": 3,
       "manualSprings": 2
     },
-    "layoutKey": "j04gbi-tjf87k"
+    "layoutKey": "1093y1m-od2xwc"
   },
   {
     "grid": "square",
@@ -4748,29 +3076,10 @@
       "challenge": 9.25
     },
     "targetChallenge": 7.827,
-    "complexity": {
-      "edges": 20,
-      "essentialEdges": 17,
-      "joins": 1,
-      "forks": 3,
-      "depth": 11,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 1.6953,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.11764705882352941
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
@@ -4803,29 +3112,10 @@
       "challenge": 9.5
     },
     "targetChallenge": 7.428,
-    "complexity": {
-      "edges": 25,
-      "essentialEdges": 20,
-      "joins": 2,
-      "forks": 2,
-      "depth": 13,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 16,
-      "interaction": 2.5788,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.15789473684210525
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -4835,61 +3125,6 @@
       "manualSprings": 2
     },
     "layoutKey": "9qx5dl-4q56qf"
-  },
-  {
-    "grid": "hex",
-    "W": 11,
-    "H": 15,
-    "difficulty": 85.948,
-    "mirrors": false,
-    "springs": true,
-    "chapter": 10,
-    "slot": 5,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 1,
-    "minSprings": 2,
-    "seed": "1JNYD2",
-    "par": 19,
-    "ropeCount": 19,
-    "coverage": 0.9632,
-    "play": {
-      "casualWins": 0.4167,
-      "work": 4,
-      "challenge": 7.5
-    },
-    "targetChallenge": 8.302,
-    "complexity": {
-      "edges": 30,
-      "essentialEdges": 23,
-      "joins": 7,
-      "forks": 8,
-      "depth": 11,
-      "branchingDepth": 4,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 4.7407,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.21052631578947367
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "775pn4-1tv9ezy"
   },
   {
     "grid": "square",
@@ -4914,29 +3149,10 @@
       "challenge": 7.75
     },
     "targetChallenge": 7.962,
-    "complexity": {
-      "edges": 25,
-      "essentialEdges": 20,
-      "joins": 4,
-      "forks": 5,
-      "depth": 10,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 18,
-      "interaction": 3.8056,
-      "revisitedRopes": 1,
-      "partialSlides": 1,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.1111111111111111
-    },
     "slideStats": {
       "manualSlides": 1,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -4950,49 +3166,66 @@
   {
     "grid": "hex",
     "W": 11,
+    "H": 14,
+    "difficulty": 88.274,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 10,
+    "slot": 9,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 2,
+    "minMirrors": 3,
+    "seed": "OQZDVZ",
+    "par": 19,
+    "ropeCount": 20,
+    "coverage": 0.8867,
+    "play": {
+      "casualWins": 0.1667,
+      "work": 3,
+      "challenge": 8
+    },
+    "targetChallenge": 8.578,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 4
+    },
+    "mechanicStats": {
+      "usedMirrors": 4,
+      "usedSprings": 0,
+      "manualMirrors": 3,
+      "manualSprings": 0
+    },
+    "layoutKey": "puzbis-qatnfy"
+  },
+  {
+    "grid": "hex",
+    "W": 11,
     "H": 15,
-    "difficulty": 83.628,
+    "difficulty": 85.948,
     "mirrors": false,
     "springs": true,
     "chapter": 10,
-    "slot": 1,
+    "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
+    "seedAttempt": 5,
     "minSprings": 2,
-    "seed": "LVTXU9",
-    "par": 13,
-    "ropeCount": 18,
-    "coverage": 0.908,
+    "seed": "2NMD4Y",
+    "par": 24,
+    "ropeCount": 22,
+    "coverage": 0.9448,
     "play": {
-      "casualWins": 0.3333,
-      "work": 4,
-      "challenge": 8
+      "casualWins": 0.4583,
+      "work": 5,
+      "challenge": 8.25
     },
-    "targetChallenge": 8.03,
-    "complexity": {
-      "edges": 20,
-      "essentialEdges": 18,
-      "joins": 3,
-      "forks": 4,
-      "depth": 7,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 17,
-      "interaction": 3.2759,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.2222222222222222
-    },
+    "targetChallenge": 8.302,
     "slideStats": {
-      "manualSlides": 2,
+      "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 9
+      "automaticRopes": 3
     },
     "mechanicStats": {
       "usedMirrors": 0,
@@ -5000,62 +3233,7 @@
       "manualMirrors": 0,
       "manualSprings": 2
     },
-    "layoutKey": "153n1zk-1q17kdy"
-  },
-  {
-    "grid": "hex",
-    "W": 12,
-    "H": 13,
-    "difficulty": 87.11,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 10,
-    "slot": 7,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 3,
-    "minMirrors": 3,
-    "seed": "1DJ1HJM",
-    "par": 19,
-    "ropeCount": 22,
-    "coverage": 0.9007,
-    "play": {
-      "casualWins": 0.1458,
-      "work": 3,
-      "challenge": 8.125
-    },
-    "targetChallenge": 8.44,
-    "complexity": {
-      "edges": 28,
-      "essentialEdges": 23,
-      "joins": 1,
-      "forks": 2,
-      "depth": 12,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 3,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 19,
-      "interaction": 1.7425,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.09090909090909091
-    },
-    "slideStats": {
-      "manualSlides": 3,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 6
-    },
-    "mechanicStats": {
-      "usedMirrors": 5,
-      "usedSprings": 0,
-      "manualMirrors": 4,
-      "manualSprings": 0
-    },
-    "layoutKey": "1lb7g3h-jtvqaz"
+    "layoutKey": "zmgt6l-64c6m7"
   },
   {
     "grid": "square",
@@ -5080,29 +3258,10 @@
       "challenge": 8.25
     },
     "targetChallenge": 8.098,
-    "complexity": {
-      "edges": 42,
-      "essentialEdges": 37,
-      "joins": 8,
-      "forks": 7,
-      "depth": 16,
-      "branchingDepth": 6,
-      "mutualWaitGroups": 0,
-      "mutualWaitRopes": 0,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 32,
-      "interaction": 4.4479,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 5,
-      "initialExitFraction": 0.15151515151515152
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -5112,6 +3271,42 @@
       "manualSprings": 2
     },
     "layoutKey": "1k92d1t-7omjur"
+  },
+  {
+    "grid": "hex",
+    "W": 12,
+    "H": 13,
+    "difficulty": 87.11,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 10,
+    "slot": 7,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 1,
+    "minMirrors": 3,
+    "seed": "1CZ2A5O",
+    "par": 16,
+    "ropeCount": 18,
+    "coverage": 0.9267,
+    "play": {
+      "casualWins": 0.0833,
+      "work": 3,
+      "challenge": 8.5
+    },
+    "targetChallenge": 8.44,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 5
+    },
+    "mechanicStats": {
+      "usedMirrors": 6,
+      "usedSprings": 0,
+      "manualMirrors": 3,
+      "manualSprings": 0
+    },
+    "layoutKey": "1is2wu9-1f9xkl7"
   },
   {
     "grid": "square",
@@ -5134,29 +3329,10 @@
       "challenge": 8.375
     },
     "targetChallenge": 8.371,
-    "complexity": {
-      "edges": 43,
-      "essentialEdges": 36,
-      "joins": 8,
-      "forks": 10,
-      "depth": 13,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 29,
-      "interaction": 4.4572,
-      "revisitedRopes": 4,
-      "partialSlides": 5,
-      "bounces": 0,
-      "initialExits": 8,
-      "initialExitFraction": 0.24242424242424243
-    },
     "slideStats": {
       "manualSlides": 5,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "layoutKey": "mb93vo-gkc4pq"
@@ -5164,57 +3340,38 @@
   {
     "grid": "hex",
     "W": 11,
-    "H": 14,
-    "difficulty": 88.274,
-    "mirrors": true,
-    "springs": false,
+    "H": 15,
+    "difficulty": 83.628,
+    "mirrors": false,
+    "springs": true,
     "chapter": 10,
-    "slot": 9,
+    "slot": 1,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 1,
-    "minMirrors": 3,
-    "seed": "P0YZKY",
+    "seedAttempt": 2,
+    "minSprings": 2,
+    "seed": "MFT587",
     "par": 17,
-    "ropeCount": 15,
-    "coverage": 0.8609,
+    "ropeCount": 17,
+    "coverage": 0.9141,
     "play": {
-      "casualWins": 0.0833,
-      "work": 3,
+      "casualWins": 0.25,
+      "work": 4,
       "challenge": 8.5
     },
-    "targetChallenge": 8.578,
-    "complexity": {
-      "edges": 23,
-      "essentialEdges": 18,
-      "joins": 4,
-      "forks": 2,
-      "depth": 9,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 3,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 14,
-      "interaction": 5.464,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.13333333333333333
-    },
+    "targetChallenge": 8.03,
     "slideStats": {
-      "manualSlides": 3,
-      "manualBounces": 0,
+      "manualSlides": 2,
+      "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 1
+      "automaticRopes": 4
     },
     "mechanicStats": {
-      "usedMirrors": 3,
-      "usedSprings": 0,
-      "manualMirrors": 3,
-      "manualSprings": 0
+      "usedMirrors": 0,
+      "usedSprings": 2,
+      "manualMirrors": 0,
+      "manualSprings": 2
     },
-    "layoutKey": "hbq81l-u0azrb"
+    "layoutKey": "1tgjnq5-tqsue7"
   },
   {
     "grid": "square",
@@ -5238,29 +3395,10 @@
       "challenge": 8.5
     },
     "targetChallenge": 8.234,
-    "complexity": {
-      "edges": 23,
-      "essentialEdges": 17,
-      "joins": 1,
-      "forks": 4,
-      "depth": 6,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 3,
-      "largestCoupledGroup": 10,
-      "interaction": 1.5225,
-      "revisitedRopes": 3,
-      "partialSlides": 6,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.11764705882352941
-    },
     "slideStats": {
       "manualSlides": 6,
       "manualBounces": 0,
       "repeatedRopes": 2,
-      "interleavedRopes": 3,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -5270,6 +3408,43 @@
       "manualSprings": 0
     },
     "layoutKey": "j1xckj-k2nunl"
+  },
+  {
+    "grid": "hex",
+    "W": 11,
+    "H": 13,
+    "difficulty": 84.787,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 10,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 3,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "PYMIBQ",
+    "par": 22,
+    "ropeCount": 21,
+    "coverage": 0.8768,
+    "play": {
+      "casualWins": 0.1667,
+      "work": 4,
+      "challenge": 9
+    },
+    "targetChallenge": 8.166,
+    "slideStats": {
+      "manualSlides": 2,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 3
+    },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "dt9q9e-rdhhy8"
   },
   {
     "grid": "square",
@@ -5294,29 +3469,10 @@
       "challenge": 9.25
     },
     "targetChallenge": 8.509,
-    "complexity": {
-      "edges": 24,
-      "essentialEdges": 21,
-      "joins": 2,
-      "forks": 2,
-      "depth": 14,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 19,
-      "interaction": 2.9868,
-      "revisitedRopes": 3,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.10526315789473684
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -5329,51 +3485,32 @@
   },
   {
     "grid": "hex",
-    "W": 11,
-    "H": 13,
-    "difficulty": 84.787,
+    "W": 12,
+    "H": 14,
+    "difficulty": 91.776,
     "mirrors": true,
     "springs": true,
-    "chapter": 10,
-    "slot": 3,
+    "chapter": 11,
+    "slot": 5,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 0,
+    "seedAttempt": 2,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "POMWMR",
-    "par": 20,
-    "ropeCount": 19,
-    "coverage": 0.9275,
+    "seed": "A0GLTC",
+    "par": 19,
+    "ropeCount": 17,
+    "coverage": 0.8834,
     "play": {
-      "casualWins": 0.2083,
+      "casualWins": 0.5,
       "work": 5,
-      "challenge": 9.75
+      "challenge": 8
     },
-    "targetChallenge": 8.166,
-    "complexity": {
-      "edges": 23,
-      "essentialEdges": 20,
-      "joins": 2,
-      "forks": 4,
-      "depth": 11,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 9,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 18,
-      "interaction": 3.3003,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.15789473684210525
-    },
+    "targetChallenge": 8.997,
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 3
     },
     "mechanicStats": {
       "usedMirrors": 3,
@@ -5381,7 +3518,7 @@
       "manualMirrors": 3,
       "manualSprings": 2
     },
-    "layoutKey": "13pcl5a-1u6uz1k"
+    "layoutKey": "739295-vbdxe3"
   },
   {
     "grid": "square",
@@ -5405,29 +3542,10 @@
       "challenge": 8.438
     },
     "targetChallenge": 8.787,
-    "complexity": {
-      "edges": 42,
-      "essentialEdges": 35,
-      "joins": 5,
-      "forks": 5,
-      "depth": 20,
-      "branchingDepth": 4,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 3,
-      "largestCoupledGroup": 26,
-      "interaction": 3.3343,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 0,
-      "initialExits": 5,
-      "initialExitFraction": 0.14705882352941177
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 1
     },
     "mechanicStats": {
@@ -5437,6 +3555,79 @@
       "manualSprings": 0
     },
     "layoutKey": "qbrm8n-1dwcn79"
+  },
+  {
+    "grid": "hex",
+    "W": 11,
+    "H": 13,
+    "difficulty": 90.607,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 11,
+    "slot": 3,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 1,
+    "minMirrors": 3,
+    "seed": "YSIPGZ",
+    "par": 17,
+    "ropeCount": 18,
+    "coverage": 0.8759,
+    "play": {
+      "casualWins": 0.0521,
+      "work": 3,
+      "challenge": 8.688
+    },
+    "targetChallenge": 8.857,
+    "slideStats": {
+      "manualSlides": 3,
+      "manualBounces": 0,
+      "repeatedRopes": 0,
+      "automaticRopes": 4
+    },
+    "mechanicStats": {
+      "usedMirrors": 6,
+      "usedSprings": 0,
+      "manualMirrors": 4,
+      "manualSprings": 0
+    },
+    "layoutKey": "5wchc1-1c5ovj"
+  },
+  {
+    "grid": "hex",
+    "W": 12,
+    "H": 13,
+    "difficulty": 89.44,
+    "mirrors": true,
+    "springs": true,
+    "chapter": 11,
+    "slot": 1,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 1,
+    "minMirrors": 3,
+    "minSprings": 2,
+    "seed": "1VJ5C8T",
+    "par": 16,
+    "ropeCount": 18,
+    "coverage": 0.9128,
+    "play": {
+      "casualWins": 0.0417,
+      "work": 3,
+      "challenge": 8.75
+    },
+    "targetChallenge": 8.717,
+    "slideStats": {
+      "manualSlides": 1,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 5
+    },
+    "mechanicStats": {
+      "usedMirrors": 5,
+      "usedSprings": 2,
+      "manualMirrors": 3,
+      "manualSprings": 2
+    },
+    "layoutKey": "1sugqdl-1bo60z"
   },
   {
     "grid": "square",
@@ -5460,29 +3651,10 @@
       "challenge": 8.75
     },
     "targetChallenge": 8.647,
-    "complexity": {
-      "edges": 27,
-      "essentialEdges": 24,
-      "joins": 5,
-      "forks": 7,
-      "depth": 12,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 19,
-      "interaction": 4.8816,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 1,
-      "initialExitFraction": 0.05263157894736842
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -5515,29 +3687,10 @@
       "challenge": 8.75
     },
     "targetChallenge": 9.068,
-    "complexity": {
-      "edges": 37,
-      "essentialEdges": 33,
-      "joins": 3,
-      "forks": 5,
-      "depth": 14,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 27,
-      "interaction": 2.5371,
-      "revisitedRopes": 3,
-      "partialSlides": 4,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.0967741935483871
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -5547,172 +3700,6 @@
       "manualSprings": 2
     },
     "layoutKey": "umbs9-1rq9ax7"
-  },
-  {
-    "grid": "hex",
-    "W": 11,
-    "H": 13,
-    "difficulty": 90.607,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 11,
-    "slot": 3,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "minMirrors": 3,
-    "seed": "Z2IB5Y",
-    "par": 15,
-    "ropeCount": 15,
-    "coverage": 0.8849,
-    "play": {
-      "casualWins": 0.1875,
-      "work": 4,
-      "challenge": 8.875
-    },
-    "targetChallenge": 8.857,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 17,
-      "joins": 2,
-      "forks": 2,
-      "depth": 9,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 3,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 15,
-      "interaction": 3.4083,
-      "revisitedRopes": 2,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.2
-    },
-    "slideStats": {
-      "manualSlides": 4,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
-    },
-    "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 0,
-      "manualMirrors": 4,
-      "manualSprings": 0
-    },
-    "layoutKey": "1w4fi28-1afy4ca"
-  },
-  {
-    "grid": "hex",
-    "W": 11,
-    "H": 16,
-    "difficulty": 92.946,
-    "mirrors": true,
-    "springs": false,
-    "chapter": 11,
-    "slot": 7,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "minMirrors": 3,
-    "seed": "1MJTCDU",
-    "par": 20,
-    "ropeCount": 20,
-    "coverage": 0.9,
-    "play": {
-      "casualWins": 0.1771,
-      "work": 4,
-      "challenge": 8.938
-    },
-    "targetChallenge": 9.138,
-    "complexity": {
-      "edges": 32,
-      "essentialEdges": 22,
-      "joins": 1,
-      "forks": 3,
-      "depth": 13,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 7,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 20,
-      "interaction": 2.15,
-      "revisitedRopes": 3,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 2,
-      "initialExitFraction": 0.1
-    },
-    "slideStats": {
-      "manualSlides": 4,
-      "manualBounces": 0,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
-    },
-    "mechanicStats": {
-      "usedMirrors": 6,
-      "usedSprings": 0,
-      "manualMirrors": 6,
-      "manualSprings": 0
-    },
-    "layoutKey": "5pyfrq-xb3iz0"
-  },
-  {
-    "grid": "hex",
-    "W": 12,
-    "H": 13,
-    "difficulty": 89.44,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 11,
-    "slot": 1,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 4,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "1U57BRY",
-    "par": 16,
-    "ropeCount": 18,
-    "coverage": 0.8725,
-    "play": {
-      "casualWins": 0.1667,
-      "work": 4,
-      "challenge": 9
-    },
-    "targetChallenge": 8.717,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 15,
-      "joins": 0,
-      "forks": 2,
-      "depth": 8,
-      "branchingDepth": 0,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 3,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 15,
-      "interaction": 0.575,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.16666666666666666
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 6
-    },
-    "mechanicStats": {
-      "usedMirrors": 5,
-      "usedSprings": 2,
-      "manualMirrors": 5,
-      "manualSprings": 2
-    },
-    "layoutKey": "vsq9cn-1umxjpp"
   },
   {
     "grid": "square",
@@ -5735,32 +3722,49 @@
       "challenge": 8.313
     },
     "targetChallenge": 8.927,
-    "complexity": {
-      "edges": 30,
-      "essentialEdges": 28,
-      "joins": 8,
-      "forks": 8,
-      "depth": 13,
-      "branchingDepth": 5,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 2,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 22,
-      "interaction": 4.9331,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.17391304347826086
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 2
     },
     "layoutKey": "r78769-1qjommz"
+  },
+  {
+    "grid": "hex",
+    "W": 11,
+    "H": 16,
+    "difficulty": 92.946,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 11,
+    "slot": 7,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 4,
+    "minMirrors": 3,
+    "seed": "1KVVQ80",
+    "par": 24,
+    "ropeCount": 24,
+    "coverage": 0.9017,
+    "play": {
+      "casualWins": 0.4583,
+      "work": 6,
+      "challenge": 9.25
+    },
+    "targetChallenge": 9.138,
+    "slideStats": {
+      "manualSlides": 6,
+      "manualBounces": 0,
+      "repeatedRopes": 2,
+      "automaticRopes": 6
+    },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 0,
+      "manualMirrors": 3,
+      "manualSprings": 0
+    },
+    "layoutKey": "vk5buv-dx576x"
   },
   {
     "grid": "hex",
@@ -5772,107 +3776,32 @@
     "chapter": 11,
     "slot": 9,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
+    "seedAttempt": 0,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "JJMLFD",
-    "par": 16,
-    "ropeCount": 14,
-    "coverage": 0.8768,
+    "seed": "KDLEIA",
+    "par": 12,
+    "ropeCount": 13,
+    "coverage": 0.8603,
     "play": {
       "casualWins": 0.0833,
       "work": 4,
       "challenge": 9.5
     },
     "targetChallenge": 9.28,
-    "complexity": {
-      "edges": 21,
-      "essentialEdges": 16,
-      "joins": 3,
-      "forks": 3,
-      "depth": 11,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 13,
-      "interaction": 4.4439,
-      "revisitedRopes": 3,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.14285714285714285
-    },
     "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
+      "manualSlides": 1,
+      "manualBounces": 3,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 2
-    },
-    "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 2,
-      "manualMirrors": 3,
-      "manualSprings": 2
-    },
-    "layoutKey": "pz8gdv-1r9lgmx"
-  },
-  {
-    "grid": "hex",
-    "W": 12,
-    "H": 14,
-    "difficulty": 91.776,
-    "mirrors": true,
-    "springs": true,
-    "chapter": 11,
-    "slot": 5,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 1,
-    "minMirrors": 3,
-    "minSprings": 2,
-    "seed": "AUFEW9",
-    "par": 18,
-    "ropeCount": 19,
-    "coverage": 0.8889,
-    "play": {
-      "casualWins": 0.0833,
-      "work": 4,
-      "challenge": 9.5
-    },
-    "targetChallenge": 8.997,
-    "complexity": {
-      "edges": 29,
-      "essentialEdges": 21,
-      "joins": 3,
-      "forks": 3,
-      "depth": 9,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 16,
-      "interaction": 3.0612,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.15789473684210525
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
-      "usedMirrors": 4,
+      "usedMirrors": 6,
       "usedSprings": 2,
       "manualMirrors": 4,
       "manualSprings": 2
     },
-    "layoutKey": "6y5sa8-1122ohe"
+    "layoutKey": "k4mrqp-cg4gqv"
   },
   {
     "grid": "square",
@@ -5897,29 +3826,10 @@
       "challenge": 10
     },
     "targetChallenge": 9.209,
-    "complexity": {
-      "edges": 49,
-      "essentialEdges": 41,
-      "joins": 6,
-      "forks": 7,
-      "depth": 21,
-      "branchingDepth": 4,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 10,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 36,
-      "interaction": 4.4167,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 2,
-      "initialExits": 4,
-      "initialExitFraction": 0.1111111111111111
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -5953,29 +3863,10 @@
       "challenge": 8.5
     },
     "targetChallenge": 9.351,
-    "complexity": {
-      "edges": 39,
-      "essentialEdges": 32,
-      "joins": 2,
-      "forks": 5,
-      "depth": 18,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 4,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 30,
-      "interaction": 2.0167,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.06666666666666667
-    },
     "slideStats": {
       "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -5989,160 +3880,38 @@
   {
     "grid": "hex",
     "W": 12,
-    "H": 12,
-    "difficulty": 95.292,
-    "mirrors": false,
-    "springs": true,
-    "chapter": 12,
-    "slot": 1,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
-    "minSprings": 2,
-    "seed": "1SLNOFS",
-    "par": 18,
-    "ropeCount": 17,
-    "coverage": 0.9437,
-    "play": {
-      "casualWins": 0.2083,
-      "work": 4,
-      "challenge": 8.75
-    },
-    "targetChallenge": 9.423,
-    "complexity": {
-      "edges": 22,
-      "essentialEdges": 20,
-      "joins": 3,
-      "forks": 4,
-      "depth": 14,
-      "branchingDepth": 1,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 14,
-      "interaction": 3.491,
-      "revisitedRopes": 2,
-      "partialSlides": 2,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.17647058823529413
-    },
-    "slideStats": {
-      "manualSlides": 2,
-      "manualBounces": 2,
-      "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 3
-    },
-    "mechanicStats": {
-      "usedMirrors": 0,
-      "usedSprings": 2,
-      "manualMirrors": 0,
-      "manualSprings": 2
-    },
-    "layoutKey": "1n5flgf-1htswi1"
-  },
-  {
-    "grid": "hex",
-    "W": 10,
-    "H": 15,
-    "difficulty": 97.643,
+    "H": 14,
+    "difficulty": 96.467,
     "mirrors": true,
     "springs": false,
     "chapter": 12,
-    "slot": 5,
+    "slot": 3,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
+    "seedAttempt": 5,
     "minMirrors": 3,
-    "seed": "7JOQA9",
+    "seed": "JQJQL6",
     "par": 21,
-    "ropeCount": 19,
-    "coverage": 0.9048,
+    "ropeCount": 20,
+    "coverage": 0.8528,
     "play": {
-      "casualWins": 0.3438,
-      "work": 5,
+      "casualWins": 0.1771,
+      "work": 4,
       "challenge": 8.938
     },
-    "targetChallenge": 9.71,
-    "complexity": {
-      "edges": 28,
-      "essentialEdges": 19,
-      "joins": 2,
-      "forks": 4,
-      "depth": 11,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 2.7039,
-      "revisitedRopes": 3,
-      "partialSlides": 5,
-      "bounces": 0,
-      "initialExits": 3,
-      "initialExitFraction": 0.15789473684210525
-    },
-    "slideStats": {
-      "manualSlides": 5,
-      "manualBounces": 0,
-      "repeatedRopes": 2,
-      "interleavedRopes": 4,
-      "automaticRopes": 3
-    },
-    "mechanicStats": {
-      "usedMirrors": 3,
-      "usedSprings": 0,
-      "manualMirrors": 3,
-      "manualSprings": 0
-    },
-    "layoutKey": "5j5su1-i3m5qb"
-  },
-  {
-    "grid": "hex",
-    "W": 11,
-    "H": 16,
-    "difficulty": 98.821,
-    "mirrors": false,
-    "springs": false,
-    "chapter": 12,
-    "slot": 7,
-    "journeySeed": "MONKEYFIST",
-    "seedAttempt": 2,
-    "seed": "UGXK33",
-    "par": 17,
-    "ropeCount": 18,
-    "coverage": 0.8693,
-    "play": {
-      "casualWins": 0.0729,
-      "work": 4,
-      "challenge": 9.563
-    },
-    "targetChallenge": 9.855,
-    "complexity": {
-      "edges": 25,
-      "essentialEdges": 20,
-      "joins": 4,
-      "forks": 4,
-      "depth": 10,
-      "branchingDepth": 3,
-      "mutualWaitGroups": 3,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 15,
-      "interaction": 4.8125,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.2222222222222222
-    },
+    "targetChallenge": 9.566,
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 5
+      "automaticRopes": 3
     },
-    "layoutKey": "pjvq2o-1mft966"
+    "mechanicStats": {
+      "usedMirrors": 5,
+      "usedSprings": 0,
+      "manualMirrors": 5,
+      "manualSprings": 0
+    },
+    "layoutKey": "1kwr337-dzulst"
   },
   {
     "grid": "square",
@@ -6166,29 +3935,10 @@
       "challenge": 9
     },
     "targetChallenge": 9.638,
-    "complexity": {
-      "edges": 57,
-      "essentialEdges": 51,
-      "joins": 10,
-      "forks": 10,
-      "depth": 23,
-      "branchingDepth": 8,
-      "mutualWaitGroups": 3,
-      "mutualWaitRopes": 8,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 43,
-      "interaction": 4.4492,
-      "revisitedRopes": 2,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 8,
-      "initialExitFraction": 0.17391304347826086
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 6
     },
     "mechanicStats": {
@@ -6201,58 +3951,68 @@
   },
   {
     "grid": "hex",
-    "W": 12,
-    "H": 14,
-    "difficulty": 96.467,
-    "mirrors": true,
+    "W": 11,
+    "H": 16,
+    "difficulty": 98.821,
+    "mirrors": false,
     "springs": false,
     "chapter": 12,
-    "slot": 3,
+    "slot": 7,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
-    "minMirrors": 3,
-    "seed": "JQJQL6",
-    "par": 17,
-    "ropeCount": 17,
-    "coverage": 0.8598,
+    "seedAttempt": 2,
+    "seed": "UGXK33",
+    "par": 20,
+    "ropeCount": 20,
+    "coverage": 0.8977,
     "play": {
-      "casualWins": 0.1458,
-      "work": 4,
-      "challenge": 9.125
+      "casualWins": 0.2708,
+      "work": 5,
+      "challenge": 9.375
     },
-    "targetChallenge": 9.566,
-    "complexity": {
-      "edges": 19,
-      "essentialEdges": 18,
-      "joins": 4,
-      "forks": 5,
-      "depth": 10,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 9,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 14,
-      "interaction": 4.7993,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.23529411764705882
-    },
+    "targetChallenge": 9.855,
     "slideStats": {
-      "manualSlides": 4,
+      "manualSlides": 5,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 5
+    },
+    "layoutKey": "1sos34n-1ikmjkx"
+  },
+  {
+    "grid": "hex",
+    "W": 12,
+    "H": 12,
+    "difficulty": 95.292,
+    "mirrors": false,
+    "springs": true,
+    "chapter": 12,
+    "slot": 1,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 0,
+    "minSprings": 2,
+    "seed": "1TZLOWN",
+    "par": 15,
+    "ropeCount": 14,
+    "coverage": 0.9437,
+    "play": {
+      "casualWins": 0.4583,
+      "work": 6,
+      "challenge": 9.25
+    },
+    "targetChallenge": 9.423,
+    "slideStats": {
+      "manualSlides": 4,
+      "manualBounces": 2,
+      "repeatedRopes": 0,
+      "automaticRopes": 5
     },
     "mechanicStats": {
-      "usedMirrors": 4,
-      "usedSprings": 0,
-      "manualMirrors": 4,
-      "manualSprings": 0
+      "usedMirrors": 0,
+      "usedSprings": 2,
+      "manualMirrors": 0,
+      "manualSprings": 2
     },
-    "layoutKey": "shfzoc-1tjgb0y"
+    "layoutKey": "1p0w6ws-na32be"
   },
   {
     "grid": "hex",
@@ -6264,43 +4024,24 @@
     "chapter": 12,
     "slot": 9,
     "journeySeed": "MONKEYFIST",
-    "seedAttempt": 5,
+    "seedAttempt": 0,
     "minMirrors": 3,
     "minSprings": 2,
-    "seed": "HQ3CE8",
-    "par": 18,
-    "ropeCount": 17,
-    "coverage": 0.9012,
+    "seed": "J41CV3",
+    "par": 21,
+    "ropeCount": 22,
+    "coverage": 0.8827,
     "play": {
-      "casualWins": 0.25,
-      "work": 5,
-      "challenge": 9.5
+      "casualWins": 0.0417,
+      "work": 4,
+      "challenge": 9.75
     },
     "targetChallenge": 10,
-    "complexity": {
-      "edges": 27,
-      "essentialEdges": 18,
-      "joins": 2,
-      "forks": 4,
-      "depth": 9,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 2,
-      "mutualWaitRopes": 6,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 16,
-      "interaction": 3.2772,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 2,
-      "initialExitFraction": 0.11764705882352941
-    },
     "slideStats": {
-      "manualSlides": 3,
+      "manualSlides": 2,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
-      "automaticRopes": 4
+      "automaticRopes": 5
     },
     "mechanicStats": {
       "usedMirrors": 4,
@@ -6308,7 +4049,7 @@
       "manualMirrors": 4,
       "manualSprings": 2
     },
-    "layoutKey": "i0c0fg-120uzi6"
+    "layoutKey": "1ud8m79-1ytmv8r"
   },
   {
     "grid": "square",
@@ -6333,29 +4074,10 @@
       "challenge": 9.75
     },
     "targetChallenge": 9.782,
-    "complexity": {
-      "edges": 33,
-      "essentialEdges": 29,
-      "joins": 5,
-      "forks": 7,
-      "depth": 11,
-      "branchingDepth": 4,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 5,
-      "coupledGroups": 1,
-      "largestCoupledGroup": 25,
-      "interaction": 4.0269,
-      "revisitedRopes": 3,
-      "partialSlides": 3,
-      "bounces": 2,
-      "initialExits": 6,
-      "initialExitFraction": 0.21428571428571427
-    },
     "slideStats": {
       "manualSlides": 3,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 4
     },
     "mechanicStats": {
@@ -6388,29 +4110,10 @@
       "challenge": 9.938
     },
     "targetChallenge": 9.927,
-    "complexity": {
-      "edges": 47,
-      "essentialEdges": 38,
-      "joins": 10,
-      "forks": 10,
-      "depth": 15,
-      "branchingDepth": 4,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 11,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 25,
-      "interaction": 5.3971,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 0,
-      "initialExits": 4,
-      "initialExitFraction": 0.14285714285714285
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 0,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 3
     },
     "mechanicStats": {
@@ -6420,6 +4123,42 @@
       "manualSprings": 0
     },
     "layoutKey": "15y4odd-7b8x1n"
+  },
+  {
+    "grid": "hex",
+    "W": 10,
+    "H": 15,
+    "difficulty": 97.643,
+    "mirrors": true,
+    "springs": false,
+    "chapter": 12,
+    "slot": 5,
+    "journeySeed": "MONKEYFIST",
+    "seedAttempt": 0,
+    "minMirrors": 3,
+    "seed": "6ZPIWB",
+    "par": 20,
+    "ropeCount": 18,
+    "coverage": 0.8912,
+    "play": {
+      "casualWins": 0.2604,
+      "work": 6,
+      "challenge": 10.438
+    },
+    "targetChallenge": 9.71,
+    "slideStats": {
+      "manualSlides": 6,
+      "manualBounces": 0,
+      "repeatedRopes": 2,
+      "automaticRopes": 4
+    },
+    "mechanicStats": {
+      "usedMirrors": 3,
+      "usedSprings": 0,
+      "manualMirrors": 3,
+      "manualSprings": 0
+    },
+    "layoutKey": "uz97u9-1vxz7gf"
   },
   {
     "grid": "square",
@@ -6444,29 +4183,10 @@
       "challenge": 10.75
     },
     "targetChallenge": 9.494,
-    "complexity": {
-      "edges": 50,
-      "essentialEdges": 43,
-      "joins": 6,
-      "forks": 10,
-      "depth": 25,
-      "branchingDepth": 2,
-      "mutualWaitGroups": 1,
-      "mutualWaitRopes": 12,
-      "coupledGroups": 2,
-      "largestCoupledGroup": 35,
-      "interaction": 3.4721,
-      "revisitedRopes": 4,
-      "partialSlides": 4,
-      "bounces": 2,
-      "initialExits": 3,
-      "initialExitFraction": 0.07894736842105263
-    },
     "slideStats": {
       "manualSlides": 4,
       "manualBounces": 2,
       "repeatedRopes": 0,
-      "interleavedRopes": 0,
       "automaticRopes": 5
     },
     "mechanicStats": {
