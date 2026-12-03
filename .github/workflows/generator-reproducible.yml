@@ -70,4 +70,4 @@ jobs:
             exit 1
           fi
       - name: Test the rebuilt generator
-        run: node --test encantis/tests/
+        run: node --test encantis/tests/*.test.cjs
