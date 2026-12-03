@@ -951,17 +951,20 @@ $('update').onclick = () => {
   else if (G.level) {
     const { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera } = G;
     try {
-      sessionStorage.setItem('monkey-fist-resume', JSON.stringify({ code: H.code(opts), index: G.index, board: JSON.stringify(G.level.ropes),
+      sessionStorage.setItem('monkey-fist-resume', JSON.stringify({ code: H.code(opts), index: G.index, board: boardKey(G.level),
         state: { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, assisted: [...G.assisted] } }));
     } catch { /* Without storage the level starts over. */ }
   }
   $('update').disabled = true; window.appUpdate.reload();
 };
-/** Puts back the progress saved before an update, if it is for this very board. */
+/** The whole board, as the rules see it: grid, size, ropes, mirrors and springs. */
+function boardKey(level) { return H.GRID_VERSION + H.layoutKey(level); }
+/** Puts back the progress saved before an update, if it is for this very board. A save from
+ *  before boardKey (the ropes alone) never matches, so that level starts over. */
 function resume(level) {
   let saved; try { saved = JSON.parse(sessionStorage.getItem('monkey-fist-resume')); sessionStorage.removeItem('monkey-fist-resume'); } catch { return false; }
   if (saved?.code !== H.code(opts) || saved.index !== G.index) return false;
-  if (saved.board !== JSON.stringify(level.ropes)) { notice('Updated. This level changed, so it starts over.'); return false; }
+  if (saved.board !== boardKey(level)) { notice('Updated. This level changed, so it starts over.'); return false; }
   Object.assign(G, saved.state, { assisted: new Set(saved.state.assisted) });
   notice('Updated. Your progress is kept.'); return true;
 }
