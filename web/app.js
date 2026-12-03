@@ -782,7 +782,9 @@ function draw(time) {
 function distanceTo(p, a, b) { const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy))); return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t); }
 function pickRope(p, padding = 0) {
   if (!G.level || G.auto) return -1;
-  let best = -1, distance = Math.max(G.view.scale * .43, padding);
+  // Anywhere on the board picks the nearest rope that can move: a near miss is never a lost tap.
+  const b = G.view.panel, onBoard = p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
+  let best = -1, distance = onBoard ? Infinity : Math.max(G.view.scale * .43, padding);
   G.paths.forEach((rope, i) => {
     const move = G.moves.get(i);
     if (!rope || move && (move.event !== 'bounce' || move.queued)) return;
@@ -815,6 +817,19 @@ canvas.addEventListener('pointermove', e => {
 canvas.addEventListener('pointerup', e => { consume(e); input.up(contact(e)); });
 for (const name of ['pointercancel', 'lostpointercapture']) canvas.addEventListener(name, e => input.cancel(e.pointerId));
 for (const name of ['blur', 'pagehide']) window.addEventListener(name, resetInput);
+// Phones make a click only from a lone finger, so a hand resting on the screen would block every
+// button. Each touch tap on a control clicks it here, whatever other fingers are down, and the
+// browser's own click for that tap, if it comes, is dropped.
+const control = el => el?.closest?.('button, a[href], summary, label, input[type=checkbox], input[type=radio]');
+const touches = new Map(); let ownClick = 0;
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touches.set(e.pointerId, { el: control(e.target), x: e.clientX, y: e.clientY }); }, true);
+document.addEventListener('pointercancel', e => touches.delete(e.pointerId), true);
+document.addEventListener('pointerup', e => {
+  const t = touches.get(e.pointerId); touches.delete(e.pointerId);
+  const el = control(document.elementFromPoint(e.clientX, e.clientY));
+  if (t?.el && el === t.el && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 24) { ownClick = performance.now() + 700; el.click(); }
+}, true);
+document.addEventListener('click', e => { if (e.isTrusted && e.pointerType !== 'mouse' && performance.now() < ownClick) { e.preventDefault(); e.stopPropagation(); } }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) resetInput(); });
 // Cancel browser gestures on the game surface, not scrolling/form controls in
 // the menu. These cannot cancel gestures reserved by iOS or Android itself.
