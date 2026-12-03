@@ -926,7 +926,11 @@ requestAnimationFrame(frame);
 // now and keeps this level's progress; otherwise it loads when the next level starts.
 // The release revision tells each deploy (v1.0.0, or v1.0.0+3 past it); "dev" elsewhere.
 $('version').textContent += document.querySelector('meta[name=release]').content;
-if (window.appUpdate) window.appUpdate.onupdatefound = () => { $('update').hidden = false; };
+// If nobody's playing when it's found (no taps yet, no dialog open), it loads at once: revision
+// keeps serving the old version, even to a reload or a new tab, until the page asks for it.
+if (window.appUpdate) window.appUpdate.onupdatefound = () => {
+  $('update').hidden = false; if (!G.taps && !G.ended && !document.querySelector('dialog[open]')) $('update').onclick();
+};
 $('update').onclick = () => {
   if (G.ended) { if (G.index + 1 < H.available(opts, chaptersFor(opts))) { G.index++; updateURL(); } }
   else if (G.level) {
