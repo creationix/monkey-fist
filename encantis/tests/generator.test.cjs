@@ -5,11 +5,12 @@ const G = globalThis.MFGame = require('../../web/game-engine.js');
 const C = require('../web/generator.js').local();
 const journey = require('../../web/scripts/grid-journey-measurements.json');
 
-test('every Journey level is the one the builder measured', () => {
+test('every Journey level is the one the builder measured, and solves at par by the game\'s rules', () => {
   const bad = [];
   for (let index = 0; index < 120; index++) {
-    const b = C.generate({ ...G.DEFAULT, index }), m = journey[index];
-    if (b.layoutKey !== m.layoutKey || b.par !== m.par || b.ropes.length !== m.ropeCount || b.grid !== m.grid || b.W !== m.W || b.H !== m.H) bad.push(index + 1);
+    const b = C.generate({ ...G.DEFAULT, index }), m = journey[index], played = G.replay(b, b.plan);
+    if (b.layoutKey !== m.layoutKey || b.par !== m.par || b.ropes.length !== m.ropeCount || b.grid !== m.grid || b.W !== m.W || b.H !== m.H ||
+      !played.solved || played.taps !== b.par) bad.push(index + 1);
   }
   assert.deepEqual(bad, []);
 });

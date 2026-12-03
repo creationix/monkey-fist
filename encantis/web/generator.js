@@ -59,9 +59,11 @@
   }
   // generate(options, fallback): a Promise of the board, loading the generator on
   // first use; fallback (MFGame.generate) makes it if the wasm can't load or run.
+  // A failed load is tried again next time, so a moment offline doesn't leave the
+  // session on the fallback's Hex boards.
   let loading = null;
   async function generate(options, fallback, base = 'encantis/') {
-    const generator = await (loading ||= load(base).catch(() => null));
+    const generator = await (loading ||= load(base).catch(() => (loading = null)));
     try { if (generator) return generator.generate(options); } catch { /* Use the fallback. */ }
     return fallback(options);
   }
