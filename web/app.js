@@ -135,7 +135,7 @@ function weave(options) {
     // later board too if workers do not load.
     const local = broken => {
       cleanup(); if (broken) workersWork = false;
-      retryTimer = setTimeout(() => { if (!settled) MFEncantis.generate(options, H.generate).then(level => finish(level), e => finish(null, e)); }, 0);
+      retryTimer = setTimeout(() => { if (!settled) MFEncantis.generate(options).then(level => finish(level), e => finish(null, e)); }, 0);
     };
     const failed = broken => {
       if (settled) return;

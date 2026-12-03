@@ -194,8 +194,8 @@ The underlying engines remain specialized:
 
 | Module | Responsibility |
 | --- | --- |
-| `grid-generator.js`, `grid-journey.js` | Fixed-size dense packing, independent difficulty, and the Journey's level specifications |
-| `dependency-metrics.js` | Causal joins, mutual waits, repeated slides, and branching depth |
+| `grid-journey.js` | The Journey's level specifications |
+| `grid-generator.js`, `dependency-metrics.js` | The JS generator (dense packing, independent difficulty; causal joins, mutual waits, repeated slides, branching depth) that `encantis/` was ported from, used only in Node by the Journey builder and tests; the game generates with `encantis/dist/core.wasm` |
 | `levels.js` | Square woven builder (long ropes, sliding knots and traps, fixed tracks that bend on mirrors) and the compact offset kernels: replay, solver, par search and casual playouts |
 | `mechanics.js` | Square full-geometry movement: every tap and its route, mirrors and spinners, bounded full-path solving |
 | `hex/engine.js` | Hex woven builder (mutual-wait pairs, long strands, traps, mirrors) and the compact offset kernels |

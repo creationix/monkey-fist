@@ -1,9 +1,8 @@
 /* global MFGame */
 'use strict';
 // The game's board generator: the Encantis core, dist/core.wasm (plain WebAssembly,
-// no imports), behind MFGame.generate's interface. Where WebAssembly can't run, the
-// game falls back to grid-generator.js, which makes the same square levels but other
-// Hex ones. Node (tests, the Journey builder) loads the wasm synchronously.
+// no imports), behind MFGame.generate's interface. Node (tests, the Journey builder)
+// loads the wasm synchronously.
 (function (root) {
   const node = typeof module === 'object' && module.exports;
   const engine = () => root.MFGame || require('../../web/game-engine.js');
@@ -57,15 +56,12 @@
     const bytes = await (await fetch(base + 'dist/core.wasm')).arrayBuffer();
     return wrap((await WebAssembly.instantiate(bytes, {})).instance.exports);
   }
-  // generate(options, fallback): a Promise of the board, loading the generator on
-  // first use; fallback (MFGame.generate) makes it if the wasm can't load or run.
-  // A failed load is tried again next time, so a moment offline doesn't leave the
-  // session on the fallback's Hex boards.
+  // generate(options): a Promise of the board, loading the generator on first use,
+  // and again after a load that failed.
   let loading = null;
-  async function generate(options, fallback, base = 'encantis/') {
-    const generator = await (loading ||= load(base).catch(() => (loading = null)));
-    try { if (generator) return generator.generate(options); } catch { /* Use the fallback. */ }
-    return fallback(options);
+  async function generate(options, base = 'encantis/') {
+    const generator = await (loading ||= load(base).catch(e => { loading = null; throw e; }));
+    return generator.generate(options);
   }
   // Node: the generator, synchronously.
   let sync = null;

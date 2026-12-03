@@ -7,7 +7,7 @@ function harness(behavior, generate = () => { throw Error('Unexpected main-threa
   const calls = [], local = [], context = {setTimeout,clearTimeout,Date,Array,Error,Promise,
     H:{code:()=> 'J3-MONKEYFIST',generate:options=>{local.push(options);return generate(options);}},
     levelCache:new Map(),pendingGeneration:null,workersWork:true,WORKER:'generator-worker.js',local};
-  context.MFEncantis={generate:async(options,fallback)=>fallback(options)};
+  context.MFEncantis={generate:async options=>context.H.generate(options)};
   context.Worker = class {
     constructor(url) {this.url=url;this.terminated=false;calls.push(this);behavior(this,calls.length,'construct');}
     postMessage(data) {this.data=data;behavior(this,calls.length,'post');}
