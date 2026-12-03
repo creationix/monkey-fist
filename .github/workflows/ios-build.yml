@@ -1,11 +1,21 @@
 name: iOS cloud build
 
+# Compiles an unsigned iOS release and runs the Flutter tests, for every change to
+# the app or its generator (encantis/c), on main and in pull requests. No signing
+# and nothing published: it checks that the commit builds for iOS.
+
 on:
   workflow_dispatch:
   push:
-    branches: [codex/ios-cloud-build]
+    branches: [main]
     paths:
       - flutter/**
+      - encantis/c/**
+      - .github/workflows/ios-build.yml
+  pull_request:
+    paths:
+      - flutter/**
+      - encantis/c/**
       - .github/workflows/ios-build.yml
 
 permissions:
