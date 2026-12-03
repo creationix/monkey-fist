@@ -1,5 +1,7 @@
 const { chromium } = require('playwright');
-const base = process.env.MF_TEST_URL || 'http://127.0.0.1:4173/';
+// The game on revision: the live session or a pushed branch (see README.md).
+const base = process.env.MF_TEST_URL;
+if (!base) throw Error('Set MF_TEST_URL to the game on revision, e.g. https://monkey-fist---<id>.revision.site/web/');
 const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
 const ready = page => page.waitForFunction(() => window.__game?.G.level && !__game.G.loading, null, { polling: 50 });
 const settle = page => page.evaluate(() => { for (let n = 0; n < 2000 && (__game.G.moving || __game.G.auto) && !__game.G.ended; n++) __game.update(.05); __game.draw(0); });

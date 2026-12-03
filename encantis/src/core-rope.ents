@@ -1,12 +1,11 @@
-// The repeated-slide core of gridgen.mbt (grid-generator.js repeatedCore at 9e69e3a): two ropes
+// The repeated-slide core of grid-generator.js (repeatedCore): two ropes
 // laid by hand so that one must slide, and slide again, before the other can leave, at a depth
 // that grows with the difficulty. The pair is turned and flipped every way that fits the board,
 // placed at random, and one placing is chosen; its proven plan (solve, then minimum_taps) gives
 // each rope's stops, which the builders then keep.
 //
-// The draws are the JS's, in its order, and nothing here departs from it (the owner allows the
-// generation to differ; this costs nothing to keep exact, so check-g5's capture oracle compares
-// it with the JS call for call).
+// The draws are the JS's, in its order, and nothing here departs from it: it costs nothing to
+// keep exact.
 //
 // repeated_core leaves its result and its working lists (the placings, the solve's moves, about
 // 20 KB) on the stack in the caller's scope. None where nothing fits, or the pair does not solve.
@@ -44,17 +43,16 @@ type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, sprin
 // --- end of the canonical type block ---
 type Rng = (a: u32)
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: i32, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
-type Solved = (solved: i32, moves: []i32, nodes: i32)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
-def solved_yes = 1:i32
-def ev_none = -1:i32
-def ev_slide = 2:i32
 
-// The core (MoonBit's Core, with what the JS's result also carries): the two ropes, each rope's
+// The core, with what the JS's result carries: the two ropes, each rope's
 // stops (how far along it has slid at each of its slides in the plan), the plan, its par and
 // whether that is exact, and the depth laid.
 type Core = (ropes: [][]Pt, stops: [][]i32, plan: []i32, par: i32, exact: bool, depth: i32)
@@ -64,7 +62,7 @@ type Placing = (a: []Pt, b: []Pt)
 
 // p turned `turn` times (a sixth of a turn on Hex, a quarter on square), after its q and r are
 // swapped when flip is set.
-func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {  // closure: [a, b].map(path => path.map(p => ...)), the turning lambda
+func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {
   let q = p.q
   let r = p.r
   if flip {
@@ -88,7 +86,7 @@ func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {  // closure: [a, b]
 // rope, turned and flipped, then moved by (dq, dr), on the stack. (On Hex the placing's columns
 // are measured with each row's offset, floor((r - r0 + row) / 2), but moved without it, as the
 // JS moves them.)
-func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> []Pt {  // closure: path.map(p => ...)
+func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> []Pt {
   let out = alloc(rope.len * sizeof(Pt)) as [*]mut Pt
   for k, p in rope {
     let t = turned(p, turn, flip, hex)
@@ -208,25 +206,24 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
   ropes[0] = chosen.a
   ropes[1] = chosen.b
   let pair = ropes[0..2]
-  let empty: []Pt = (alloc(0) as [*]Pt)[0..0]
-  let g = geo(Board(hex, w, height, pair, (alloc(0) as [*]Mirror)[0..0], empty, (alloc(0) as [*]i32)[0..0]))
+  let g = geo(Board(hex, w, height, pair, [], [], []))
   let start = some_paths(pair)
-  let solution = g.solve(start, 2000, (alloc(0) as [*]i32)[0..0])
-  return 0 when solution.solved != solved_yes
+  let solution = g.solve(start, 2000, [])
+  return 0 when solution.solved != Yes
   if let proven = g.minimum_taps(solution.moves, 20000) {
     // each rope's stops along the proven plan: how far it has slid after each of its slides
     let stops = alloc(2 * sizeof([]i32)) as [*]mut []i32
     let offsets = alloc(2 * 4) as [*]mut i32
     let lists = alloc(2 * sizeof(*mut Vec(i32))) as [*]mut *mut Vec(i32)
-    for k in 2 {  // closure: chosen.map(_ => [])
+    for k in 2 {
       offsets[k] = 0
       lists[k] = vec(i32, proven.plan.len)  // reserve: a stop a tap at most
     }
     let paths = start
     for i in proven.plan {
       let st = g.walk(paths, i)
-      return 0 when st.event == ev_none
-      if st.event == ev_slide {
+      return 0 when st.event == Refused
+      if st.event == Slide {
         offsets[i] += st.distance  // unchecked: a rope of the pair
         lists[i].push(offsets[i])  // unchecked: a rope of the pair
       }

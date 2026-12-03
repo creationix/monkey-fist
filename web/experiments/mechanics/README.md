@@ -46,7 +46,7 @@ node --test experiments/mechanics/*.test.cjs
 built their corpus with the original game's set generator. Both were removed with that
 generator; check out commit d3abcdc to rerun them.
 
-Browser checks require Playwright, Chromium, and a server on port 4173 (or `MF_TEST_URL`):
+Browser checks require Playwright, Chromium, and `MF_TEST_URL` set to the game on revision (see `web/README.md`):
 
 ```sh
 node --test tests/playground.test.cjs

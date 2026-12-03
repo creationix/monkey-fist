@@ -1,20 +1,20 @@
-// The measuring half of gridgen.mbt (grid-generator.js at 9e69e3a): what the generator checks and
+// The measuring half of grid-generator.js: what the generator checks and
 // measures of a candidate board. coverage, valid and regional look at the board; features_used,
 // feature_stats, slide_stats, trivial and postpone play its plan (or its first taps); score finds
 // its par (the square or Hex offset kernels' fewest-taps search where it has no spinners, else the
 // spinners' postponement and minimum_taps); casual_rate plays it as a casual player would, on the
 // kernels or, with spinners, tap by tap on the full geometry. slide_stats is the measurement
-// grid_generate makes inline (MoonBit's and the JS's): the slides, bounces, repeated ropes and
+// the JS's generate makes inline: the slides, bounces, repeated ropes and
 // automatic exits of a plan.
 //
 // Everything here is a rule or a measurement of a given board, so it is exact: the JS's answers, and
-// casual_rate draws exactly as the JS does (G6's oracle counts the draws).
+// casual_rate draws exactly as the JS does.
 //
 // The functions take the board's tables (mech.ents's Geo, which holds the board): g.valid(),
 // g.score(skip), g.casual_rate(r, games). What they return is a value, or (score's and postpone's
 // plans, feature_stats's result) on the stack in the caller's scope; their work is in scopes of
-// their own. Options: feature_stats returns ?*FeatureStats, none where a tap of the plan is not
-// allowed (MoonBit's FeatureStats?).
+// their own. feature_stats returns ?*FeatureStats, 0 where a tap of the plan is not
+// allowed.
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -36,7 +36,6 @@ import "./random" (
   "index_from" func index_from(comptime T: type, xs: []T, x: T, from: u32) -> i32
 )
 import "./board" (
-  "gone" func gone() -> ?[]Pt
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
   "last" func last(p: []Pt) -> Pt
 )
@@ -76,16 +75,14 @@ type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, sprin
 // --- end of the canonical type block ---
 type Rng = (a: u32)
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-stamp: i32, kernels: i32, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
-def ev_none = -1:i32
-def ev_exit = 0:i32
-def ev_bounce = 1:i32
-def ev_slide = 2:i32
 
 // The par search's budget (score's default in the JS), minimum_taps's on spinner boards of at most
 // a dozen ropes, and that dozen.
@@ -159,7 +156,7 @@ export func regional(b: Board) -> bool {
   return true when b.w < 8 || b.h < 8
   let scope = mark()
   defer reset(scope)
-  let area = zeroed(16) as *mut [4]i32  // comptime-n: a [4]i32 that a run-time index could reach in registers
+  let area = zeroed(16) as *mut [4]i32
   let used = zeroed(16) as *mut [4]i32
   for c in b.w * b.h {
     let at = if b.hex { hex_point(c as i32, b.w) } else { Pt(c as i32 % b.w, c as i32 / b.w) }
@@ -170,7 +167,7 @@ export func regional(b: Board) -> bool {
       used[b.zone(p)] += 1
     }
   }
-  for k in 4 {  // closure: area.every((n, i) => used[i] / n >= .55)
+  for k in 4 {  // area.every((n, i) => used[i] / n >= .55) in the JS
     return false when !(f64(used[k]) / f64(area[k]) >= 0.55)
   }
   return true
@@ -189,11 +186,11 @@ export func trivial(g: *mut Geo) -> bool {
   let scope = mark()
   defer reset(scope)
   let start = some_paths(g.b.ropes)
-  for i in n {  // closure: b.ropes.some((path, i) => ...)
+  for i in n {  // b.ropes.some((path, i) => ...) in the JS
     let tap = mark()
     defer reset(tap)
     let st = g.walk(start, i as i32)
-    continue when st.event == ev_none
+    continue when st.event == Refused
     return true when g.all_free(replace(start, i as i32, st.path))
   }
   return false
@@ -223,7 +220,7 @@ export func features_used(g: *mut Geo) -> bool {
   for i in g.b.plan {
     let len = length(paths, i)
     let st = g.walk(paths, i)
-    return false when st.event == ev_none
+    return false when st.event == Refused
     for k, p in last_route() {  // the cells the head entered
       if k >= len && g.inside(p) {
         let c = g.cell(p)
@@ -252,7 +249,7 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
     let by_hand: u8 = if (step as i32) < manual { 4 } else { 0 }
     let len = length(paths, i)
     let st = g.walk(paths, i)
-    return 0 when st.event == ev_none
+    return 0 when st.event == Refused
     let route = last_route()
     let prev = Pt(0, 0)
     for k, p in route {
@@ -279,12 +276,12 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
       }
       prev = p
     }
-    if st.event == ev_bounce {
+    if st.event == Bounce {
       used[g.cell(last(route))] |= 2 | (by_hand << 1)  // unchecked: a spring is on the board
     }
     paths = replace(paths, i, st.path)
   }
-  let counts = zeroed(16) as *mut [4]i32  // closure: four a.iter().filter(x => x).count()
+  let counts = zeroed(16) as *mut [4]i32
   for at in area {
     let u = used[at]
     for bit in 4 {
@@ -306,7 +303,7 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
   let s = SlideStats(0, 0, 0, 0, false)
   for k, e in played.events {
     let manual = (k as i32) < par
-    if e == ev_slide {
+    if e == Slide {
       s.any_slide = true
       if manual {
         s.slides += 1
@@ -314,13 +311,13 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
           actions[i] += 1  // unchecked: a rope the replay moved
         }
       }
-    } elif e == ev_bounce && manual {
+    } elif e == Bounce && manual {
       s.bounces += 1
-    } elif e == ev_exit && !manual {
+    } elif e == Exit && !manual {
       s.automatic += 1
     }
   }
-  for i in g.b.ropes.len {  // closure: Array.from(actions).filter(count => count >= 2).length
+  for i in g.b.ropes.len {  // Array.from(actions).filter(count => count >= 2).length in the JS
     if actions[i] >= 2 {
       s.repeated += 1
     }
@@ -381,8 +378,8 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
 // Par: the fewest player taps found, with its plan and whether it is proven. skip (colossal maps)
 // takes the board's plan as it is. Without spinners the offset kernels search from the plan with
 // its needless exits postponed; with them the exits are postponed by replay, then minimum_taps
-// searches on boards of at most a dozen ropes. The board's plan must clear it (else MoonBit
-// aborts and the JS throws: this traps). The plan is in the caller's scope.
+// searches on boards of at most a dozen ropes. The board's plan must clear it (else the JS
+// throws: this traps). The plan is in the caller's scope.
 export func score(g: *mut Geo, skip: bool) -> Par {
   let b = g.b
   return Par(b.plan, g.taps_of(b.plan), false, 0) when skip
@@ -410,7 +407,7 @@ export func score(g: *mut Geo, skip: bool) -> Par {
 // --- Casual play ---
 
 // A legal tap in casual play: the rope, and where it goes.
-type Choice = (i: i32, event: i32, path: ?[]Pt)
+type Choice = (i: i32, path: ?[]Pt)
 
 // The casual player's win rate over `games` games drawn from r: each turn an exit if there is
 // one, else any legal tap, at random. On the kernels without spinners; with them each game is
@@ -446,12 +443,12 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
       exits.clear()
       let paths = cur[0..n]
       let stamped = g.mark_ropes(paths)
-      for i in n {  // closure: paths.flatMap((p, i) => ...) and moves.filter(m => m.event == 'exit')
+      for i in n {  // paths.flatMap((p, i) => ...) and moves.filter(m => m.event == 'exit') in the JS
         let st = g.walk_at(paths, i as i32, stamped)
-        if st.event != ev_none {
-          moves.push(Choice(i as i32, st.event, st.path))
-          if st.event == ev_exit {
-            exits.push(Choice(i as i32, st.event, st.path))
+        if st.event != Refused {
+          moves.push(Choice(i as i32, st.path))
+          if st.event == Exit {
+            exits.push(Choice(i as i32, st.path))
           }
         }
       }
@@ -467,7 +464,7 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
         }
         cur[c.i] = own[0..path.len]  // unchecked: a rope
       } else {
-        cur[c.i] = gone()  // unchecked: a rope
+        cur[c.i] = 0  // unchecked: a rope
         left -= 1
       }
       reset(taps)
@@ -509,8 +506,7 @@ func board_of(r0: []Pt, r1: []Pt) -> Board {
   let rs = alloc(2 * sizeof ([]Pt)) as [*]mut []Pt
   rs[0] = r0
   rs[1] = r1
-  let none: []Pt = (alloc(0) as [*]Pt)[0..0]
-  return Board(false, 4, 3, rs[0..2], (alloc(0) as [*]Mirror)[0..0], none, (alloc(0) as [*]i32)[0..0])
+  return Board(false, 4, 3, rs[0..2], [], [], [])
 }
 
 test "a board's own measures" {

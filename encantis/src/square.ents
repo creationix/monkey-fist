@@ -1,8 +1,6 @@
-// square.mbt of the MoonBit core without weave's own part: the compact offset kernels
-// of levels.js at 9e69e3a, for square boards without spinners. A rope can only occupy
+// The compact offset kernels of levels.js, for square boards without spinners. A rope can only occupy
 // cells of its own track (its body, then its way out as fixed mirrors bend it), so a
-// board is one offset per rope. (sq_play, bends_of, sq_blockers, groups_of and
-// sq_looped serve only the woven builder, which has its own: weave-board.ents.)
+// board is one offset per rope. (The woven builder's board is weave-board.ents.)
 //
 // A board is a SqBoard behind a *mut, made on the stack by sq_board: several are alive
 // at once (the generator holds one while casual play makes others). Its tables are
@@ -10,23 +8,21 @@
 // and every rope index from 0..n or a plan the caller checked. Hot reads carry
 // `// unchecked:`.
 //
-// A search keeps what its JS closure captured in a context struct behind a *mut (Solve,
-// Fewest), and is a top-level recursive function over it (`// closure:`). Each search
-// node takes a scope for its list of tries, freed on return (defer). What outlives a
+// A search is a nested function over its caller's locals, as the JS's closures are.
+// Each search node takes a scope for its list of tries, freed on return (defer). What outlives a
 // node, the moves found and the positions seen, is made before the search with all its
 // room (`// reserve:`): a Vec that grew inside a node would move into the node's room
 // and be freed with it. The positions seen are keys.ents sets keyed by the offsets
-// themselves (MoonBit's key_of(off) strings).
+// themselves.
 //
 // Lifetimes. A function that returns a list builds it in its caller's scope:
 // sq_board, sq_tracks, sq_frozen, sq_replay and b.paths leave the board there too; sq_solve,
 // sq_fewest_player_taps and sq_postpone_exits make their result there and do the
 // rest in a scope of their own. Functions that return a number leave nothing.
 //
-// Options: sq_board, sq_fewest_player_taps return ?*T, sq_tracks and sq_postpone_exits
-// ?[]T, and sq_player_taps returns -1 for none (`// enum:`). Solved.solved is the tri-state
-// solved_yes, solved_no, solved_unknown (MoonBit's Bool?), and events are ev_exit,
-// ev_bounce, ev_slide.
+// sq_board and sq_fewest_player_taps return ?*T, sq_tracks and sq_postpone_exits ?[]T,
+// 0 for none; sq_player_taps returns Taps. Solved.solved is an Answer (Yes, No, or
+// Unknown when the budget ran out).
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -51,7 +47,6 @@ import "./random" (
   "index_from" func index_from(comptime T: type, xs: []T, x: T, from: u32) -> i32
 )
 import "./board" (
-  "gone" func gone() -> ?[]Pt
   "last" func last(p: []Pt) -> Pt
   "at" func slope_at(m: *SqMirrors, c: i32) -> i32
   "size" func size(m: *SqMirrors) -> i32
@@ -81,23 +76,19 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type SqBoard = (n: i32, left: i32, occ: [*]mut i32, at: [*]mut i32, seq: [*]mut []i32, len: [*]mut i32,
                 off: [*]mut i32, was: [*]mut i32, now: [*]mut i32)
 
-// What sq_solve found. solved: solved_yes with the taps in moves, solved_no when there
-// is certainly no way, solved_unknown when the budget ran out first.
-type Solved = (solved: i32, moves: []i32, nodes: i32)
-def solved_yes = 1:i32
-def solved_no = 0:i32
-def solved_unknown = -1:i32  // enum: MoonBit's Bool?
+// What sq_solve found. solved: Yes with the taps in moves, No when there is certainly
+// no way, Unknown when the budget ran out first.
+enum Answer { Unknown, No, Yes }
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // What sq_fewest_player_taps found: a plan, its player taps, whether the search
-// finished, and the positions it looked at (the JS's nodes; MoonBit drops them).
+// finished, and the positions it looked at (the JS's nodes).
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
 // What sq_replay did: whether the board emptied, the player taps, an event per tap, and
 // the paths as they were left.
-type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
-def ev_exit = 0:i32
-def ev_bounce = 1:i32
-def ev_slide = 2:i32
+enum Event { Exit, Bounce, Slide, Refused }
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 def gone_at = 32767:i32   // relax(): where a rope that has left is (GONE)
 def none = 1000000:i32    // the rank of a rope the preferred order does not name (1e6)
@@ -223,7 +214,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
         set (dx, dy) = exit_dir(path, w, m)
       }
       let s = vec(i32, path.len + 8)
-      for c in path {  // closure: path.map(p => p.r * w + p.q)
+      for c in path {
         let cell = c.r * w + c.q
         // occ and at are written at the body's cells unchecked (below, and in place); off
         // the board that would write over the stack, where the JS's typed arrays ignore it
@@ -231,7 +222,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
         s.push(cell)
       }
       if bent {
-        return 0 as ?*mut SqBoard when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, s)  // enum: none
+        return 0 when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, s)
       } else {
         let x = hd.q + dx
         let y = hd.r + dy
@@ -368,12 +359,12 @@ export func all_free(b: *SqBoard) -> bool {
 }
 
 // The paths on the board, none where a rope has left, in the caller's scope.
-export func paths_of(b: *SqBoard, w: i32) -> []?[]Pt {  // closure: two Array::makei lambdas
+export func paths_of(b: *SqBoard, w: i32) -> []?[]Pt {
   let out = alloc((b.n as u32) * sizeof(?[]Pt)) as [*]mut ?[]Pt
   for i in b.n {
     let o = b.off[i]
     if o < 0 {
-      out[i] = gone()
+      out[i] = 0
     } else {
       let l = b.len[i] as u32
       let ps = alloc(l * sizeof(Pt)) as [*]mut Pt
@@ -414,14 +405,14 @@ export func sq_tracks(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?[][]i32
   if let b = sq_board(paths, w, h, m) {
     return b.seq[0..b.n as u32]
   }
-  return (0 as [*][]i32, 0:u32)  // enum: the none of a ?[][]i32
+  return 0
 }
 
 // --- The solver ---
 
 // A tap to try: rope i to offset `to`, tried in order of rank, then of i.
 type Try = (i: i32, to: i32, rank: i32)
-func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.i < b.i)  // closure: 2 comparator lambdas
+func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.i < b.i)
 
 // For each rope, where it first (rank) and last (later) comes in order: a knot is
 // tapped twice, to slide and then to leave, and `later` is used once it has moved.
@@ -434,52 +425,6 @@ func ranks(n: i32, order: []i32, rank: [*]mut i32, later: [*]mut i32) {
       later[i] = k as i32
     }
   }
-}
-
-// The search of sq_solve: its board, the positions found hopeless, the taps so far.
-type Solve = (b: *mut SqBoard, hopeless: *mut KeySet(i32), moves: *mut Vec(i32), rank: [*]i32, later: [*]i32,
-              nodes: i32, limit: i32, gave_up: bool)
-
-// One node of the depth-first search.
-func search(s: *mut Solve) -> bool {  // closure: search() of sq_solve
-  let b = s.b
-  return true when b.left == 0
-  s.nodes += 1
-  if s.nodes > s.limit {
-    s.gave_up = true
-    return false
-  }
-  let key = b.off[0..b.n as u32]
-  return false when s.hopeless.has_key(key)
-  if b.relax() > 0 {
-    s.hopeless.add_key(key)
-    return false
-  }
-  let scope = mark()
-  defer reset(scope)
-  let tries = vec(Try, b.n as u32)
-  for i in b.n {
-    let o = b.off[i]
-    continue when o < 0
-    let to = b.slide_to(i as i32)
-    if to != o {
-      let r = if o != 0 { s.later[i] } else { s.rank[i] }
-      tries.push(Try(i as i32, to, r * 2 + (if to < 0 { 0 } else { 1 })))
-    }
-  }
-  tries.items_mut().sort(first)
-  for t in tries.items() {
-    let from = b.off[t.i]
-    b.place(t.i, t.to)
-    assert s.moves.len < s.moves.cap  // reserve: moves outlives the node
-    s.moves.push(t.i)
-    return true when s.search()
-    s.moves.pop()
-    b.place(t.i, from)
-    return false when s.gave_up
-  }
-  s.hopeless.add_key(key)
-  return false
 }
 
 // Room for a search's positions: keys of n words, one per node at most.
@@ -503,22 +448,65 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
   let rank = table(b.n, none)
   let later = table(b.n, none)
   ranks(b.n, prefer, rank, later)
-  let s = alloc(sizeof(Solve)) as *mut Solve
   // reserve: a hopeless key per node
-  // comptime-n: in an arena of its own (a second Stack(n)) the keys could grow as found,
-  // instead of taking room for the whole budget up front: 17.8 MB, past the stack, at the
-  // default budget on a 223-rope board.
-  s.* = Solve(b, keyset(i32, room.keys, room.words), moves, rank, later, 0, limit, false)
-  let ok = s.search()
-  let state = if ok { solved_yes } elif s.gave_up { solved_unknown } else { solved_no }
-  return Solved(state, moves.items(), s.nodes)
+  // (room for the whole budget at the default budget on a 223-rope board would be 17.8 MB,
+  // past the stack)
+  let hopeless = keyset(i32, room.keys, room.words)
+  let nodes = 0
+  let gave_up = false
+
+  // One node of the depth-first search.
+  func search() -> bool {
+    return true when b.left == 0
+    nodes += 1
+    if nodes > limit {
+      gave_up = true
+      return false
+    }
+    let key = b.off[0..b.n as u32]
+    return false when hopeless.has_key(key)
+    if b.relax() > 0 {
+      hopeless.add_key(key)
+      return false
+    }
+    let node = mark()
+    defer reset(node)
+    let tries = vec(Try, b.n as u32)
+    for i in b.n {
+      let o = b.off[i]
+      continue when o < 0
+      let to = b.slide_to(i as i32)
+      if to != o {
+        let r = if o != 0 { later[i] } else { rank[i] }
+        tries.push(Try(i as i32, to, r * 2 + (if to < 0 { 0 } else { 1 })))
+      }
+    }
+    tries.items_mut().sort(first)
+    for t in tries.items() {
+      let from = b.off[t.i]
+      b.place(t.i, t.to)
+      assert moves.len < moves.cap  // reserve: moves outlives the node
+      moves.push(t.i)
+      return true when search()
+      moves.pop()
+      b.place(t.i, from)
+      return false when gave_up
+    }
+    hopeless.add_key(key)
+    return false
+  }
+
+  let ok = search()
+  let state = if ok { Yes } elif gave_up { Unknown } else { No }
+  return Solved(state, moves.items(), nodes)
 }
 
 // --- The fewest taps ---
 
 // The player taps of a solution: once no rope blocks another the rest is automatic.
-// -1 if the taps do not clear the board, or one does not move its rope.
-export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> i32 {
+// Fails if the taps do not clear the board, or one does not move its rope.
+enum Taps { Fails, Clears(i32) }
+export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> Taps {
   let scope = mark()
   defer reset(scope)
   let b = sq_board_exn(paths, w, h, m)
@@ -528,7 +516,7 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
     assert i >= 0 && i < b.n
     continue when b.off[i] < 0
     let to = b.slide_to(i)
-    return -1 when to == b.off[i]  // enum: none
+    return Fails when to == b.off[i]
     if !released {
       count += 1
     }
@@ -537,79 +525,8 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
       released = true
     }
   }
-  return -1 when b.left > 0  // enum: none
-  return count
-}
-
-// The search of sq_fewest_player_taps.
-type Fewest = (b: *mut SqBoard, tried: *mut KeyMap(i32, i32), moves: *mut Vec(i32), rank: [*]i32, later: [*]i32,
-               blockers: [*]mut u8, nodes: i32, limit: i32, gave_up: bool)
-
-// Every rope standing in another's way out must move before all are free: a lower
-// bound on the player taps left.
-func bound(s: *Fewest) -> i32 {  // closure: bound() of sq_fewest_player_taps
-  let b = s.b
-  let blockers = s.blockers
-  let occ = b.occ
-  blockers[0..b.n as u32] = 0
-  let total = 0
-  for i in b.n {
-    let o = b.off[i]
-    if o >= 0 {
-      let seq = b.seq[i]  // unchecked: a rope
-      for c in seq.ptr[(o + b.len[i]) as u32..seq.len] {
-        let z = occ[c]  // unchecked: a cell of the board
-        if z >= 0 && blockers[z] == 0 {
-          blockers[z] = 1
-          total += 1
-        }
-      }
-    }
-  }
-  return total
-}
-
-// One node of the deepening search: can the board be freed with `remaining` taps?
-func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of sq_fewest_player_taps
-  let b = s.b
-  return true when b.all_free()
-  return false when remaining == 0 || s.bound() > remaining
-  s.nodes += 1
-  if s.nodes > s.limit {
-    s.gave_up = true
-    return false
-  }
-  let key = b.off[0..b.n as u32]
-  return false when s.tried.get_key(key, -1) >= remaining
-  if b.relax() > 0 {
-    s.tried.set_key(key, none)
-    return false
-  }
-  let scope = mark()
-  defer reset(scope)
-  let choices = vec(Try, b.n as u32)
-  for i in b.n {
-    let o = b.off[i]
-    if o >= 0 {
-      let to = b.slide_to(i as i32)
-      if to != o {
-        choices.push(Try(i as i32, to, if o != 0 { s.later[i] } else { s.rank[i] }))
-      }
-    }
-  }
-  choices.items_mut().sort(first)
-  for t in choices.items() {
-    let from = b.off[t.i]
-    b.place(t.i, t.to)
-    assert s.moves.len < s.moves.cap  // reserve: moves outlives the node
-    s.moves.push(t.i)
-    return true when s.deepen(remaining - 1)
-    s.moves.pop()
-    b.place(t.i, from)
-    return false when s.gave_up
-  }
-  s.tried.set_key(key, remaining)
-  return false
+  return Fails when b.left > 0
+  return Clears(count)
 }
 
 // A solution with as few player taps as can be found: a search that deepens one tap at
@@ -617,8 +534,7 @@ func deepen(s: *mut Fewest, remaining: i32) -> bool {  // closure: search() of s
 // whose taps it tries first). `budget` caps the positions looked at (0: 6,000). None
 // if `known` is not a solution. The plan is in the caller's scope.
 export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, budget: i32, m: *SqMirrors) -> ?*Par {
-  let count = sq_player_taps(paths, w, h, known, m)
-  return 0 as ?*Par when count < 0  // enum: none
+  let count = if let Clears(t) = sq_player_taps(paths, w, h, known, m) { t } else { return 0 }
   let par = alloc(sizeof(Par)) as *mut Par
   let moves = vec(i32, known.len + paths.len)  // reserve: fewer taps than known's, then the free ropes
   let scope = mark()
@@ -629,13 +545,80 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
   let later = table(b.n, none)
   ranks(b.n, known, rank, later)
   let room = reserve(limit, b.n)
-  let s = alloc(sizeof(Fewest)) as *mut Fewest
   // reserve: a key per node
-  // comptime-n: as sq_solve's (2.2 MB at 2,500 on 223 ropes)
-  s.* = Fewest(b, keymap(i32, i32, room.keys, room.words), moves, rank, later, alloc(b.n as u32) as [*]mut u8, 0, limit, false)
-  let k = max(if b.left > 0 { 1 } else { 0 }, s.bound())
-  while k < count && !s.gave_up {
-    if s.deepen(k) {
+  // (2.2 MB at 2,500 on 223 ropes)
+  let tried = keymap(i32, i32, room.keys, room.words)
+  let blockers = alloc(b.n as u32) as [*]mut u8
+  let nodes = 0
+  let gave_up = false
+
+  // Every rope standing in another's way out must move before all are free: a lower
+  // bound on the player taps left.
+  func bound() -> i32 {
+    let occ = b.occ
+    blockers[0..b.n as u32] = 0
+    let total = 0
+    for i in b.n {
+      let o = b.off[i]
+      if o >= 0 {
+        let seq = b.seq[i]  // unchecked: a rope
+        for c in seq.ptr[(o + b.len[i]) as u32..seq.len] {
+          let z = occ[c]  // unchecked: a cell of the board
+          if z >= 0 && blockers[z] == 0 {
+            blockers[z] = 1
+            total += 1
+          }
+        }
+      }
+    }
+    return total
+  }
+
+  // One node of the deepening search: can the board be freed with `remaining` taps?
+  func deepen(remaining: i32) -> bool {
+    return true when b.all_free()
+    return false when remaining == 0 || bound() > remaining
+    nodes += 1
+    if nodes > limit {
+      gave_up = true
+      return false
+    }
+    let key = b.off[0..b.n as u32]
+    return false when tried.get_key(key, -1) >= remaining
+    if b.relax() > 0 {
+      tried.set_key(key, none)
+      return false
+    }
+    let node = mark()
+    defer reset(node)
+    let choices = vec(Try, b.n as u32)
+    for i in b.n {
+      let o = b.off[i]
+      if o >= 0 {
+        let to = b.slide_to(i as i32)
+        if to != o {
+          choices.push(Try(i as i32, to, if o != 0 { later[i] } else { rank[i] }))
+        }
+      }
+    }
+    choices.items_mut().sort(first)
+    for t in choices.items() {
+      let from = b.off[t.i]
+      b.place(t.i, t.to)
+      assert moves.len < moves.cap  // reserve: moves outlives the node
+      moves.push(t.i)
+      return true when deepen(remaining - 1)
+      moves.pop()
+      b.place(t.i, from)
+      return false when gave_up
+    }
+    tried.set_key(key, remaining)
+    return false
+  }
+
+  let k = max(if b.left > 0 { 1 } else { 0 }, bound())
+  while k < count && !gave_up {
+    if deepen(k) {
       let manual = moves.len as i32
       // each rope left is free: these taps are the automatic release
       for i in b.n {
@@ -643,12 +626,12 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
           moves.push(i as i32)
         }
       }
-      par.* = Par(moves.items(), manual, true, s.nodes)
+      par.* = Par(moves.items(), manual, true, nodes)
       return par
     }
     k += 1
   }
-  par.* = Par(known, count, !s.gave_up, s.nodes)
+  par.* = Par(known, count, !gave_up, nodes)
   return par
 }
 
@@ -656,8 +639,7 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
 // that lowers the player taps (two passes at most). None if taps is not a solution.
 // The taps are in the caller's scope.
 export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> ?[]i32 {
-  let count = sq_player_taps(paths, w, h, taps, m)
-  return (0 as [*]i32, 0:u32) when count < 0  // enum: the none of a ?[]i32
+  let count = if let Clears(t) = sq_player_taps(paths, w, h, taps, m) { t } else { return 0 }
   let n = taps.len
   let best = alloc(n * 4) as [*]mut i32
   let trial = alloc(n * 4) as [*]mut i32
@@ -679,13 +661,14 @@ export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *S
           trial[k as u32 + j] = x
         }
         trial[n - 1] = i
-        let c = sq_player_taps(paths, w, h, trial[0..n], m)
-        if c >= 0 && c < count {
-          let was_best = best
-          best = trial
-          trial = was_best
-          count = c
-          improved = true
+        if let Clears(c) = sq_player_taps(paths, w, h, trial[0..n], m) {
+          if c < count {
+            let was_best = best
+            best = trial
+            trial = was_best
+            count = c
+            improved = true
+          }
         }
       }
       k -= 1
@@ -702,7 +685,7 @@ export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *S
 // Everything is in the caller's scope.
 export func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> Replayed {
   let b = sq_board_exn(paths, w, h, m)
-  let events = vec(i32, taps.len)
+  let events = vec(Event, taps.len)
   let count = 0
   let released = false
   for i in taps {
@@ -714,7 +697,7 @@ export func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors
       count += 1
     }
     b.place(i, to)
-    events.push(if to < 0 { ev_exit } else { ev_slide })
+    events.push(if to < 0 { Exit } else { Slide })
     if b.all_free() {
       released = true
     }
@@ -830,10 +813,10 @@ test "a rope in another's way" {
   assert !sq_free(paths, 3, 3, m)
   assert sq_frozen(paths, 3, 3, m).len == 0
   let s = sq_solve(paths, 3, 3, 0, [], m)
-  assert s.solved == solved_yes && s.nodes == 2  // the empty board is not counted
+  assert s.solved == Yes && s.nodes == 2  // the empty board is not counted
   assert s.moves.len == 2 && (s.moves[0] ?? -1) == 1 && (s.moves[1] ?? -1) == 0
-  assert sq_player_taps(paths, 3, 3, s.moves, m) == 1
-  assert sq_player_taps(paths, 3, 3, [0:i32, 1], m) == -1
+  assert if let Clears(t) = sq_player_taps(paths, 3, 3, s.moves, m) { t == 1 } else { false }
+  assert if let Fails = sq_player_taps(paths, 3, 3, [0:i32, 1], m) { true } else { false }
   let r = sq_replay(paths, 3, 3, s.moves, m)
   assert r.solved && r.taps == 1 && r.events.len == 2
   if let f = sq_fewest_player_taps(paths, 3, 3, s.moves, 0, m) {

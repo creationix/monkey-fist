@@ -1,9 +1,9 @@
-// Browser integration tests for the published playground. Requires a static server at
-// MF_TEST_URL (default http://127.0.0.1:4173) and Playwright plus Chromium.
+// Browser integration tests for the published playground, on revision (MF_TEST_URL,
+// see README.md), with Playwright and Chromium.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const base = process.env.MF_TEST_URL || 'http://127.0.0.1:4173';
+const { base } = require('./browser-helpers.cjs');
 
 test('all playground puzzles can be completed with real pointer taps on wide and narrow screens', { timeout: 90000 }, async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
@@ -11,7 +11,7 @@ test('all playground puzzles can be completed with real pointer taps on wide and
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
       const errors = []; page.on('pageerror', e => errors.push(String(e)));
-      await page.goto(base + '/experiments/mechanics/');
+      await page.goto(base + 'experiments/mechanics/');
       await page.waitForFunction(() => !!window.__mfSandbox);
       const count = await page.locator('#puzzle option').count(); assert.equal(count, 12);
       for (let index = 0; index < count; index++) {
@@ -46,7 +46,7 @@ test('default-motion mirror and spring animations finish and can be undone mid-m
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const errors = []; page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(base + '/experiments/mechanics/?puzzle=7');
+    await page.goto(base + 'experiments/mechanics/?puzzle=7');
     await page.waitForFunction(() => !!window.__mfSandbox);
     await page.evaluate(() => __mfSandbox.tap(0));
     assert.equal(await page.evaluate(() => __mfSandbox.game.animation.event), 'bounce');

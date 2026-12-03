@@ -1,5 +1,4 @@
-// hex.mbt of the MoonBit core, lines 669 to 1238: the Hex woven builder of hex/engine.js at
-// 9e69e3a. hex_intentions replays a board with the cells each rope must stop at, and measures
+// The Hex woven builder of hex/engine.js. hex_intentions replays a board with the cells each rope must stop at, and measures
 // how deeply the ropes wait on one another; hex_build lays a level backwards from the solved
 // board with that replay as its certificate: pairs of ropes that must wait on each other
 // (knots), ropes with a short gap ahead that loses the board if slid into (traps), then long
@@ -7,9 +6,9 @@
 //
 // Builder state. In the JS, build is one function whose seven closures (free, ray, shape,
 // aimAt, noteTurns, tryTrap and intentions' step) share its locals. Here those locals are
-// module globals, set up again by every call (`// closure:`): one builder runs at a time, as
-// for weave.ents. intentions' step keeps its locals in a context struct instead (Intent),
-// because hex_intentions is also called on its own.
+// module globals, set up again by every call: one builder runs at a time, as for weave.ents.
+// intentions' step is a nested function of the replay instead, because hex_intentions is also
+// called on its own.
 //
 // Memory is the bump stack, in scopes:
 //   the caller's  what hex_build returns: the ropes' cells (pool), the rope list and the plan,
@@ -23,13 +22,12 @@
 // and are written in a step, so they are given all their room up front (`// reserve:`): the
 // ropes never share a cell, so they hold at most area cells and area / 2 ropes.
 //
-// Options: shape and the replays return ?*T in the caller's scope; an aim is a head of -1 for
-// none (`// enum:`, MoonBit's (Int32, Int32)?).
+// shape and the replays return ?*T in the caller's scope, 0 for none.
 //
 // Draws. With set_draw_exact(true) hex_build draws exactly as the JS does, and builds the JS's
-// boards from the same state (check-hexbuild.cjs compares them). By default it departs from the
-// JS in two places, each of which draws less and leaves the law of what is built unchanged (the
-// same distribution, another realisation; quality-hexbuild.cjs compares the levels):
+// boards from the same state. By default it departs from the JS in two places, each of which
+// draws less and leaves the law of what is built unchanged (the same distribution, another
+// realisation):
 //   D1  a knot's second rope is given up as soon as its way out misses the first rope, before
 //       its body is grown: the attempt fails then whatever the body (shape's `must`);
 //   D2  a shape's random head is drawn from the law of the JS's 24 tries (random_head): none
@@ -48,7 +46,6 @@ import "./lib/vec" (
   "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
   "push" func push(comptime T: type, v: *mut Vec(T), x: T)
   "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
-  "last" func last_of(comptime T: type, v: *Vec(T)) -> T
   "items" func items(comptime T: type, v: *Vec(T)) -> []T
   "clear" func clear(comptime T: type, v: *mut Vec(T))
 )
@@ -92,24 +89,21 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
                  occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
 
-// What a replay with stops gives (HexIntent; MoonBit keeps moves and cost): the moves in the
+// What a replay with stops gives: the moves in the
 // order made, the summed layers of the exits, the deepest layer, and the slides made.
 type HexIntent = (moves: []i32, cost: i32, depth: i32, slides: i32)
 
-// What hex_build is asked for (HexCfg). initial_ropes is the repeated-slide core, from tail to
+// What hex_build is asked for. initial_ropes is the repeated-slide core, from tail to
 // head (empty without one); initial_stops gives per core rope the offsets it stops at;
 // initial_plan is the core's certificate, or none.
 type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth: f64, mirrors: []Mirror,
                knots: i32, traps: i32, initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
 
-// What hex_build made (HexBuilt): the ropes from tail to head, the certificate, and beside
-// MoonBit's two fields what the JS's result also says: the stops (per rope the head cells it
+// What hex_build made: the ropes from tail to head, the certificate, and what the JS's
+// result also says: the stops (per rope the head cells it
 // stops at), the knots made (slides), the traps made, and the certified replay's deepest layer
 // and summed exit layers (stats.depth, and stats.averageDepth times the rope count).
 type HexBuilt = (ropes: [][]Pt, stops: [][]i32, plan: []i32, slides: i32, traps: i32, depth: i32, cost: i32)
-
-// No numbers.
-func empty() -> []i32 => (0 as [*]i32)[0..0]
 
 // n i32s, each v, on the stack.
 func table(n: i32, v: i32) -> [*]mut i32 {
@@ -120,70 +114,6 @@ func table(n: i32, v: i32) -> [*]mut i32 {
 }
 
 // --- Replays with stops ---
-
-// The state of one replay (intentions() of the JS): the board, the stops, and by rope the
-// stops passed (done) and the layer it last moved at (moved_at); by cell the layer at which it
-// was last left empty (released).
-type Intent = (b: *mut HexBoard, stops: [][]i32, done: [*]mut i32, released: [*]mut i32, moved_at: [*]mut i32,
-               moves: *mut Vec(i32), cost: i32, depth: i32, slides: i32)
-
-// Taps rope i if it moves where its stops say: to its next stop's cell, or out once its stops
-// are passed. Its layer is one more than the deepest of what it waited on: the cells it passes
-// and the rope it stops against. False, with nothing changed, otherwise.
-func step(s: *mut Intent, i: i32) -> bool {  // closure: step() of intentions
-  let b = s.b
-  return false when i < 0 || i >= b.n
-  let from = b.offsets[i]  // unchecked: i < n
-  return false when from < 0
-  // inline: b.to(i), with the tables in locals (most steps tried move nothing)
-  let whole = b.tracks[i]  // unchecked: i < n
-  let track = whole.ptr  // unchecked: the indices below are on the track
-  let total = whole.len as i32
-  let length = b.lengths[i]
-  let occupied_now = b.occupied
-  let p = from + length
-  while p < total && occupied_now[track[p]] < 0 {
-    p += 1
-  }
-  let target = if p == total { -1 } else { p - length }
-  return false when target == from
-  let expected = s.stops[i] ?? empty()  // a rope with no stops given has none
-  let k = s.done[i]  // unchecked: a rope
-  let stop = expected[k] ?? -1  // -1: no stop left, so it must leave
-  if stop >= 0 {
-    return false when target < 0 || track[target + length - 1] != stop
-  } elif target != -1 {
-    return false
-  }
-  let released = s.released
-  let layer = s.moved_at[i]
-  let end = if target < 0 { total } else { target + length }
-  for j in (end - from - length) as u32 {
-    layer = max(layer, released[track[from + length + j as i32]])
-  }
-  if target >= 0 {
-    let owner = occupied_now[track[end]]
-    if owner >= 0 {
-      layer = max(layer, s.moved_at[owner])  // unchecked: a rope
-    }
-    s.slides += 1
-  }
-  layer += 1
-  s.moved_at[i] = layer
-  s.depth = max(s.depth, layer)
-  let stop_at = if target < 0 { from + length } else { min(from + length, target) }
-  for c in track[from as u32..stop_at as u32] {  // unchecked: the rope's cells
-    released[c] = layer
-  }
-  b.place(i, target)
-  s.done[i] = k + 1
-  assert s.moves.len < s.moves.cap  // reserve: a move per stop and one more per rope
-  s.moves.push(i)
-  if target < 0 {
-    s.cost += layer
-  }
-  return true
-}
 
 // Replays the board of these paths with the given stops (per rope the head cells it must
 // stop at, in order, then it leaves): by the certificate's moves if given, each of which must
@@ -197,29 +127,94 @@ export func hex_intentions(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, st
 func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]i32) -> ?*HexIntent {
   let n = b.n
   let room = n as u32
-  for s in stops {
-    room += s.len
+  for st in stops {
+    room += st.len
   }
-  let s = alloc(sizeof(Intent)) as *mut Intent
-  s.* = Intent(b, stops, table(n, 0), table(cells, 0), table(n, 0), vec(i32, room), 0, 0, 0)
+  // By rope the stops passed and the layer it last moved at; by cell the layer at which it was
+  // last left empty; the moves made, and the summed layers of the exits, the deepest layer and
+  // the slides.
+  let done = table(n, 0)
+  let released = table(cells, 0)
+  let moved_at = table(n, 0)
+  let moves = vec(i32, room)
+  let cost = 0
+  let depth = 0
+  let slides = 0
+
+  // Taps rope i if it moves where its stops say: to its next stop's cell, or out once its stops
+  // are passed. Its layer is one more than the deepest of what it waited on: the cells it passes
+  // and the rope it stops against. False, with nothing changed, otherwise.
+  func step(i: i32) -> bool {
+    return false when i < 0 || i >= n
+    let from = b.offsets[i]  // unchecked: i < n
+    return false when from < 0
+    // inline: b.to(i), with the tables in locals (most steps tried move nothing)
+    let whole = b.tracks[i]  // unchecked: i < n
+    let track = whole.ptr  // unchecked: the indices below are on the track
+    let total = whole.len as i32
+    let length = b.lengths[i]
+    let occupied_now = b.occupied
+    let p = from + length
+    while p < total && occupied_now[track[p]] < 0 {
+      p += 1
+    }
+    let target = if p == total { -1 } else { p - length }
+    return false when target == from
+    let expected = stops[i] ?? []  // a rope with no stops given has none
+    let k = done[i]  // unchecked: a rope
+    let stop = expected[k] ?? -1  // -1: no stop left, so it must leave
+    if stop >= 0 {
+      return false when target < 0 || track[target + length - 1] != stop
+    } elif target != -1 {
+      return false
+    }
+    let layer = moved_at[i]
+    let end = if target < 0 { total } else { target + length }
+    for j in (end - from - length) as u32 {
+      layer = max(layer, released[track[from + length + j as i32]])
+    }
+    if target >= 0 {
+      let owner = occupied_now[track[end]]
+      if owner >= 0 {
+        layer = max(layer, moved_at[owner])  // unchecked: a rope
+      }
+      slides += 1
+    }
+    layer += 1
+    moved_at[i] = layer
+    depth = max(depth, layer)
+    let stop_at = if target < 0 { from + length } else { min(from + length, target) }
+    for c in track[from as u32..stop_at as u32] {  // unchecked: the rope's cells
+      released[c] = layer
+    }
+    b.place(i, target)
+    done[i] = k + 1
+    assert moves.len < moves.cap  // reserve: a move per stop and one more per rope
+    moves.push(i)
+    if target < 0 {
+      cost += layer
+    }
+    return true
+  }
+
   if let cert = certificate {
     for i in cert {
-      return 0 as ?*HexIntent when !s.step(i)  // enum: none
+      return 0 when !step(i)
     }
   } else {
     let changed = true
     while changed && b.left > 0 {
       changed = false
       for k in n {
-        if s.step(n - 1 - k as i32) {
+        if step(n - 1 - k as i32) {
           changed = true
         }
       }
     }
   }
-  return 0 as ?*HexIntent when b.left > 0  // enum: none
+  return 0 when b.left > 0
   let out = alloc(sizeof(HexIntent)) as *mut HexIntent
-  out.* = HexIntent(s.moves.items(), s.cost, s.depth, s.slides)
+  out.* = HexIntent(moves.items(), cost, depth, slides)
   return out
 }
 
@@ -259,17 +254,14 @@ global held: i32 = 0                  // how many of them a knot's first rope ho
 global knots: i32 = 0
 global traps: i32 = 0
 
-// A candidate rope (HexShape): its cells from tail to head as cell indices (ids) and as points
+// A candidate rope: its cells from tail to head as cell indices (ids) and as points
 // (path), the cells ahead of its head (ray), and the mirrors its way out turns on (turns).
 type Shape = (ids: []i32, path: []Pt, ray: []i32, turns: []i32)
 
-// Where a shape must start: its head and the direction it leaves in. A head of -1 is none
-// (enum: MoonBit's (Int32, Int32)?).
-type Aim = (head: i32, dir: i32)
-func no_aim() -> Aim => Aim(-1, 0)  // enum: none
+// Where a shape must start: anywhere, or at this head, leaving in direction dir.
+enum Aim { Anywhere, At(head: i32, dir: i32) }
 
-// The six-direction lists of shape and aim_at (MoonBit's choices and dirs, an Array each).
-// comptime-n: FixedVec(6, i32) in static data, its bound in its type
+// The six-direction lists of shape and aim_at, in static data.
 data choice_cells = mut [0:i32; 6]
 data choices: FixedVec(6, i32) = mut (0, choice_cells)
 data dir_cells = mut [0:i32; 6]
@@ -287,7 +279,7 @@ func free(c: i32) -> bool => c >= 0 && occupied[c] < 0 && walls[c] == 0  // unch
 // would pass a cell twice. In the caller's scope.
 func ray(head: i32, d: i32, out: *mut Vec(i32)) -> bool {
   if bent.size() > 0 {
-    return ray_track(bw, bh, head, d, bent, out, 0 as ?*mut Vec(i32))
+    return ray_track(bw, bh, head, d, bent, out, 0)
   }
   let c = step_to(head, d)
   while c >= 0 {
@@ -321,7 +313,7 @@ func copied(src: [*]i32, n: u32) -> [*]mut i32 {
 // The board of base and a shape as one more rope (its cells, then its way out: the track
 // compile() would make, for a shape's head is never a mirror), in the caller's scope. base's
 // tracks are shared and its tables copied, so playing the new board leaves base as it was. The
-// per-candidate compile of the JS (and MoonBit), without compiling the laid ropes again.
+// per-candidate compile of the JS, without compiling the laid ropes again.
 func with_shape(base: *HexBoard, s: *Shape) -> *mut HexBoard {
   let n = base.n as u32
   let cells = area as u32
@@ -353,10 +345,7 @@ func with_shape(base: *HexBoard, s: *Shape) -> *mut HexBoard {
 
 // The replay of the laid ropes and shape s (its stops pushed last), as intent() would give it
 // with s laid.
-func trial(base: *HexBoard, s: *Shape) -> ?*HexIntent => replay_stops(base.with_shape(s), area, rope_stops.items(), any_order())
-
-// No certificate: the replay finds its own order.
-func any_order() -> ?[]i32 => (0 as [*]i32, 0:u32)  // enum: none
+func trial(base: *HexBoard, s: *Shape) -> ?*HexIntent => replay_stops(base.with_shape(s), area, rope_stops.items(), 0)
 
 // Copies a certificate into one of the lists that last for the call.
 func keep_moves(moves: []i32, into: *mut Vec(i32)) {
@@ -455,21 +444,20 @@ func random_head() -> i32 {
 // the body is grown, unless draw_exact asks for the JS's draws (departure D1: the knot attempts
 // fail as before, but draw less).
 func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
-  let none = 0 as ?*Shape  // enum: none
-  let head = if aim.head >= 0 { aim.head } else { random_head() }
-  return none when head < 0
-  let dir = if aim.head >= 0 { aim.dir } else { gen.below(6) }
+  let head = if let At(h, _) = aim { h } else { random_head() }
+  return 0 when head < 0
+  let dir = if let At(_, d) = aim { d } else { gen.below(6) }
   let back = (dir + 3) % 6
   let second = step_to(head, back)
-  return none when !free(second)
+  return 0 when !free(second)
   let turns = vec(i32, bent.size() as u32)  // reserve: a mirror's cell once at most
   let ahead = vec(i32, 16)
   if bent.size() > 0 {
-    return none when !ray_track(bw, bh, head, dir, bent, ahead, turns)
+    return 0 when !ray_track(bw, bh, head, dir, bent, ahead, turns)
   } else {
     ray(head, dir, ahead)
   }
-  return none when !draw_exact && must.len > 0 && !crosses(ahead.items(), must)
+  return 0 when !draw_exact && must.len > 0 && !crosses(ahead.items(), must)
   // The JS's seen (the body) and forward (the way out) are one table here: the growing body
   // must avoid both, and only `second` is asked about forward alone, before it is in the body.
   stamp += 1
@@ -478,7 +466,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
   for c in ahead.items() {
     mine[c] = st
   }
-  return none when mine[second] == st
+  return 0 when mine[second] == st
   mine[head] = st
   mine[second] = st
   let room = max(want, 2) as u32
@@ -500,7 +488,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
       if nc >= 0 && occ[nc] < 0 && wall[nc] == 0 && mine[nc] != st {
         choices.fixed_push(d as i32)
         if d as i32 == previous {
-          straight = true  // closure: options.contains(previous)
+          straight = true
         }
       }
     }
@@ -514,7 +502,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
   }
   let ids = alloc(n * 4) as [*]mut i32
   let path = alloc(n * sizeof(Pt)) as [*]mut Pt
-  for j in n {  // closure: body.rev_in_place(), then body.map(c => points[c])
+  for j in n {
     let cell = body[n - 1 - j]
     ids[j] = cell
     path[j] = hex_point(cell, bw)
@@ -525,7 +513,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
 }
 
 // Whether some cell of xs is in ys (xs.some(c => ys.includes(c))).
-func crosses(xs: []i32, ys: []i32) -> bool {  // closure: a lambda in any()
+func crosses(xs: []i32, ys: []i32) -> bool {
   for c in xs {
     return true when ys.contains(c)
   }
@@ -555,7 +543,7 @@ func lay_core() -> bool {
     }
     let start = pool.len
     assert start + path.len <= pool.cap  // reserve: the core's own cells
-    for p in path {  // closure: path.copy()
+    for p in path {
       pool.push(p)
     }
     ropes.push(pool.ptr[start..pool.len])
@@ -565,7 +553,7 @@ func lay_core() -> bool {
       let offs = cfg.initial_stops[i] ?? no_stops()
       let cells = alloc(offs.len * 4) as [*]mut i32
       let track = core.tracks[i]  // unchecked: a rope
-      for j, o in offs {  // closure: offs.map(o => core.tracks[i][o + core.lengths[i] - 1])
+      for j, o in offs {
         cells[j] = track[o + core.lengths[i] - 1] ?? -1  // an offset off the track is no stop
       }
       rope_stops.push(cells[0..offs.len])
@@ -586,7 +574,7 @@ func lay_core() -> bool {
     }
   }
   covered = distinct
-  for s in rope_stops.items() {  // closure: stops.filter(s => s.length > 0).length
+  for s in rope_stops.items() {
     if s.len > 0 {
       knots += 1
     }
@@ -602,12 +590,12 @@ func knot_attempt(base: *HexBoard) {
   let stage = cfg.stage
   let length = min(38, 7 + stage / 2)
   let shortest = 4 + stage / 14
-  if let a = shape(shortest + gen.below(length), no_aim(), empty()) {
+  if let a = shape(shortest + gen.below(length), Anywhere, []) {
     for c in a.ids {
       occupied[c] = 9999
     }
     held = a.ids.len as i32
-    let bs = shape(shortest + gen.below(length), no_aim(), a.ids)
+    let bs = shape(shortest + gen.below(length), Anywhere, a.ids)
     for c in a.ids {
       occupied[c] = -1
     }
@@ -618,7 +606,7 @@ func knot_attempt(base: *HexBoard) {
       rope_stops.push(no_stops())
       rope_stops.push(no_stops())
       let pair = base.with_shape(a).with_shape(b)  // played by nothing: copied for each replay
-      let found = 0 as ?*HexIntent  // enum: none
+      let found: ?*HexIntent = 0
       for k in 2 {
         let id = i + k as i32
         let target = pair.to(id)
@@ -626,7 +614,7 @@ func knot_attempt(base: *HexBoard) {
         let track = pair.tracks[id]  // unchecked: a rope
         stop1[id] = track[target + pair.lengths[id] - 1] ?? -1
         rope_stops.ptr[id] = stop1[id as u32..id as u32 + 1]  // unchecked: id < stops.len
-        found = replay_stops(base.with_shape(a).with_shape(b), area, rope_stops.items(), any_order())
+        found = replay_stops(base.with_shape(a).with_shape(b), area, rope_stops.items(), 0)
         if let t = found {
           break
         }
@@ -655,16 +643,16 @@ func aim_at() -> Aim {
   defer reset(scope)
   let ms = cfg.mirrors
   let idle = vec(Mirror, ms.len)
-  for m in ms {  // closure: mirrors.filter(m => !turned_by[hex_cell(m.cell, w)])
+  for m in ms {
     if turned_by[hex_cell(m.cell, bw)] == 0 {
       idle.push(m)
     }
   }
-  return no_aim() when idle.len == 0
+  return Anywhere when idle.len == 0
   let m = gen.one_of(idle.items())
   let c = hex_cell(m.cell, bw)
   dirs.fixed_clear()
-  for e in 6 {  // closure: [0, 1, 2, 3, 4, 5].filter(e => e % 3 != m.kind % 3)
+  for e in 6 {
     if (e as i32) % 3 != m.kind % 3 {
       dirs.fixed_push(e as i32)
     }
@@ -680,11 +668,11 @@ func aim_at() -> Aim {
   let x = head
   k = 0
   while k < j && x >= 0 {
-    return no_aim() when !free(x)
+    return Anywhere when !free(x)
     k += 1
     x = step_to(x, d)
   }
-  return if head >= 0 { Aim(head, d) } else { no_aim() }
+  return if head >= 0 { At(head, d) } else { Anywhere }
 }
 
 // Marks the mirrors the way out of `path` turns on (noteTurns()).
@@ -759,7 +747,7 @@ func try_trap(board: *HexBoard) -> bool {
       spots.push(spot)
       if blocker < board.n {
         let fatal = board.on_way_out(blocker, cell)
-        for x in way.ptr[0..gap as u32] {  // closure: cells.iter().any(x => wo[x])
+        for x in way.ptr[0..gap as u32] {
           fatal = fatal || board.on_way_out(blocker, x)
         }
         if fatal {
@@ -775,7 +763,7 @@ func try_trap(board: *HexBoard) -> bool {
     let want = 3 + i32(floor(gen.next() * max(2.0, f64(cfg.length) / 2.0)))
     let inner = mark()
     defer reset(inner)
-    if let shaped = shape(want, Aim(chosen.c, chosen.d), empty()) {
+    if let shaped = shape(want, At(chosen.c, chosen.d), []) {
       let id = board.n
       rope_stops.push(no_stops())
       let lost = false
@@ -809,7 +797,7 @@ func try_trap(board: *HexBoard) -> bool {
 // --- The builder ---
 
 // Whether hex_build draws as the JS does (true), or may draw less where that cannot change what
-// it builds (false, the default): the departures of DX-LOG's G4 section.
+// it builds (false, the default): departures D1 and D2 above.
 export func set_draw_exact(on: bool) {
   draw_exact = on
 }
@@ -857,7 +845,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
   rope_stops = vec([]i32, rope_room)
   stop1 = table(rope_room as i32, -1)
   nb = alloc((cells * 6) as u32 * 4) as [*]mut i32
-  for k in cells {  // closure: Array::makei(area, c => FixedArray::makei(6, d => ...))
+  for k in cells {
     let pk = hex_point(k as i32, w)
     for d in 6 {
       let dv = hex_dir(d as i32)
@@ -886,7 +874,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
 
   // The optional repeated-slide core, replayed before anything is added.
   if c.initial_ropes.len > 0 {
-    return 0 as ?*HexBuilt when !lay_core()  // enum: none
+    return 0 when !lay_core()
   }
   open_all()
   // Knots: each pair has a true mutual wait, at least one of its ropes must slide.
@@ -920,11 +908,11 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
       attempts += 1
       break when !(old < limit)
       let want = 4 + i32(floor((0.45 + 0.55 * gen.next()) * f64(c.length)))
-      let spot = if aim && n < 4 { aim_at() } else { no_aim() }
+      let spot = if aim && n < 4 { aim_at() } else { Anywhere }
       n += 1
       let cand = mark()
       defer reset(cand)
-      if let s = shape(want, spot, empty()) {
+      if let s = shape(want, spot, []) {
         rope_stops.push(no_stops())
         let replayed = board.trial(s)
         rope_stops.pop()
@@ -972,8 +960,8 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
     out.* = HexBuilt(out_ropes[0..count], out_stops[0..count], out_plan.items(), knots, traps, certified.depth, certified.cost)
     return out
   }
-  assert false  // Hex weaving certificate failed (MoonBit aborts, the JS throws)
-  return 0 as ?*HexBuilt
+  assert false  // Hex weaving certificate failed (the JS throws)
+  return 0
 }
 
 // --- Tests ---
@@ -993,8 +981,6 @@ func paths_of(words: []i32, lens: []i32) -> []?[]Pt {
   return out[0..lens.len]
 }
 
-func no_mirrors() -> []Mirror => (alloc(0) as [*]Mirror)[0..0]
-
 test "a rope slides to its stop, then leaves" {
   let scope = mark()
   defer reset(scope)
@@ -1010,16 +996,16 @@ test "a rope slides to its stop, then leaves" {
   order[0] = 0
   order[1] = 1
   order[2] = 0
-  if let t = hex_intentions(5, 1, no_mirrors(), paths, st[0..2], order[0..3]) {
+  if let t = hex_intentions(5, 1, [], paths, st[0..2], order[0..3]) {
     // rope 0 waits on rope 1 (layer 1), rope 1 leaves at layer 1, then rope 0 at layer 2
     assert t.moves.len == 3 && t.cost == 3 && t.depth == 2 && t.slides == 1
   } else {
     assert false
   }
-  assert hex_intentions(5, 1, no_mirrors(), paths, st[0..2], any_order()) == 0  // 1 leaves first: 0 cannot stop
-  assert hex_intentions(5, 1, no_mirrors(), paths, st[0..2], order[0..2]) == 0  // the board is not empty
+  assert hex_intentions(5, 1, [], paths, st[0..2], 0) == 0  // 1 leaves first: 0 cannot stop
+  assert hex_intentions(5, 1, [], paths, st[0..2], order[0..2]) == 0  // the board is not empty
   st[0] = stop_cells[0..0]
-  if let t = hex_intentions(5, 1, no_mirrors(), paths, st[0..2], any_order()) {
+  if let t = hex_intentions(5, 1, [], paths, st[0..2], 0) {
     assert t.moves.len == 2 && (t.moves[0] ?? -1) == 1 && t.cost == 3 && t.slides == 0
   } else {
     assert false
@@ -1031,10 +1017,8 @@ test "a build replays by its own plan" {
   defer reset(scope)
   let r = alloc(sizeof(Rng)) as *mut Rng
   r.* = Rng(12345)
-  let no_ropes = alloc(0) as [*][]Pt
-  let lists = alloc(0) as [*][]i32
   let c = alloc(sizeof(HexCfg)) as *mut HexCfg
-  c.* = HexCfg(7, 8, 20, 0.99, 14, 1.6, no_mirrors(), 1, 1, no_ropes[0..0], lists[0..0], any_order())
+  c.* = HexCfg(7, 8, 20, 0.99, 14, 1.6, [], 1, 1, [], [], 0)
   if let b = hex_build(r, c) {
     let covered_cells: u32 = 0
     for p in b.ropes {
@@ -1045,7 +1029,7 @@ test "a build replays by its own plan" {
     for i, p in b.ropes {
       ps[i] = p
     }
-    if let t = hex_intentions(7, 8, no_mirrors(), ps[0..b.ropes.len], b.stops, b.plan) {
+    if let t = hex_intentions(7, 8, [], ps[0..b.ropes.len], b.stops, b.plan) {
       assert t.depth == b.depth && t.cost == b.cost
     } else {
       assert false

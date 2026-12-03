@@ -1,5 +1,4 @@
-// random.mbt of the MoonBit core (random.js of the game at 9e69e3a), bit for bit:
-// mulberry32 behind a *mut Rng, FNV-1a, base 36 and decimal text, Math.round and
+// random.js of the game, bit for bit: mulberry32 behind a *mut Rng, FNV-1a, base 36 and decimal text, Math.round and
 // Math.floor of a quotient, and the small list helpers every module uses.
 //
 // Strings are bytes ([]u8): every string the core hashes is ASCII, where bytes
@@ -11,10 +10,8 @@
 //
 // Every draw is counted (draws()), and with tracing on, the bound of each one
 // is kept in a ring of the last 65,536 (0 for a draw of next() itself), to find
-// the first draw where a port and the JS part.
-//
-// ssort of random.mbt is lib/sort (stable, with a comptime `before`); imin,
-// imax, dmin and dmax are the builtins min and max.
+// the first draw where this generator and the JS part. Sorting is lib/sort
+// (stable, with a comptime `before`).
 
 import "./lib/stack" (
   "alloc" func alloc(n: u32) -> u32
@@ -149,10 +146,10 @@ export func js_round(x: f64) -> f64 {
   return f
 }
 
-// Math.round(x) as an i32, as random.mbt's js_round returns it.
+// Math.round(x) as an i32.
 export func round_i(x: f64) -> i32 => i32(js_round(x))
 
-// Math.floor(a / b) for b > 0. For a < 0 it is ~(~a / b): random.mbt's
+// Math.floor(a / b) for b > 0. For a < 0 it is ~(~a / b):
 // -((-a + b - 1) / b) overflows for a below -(2^31 - b), and ~a never does.
 export func floor_div(a: i32, b: i32) -> i32 => if a >= 0 { a / b } else { ~(~a / b) }
 
@@ -198,7 +195,7 @@ export func reverse(comptime T: type, xs: []mut T) {
 // --- Tests ---
 
 test "mulberry32 and hashString give what random.js gives" {
-  // random_test.mbt's values, from V8
+  // values from V8
   assert hash_text("grid/3/1E36ZS5") == 2737516719
   let r = rng(hash_text("grid/3/1E36ZS5"))
   assert r.next() == 0.254515414359048

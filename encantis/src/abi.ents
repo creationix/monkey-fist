@@ -1,4 +1,4 @@
-// The numbers ABI of src/gen (gen.mbt) without its exports: the word buffers, and
+// The numbers ABI without its exports: the word buffers, and
 // the readers and writers of positions, levels and strings. The entry module
 // (core.ents, or a test entry) exports the buffer functions under their own
 // names and calls clear() at the start of each other export.
@@ -11,14 +11,11 @@
 // back the same way (read_level).
 //
 // A cast binds tighter than `&`: `&base[k] as [*]Pt` is `&(base[k] as [*]Pt)`, the
-// VALUE of word k as an address, and it compiles (bugs/01). The view is written
+// VALUE of word k as an address, and it compiles. The view is written
 // once, here, in pts_at and mirrors_at.
 
 import "./lib/stack" (
   "alloc" func alloc(n: u32) -> u32
-)
-import "./board" (
-  "gone" func gone() -> ?[]Pt
 )
 import "./codes" (
   "layout_key" func layout_key(comptime S: type, s: S, b: Board, comptime put: (S, u8) -> S) -> S
@@ -41,7 +38,7 @@ data outf = mut [0.0:f64; 64]
 global in_n: u32 = 0
 global out_n: u32 = 0
 
-// --- The buffers (the exports of gen.mbt) ---
+// --- The buffers ---
 
 export func in_reset() {
   in_n = 0
@@ -183,8 +180,7 @@ func reader(words: []i32) -> *mut Reader {
   return r
 }
 
-// The board, current ropes and preferred order in the input (read_position of
-// gen.mbt): hex, W, H, then counted lists of ropes (each a counted list of q, r),
+// The board, current ropes and preferred order in the input: hex, W, H, then counted lists of ropes (each a counted list of q, r),
 // mirrors (q, r, kind) and springs (q, r), then the current paths (a count of 0 is
 // a rope that left) and the preferred move order. The board's plan is empty.
 export func read_position() -> (board: Board, paths: []?[]Pt, prefer: []i32) {
@@ -198,7 +194,7 @@ export func read_position() -> (board: Board, paths: []?[]Pt, prefer: []i32) {
   let ps = alloc(np * 8) as [*]mut ?[]Pt
   for i in np {
     let p = r.cells()
-    ps[i] = if p.len == 0 { gone() } else { p }
+    ps[i] = if p.len == 0 { 0 } else { p }
   }
   paths = ps[0..np]
   prefer = r.ints()
@@ -259,7 +255,7 @@ func put_word(n: u32, w: i32) -> u32 {
   return n + 1
 }
 
-// The output words of level l (put_level of gen.mbt): hex, W, H, par, exact; the
+// The output words of level l: hex, W, H, par, exact; the
 // ropes; mirrors; springs; plan; the layout key; then the 8 stats. Doubles 0 to 2:
 // wins, challenge, coverage.
 export func put_level(l: *Level) {

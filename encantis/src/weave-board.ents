@@ -1,6 +1,5 @@
-// The board the builder plays its levels out on: intentionBoard of levels.js
-// (Intentions and SqBoard in src/core/weave.mbt and square.mbt), with the
-// square geometry it stands on.
+// The board the builder plays its levels out on: intentionBoard of levels.js,
+// with the square geometry it stands on.
 //
 // A rope can only ever occupy cells of its own track: its body as first laid,
 // then its way out to the edge as fixed mirrors bend it. So a position is one
@@ -34,7 +33,7 @@ import "./lib/vec" (
 // --- Lists and tables -------------------------------------------------------
 // A list whose length is not known in advance is a Vec (lib/vec) and travels
 // as the slice its items() give. A table has one entry per cell or per rope,
-// and is a many-pointer: indexing it is not checked (see README.md). Nothing
+// and is a many-pointer: indexing it is not checked. Nothing
 // here frees: what is allocated lives until its scope resets.
 
 // x, stored on the stack.

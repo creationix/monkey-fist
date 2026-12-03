@@ -1,18 +1,10 @@
-// The square woven builder: weave(rng, cfg) of levels.js at 9e69e3a, now
-// src/core/weave.mbt. A sliding level is built backwards from the solved board,
+// The square woven builder: weave(rng, cfg) of levels.js. A sliding level is built backwards from the solved board,
 // together with a way to solve it: each step lays one more rope (or a knot, or
 // a trap) and is kept only if the board still replays (weave-board.ents). Every
 // random draw is made in the same order as the JS, so the same seed weaves the
-// same board.
-//
-// This is builder-v2's weave.ents (moonbit/encantis/builder-v2 at 721f6a3), taken
-// into the core, not ported again. What changed: its imports name the core's lib
-// (one stack), its board (weave-board.ents, builder-v2's board.ents) and its rng
-// (weave-rng.ents: builder-v2's API, drawing from the caller's *mut Rng); the entry
-// is weave_run(r, cfg), which takes the cfg as values and returns the woven board as
-// Pt paths, where builder-v2's weave() read and wrote word buffers (that contract is
-// now test/weave.ents's); and knots_wanted, the rope styles and knots_for are added
-// (the parts of weave.mbt and gridgen.mbt the generator calls beside weave).
+// same board. The entry is weave_run(r, cfg), which draws from the caller's
+// *mut Rng (weave-rng.ents) and returns the woven board as Pt paths. The rope
+// styles, knots_wanted and knots_for (the generator's choices) are here too.
 //
 // In the JS, weave is one function with some 25 closures over its locals. Here
 // those locals are module globals, set up again by every call, and the closures
@@ -124,7 +116,7 @@ type Pt = (q: i32, r: i32)
 type Rng = (a: u32)
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 
-// What weave is asked for (WeaveCfg of weave.mbt): the board, the rope lengths
+// What weave is asked for: the board, the rope lengths
 // wanted, the chance a growing rope carries straight on, the share of cells to
 // fill, the block cost each new rope should add, the knots and traps wanted, the
 // longest slide, the fixed mirrors (in the order they were set: aimed() picks one
@@ -157,7 +149,7 @@ def tries_per_step = 6          // ropes tried per step
 def max_stuck = 4:i32           // failed steps in a row that end the laying
 
 // The score slot [lo, hi). The generator always asks for [0, 1000000) and sets
-// tapDepth, so, like the MoonBit port, this one fixes the whole-number scores
+// tapDepth, so this one fixes the whole-number scores
 // inside the slot and drops cfg.lo, hi, bends, wantAvg and floor.
 def s_min = 0:i32
 def s_max = 999999:i32
@@ -170,22 +162,24 @@ func dx_of(d: i32) -> i32 => dir_x.i32[d]
 func dy_of(d: i32) -> i32 => dir_y.i32[d]
 
 // The kinds of rope a step tries: where a new rope starts.
-def deep = 0:i32        // across the way out of a free rope, favouring long chains waiting on it
-def leaf = 1:i32        // across the way out of any free rope
-def inner = 2:i32       // across the way out of a rope already blocked
-def any = 3:i32         // anywhere
-def plain = 4:i32       // anywhere, and running straight
-def at_mirror = 5:i32   // aimed at a mirror no rope uses yet
+enum Kind {
+  Deep      // across the way out of a free rope, favouring long chains waiting on it
+  Leaf      // across the way out of any free rope
+  Inner     // across the way out of a rope already blocked
+  Any       // anywhere
+  Plain     // anywhere, and running straight
+  AtMirror  // aimed at a mirror no rope uses yet
+}
 
 // The kinds a step goes through, try by try (it makes 6 tries). Rows: an empty
 // board; no budget left; then by the block cost wanted of the new rope: 2 or
 // more, 1 or more, less.
-data kinds = [
-  any, any, any, any, any, any, any, any,
-  plain, plain, plain, plain, plain, plain, plain, plain,
-  deep, deep, leaf, inner, deep, any, leaf, inner,
-  leaf, inner, any, leaf, inner, plain, any, leaf,
-  inner, any, plain, inner, any, plain, inner, any
+data kinds: *[40]Kind = [
+  Any, Any, Any, Any, Any, Any, Any, Any,
+  Plain, Plain, Plain, Plain, Plain, Plain, Plain, Plain,
+  Deep, Deep, Leaf, Inner, Deep, Any, Leaf, Inner,
+  Leaf, Inner, Any, Leaf, Inner, Plain, Any, Leaf,
+  Inner, Any, Plain, Inner, Any, Plain, Inner, Any
 ]
 
 // --- What the builder is asked for (cfg) ---------------------------------------
@@ -537,19 +531,19 @@ func costlier(a: i32, b: i32) -> bool => cost[a] > cost[b]
 
 // --- Candidate ropes ---------------------------------------------------------------------------
 
-func parent_weight(kind: i32, i: i32) -> i32 {
+func parent_weight(kind: Kind, i: i32) -> i32 {
   return 0 when ahead[i].len == 0
-  if kind == inner {
+  if kind == Inner {
     return 1 when cost[i] > 0
     return 0
   }
   return 0 when cost[i] > 0
-  return (up[i] + 1) * (up[i] + 1) when kind == deep
+  return (up[i] + 1) * (up[i] + 1) when kind == Deep
   return 1
 }
 
 // Picks a rope to lay the next one across, by weight, or -1 if none will do.
-func pick_parent(kind: i32) -> i32 {
+func pick_parent(kind: Kind) -> i32 {
   let sum = 0
   for i in n {
     sum += parent_weight(kind, i as i32)
@@ -591,15 +585,15 @@ func aimed() -> (start: i32, di: i32) {
 
 // One possible next rope, with what it would do to the score. `at` is the cell
 // it must include, or -1 to choose one by `kind`.
-func candidate(kind: i32, at: i32) -> ?*Cand {
+func candidate(kind: Kind, at: i32) -> ?*Cand {
   let start = at
   let dir = -1
-  if kind == at_mirror {
+  if kind == AtMirror {
     set start, dir = aimed()
     return 0 when start < 0
   }
   let parent = -1
-  if start < 0 && kind != any && kind != plain {
+  if start < 0 && kind != Any && kind != Plain {
     parent = pick_parent(kind)
   }
   if parent >= 0 {
@@ -614,7 +608,7 @@ func candidate(kind: i32, at: i32) -> ?*Cand {
     tries += 1
   }
   return 0 when start < 0
-  if let s = shape(start, if kind == plain { 1.0 } else { straight }, dir) {
+  if let s = shape(start, if kind == Plain { 1.0 } else { straight }, dir) {
     let sum = trial(s.path, [], order.items())
     return 0 when sum < 0
     return new(Cand(s.path, s.lane, sum - total0, bends_of(s.path), 0, [], []))
@@ -929,7 +923,7 @@ func best_rope(budget: i32, desire: f64, need: i32) -> ?*Cand {
     // each try in a scope of its own; the best so far is kept outside it
     let scope = mark()
     defer reset(scope)
-    let kind = if aim && k == 0 { at_mirror } else { kinds.i32[row * 8 + k as i32] }
+    let kind = if aim && k == 0 { AtMirror } else { kinds.ptr[(row * 8 + k as i32) as u32] }
     if let c = candidate(kind, -1).fits(budget) {
       if let lane = c.lane {
         let lands = need > 0 && c.gain + c.bends >= need && covered + c.path.len as i32 >= min_coverage_slide * area
@@ -981,7 +975,7 @@ func lay_ropes() {
 func gap_rope(cell: i32, budget: i32) -> ?*Cand {
   let scope = mark()
   defer reset(scope)
-  if let c = candidate(if budget < 1 { plain } else { any }, cell).fits(budget) {
+  if let c = candidate(if budget < 1 { Plain } else { Any }, cell).fits(budget) {
     return keep(c)
   }
   return 0
@@ -1247,7 +1241,7 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   return woven
 }
 
-// --- The generator's choices (weave.mbt, and knots_for of gridgen.mbt) -----------------------------------
+// --- The generator's choices (levels.js and grid-generator.js) ---
 
 // Knots, and as many traps, a level is built with for its difficulty (fewer if
 // the board will not take them).
@@ -1258,28 +1252,24 @@ export func knots_for(d: f64) -> i32 => knots_wanted(300.0 * pow(max(0.0, d) / 1
 
 // Rope styles: every level draws one, so some levels are made of short straight
 // ropes and others of long twisty ones. `straight` is the chance a growing rope
-// carries straight on. Style.name of weave.mbt is the kind.
-type Style = (kind: i32, min_len: i32, straight: f64, len_lo: i32, twisty: bool)
-def short_ropes = 0:i32
-def medium_ropes = 1:i32
-def twisty_ropes = 2:i32
+// carries straight on.
+enum Ropes { Short, Medium, Twisty }
+type Style = (kind: Ropes, min_len: i32, straight: f64, len_lo: i32)
 
 data style_table: *[3]Style = [
-  (kind: short_ropes, min_len: 2, straight: 0.5, len_lo: 3, twisty: false),
-  (kind: medium_ropes, min_len: 2, straight: 0.35, len_lo: 4, twisty: false),
-  (kind: twisty_ropes, min_len: 3, straight: 0.2, len_lo: 6, twisty: true),
+  (kind: Short, min_len: 2, straight: 0.5, len_lo: 3),
+  (kind: Medium, min_len: 2, straight: 0.35, len_lo: 4),
+  (kind: Twisty, min_len: 3, straight: 0.2, len_lo: 6),
 ]
 
 // The three styles: short, medium and twisty, in that order (STYLES).
 export func styles() -> []Style => style_table
 
 // The longest rope a style wants on a board whose shorter side is w.
-export func len_hi_of(s: Style, w: i32) -> i32 {
-  return match s.kind {
-    0 => 5            // short_ropes (a pattern is a number, not a def)
-    1 => 8            // medium_ropes
-    _ => max(8, w)    // twisty_ropes
-  }
+export func len_hi_of(s: Style, w: i32) -> i32 => match s.kind {
+  Short => 5
+  Medium => 8
+  Twisty => max(8, w)
 }
 
 // --- Tests ------------------------------------------------------------------------------------------------------
@@ -1383,7 +1373,7 @@ test "weave gives the board the JS gives" {
   defer reset(scope)
   let r = alloc(sizeof(Rng)) as *mut Rng
   r.* = Rng(1776415523)
-  let cfg = WeaveCfg(4, 4, 4, 8, 2, 0.35, 0.99, 6.24, 9, 9, 3, no_mirrors(), [], [], (0 as [*]i32, 0:u32))
+  let cfg = WeaveCfg(4, 4, 4, 8, 2, 0.35, 0.99, 6.24, 9, 9, 3, no_mirrors(), [], [], 0)
   let before = mark()
   if let wv = weave_run(r, cfg) {
     assert wv.knots == 0 && wv.traps == 0

@@ -1,12 +1,10 @@
-// builder-v2's rng.ents, as a shim over the core's generator: the same API (rng,
-// below, chance, one_of, draws, trace_at, seed), so weave.ents is unchanged where it
-// draws, but every draw comes from the *mut Rng the caller passes (use_rng), the
-// generator's own, and goes on in its sequence. random.ents counts these draws as it
-// counts all others; this file also counts them from use_rng on, and with
-// trace_sites(true) records each draw's site and bound for check-weave.cjs.
+// The square builder's draws (rng, below, chance, one_of, draws, trace_at, seed):
+// every draw comes from the *mut Rng the caller passes (use_rng), the generator's
+// own, and goes on in its sequence. random.ents counts these draws as it counts all
+// others; this file also counts them from use_rng on, and with trace_sites(true)
+// records each draw's site and bound, to find where a build and the JS's part.
 //
-// A draw's `site` is the number of the call site in dump-weave.cjs's SITES (1 to 23)
-// and `n` the bound of a below or the sum of a weighted pick (0 otherwise). Neither
+// A draw's `site` is the number of its call site in weave.ents (1 to 23) and `n` the bound of a below or the sum of a weighted pick (0 otherwise). Neither
 // changes the draw.
 
 import "./random" (
@@ -35,7 +33,7 @@ export func seed(s: u32) {
   use_rng(r)
 }
 
-// Whether to record each draw's site and bound (check-weave.cjs reads them).
+// Whether to record each draw's site and bound (trace_at() is where they are).
 export func trace_sites(on: bool) {
   tracing = on
 }

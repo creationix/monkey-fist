@@ -1,7 +1,6 @@
 // Sets and maps keyed by a list of words: the visited sets of the searches.
 //
-// MoonBit keys them by strings: key_of(offsets) and Geo::key(paths), one char per
-// word, in a Map[String, _]. Here the key is the words themselves, hashed in
+// The key is the words themselves, hashed in
 // place (FNV-1a over the words, then mixed): no string is built. A key that is
 // added is copied into a pool. Both the slots and the pool are taken from the
 // stack when the set is made, for as many keys and words as the caller reserves,
@@ -130,7 +129,7 @@ export func set_key(comptime W: type, comptime V: type, m: *mut KeyMap(W, V), ke
 export func ref_key(comptime W: type, comptime V: type, m: *KeyMap(W, V), key: []W) -> ?*mut V {
   let s = m.keys
   let i = s.slot_of(key_hash(key), key)
-  return 0 as ?*mut V when s.slots[i].len == 0
+  return 0 when s.slots[i].len == 0
   return &m.values[i]
 }
 

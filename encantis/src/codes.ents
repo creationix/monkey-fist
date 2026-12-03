@@ -1,6 +1,5 @@
-// engine.mbt of the MoonBit core (game-engine.js) but generate: set codes, the
-// specification of a level, and the layout key; and gridgen.mbt's target_challenge
-// and win_ceiling.
+// The set codes of game-engine.js, the specification of a level and the layout
+// key; and target_challenge and win_ceiling of grid-generator.js.
 //
 // Text is bytes. A code arrives as UTF-16 code units (i32s) and is narrowed to
 // bytes only after it is trimmed and upper-cased. The code, the seed of a custom
@@ -49,7 +48,7 @@ type SetOpts = (journey: bool, grid: u8, min: i32, max: i32, w: i32, h: i32, cou
 data journey_code = "J3-MONKEYFIST"
 data flag_sets: *[8][]u8 = ["N", "M", "S", "MS", "C", "MC", "SC", "MSC"]
 
-// journey_opts of engine.mbt
+// The options of the Journey.
 export func journey_opts() -> SetOpts => SetOpts(true, 'M', 1, 100, 10, 14, 120, true, true, false, "MONKEYFIST")
 
 // --- Codes ---
@@ -75,8 +74,8 @@ export func code(comptime S: type, s: S, o: *SetOpts, comptime put: (S, u8) -> S
   return s.put('-').text(o.seed, put)
 }
 
-// t as a whole number of lo to hi digits, or -1 (digits of engine.mbt).
-func digits(t: []u8, lo: u32, hi: u32) -> i32 {  // enum: -1 for none
+// t as a whole number of lo to hi digits, or -1.
+func digits(t: []u8, lo: u32, hi: u32) -> i32 {
   return -1 when t.len < lo || t.len > hi
   let v: i32 = 0
   for c in t {
@@ -98,12 +97,10 @@ func part(t: []u8, k: u32) -> (s: []u8, next: u32) {
 }
 
 // parseCode: a Journey or U3 custom set code, or none. The code is UTF-16 code
-// units. As MoonBit's String::trim and to_upper do, it is trimmed of tabs, line
-// ends and spaces only, and upper-cased in ASCII only, so that a code unit past
-// ASCII is never part of a valid code (the JS trims every JS space and upper-cases
-// U+0131 to I and U+017F to S, and so takes a few codes MoonBit refuses: the oracle
-// counts them). The opts and their seed are on the stack.
-// enum: none is `0 as ?*SetOpts` (7 returns)
+// units. It is trimmed of tabs, line ends and spaces only, and upper-cased in ASCII
+// only, so that a code unit past ASCII is never part of a valid code (the JS trims
+// every JS space and upper-cases U+0131 to I and U+017F to S, and so takes a few
+// codes more). The opts and their seed are on the stack.
 export func parse_code(units: []i32) -> ?*SetOpts {
   let lo: u32 = 0
   let hi = units.len
@@ -117,7 +114,7 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   let bytes = alloc(n) as [*]mut u8
   for i in n {
     let u = units[lo + i] ?? 0
-    return 0 as ?*SetOpts when u < 0 || u > 127
+    return 0 when u < 0 || u > 127
     bytes[i] = if u >= 'a' && u <= 'z' { (u - 32) as u8 } else { u as u8 }
   }
   let t = bytes[0..n]
@@ -136,22 +133,22 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   let (s: pcount, next: k7) = part(t, k6)
   let (s: flags, next: k8) = part(t, k7)
   let (s: seed, next: end) = part(t, k8)
-  return 0 as ?*SetOpts when end != n + 1 || k8 > n || !eq(u3, "U3") || grid.len != 1
+  return 0 when end != n + 1 || k8 > n || !eq(u3, "U3") || grid.len != 1
   let g = grid[0] ?? 0
-  return 0 as ?*SetOpts when g != 'S' && g != 'H' && g != 'M'
+  return 0 when g != 'S' && g != 'H' && g != 'M'
   let min = digits(pmin, 1, 3)
   let max = digits(pmax, 1, 3)
   let w = digits(pw, 1, 2)
   let h = digits(ph, 1, 2)
   let count = digits(pcount, 1, 3)
-  return 0 as ?*SetOpts when min < 0 || max < 0 || w < 0 || h < 0 || count < 0
+  return 0 when min < 0 || max < 0 || w < 0 || h < 0 || count < 0
   let known = false
   for f in flag_sets {
     known = known || eq(flags, f)
   }
-  return 0 as ?*SetOpts when !known || seed.len < 1 || seed.len > 12
+  return 0 when !known || seed.len < 1 || seed.len > 12
   for c in seed {
-    return 0 as ?*SetOpts when !((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z'))
+    return 0 when !((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z'))
   }
   let mirrors = has_byte(flags, 'M')
   let springs = has_byte(flags, 'S')
@@ -159,13 +156,13 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   let small = if mirrors || springs { 8 } else { 4 }
   let large = if colossal { 48 } else { 24 }
   if min < 1 || max > 100 || min > max || w < small || w > large || h < small || h > large || count < 1 || count > 200 {
-    return 0 as ?*SetOpts
+    return 0
   }
   o.* = SetOpts(false, g, min, max, w, h, count, mirrors, springs, colossal, seed)
   return o
 }
 
-// The characters String::trim takes away by default.
+// The characters a code is trimmed of.
 func is_space(c: i32) -> bool => c == ' ' || c == '\t' || c == '\n' || c == '\r'
 
 func has_byte(t: []u8, b: u8) -> bool {
@@ -258,7 +255,7 @@ export func layout_key(comptime S: type, s: S, b: Board, comptime put: (S, u8) -
   return s.base36(h.plain, false, put).put('-').base36(h.prefixed, false, put)
 }
 
-// --- Selection targets (gridgen.mbt) ---
+// --- Selection targets (grid-generator.js) ---
 
 export func target_challenge(d: f64) -> f64 => 0.5 + 9.5 * pow(max(0.0, min(100.0, d)) / 100.0, 1.3)
 

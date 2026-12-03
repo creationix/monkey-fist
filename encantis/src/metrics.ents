@@ -1,8 +1,8 @@
-// metrics.mbt of the MoonBit core (dependency-metrics.js at 9e69e3a): the causal relationships seen
+// dependency-metrics.js: the causal relationships seen
 // while the manual part of a verified solution is played, and how much they interlock. analyze() is
 // Q.analyze(board, plan, manual, G): the generator's selection reads its interaction; it also gives
 // the counts interaction is made of (joins, mutual waits, revisited ropes, branching depth, the
-// largest coupled group), which the JS reports under those names and MoonBit leaves unnamed. The
+// largest coupled group), which the JS reports under those names. The
 // JS's other descriptive counts (edges, forks, depth, ...) select nothing, and are not here.
 //
 // A snapshot is, for each rope still there, where its head would go now: off the board, into a
@@ -14,8 +14,8 @@
 //
 // Everything is in analyze's own scope, and what it returns is a value. The graph is built as
 // lists in two passes (count, then fill: one array of all the targets and an index of where each
-// node's start), for the ropes and then for the components. Tarjan's visit, a recursive local
-// function in the JS and in MoonBit, is a top-level recursion over a context (Tarjan). reach is a
+// node's start), for the ropes and then for the components. Tarjan's visit is a recursive
+// nested function, as in the JS. reach is a
 // k x k table of bytes (the JS's bitmask BigInts). The JS's Sets of relations are a n x n table of
 // bytes and a list in the order they were found.
 
@@ -63,20 +63,16 @@ type Mirror = (cell: Pt, kind: i32)       // kind: the axis on Hex; 1 for '\', 0
 type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, springs: []Pt, plan: []i32)
 // --- end of the canonical type block ---
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: i32, sqm: *mut SqMirrors)
-type Step = (event: i32, distance: i32, path: ?[]Pt)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
+enum Event { Exit, Bounce, Slide, Refused }
+type Step = (event: Event, distance: i32, path: ?[]Pt)
 
-def ev_none = -1:i32
 
-// Where a rope's head would go now (MoonBit's Snap, and none for a rope that has left): what
-// stops it, how far it goes first, and the rope it runs into (-1 for none).
-type Snap = (event: i32, distance: i32, blocker: i32)
-def snap_none = -1:i32     // enum: the rope has left (MoonBit's Snap? is None)
-def snap_exit = 0:i32
-def snap_blocked = 1:i32
-def snap_loop = 2:i32
-def snap_bounce = 3:i32
+// Where a rope's head would go now: nowhere, for a rope that has left; off the board; into
+// another rope after `distance` cells; round a loop; or onto a spring after `distance` cells.
+enum Snap { Gone, Leaves, Blocked(distance: i32, blocker: i32), Loops, Bounces(distance: i32) }
 
 // What analyze reports: the interaction (rounded to 4 places, as the JS's toFixed), and the
 // counts it is made of, by the JS's names: joins, mutualWaitRopes, revisitedRopes,
@@ -102,15 +98,15 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
   new_walk()
   for guard in g.w * g.h * 6 + 1 {
     let next = Pt(p.q + dq, p.r + dr)
-    return Snap(snap_exit, distance, -1) when !g.inside(next)
+    return Leaves when !g.inside(next)
     let c = g.cell(next)
-    return Snap(snap_blocked, distance, owner[c]) when g.occ[c] == s  // unchecked: c is on the board
-    // a state is the cell on Hex, the cell and the way on square (MoonBit's numbers)
+    return Blocked(distance, owner[c]) when g.occ[c] == s  // unchecked: c is on the board
+    // a state is the cell on Hex, the cell and the way on square (mech.ents's numbers)
     let state = if g.hex { c } else { (c * 3 + dq + 1) * 3 + dr + 1 }
-    return Snap(snap_loop, 0, -1) when seen_before(state)
+    return Loops when seen_before(state)
     distance += 1
     p = next
-    return Snap(snap_bounce, distance, -1) when g.spring[c] != 0  // unchecked: on the board
+    return Bounces(distance) when g.spring[c] != 0  // unchecked: on the board
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
       if g.hex {
@@ -122,7 +118,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
       }
     }
   }
-  return Snap(snap_loop, 0, -1)
+  return Loops
 }
 
 // The snapshot of paths into out (a Snap a rope), owner being a table of the board's cells.
@@ -135,8 +131,8 @@ func snapshot(g: *mut Geo, paths: []?[]Pt, out: [*]mut Snap, owner: [*]mut i32) 
       }
     }
   }
-  for i, p in paths {  // closure: paths.map(fn(p) { ... })
-    out[i] = if let path = p { g.ray(path, s, owner) } else { Snap(snap_none, 0, -1) }
+  for i, p in paths {
+    out[i] = if let path = p { g.ray(path, s, owner) } else { Gone }
   }
 }
 
@@ -166,20 +162,27 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
   for step, id in plan {
     break when step as i32 >= manual
     let st = g.walk(paths, id)
-    break when st.event == ev_none
+    break when st.event == Refused
     paths = replace(paths, id, st.path)
     g.snapshot(paths, after, owner)
+    // j is freed by id where id blocked it before the tap, and after it j leaves or gets further
     for j in n {
-      let a = before[j]  // unchecked: j < n
-      let b = after[j]  // unchecked: j < n
-      continue when j as i32 == id || a.event == snap_none || b.event == snap_none || a.blocker != id || b.event == snap_loop
-      if b.distance > a.distance || (b.event == snap_exit && a.event != snap_exit) {
-        let at = id as u32 * n + j  // id < n: the tap moved it
-        if related[at] == 0 {  // unchecked: id < n and j < n
-          related[at] = 1  // unchecked: as above
-          edges.push(Edge(id, j as i32))
+      continue when j as i32 == id
+      if let Blocked(distance: waited, blocker:) = before[j] {  // unchecked: j < n
+        let freed = match after[j] {  // unchecked: j < n
+          Leaves => true
+          Blocked(distance:, blocker: _) => distance > waited
+          Bounces(distance:) => distance > waited
+          Gone, Loops => false
         }
-        last_freed[j] = step as i32  // unchecked: j < n
+        if blocker == id && freed {
+          let at = id as u32 * n + j  // id < n: the tap moved it
+          if related[at] == 0 {  // unchecked: id < n and j < n
+            related[at] = 1  // unchecked: as above
+            edges.push(Edge(id, j as i32))
+          }
+          last_freed[j] = step as i32  // unchecked: j < n
+        }
       }
     }
     // id < n: the tap moved it
@@ -197,7 +200,6 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
 }
 
 // The lists of edges by from (by_from) or by to, each in the order the edges come: count, then fill.
-// closure: MoonBit's three Array::makei(_, _ => []) of lists pushed to (dependents, prerequisites, arcs)
 func lists(edges: []Edge, n: i32, by_from: bool) -> Lists {
   let at = zeroed((n as u32 + 1) * 4) as [*]mut i32
   let list = alloc(edges.len * 4) as [*]mut i32
@@ -222,61 +224,61 @@ func lists(edges: []Edge, n: i32, by_from: bool) -> Lists {
 // Node v's list.
 func of(l: Lists, v: i32) -> []i32 => l.list[l.at[v]..l.at[v + 1]]  // unchecked: v is a node
 
-// What Tarjan's visit captured: the graph, the numbering, the stack, and the components found, as
-// their members in the order they were popped (component c is members[starts[c]..starts[c + 1]]).
-type Tarjan = (dep: Lists, next: i32, index: [*]mut i32, low: [*]mut i32, on: [*]mut u8,
-               stack: [*]mut i32, top: u32, comp: [*]mut i32, k: i32, members: [*]mut i32, count: i32, starts: [*]mut i32)
-
-func visit(t: *mut Tarjan, v: i32) {  // closure: the recursive local function visit
-  t.index[v] = t.next  // unchecked: v is a node, as every index below
-  t.low[v] = t.next
-  t.next += 1
-  t.stack[t.top] = v
-  t.top += 1
-  t.on[v] = 1
-  for x in t.dep.of(v) {
-    if t.index[x] < 0 {
-      t.visit(x)
-      t.low[v] = min(t.low[v], t.low[x])
-    } elif t.on[x] != 0 {
-      t.low[v] = min(t.low[v], t.index[x])
-    }
-  }
-  return when t.low[v] != t.index[v]
-  t.starts[t.k] = t.count
-  loop {
-    t.top -= 1
-    let x = t.stack[t.top]
-    t.on[x] = 0
-    t.comp[x] = t.k
-    t.members[t.count] = x
-    t.count += 1
-    break when x == v
-  }
-  t.k += 1
-}
-
-// graphMetrics of dependency-metrics.js (MoonBit's graph_interaction), from the relations found in
+// graphMetrics of dependency-metrics.js, from the relations found in
 // order, on n ropes, revisited of which went back to a rope after another freed it.
 func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let un = n as u32
   let dep = lists(edges, n, true)
   let pre = lists(edges, n, false)
-  // Tarjan's strongly connected components
+  // Tarjan's strongly connected components: the numbering, the stack, and the components found,
+  // as their members in the order they were popped (component c is members[starts[c]..starts[c + 1]])
   let index = alloc(un * 4) as [*]mut i32
   index[0..un] = -1
-  let t = alloc(sizeof(Tarjan)) as *mut Tarjan
-  t.* = Tarjan(dep, 0, index, alloc(un * 4) as [*]mut i32, zeroed(un) as [*]mut u8, alloc(un * 4) as [*]mut i32, 0,
-               alloc(un * 4) as [*]mut i32, 0, alloc(un * 4) as [*]mut i32, 0, alloc((un + 1) * 4) as [*]mut i32)
+  let numbered: i32 = 0
+  let low = alloc(un * 4) as [*]mut i32
+  let on = zeroed(un) as [*]mut u8
+  let stack = alloc(un * 4) as [*]mut i32
+  let top: u32 = 0
+  let comp = alloc(un * 4) as [*]mut i32
+  let k: i32 = 0
+  let members = alloc(un * 4) as [*]mut i32
+  let count: i32 = 0
+  let starts = alloc((un + 1) * 4) as [*]mut i32
+  func visit(v: i32) {
+    index[v] = numbered  // unchecked: v is a node, as every index below
+    low[v] = numbered
+    numbered += 1
+    stack[top] = v
+    top += 1
+    on[v] = 1
+    for x in dep.of(v) {
+      if index[x] < 0 {
+        visit(x)
+        low[v] = min(low[v], low[x])
+      } elif on[x] != 0 {
+        low[v] = min(low[v], index[x])
+      }
+    }
+    return when low[v] != index[v]
+    starts[k] = count
+    loop {
+      top -= 1
+      let x = stack[top]
+      on[x] = 0
+      comp[x] = k
+      members[count] = x
+      count += 1
+      break when x == v
+    }
+    k += 1
+  }
   for i in un {
     if index[i] < 0 {
-      t.visit(i as i32)
+      visit(i as i32)
     }
   }
-  let k = t.k
   let uk = k as u32
-  t.starts[uk] = n
-  let comp = t.comp
+  starts[uk] = n
   // the arcs between components, each once, in the order met
   let arc_seen = zeroed(uk * uk) as [*]mut u8
   let arc_list = vec(Edge, 8)  // grows in this scope only
@@ -314,7 +316,6 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     q += 1
   }
   // reach[a * k + x]: x can be reached from a, for the transitive reduction
-  // closure: Array::makei(k, _ => FixedArray::make(k, false))
   let reach = zeroed(uk * uk) as [*]mut u8
   let qi = qn as i32 - 1
   while qi >= 0 {
@@ -335,7 +336,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   for a in uk {
     let next = arcs.of(a as i32)
     let first = arcs.at[a] as u32
-    for e, c in next {  // closure: arcs[a].filter(c => !arcs[a].iter().any(x => x != c && reach[x][c]))
+    for e, c in next {
       let implied = false
       for x in next {
         if x != c && reach[x * k + c] != 0 {
@@ -353,7 +354,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let internal = zeroed(uk * 4) as [*]mut i32
   for i in un {
     let same = 0
-    for j in pre.of(i as i32) {  // closure: prerequisites[i].filter(j => component[j] == component[i]).length
+    for j in pre.of(i as i32) {
       if comp[j] == comp[i] {
         same += 1
       }
@@ -365,7 +366,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let joins = 0
   let junctions = alloc(uk * 4) as [*]mut i32
   let branch = alloc(uk * 4) as [*]mut i32
-  for c in uk {  // closure: Array::makei(k, i => ...) and FixedArray::makei(k, i => junctions[i])
+  for c in uk {
     if incoming[c] >= 2 {
       joins += 1
     }
@@ -386,9 +387,9 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let mutual = 0
   let branching = 0
   for c in uk {
-    let members = t.starts[c + 1] - t.starts[c]
-    if members > 1 {
-      mutual += members
+    let m = starts[c + 1] - starts[c]  // the component's ropes
+    if m > 1 {
+      mutual += m
     }
     branching = max(branching, branch[c])
   }

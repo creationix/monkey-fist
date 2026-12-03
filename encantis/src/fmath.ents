@@ -1,16 +1,15 @@
 // Math.pow and Number(x.toFixed(d)), computed in the module, so that the core
 // has no imports (six loaders instantiate it with {}).
 //
-// pow is fdlibm's e_pow.c, ported line for line from MoonBit's core library
-// (/root/.moon/lib/core/math/pow_double_nonjs.mbt, moon 0.1.20261104), with the
+// pow is fdlibm's e_pow.c, ported line for line, with the
 // three changes V8 made to it (src/base/ieee754.cc, V8 12.4, node 22), so that it
 // is Math.pow bit for bit:
 // - pow(1, NaN) and pow(+-1, +-Infinity) are NaN, as the JS says, not 1;
-// - the last step is r = z*t1 / ((t1-2) - (w+z*w)), where fdlibm (and so
-//   MoonBit's @math.pow) has r = z*t1/(t1-2) - (w+z*w). That moves the last bit
+// - the last step is r = z*t1 / ((t1-2) - (w+z*w)), where fdlibm has
+//   r = z*t1/(t1-2) - (w+z*w). That moves the last bit
 //   of about 3% of results: of 0.01..100 in steps of 0.01, raised to 1.3, 420
-//   of 10,001; 5 of the 120 Journey difficulties. So the MoonBit wasm-gc build's
-//   target_challenge is one ulp off the JS's there (the oracle shows it).
+//   of 10,001; 5 of the 120 Journey difficulties, whose target_challenge would
+//   be one ulp off the JS's.
 //
 // ====================================================
 // Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
@@ -74,7 +73,7 @@ def bp1 = 1.5
 def dp_h1 = 5.84962487220764160156e-01
 def dp_l1 = 1.35003920212974897128e-08
 
-// x * 2^n, as scalbn.mbt computes it.
+// x * 2^n.
 func scalbn(x: f64, e: i32) -> f64 {
   let n = e
   let y = x
@@ -332,7 +331,7 @@ export func pow(x: f64, y: f64) -> f64 {
 // Number(x.toFixed(digits)), for digits up to 8: the nearest number with that
 // many decimals to x as it is (the larger on a tie), the decimal read back.
 //
-// metrics.mbt's to_fixed scales and rounds: round(x * 10^d) / 10^d. The product
+// Scaling and rounding, round(x * 10^d) / 10^d, is not that: the product
 // is rounded, so a tie is found where x lies just under it: 0.01875 (3/160) is
 // 0.0187499999999999993 and toFixed(4) gives 0.0187, scale-and-round 0.0188.
 // Here the product is exact, x * 10^d = p + e (Dekker's two-product), and the
@@ -348,7 +347,7 @@ export func to_fixed(x: f64, digits: u32) -> f64 {
   let p = x * scale
   // From 2^53 up, f + 1 and n / scale round twice (67215938362.95128 to 7 decimals gave
   // ...95129). There x * 10^d has no fraction a double can show, and the decimals read
-  // back as x itself: Number(x.toFixed(d)) is x (found by G1's review; check-g1-wide.cjs).
+  // back as x itself: Number(x.toFixed(d)) is x.
   return x when p >= 9007199254740992.0
   // e = x * scale - p, exactly
   let c = 134217729.0 * x                       // 2^27 + 1
@@ -367,7 +366,7 @@ export func to_fixed(x: f64, digits: u32) -> f64 {
 // --- Tests ---
 
 test "pow gives V8's Math.pow on the generator's inputs" {
-  // random_test.mbt's values, from V8
+  // values from V8
   assert pow(0.205, 1.3) == 0.1274324460373689
   assert 300.0 * pow(0.5, 1.3) == 121.83785945343531
   assert pow(2.0, 10.0) == 1024.0
