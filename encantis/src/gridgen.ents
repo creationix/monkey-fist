@@ -137,7 +137,8 @@ type WeaveCfg = (w: i32, h: i32, len_lo: i32, len_hi: i32, min_len: i32, straigh
                  tap_depth: f64, tie: i32, bait: i32, pull: i32, mirrors: *SqMirrors,
                  initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
 type Woven = (ropes: [][]Pt, taps: []i32, knots: i32, traps: i32)
-type Style = (kind: i32, min_len: i32, straight: f64, len_lo: i32, twisty: bool)
+enum Ropes { Short, Medium, Twisty }
+type Style = (kind: Ropes, min_len: i32, straight: f64, len_lo: i32)
 type Core = (ropes: [][]Pt, stops: [][]i32, plan: []i32, par: i32, exact: bool, depth: i32)
 type FeatureStats = (used_mirrors: i32, used_springs: i32, manual_mirrors: i32, manual_springs: i32)
 type SlideStats = (slides: i32, bounces: i32, repeated: i32, automatic: i32, any_slide: bool)

@@ -260,10 +260,8 @@ global traps: i32 = 0
 // (path), the cells ahead of its head (ray), and the mirrors its way out turns on (turns).
 type Shape = (ids: []i32, path: []Pt, ray: []i32, turns: []i32)
 
-// Where a shape must start: its head and the direction it leaves in. A head of -1 is none
-// (enum: MoonBit's (Int32, Int32)?).
-type Aim = (head: i32, dir: i32)
-func no_aim() -> Aim => Aim(-1, 0)  // enum: none
+// Where a shape must start: anywhere, or at this head, leaving in direction dir.
+enum Aim { Anywhere, At(head: i32, dir: i32) }
 
 // The six-direction lists of shape and aim_at (MoonBit's choices and dirs, an Array each).
 // comptime-n: FixedVec(6, i32) in static data, its bound in its type
@@ -449,9 +447,9 @@ func random_head() -> i32 {
 // the body is grown, unless draw_exact asks for the JS's draws (departure D1: the knot attempts
 // fail as before, but draw less).
 func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
-  let head = if aim.head >= 0 { aim.head } else { random_head() }
+  let head = if let At(h, _) = aim { h } else { random_head() }
   return 0 when head < 0
-  let dir = if aim.head >= 0 { aim.dir } else { gen.below(6) }
+  let dir = if let At(_, d) = aim { d } else { gen.below(6) }
   let back = (dir + 3) % 6
   let second = step_to(head, back)
   return 0 when !free(second)
@@ -595,12 +593,12 @@ func knot_attempt(base: *HexBoard) {
   let stage = cfg.stage
   let length = min(38, 7 + stage / 2)
   let shortest = 4 + stage / 14
-  if let a = shape(shortest + gen.below(length), no_aim(), []) {
+  if let a = shape(shortest + gen.below(length), Anywhere, []) {
     for c in a.ids {
       occupied[c] = 9999
     }
     held = a.ids.len as i32
-    let bs = shape(shortest + gen.below(length), no_aim(), a.ids)
+    let bs = shape(shortest + gen.below(length), Anywhere, a.ids)
     for c in a.ids {
       occupied[c] = -1
     }
@@ -653,7 +651,7 @@ func aim_at() -> Aim {
       idle.push(m)
     }
   }
-  return no_aim() when idle.len == 0
+  return Anywhere when idle.len == 0
   let m = gen.one_of(idle.items())
   let c = hex_cell(m.cell, bw)
   dirs.fixed_clear()
@@ -673,11 +671,11 @@ func aim_at() -> Aim {
   let x = head
   k = 0
   while k < j && x >= 0 {
-    return no_aim() when !free(x)
+    return Anywhere when !free(x)
     k += 1
     x = step_to(x, d)
   }
-  return if head >= 0 { Aim(head, d) } else { no_aim() }
+  return if head >= 0 { At(head, d) } else { Anywhere }
 }
 
 // Marks the mirrors the way out of `path` turns on (noteTurns()).
@@ -768,7 +766,7 @@ func try_trap(board: *HexBoard) -> bool {
     let want = 3 + i32(floor(gen.next() * max(2.0, f64(cfg.length) / 2.0)))
     let inner = mark()
     defer reset(inner)
-    if let shaped = shape(want, Aim(chosen.c, chosen.d), []) {
+    if let shaped = shape(want, At(chosen.c, chosen.d), []) {
       let id = board.n
       rope_stops.push(no_stops())
       let lost = false
@@ -913,7 +911,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
       attempts += 1
       break when !(old < limit)
       let want = 4 + i32(floor((0.45 + 0.55 * gen.next()) * f64(c.length)))
-      let spot = if aim && n < 4 { aim_at() } else { no_aim() }
+      let spot = if aim && n < 4 { aim_at() } else { Anywhere }
       n += 1
       let cand = mark()
       defer reset(cand)
