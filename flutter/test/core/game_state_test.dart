@@ -2,6 +2,7 @@
 // earns three stars, auto-solve earns zero, undo restores the board and costs a
 // tap, a hint costs two, and chapter unlocks follow game-engine.js.
 import 'package:monkey_fist/core/engine.dart';
+import 'package:monkey_fist/core/mech.dart';
 import 'package:monkey_fist/game/game_state.dart';
 import 'package:test/test.dart';
 
@@ -83,5 +84,35 @@ void main() {
     expect(journeyUnlock(1, 9), 2);
     expect(journeyUnlock(3, 9), 3);
     expect(journeyUnlock(11, 119), 12);
+  });
+
+  // A tester saw Hint find no route where Solve then solved the board: Hint
+  // searched less far than Solve. On level 60, one tap off the plan reaches
+  // positions that need the longer search.
+  test('Hint finds a route wherever Solve would', () {
+    var checked = 0;
+    final start = _start(59, <Sfx>[]);
+    for (var first = 0; first < start.paths.length; first++) {
+      final moved = start.geo.tap(start.paths, first);
+      if (moved == null) continue;
+      if (start.board.solve(start.geo, moved.paths, 900, const []).solved == true) continue;
+      if (start.board.solve(start.geo, moved.paths, 5000, const []).solved != true) continue;
+      final g = _start(59, <Sfx>[])
+        ..paths = moved.paths
+        ..plan = <int>[];
+      g.showHint();
+      expect(g.hint, isNot(-1), reason: 'after rope $first moved first');
+      checked++;
+    }
+    expect(checked, greaterThan(0), reason: 'level 60 should still have such a position');
+  });
+
+  test('a knot is only a knot while no rope can move', () {
+    final g = _start(59, <Sfx>[]);
+    g.lost = true; // as if set while ropes were in flight
+    final first = g.board.plan.first;
+    g.tap(first, automatic: true);
+    _settle(g);
+    expect(g.lost, isFalse);
   });
 }
