@@ -114,13 +114,11 @@ type SqBoard = (n: i32, left: i32, occ: [*]mut i32, at: [*]mut i32, seq: [*]mut 
                 off: [*]mut i32, was: [*]mut i32, now: [*]mut i32)
 type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
                  occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
-type Solved = (solved: i32, moves: []i32, nodes: i32)
+enum Answer { Unknown, No, Yes }
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)
 
-def solved_yes = 1:i32
-def solved_no = 0:i32
-def solved_unknown = -1:i32  // enum: MoonBit's Bool?
 def ev_exit = 0:i32
 def ev_bounce = 1:i32
 def ev_slide = 2:i32
@@ -128,10 +126,10 @@ def ev_none = -1:i32         // enum: a tap that is not allowed (MoonBit's Move?
 
 // The lookup tables of a board (MoonBit's Geo): by cell, the mirror's kind (-1 for none),
 // whether a spring is there, and occ, the stamp of the last mark() on the cells ropes held.
-// kernels: -1 until worked out, then 1 where the board runs on the offset kernels. sqm: the
+// kernels: whether the board runs on the offset kernels, Unknown until worked out. sqm: the
 // square kernels' mirrors (none on Hex).
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: i32, sqm: *mut SqMirrors)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
 
 // A tap: the paths after it (none for a rope that has left), what happened, how far the head
 // went, and the route it took (the old path, then each cell the head entered).
@@ -151,7 +149,7 @@ export func geo(b: Board) -> *mut Geo {
   let mirror = alloc(n * 4) as [*]mut i32
   mirror[0..n] = -1
   let g = alloc(sizeof(Geo)) as *mut Geo
-  g.* = Geo(b, b.hex, b.w, b.h, mirror, zeroed(n) as [*]mut u8, zeroed(n * 4) as [*]mut i32, 0, -1, no_mirrors())
+  g.* = Geo(b, b.hex, b.w, b.h, mirror, zeroed(n) as [*]mut u8, zeroed(n * 4) as [*]mut i32, 0, Unknown, no_mirrors())
   if !b.hex {
     g.sqm = sq_mirrors(&g.b)
   }
@@ -605,7 +603,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
     s.ids[i] = s.state_of(i as i32, p)  // unchecked: i < n
   }
   let ok = s.search(paths, 0)
-  let state = if ok { solved_yes } elif s.unknown { solved_unknown } else { solved_no }
+  let state = if ok { Yes } elif s.unknown { Unknown } else { No }
   if !ok {
     moves.len = 0
   }
@@ -617,7 +615,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
 // Whether the board runs on the offset kernels: it has no springs, and each rope's way out
 // passes no cell twice. Worked out once.
 export func tracked(g: *mut Geo) -> bool {
-  if g.kernels < 0 {
+  if g.kernels == Unknown {
     let scope = mark()
     defer reset(scope)
     let ok = if g.b.springs.len > 0 {
@@ -627,9 +625,9 @@ export func tracked(g: *mut Geo) -> bool {
     } else {
       sq_board(some_paths(g.b.ropes), g.w, g.h, g.sqm) != 0
     }
-    g.kernels = if ok { 1 } else { 0 }
+    g.kernels = if ok { Yes } else { No }
   }
-  return g.kernels == 1
+  return g.kernels == Yes
 }
 
 // Whether every rope still there can leave with one tap.

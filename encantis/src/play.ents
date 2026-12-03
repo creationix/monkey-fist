@@ -75,8 +75,9 @@ type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, sprin
 // --- end of the canonical type block ---
 type Rng = (a: u32)
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-stamp: i32, kernels: i32, sqm: *mut SqMirrors)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
 type Step = (event: i32, distance: i32, path: ?[]Pt)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 type Replayed = (solved: bool, taps: i32, events: []i32, paths: []?[]Pt)

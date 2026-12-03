@@ -48,11 +48,11 @@ type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, sprin
 // --- end of the canonical type block ---
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: i32, sqm: *mut SqMirrors)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
 type Step = (event: i32, distance: i32, path: ?[]Pt)
-type Solved = (solved: i32, moves: []i32, nodes: i32)
+enum Answer { Unknown, No, Yes }
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
-def solved_yes = 1:i32
 def ev_none = -1:i32
 
 // --- guide ---
@@ -75,7 +75,7 @@ export func guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> So
   }
   let done = all_gone(current)
   reset(scope)
-  return Solved(solved_yes, moves.items(), 0) when done
+  return Solved(Yes, moves.items(), 0) when done
   return g.solve(paths, budget, prefer)
 }
 
@@ -223,5 +223,5 @@ test "the preferred order clears the board with no search" {
   rs[1] = rope_b
   let g = geo(Board(false, 4, 3, rs[0..2], [], [], order[0..0]))
   let s = g.guide(some_paths(rs[0..2]), 900, order)
-  assert s.solved == solved_yes && s.nodes == 0 && s.moves.len == 2
+  assert s.solved == Yes && s.nodes == 0 && s.moves.len == 2
 }

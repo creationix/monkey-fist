@@ -44,13 +44,13 @@ type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, sprin
 // --- end of the canonical type block ---
 type Rng = (a: u32)
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: i32, sqm: *mut SqMirrors)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
 type Step = (event: i32, distance: i32, path: ?[]Pt)
-type Solved = (solved: i32, moves: []i32, nodes: i32)
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
-def solved_yes = 1:i32
 def ev_none = -1:i32
 def ev_slide = 2:i32
 
@@ -211,7 +211,7 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
   let g = geo(Board(hex, w, height, pair, [], [], []))
   let start = some_paths(pair)
   let solution = g.solve(start, 2000, [])
-  return 0 when solution.solved != solved_yes
+  return 0 when solution.solved != Yes
   if let proven = g.minimum_taps(solution.moves, 20000) {
     // each rope's stops along the proven plan: how far it has slid after each of its slides
     let stops = alloc(2 * sizeof([]i32)) as [*]mut []i32

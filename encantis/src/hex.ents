@@ -93,12 +93,10 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
                  occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
 
-// What hex_solve found (square.ents's Solved). solved: solved_yes with the taps in moves,
-// solved_no when there is certainly no way, solved_unknown when the budget ran out first.
-type Solved = (solved: i32, moves: []i32, nodes: i32)
-def solved_yes = 1:i32
-def solved_no = 0:i32
-def solved_unknown = -1:i32  // enum: MoonBit's Bool?
+// What hex_solve found (square.ents's Solved). solved: Yes with the taps in moves, No when
+// there is certainly no way, Unknown when the budget ran out first.
+enum Answer { Unknown, No, Yes }
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // What hex_fewest_player_taps found: a plan, its player taps, whether the search finished,
 // and the positions it looked at (the JS's nodes; MoonBit drops them).
@@ -608,7 +606,7 @@ export func hex_solve(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, budget:
   // comptime-n: in an arena of its own (a second Stack(n)) the keys could grow as found
   s.* = Solve(b, keyset(i32, room.keys, room.words), moves, prefer, 0, budget, false)
   let ok = s.search(0)
-  let state = if ok { solved_yes } elif s.exhausted { solved_unknown } else { solved_no }
+  let state = if ok { Yes } elif s.exhausted { Unknown } else { No }
   return Solved(state, moves.items(), s.nodes)  // a search that fails takes back every move
 }
 
@@ -829,7 +827,7 @@ test "a rope in another's way" {
   b.place(1, -1)
   assert b.left == 1 && b.free() && b.to(0) == -1 && b.to(1) == -2
   let s = hex_solve(3, 3, [], paths, 100, [])
-  assert s.solved == solved_yes && s.nodes == 2  // the empty board is not counted
+  assert s.solved == Yes && s.nodes == 2  // the empty board is not counted
   assert s.moves.len == 2 && (s.moves[0] ?? -1) == 1 && (s.moves[1] ?? -1) == 0
   let r = hex_replay(3, 3, [], s.moves, paths)
   assert r.solved && r.taps == 1 && r.events.len == 2

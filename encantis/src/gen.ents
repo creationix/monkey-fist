@@ -62,9 +62,10 @@ type SetOpts = (journey: bool, grid: u8, min: i32, max: i32, w: i32, h: i32, cou
                 mirrors: bool, springs: bool, colossal: bool, seed: []u8)
 type Vec = (ptr: [*]mut i32, len: u32, cap: u32)
 type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec)
+enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: i32, sqm: *mut SqMirrors)
-type Solved = (solved: i32, moves: []i32, nodes: i32)
+            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // The most cells a board has (board.ents's max_area: the 48x48 a set code allows).
 def max_area = 2304
@@ -151,7 +152,7 @@ export func guide(budget: i32) {
   let (board:, paths:, prefer:) = read_position()
   let s = geo(board).assist_guide(paths, budget, prefer)
   out_clear()
-  put(s.solved)
+  put(match s.solved { Yes => 1, No => 0, Unknown => -1 })
   put(s.nodes)
   for m in s.moves {
     put(m)

@@ -80,12 +80,10 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 type SqBoard = (n: i32, left: i32, occ: [*]mut i32, at: [*]mut i32, seq: [*]mut []i32, len: [*]mut i32,
                 off: [*]mut i32, was: [*]mut i32, now: [*]mut i32)
 
-// What sq_solve found. solved: solved_yes with the taps in moves, solved_no when there
-// is certainly no way, solved_unknown when the budget ran out first.
-type Solved = (solved: i32, moves: []i32, nodes: i32)
-def solved_yes = 1:i32
-def solved_no = 0:i32
-def solved_unknown = -1:i32  // enum: MoonBit's Bool?
+// What sq_solve found. solved: Yes with the taps in moves, No when there is certainly
+// no way, Unknown when the budget ran out first.
+enum Answer { Unknown, No, Yes }
+type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // What sq_fewest_player_taps found: a plan, its player taps, whether the search
 // finished, and the positions it looked at (the JS's nodes; MoonBit drops them).
@@ -509,7 +507,7 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
   // default budget on a 223-rope board.
   s.* = Solve(b, keyset(i32, room.keys, room.words), moves, rank, later, 0, limit, false)
   let ok = s.search()
-  let state = if ok { solved_yes } elif s.gave_up { solved_unknown } else { solved_no }
+  let state = if ok { Yes } elif s.gave_up { Unknown } else { No }
   return Solved(state, moves.items(), s.nodes)
 }
 
@@ -829,7 +827,7 @@ test "a rope in another's way" {
   assert !sq_free(paths, 3, 3, m)
   assert sq_frozen(paths, 3, 3, m).len == 0
   let s = sq_solve(paths, 3, 3, 0, [], m)
-  assert s.solved == solved_yes && s.nodes == 2  // the empty board is not counted
+  assert s.solved == Yes && s.nodes == 2  // the empty board is not counted
   assert s.moves.len == 2 && (s.moves[0] ?? -1) == 1 && (s.moves[1] ?? -1) == 0
   assert sq_player_taps(paths, 3, 3, s.moves, m) == 1
   assert sq_player_taps(paths, 3, 3, [0:i32, 1], m) == -1
