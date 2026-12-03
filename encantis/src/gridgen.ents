@@ -7,8 +7,7 @@
 //
 // Exactness. Everything here draws as the JS does, in its order (the shuffles of add_spinners, the
 // mirrors, the style roll, the casual seeds): it costs nothing to keep. What the levels differ in
-// comes from below: hex_build's default mode (its departures D1 and D2, set_draw_exact(false)),
-// which changes every Hex level. With set_draw_exact(true) the generator is the JS's, level for
+// comes from below: hex_build's departures D1 and D2 (hexbuild.ents), which change every Hex
 // level. add_spinners keeps the JS's eager candidates: all 16 with_spinner boards and all 8
 // search_spinner boards are made even after one fits; the first that fits is the one kept.
 //

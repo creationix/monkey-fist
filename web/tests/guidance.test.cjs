@@ -1,13 +1,13 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { base, launch, ready } = require('./browser-helpers.cjs');
-const G = require('../game-engine.js');
+const G = require('../game-engine.js'), { C, R } = require('./core.cjs');
 
 test('guidance removes redundant certificate taps before trying a new search', () => {
   for (const grid of ['square', 'hex']) {
-    const level = G.generate({ grid, seed: 'BRAID', count: 1, min: 70, max: 70, mirrors: true, springs: true });
-    const doubled = level.plan.flatMap(i => [i, ...(G.tap(level, level.ropes, i)?.event === 'exit' ? [i] : [])]);
-    const guide = G.guide(level, level.ropes, 0, doubled);
-    assert.equal(guide.solved, true); assert.equal(guide.nodes, 0); assert.equal(G.replay(level, guide.moves).solved, true);
+    const level = C.generate({ grid, seed: 'BRAID', count: 1, min: 70, max: 70, mirrors: true, springs: true });
+    const doubled = level.plan.flatMap(i => [i, ...(R.tap(level, level.ropes, i)?.event === 'exit' ? [i] : [])]);
+    const guide = R.guide(level, level.ropes, doubled);
+    assert.equal(guide.solved, true); assert.equal(guide.nodes, 0); assert.equal(R.replay(level, guide.moves).solved, true);
   }
 });
 

@@ -966,6 +966,6 @@ function resume(level) {
   notice('Updated. Your progress is kept.'); return true;
 }
 // Offline support: revision's worker keeps each version's files, minus these folders.
-const SKIP = 'tests/,experiments/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
+const SKIP = 'tests/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
 navigator.serviceWorker?.register('/_revision/sw.js?skip=' + SKIP, { scope: location.pathname.replace(/[^/]*$/, '') }).catch(() => {});
 window.__game = { G, start, tap, undo, hint, autoSolve, update, draw, screen, get options() { return opts; }, save, get sound() { return gameAudio.sound; }, get music() { return gameAudio.music; } };

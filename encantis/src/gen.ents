@@ -156,7 +156,7 @@ export func measure(games: i32) -> f64 {
 // the core's, so a hint never says there is no route where an auto-solve would find one.
 def route_budget = 5000:i32
 
-// A plan from the position in the input (game-engine.js guide), for a hint or an auto-solve:
+// A plan from the position in the input, for a hint or an auto-solve:
 // solved (1; 0 for a knot, no route at all; -1 when route_budget ran out first), the nodes
 // searched, then the moves.
 export func guide() {
@@ -183,7 +183,7 @@ func put_cells(p: []Pt) {
   }
 }
 
-// A tap of rope i, as the game makes it (game-engine.js tap): 0 the rope leaves, 1 it bounces
+// A tap of rope i, as the game makes it: 0 the rope leaves, 1 it bounces
 // off a spring, 2 it slides; -1 where the tap isn't allowed (nothing is output then). The
 // output: the distance its head went, the route it took (the old path, then each cell the head
 // entered, as put_cells), and the rope's path after (a count of 0 once it has left).

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const R = require('../random.js'), L = require('../levels.js');
+const R = require('../random.js');
 
 test('shared randomness preserves the sequences used by existing level codes', () => {
   for (const [seed, expected] of [
@@ -8,8 +8,6 @@ test('shared randomness preserves the sequences used by existing level codes', (
     [1, [0.6270739405881613, 0.002735721180215478, 0.5274470399599522, 0.9810509674716741]],
     [0xffffffff, [0.8964226141106337, 0.189478256739676, 0.7156526781618595, 0.9440599093213677]],
   ]) assert.deepEqual(Array.from({ length: 4 }, R.mulberry32(seed)), expected);
-  assert.equal(L.mulberry32, R.mulberry32);
-  assert.equal(L.hashString, R.hashString);
   for (const [text, hash] of [['', 2166136261], ['MONKEYFIST', 179956478], ['hello', 1335831723], ['🌴Cañopy', 2911282810]]) assert.equal(R.hashString(text), hash);
 });
 

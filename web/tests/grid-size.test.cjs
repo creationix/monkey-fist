@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const G = require('../game-engine');
-const H = require('../hex/engine');
+const { C, R, play } = require('./core.cjs');
 
 function options(grid, width, height, difficulty, features = {}) {
   return { grid, width, height, seed: 'PACKED', min: difficulty, max: difficulty, count: 1, ...features };
@@ -14,29 +14,29 @@ function verify(board, width, height, minimumCoverage) {
   assert.equal(board.H, height, 'the requested rows must survive generation');
   assert.ok(board.ropes.length >= 2);
   assert.ok(board.par * 3 >= board.ropes.length, 'every fixed-grid target needs at least one tap per three ropes');
-  assert.equal(G.allFree(board, board.ropes), false, 'a full grid must still contain a dependency');
-  const replayed = G.replay(board, board.plan);
+  assert.equal(R.allFree(board, board.ropes), false, 'a full grid must still contain a dependency');
+  const replayed = play(board, board.plan);
   assert.equal(replayed.solved, true);
   assert.equal(replayed.taps, board.par, 'the tap target includes only the manual prefix');
   // A tiny sliding puzzle needs real travel space; permit it only when the
   // accepted solution actually uses a partial slide.
   const minimum = width * height <= 48 && replayed.events.includes('slide') ? Math.min(.8, minimumCoverage) : minimumCoverage;
   assert.ok(coverage(board) >= minimum, `${board.grid} ${width} × ${height}: ${(coverage(board) * 100).toFixed(1)}% rope coverage`);
-  const directions = board.grid === 'hex' ? H.DIRS : [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const directions = board.grid === 'hex' ? G.DIRS : [[1, 0], [-1, 0], [0, 1], [0, -1]];
   function check(paths) {
     const occupied = new Set();
     for (const path of paths.filter(Boolean)) {
       assert.ok(path.length >= 2);
       for (let j = 0; j < path.length; j++) {
-        const p = path[j], key = H.key(p);
+        const p = path[j], key = p.q + ',' + p.r;
         assert.ok(!occupied.has(key), 'every resting cell has at most one rope'); occupied.add(key);
-        assert.ok(board.grid === 'hex' ? H.inside(board, p) : p.q >= 0 && p.r >= 0 && p.q < width && p.r < height, 'settled rope cells stay inside the chosen grid');
+        assert.ok(board.grid === 'hex' ? p.r >= 0 && p.r < height && p.q + Math.floor(p.r / 2) >= 0 && p.q + Math.floor(p.r / 2) < width : p.q >= 0 && p.r >= 0 && p.q < width && p.r < height, 'settled rope cells stay inside the chosen grid');
         if (j) assert.ok(directions.some(d => p.q - path[j - 1].q === d[0] && p.r - path[j - 1].r === d[1]), 'rope segments follow grid edges');
       }
     }
   }
   let paths = board.ropes; check(paths);
-  for (const id of board.plan) { const move = G.tap(board, paths, id); assert.ok(move); paths = move.paths; check(paths); }
+  for (const id of board.plan) { const move = R.tap(board, paths, id); assert.ok(move); paths = move.paths; check(paths); }
   assert.ok(paths.every(p => !p));
 }
 
@@ -44,8 +44,8 @@ test('fixed grid sizes stay packed while difficulty changes the unlocking challe
   for (const grid of ['square', 'hex']) {
     let easyTotal = 0, hardTotal = 0;
     for (const [width, height] of [[8, 8], [12, 14], [14, 10]]) {
-      const easy = G.generate(options(grid, width, height, 1));
-      const hard = G.generate(options(grid, width, height, 100));
+      const easy = C.generate(options(grid, width, height, 1));
+      const hard = C.generate(options(grid, width, height, 100));
       verify(easy, width, height, .85); verify(hard, width, height, .85);
       const easyRatio = easy.par / easy.ropes.length, hardRatio = hard.par / hard.ropes.length;
       assert.ok(easyRatio >= 1 / 3, `${grid}: even the easiest setting must retain meaningful unlocking`);
@@ -58,11 +58,11 @@ test('fixed grid sizes stay packed while difficulty changes the unlocking challe
 
 test('minimum grids and optional twists retain their exact dimensions and safe solutions', { timeout: 120000 }, () => {
   for (const grid of ['square', 'hex']) {
-    verify(G.generate(options(grid, 4, 4, 1)), 4, 4, .85);
-    verify(G.generate(options(grid, 4, 4, 100)), 4, 4, .85);
+    verify(C.generate(options(grid, 4, 4, 1)), 4, 4, .85);
+    verify(C.generate(options(grid, 4, 4, 100)), 4, 4, .85);
     for (const features of [{ mirrors: true }, { springs: true }, { mirrors: true, springs: true }]) {
       for (const difficulty of [1, 100]) {
-        const board = G.generate(options(grid, 10, 12, difficulty, features));
+        const board = C.generate(options(grid, 10, 12, difficulty, features));
         verify(board, 10, 12, .8);
         assert.equal(!!board.mirrors.length, !!features.mirrors);
         assert.equal(!!board.springs.length, !!features.springs);
@@ -92,7 +92,7 @@ test('grid settings round-trip with sane bounds and do not reuse the rope-count 
 test('a shared fixed-grid set regenerates the same board and solution', { timeout: 60000 }, () => {
   for (const grid of ['square', 'hex']) {
     const settings = options(grid, 10, 14, 75, { mirrors: true, springs: true });
-    const first = G.generate(settings), shared = G.generate(G.parseCode(G.code(settings)));
+    const first = C.generate(settings), shared = C.generate(G.parseCode(G.code(settings)));
     assert.deepEqual(shared, first);
   }
 });

@@ -28,8 +28,10 @@
   const EVENTS = ['exit', 'bounce', 'slide'];
   // The rules of play, as MFGame gives them (tap, allFree, replay, frozenRopes, guide,
   // reachableFeatures), plus knotted. Each call writes a position to the input, as
-  // read_position in src/abi.ents reads it: the board, the ropes' paths now (null for one that
-  // has left), and a list of moves (a preferred order, or the moves to replay).
+  // read_position in src/abi.ents reads it: the board (its size, ropes, mirrors and springs), the
+  // ropes' paths now (null for one that has left), and a list of moves (a preferred order, or
+  // the moves to replay). The board's own ropes are part of it: they decide which kernels it
+  // runs on (tracked in src/mech.ents).
   const rules = x => {
     const read = () => { const n = x.out_len(), out = new Array(n); for (let i = 0; i < n; i++) out[i] = x.out_get(i); return out; };
     const cells = (w, p) => { w.push(p.length); for (const c of p) w.push(c.q, c.r); };
@@ -96,6 +98,9 @@
       },
       // The casual win rate of the board made last, over games seeded by seed.
       measure(seed, games) { input(seed); return x.measure(games); },
+      // The challenge a difficulty aims for, and the casual win rate above which a candidate
+      // is penalised (the Journey builder's scoring, as the generator's own).
+      targetChallenge: d => x.target_challenge(d), winCeiling: d => x.win_ceiling(d),
       rules: rules(x),
     };
   };

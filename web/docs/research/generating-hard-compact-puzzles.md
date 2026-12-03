@@ -1,5 +1,8 @@
 # Generating hard, compact rope puzzles: prior work and its application to Monkey Fist
 
+The JavaScript files this note names (`levels.js`, `hex/engine.js`, `grid-generator.js` and the rest) were
+ported to the Encantis core (`encantis/src/`) and then removed; they are at commit 55ec0be.
+
 *Research note, November 2026. Measurements refer to revision `90b522e` (the J3
 Journey, generation revision 3), to revision `ee2ec69` (generation revision 4,
 section 5.6), to generation revision 5 (section 5.7, which applies parts of
@@ -84,8 +87,8 @@ cell is occupied, a spinner is reached, or it leaves the board. On a board
 without spinners, the cells a rope can ever occupy form a fixed sequence, its
 **track**: its body as first laid, followed by the ray ahead of its head. The
 rope's state is one integer, its **offset** along the track. This is the
-representation `boardOf` in [`levels.js`](../../levels.js) and `compile` in
-[`hex/engine.js`](../../hex/engine.js) already use.
+representation `boardOf` in `levels.js` and `compile` in
+`hex/engine.js` already use.
 
 Offsets only increase. A board with `R` ropes therefore has no cycles in its
 state graph, a solution has at most the total track length in taps, and
@@ -485,7 +488,7 @@ changes are:
   share a spinner only once two exist.
 - **A repeated-slide core.** Hard boards start from a two-rope mutual-wait
   motif in which each rope must stop several times against the other
-  (`repeatedCore` in [`grid-generator.js`](../../grid-generator.js)). Depth,
+  (`repeatedCore` in `grid-generator.js`). Depth,
   orientation and placement vary; the shape is fixed. The kernel builders accept
   this core and weave the rest of the board around it.
 - **Requirements on the certificate.** From chapter 7, featured levels need at

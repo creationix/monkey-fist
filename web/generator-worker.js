@@ -1,6 +1,6 @@
 /* global MFEncantis */
 'use strict';
-importScripts('random.js', 'hex/engine.js', 'grid-journey.js', 'game-engine.js', 'encantis/web/generator.js');
+importScripts('random.js', 'grid-journey.js', 'game-engine.js', 'encantis/web/generator.js');
 // Boards, routes and the features in reach all come from the Encantis core.
 onmessage = async ({ data }) => {
   try {

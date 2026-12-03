@@ -14,7 +14,7 @@
 // schedule without building.
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { createHash } = require('node:crypto');
-const G = require('../game-engine'), F = require('../grid-generator'), L = require('../levels');
+const G = require('../game-engine'), { hashString, mulberry32 } = require('../random.js');
 const C = require('../../encantis/web/generator.js').local(); // the generator the game runs
 const { runtimeSource, measurementsPath } = require('./lib/journey-files.cjs');
 function argumentsOf(argv) {
@@ -30,10 +30,10 @@ function argumentsOf(argv) {
 }
 const options = argumentsOf(process.argv.slice(2)), BUILD = 'journey/5/' + options.seed;
 // A map seed is a function of the master seed, the position and the attempt only.
-const mapSeed = (spec, attempt) => L.hashString(BUILD + '/map/' + spec.chapter + '/' + spec.slot + '/' + attempt).toString(36).toUpperCase();
+const mapSeed = (spec, attempt) => hashString(BUILD + '/map/' + spec.chapter + '/' + spec.slot + '/' + attempt).toString(36).toUpperCase();
 const pick = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
 const kindOf = b => b.mirrors && b.springs ? 'B' : b.mirrors ? 'M' : b.springs ? 'S' : 'P';
-const rngFor = label => L.mulberry32(L.hashString(BUILD + '/' + label));
+const rngFor = label => mulberry32(hashString(BUILD + '/' + label));
 function shuffle(list, rng) {
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
   return list;
@@ -86,10 +86,11 @@ function plan() {
 }
 // The build re-measures each candidate with more casual games than the generator's
 // own candidate selection uses, so the stored challenge is a steadier estimate.
-// It measures the board made last.
+// It measures the board made last. Challenge is the generator's measure: the manual slides
+// and bounces of the par solution, plus up to six for how often the casual player loses.
 function measure(b) {
   const wins = C.measure(BUILD + '/measure/' + b.seed, b.springs.length ? 24 : 96);
-  return { casualWins: Number(wins.toFixed(4)), work: b.play.work, challenge: Number(F.challengeOf(b.play.work, wins).toFixed(3)) };
+  return { casualWins: Number(wins.toFixed(4)), work: b.play.work, challenge: Number((b.play.work + 6 * (1 - wins)).toFixed(3)) };
 }
 // Harder levels should be losable: a candidate whose casual win rate is above the
 // generator's ceiling for its difficulty is kept only if no seed meets it, and then
@@ -125,7 +126,7 @@ if (options.plan) {
 const levels = [];
 // Resume validated metadata after an interrupted build. The cache contains no
 // maps or plans, and is invalidated by any generator/kernel or source change.
-const sourceFiles = ['scripts/build-grid-journey.cjs', 'grid-generator.js', 'game-engine.js', '../encantis/dist/core.wasm'];
+const sourceFiles = ['scripts/build-grid-journey.cjs', 'game-engine.js', '../encantis/dist/core.wasm'];
 const cacheHash = createHash('sha256'); for (const file of sourceFiles) cacheHash.update(fs.readFileSync(path.join(__dirname, '..', file)));
 const cacheFile = path.join(os.tmpdir(), 'monkey-journey-build-' + cacheHash.digest('hex') + '.json');
 const cached = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
@@ -134,7 +135,7 @@ const CANDIDATES = 6, EXTRA = 10;
 for (const [i, source] of specs.entries()) {
   const sourceKey = JSON.stringify(source);
   if (cached[sourceKey]) { levels.push(cached[sourceKey]); process.stderr.write('Resume ' + (i + 1) + '/120\n'); continue; }
-  const target = F.targetChallenge(source.difficulty), wanted = CANDIDATES + (source.chapter === 1 ? 6 : 0), extra = EXTRA + (source.chapter === 1 ? 20 : 0);
+  const target = C.targetChallenge(source.difficulty), wanted = CANDIDATES + (source.chapter === 1 ? 6 : 0), extra = EXTRA + (source.chapter === 1 ? 20 : 0);
   let chosen = null, tried = 0, attempt = 0;
   // If no seed works at the planned size, step the board up toward 12 × 16.
   for (let size = [source.W, source.H], step = 0; !chosen && step < 3; size = [Math.min(12, size[0] + 1), Math.min(16, size[1] + 2)], step++) {
@@ -146,7 +147,7 @@ for (const [i, source] of specs.entries()) {
     catch (error) { process.stderr.write(`  ${i + 1}/${attempt + 1}: ${error.message}\n`); continue; }
     if (!acceptable(spec, candidate, levels)) { process.stderr.write(`  ${i + 1}/${attempt + 1}: rejected (duplicate map or too many ropes)\n`); continue; }
     tried++;
-    const play = measure(candidate), over = Math.max(0, play.casualWins - F.winCeiling(source.difficulty)), miss = Math.abs(play.challenge - target) + (over ? 10 + over * 20 : 0);
+    const play = measure(candidate), over = Math.max(0, play.casualWins - C.winCeiling(source.difficulty)), miss = Math.abs(play.challenge - target) + (over ? 10 + over * 20 : 0);
     if (!chosen || miss < chosen.miss) chosen = { spec, candidate, play, miss, over: over > 0 };
    }
   }

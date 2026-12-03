@@ -18,8 +18,8 @@
 //   stack_peak()            the most bytes of stack the last call used (not in the contract)
 //
 // Every export that uses the stack clears it first (gen.ents), so a trap in one call never leaves
-// the next one without room. Square levels are grid-generator.js's own; Hex levels are other
-// ones with the same qualities, since hex_build draws less (hexbuild.ents).
+// the next one without room. Square levels are the ones the JS generator made (README.md); Hex
+// levels are other ones with the same qualities, since hex_build draws less (hexbuild.ents).
 
 import "./lib/stack" (
   "peak" func peak() -> u32

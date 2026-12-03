@@ -1,7 +1,7 @@
 // The rules of play through dart:ffi (lib/core/generator.dart's Rules): the
-// core's own, which encantis/tests/rules.test.cjs checks against the web game's
-// JavaScript rules call by call. Here, that the Dart glue carries positions and
-// answers both ways: every Journey level plays out by its plan, tap by tap.
+// core's own, which encantis/tests/rules.test.cjs checks move by move. Here, that
+// the Dart glue carries positions and answers both ways: every Journey level plays
+// out by its plan, tap by tap.
 import 'package:monkey_fist/core/engine.dart';
 import 'package:monkey_fist/core/generator.dart';
 import 'package:monkey_fist/core/util.dart';

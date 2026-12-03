@@ -17,9 +17,8 @@ route comes from here, on every platform:
 - `src/`: the generator. `core.ents` lists the exports; `journey.ents` is written
   from `web/grid-journey.js` by `scripts/journey.cjs`.
 - `web/generator.js`: the glue, behind `MFGame.generate`'s interface, and `rules`, the rules of
-  play with `MFGame`'s call shapes, which `web/app.js` and its worker use. The game has
-  no other generator: `web/grid-generator.js`, the JS it was ported from, is used
-  only in Node, by the Journey builder and the tests.
+  play with `MFGame`'s call shapes, which `web/app.js` and its worker use, and Node uses
+  through `local()` (the Journey builder, the tests). The game has no other generator or rules.
 - `build.sh`: writes the Journey table, runs each module's inline tests and builds
   `dist/core.wasm` and `c/` (`ENCANTIS` names the compiler; `c/` needs wabt's `wasm2c`,
   from `brew install wabt`).
@@ -27,15 +26,22 @@ route comes from here, on every platform:
   refuses any other, and CI installs these. To update, change it, run `build.sh`, and
   commit the output with it. CI (`generator-reproducible.yml`) rebuilds everything with
   these on Linux and fails if it differs from what's committed.
-- `tests/generator.test.cjs`: the Journey as measured, square levels as the JS makes
-  them, every level solved at par (`node --test encantis/tests/`).
-- `tests/rules.test.cjs`: the rules of play against the game's JavaScript rules
-  (`web/game-engine.js`), call by call over random play on both grids: every tap's event,
-  distance, route and paths after, allFree, frozen ropes, knots, replays, guides and the
-  features in reach.
-- `tests/assist.test.cjs`: the play exports against the game's rules. `guide()` searches
-  as far for a hint as for an auto-solve (`route_budget`, in `gen.ents`), and `knotted()`
-  is true exactly where no rope can move.
+- `tests/generator.test.cjs`: the Journey as measured, and every level solved at par
+  (`node --test encantis/tests/*.test.cjs`).
+- `tests/rules.test.cjs`: what must hold of every move, over random play and along each
+  level's solution, on Journey levels and custom boards with mirrors and springs: a tap moves
+  only its rope, along its route, and never tangles the board; a feature a tap reaches was
+  in reach; `knotted()` is true exactly where no rope can move, and a frozen rope never moves
+  again; the guide's route solves, the rest of a solution needs no search, and once every
+  rope is free only exits remain. The web game's tests (`web/tests/`) check hand-made
+  boards: reflections, springs, shared spinners, knots, and the guide against an exhaustive
+  search.
+
+**Where it came from.** The core is a port of the game's JavaScript generator and rules,
+which were the reference it was tested against, call by call, until they were removed. Comments
+that say "the JS", or name a JS file (`levels.js`, `mechanics.js`, `hex/engine.js`,
+`hex/mechanics.js`, `grid-generator.js`, `dependency-metrics.js`, and `game-engine.js`'s rules),
+mean that code: `git show 55ec0be:web/levels.js` shows it, and likewise for the rest.
 
 After changing the Journey plan, run `node web/scripts/build-grid-journey.cjs` (it
 searches seeds with this generator), then `encantis/build.sh`, and `node flutter/tool/gen_journey.cjs` for the apps' tests.

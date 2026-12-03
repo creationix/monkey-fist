@@ -37,7 +37,7 @@ The native apps (Android, iOS, macOS and Windows) are built from
 The game has two front ends that share one design:
 
 - [`web/`](web/README.md): the browser game in plain JavaScript, with no build
-  step. It is the reference for the rules.
+  step. It is the reference for how the game looks, sounds and feels.
 - [`flutter/`](flutter/README.md): the native app for Android, iOS, iPadOS,
   macOS and Windows. It runs the same generator and rules of play as the web game, built as C.
 - [`encantis/`](encantis/README.md): the generator and the rules of play in Encantis, compiled to

@@ -24,16 +24,15 @@
 //
 // shape and the replays return ?*T in the caller's scope, 0 for none.
 //
-// Draws. With set_draw_exact(true) hex_build draws exactly as the JS does, and builds the JS's
-// boards from the same state. By default it departs from the JS in two places, each of which
-// draws less and leaves the law of what is built unchanged (the same distribution, another
+// Draws. hex_build departs from the JS it was ported from in two places, each of which draws
+// less and leaves the law of what is built unchanged (the same distribution, another
 // realisation):
 //   D1  a knot's second rope is given up as soon as its way out misses the first rope, before
 //       its body is grown: the attempt fails then whatever the body (shape's `must`);
 //   D2  a shape's random head is drawn from the law of the JS's 24 tries (random_head): none
 //       with the chance that all 24 miss, else a free cell, all alike, from a list of the free
 //       cells kept as ropes are laid.
-// The replays and every check of a board are the JS's own, exactly, in either mode.
+// The replays and every check of a board are the JS's own, exactly.
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -246,7 +245,6 @@ global best_moves: *mut Vec(i32) = 0  // reserve: and its certificate
 global best_cost: i32 = 0
 global stamp: i32 = 0
 global covered: i32 = 0
-global draw_exact: bool = false       // draw as the JS does, where hex_build may draw less (departures D1, D2)
 global open_cells: [*]mut i32 = 0     // D2: the free cells (free()), in no order, open_n of them,
 global open_at: [*]mut i32 = 0        // and per cell its place in that list, -1 for none
 global open_n: i32 = 0
@@ -413,13 +411,6 @@ func open_all() {
 // the free cells, all alike; two draws in all, where the JS spends four on average and 24 on a
 // full board (40% of its draws went to this search).
 func random_head() -> i32 {
-  if draw_exact {
-    for t in 24 {
-      let pick = gen.below(area)
-      return pick when free(pick)
-    }
-    return -1
-  }
   let open = open_n - held
   return -1 when open <= 0
   let x = 1.0 - f64(open) / f64(area)
@@ -441,8 +432,7 @@ func random_head() -> i32 {
 //
 // `must` is what the caller will require the way out to reach (a knot's first rope, for its
 // second): where it does not, the shape is useless whatever its body, so none is returned before
-// the body is grown, unless draw_exact asks for the JS's draws (departure D1: the knot attempts
-// fail as before, but draw less).
+// the body is grown (departure D1: the knot attempts fail as before, but draw less).
 func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
   let head = if let At(h, _) = aim { h } else { random_head() }
   return 0 when head < 0
@@ -457,7 +447,7 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
   } else {
     ray(head, dir, ahead)
   }
-  return 0 when !draw_exact && must.len > 0 && !crosses(ahead.items(), must)
+  return 0 when must.len > 0 && !crosses(ahead.items(), must)
   // The JS's seen (the body) and forward (the way out) are one table here: the growing body
   // must avoid both, and only `second` is asked about forward alone, before it is in the body.
   stamp += 1
@@ -795,12 +785,6 @@ func try_trap(board: *HexBoard) -> bool {
 }
 
 // --- The builder ---
-
-// Whether hex_build draws as the JS does (true), or may draw less where that cannot change what
-// it builds (false, the default): departures D1 and D2 above.
-export func set_draw_exact(on: bool) {
-  draw_exact = on
-}
 
 // Builds a woven Hex level (build()): the core if given, then the knots, then traps and long
 // winding ropes until the cells are covered. Each rope is kept only if the board still replays
