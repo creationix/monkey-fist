@@ -383,7 +383,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   Widget _heading(_Layout layout) {
-    final hex = levelSpec(opts, index).hex;
+    final hex = levelHex(opts, index);
     final muted = appMuted(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -669,7 +669,7 @@ class _Layout {
       height: 1.2,
     );
     final subtitle =
-        '${levelSpec(opts, index).hex ? 'Hex' : 'Square'} · ${opts.journey ? 'Chapter ${index ~/ 10 + 1}' : 'Custom set'}';
+        '${levelHex(opts, index) ? 'Hex' : 'Square'} · ${opts.journey ? 'Chapter ${index ~/ 10 + 1}' : 'Custom set'}';
     final button = Size(
       large ? 76 : 66,
       (large ? 68 : 60) + math.max(0, scaler.scale(11) - 11) * 1.5,

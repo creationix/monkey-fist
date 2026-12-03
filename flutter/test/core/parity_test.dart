@@ -1,14 +1,17 @@
 // ignore_for_file: avoid_print
-// The Dart core must regenerate every Journey level and the custom sample exactly
-// as the JS reference: same layoutKey, par and rope count (and plan/exact for the
-// custom sample). Expected values: scripts/grid-journey-measurements.json (via
-// tool/gen_journey.cjs) and test/fixtures/custom_expected.json.
+// The apps' generator, the Encantis core built as C, must make every Journey level
+// and the custom sample exactly as the web game's core.wasm does: same layoutKey,
+// par and rope count (and plan/exact for the custom sample), and the Hex levels
+// journey_data.dart says. Expected values, from tool/gen_journey.cjs: the
+// builder's measurements (journey_expected.json) and core.wasm's own boards
+// (custom_expected.json).
 //
 // Run: dart test test/core   (or flutter test test/core)
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:monkey_fist/core/engine.dart';
+import 'package:monkey_fist/core/journey_data.dart';
 import 'package:test/test.dart';
 
 List<dynamic> _fixture(String name) {
@@ -21,7 +24,7 @@ List<dynamic> _fixture(String name) {
 }
 
 void main() {
-  test('all 120 Journey levels match the JS reference', () {
+  test('all 120 Journey levels match the web game', () {
     final expected = _fixture('journey_expected.json');
     final bad = <String>[];
     final times = <int>[];
@@ -42,6 +45,7 @@ void main() {
         'par': l.par,
         'ropeCount': l.board.ropes.length,
       };
+      if (l.board.hex != journeyHex[i]) bad.add('${i + 1}: journeyHex');
       for (final k in got.keys) {
         if (got[k] != m[k]) {
           bad.add('${i + 1}: $k ${got[k]} != ${m[k]}');
@@ -90,5 +94,10 @@ void main() {
       expect(parseCode(code), isNull, reason: code);
     }
     expect(parseCode('u3-m-1-100-10-14-120-ms-monkeyfist'), isNotNull);
+  });
+
+  test('a code longer than the core takes is an error, not its prefix\'s board', () {
+    expect(() => generateCode('$journeyCode${' ' * 65536}!', 0), throwsStateError);
+    expect(generateCode(journeyCode, 0), isNotNull);
   });
 }

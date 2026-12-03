@@ -39,9 +39,9 @@ The game has two front ends that share one design:
 - [`web/`](web/README.md): the browser game in plain JavaScript, with no build
   step. It is the reference for the rules.
 - [`flutter/`](flutter/README.md): the native app for Android, iOS, iPadOS,
-  macOS and Windows, with the generator ported to Dart.
-- [`encantis/`](encantis/README.md): the web game's generator in Encantis,
-  compiled to WebAssembly. The game loads it through `web/encantis`, a link to
+  macOS and Windows. It runs the same generator as the web game, built as C.
+- [`encantis/`](encantis/README.md): the generator in Encantis, compiled to
+  WebAssembly for the web game and to C for the native apps. The game loads it through `web/encantis`, a link to
   this folder.
 
 Native ports in Swift and Kotlin were tried and paused, since Flutter felt
