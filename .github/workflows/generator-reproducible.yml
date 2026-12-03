@@ -12,8 +12,17 @@ on:
     branches: [main]
     paths:
       - encantis/**
+      # The Journey's inputs, and the JS rules the tests check the core against
+      # (game-engine.js and what it loads).
       - web/grid-journey.js
+      - web/scripts/grid-journey-measurements.json
       - web/game-engine.js
+      - web/levels.js
+      - web/mechanics.js
+      - web/hex/*.js
+      - web/random.js
+      - web/grid-generator.js
+      - web/dependency-metrics.js
       - flutter/tool/gen_journey.cjs
       - flutter/lib/core/journey_data.dart
       - flutter/test/fixtures/**
@@ -21,8 +30,17 @@ on:
   pull_request:
     paths:
       - encantis/**
+      # The Journey's inputs, and the JS rules the tests check the core against
+      # (game-engine.js and what it loads).
       - web/grid-journey.js
+      - web/scripts/grid-journey-measurements.json
       - web/game-engine.js
+      - web/levels.js
+      - web/mechanics.js
+      - web/hex/*.js
+      - web/random.js
+      - web/grid-generator.js
+      - web/dependency-metrics.js
       - flutter/tool/gen_journey.cjs
       - flutter/lib/core/journey_data.dart
       - flutter/test/fixtures/**
