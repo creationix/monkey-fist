@@ -58,7 +58,7 @@ test('the sound and music settings choose actual mix levels and persist offline'
         if (gain) await page.waitForFunction(gain => Math.abs(__musicGain.value - gain) < .001, gain);
         await page.click('#openSettings');
       }
-      await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await page.waitForFunction(() => window.appUpdate?.offlineReady); await page.evaluate(() => appUpdate.offlineReady); // the whole version is on the device
       await context.setOffline(true); await page.reload(); await ready(); await page.keyboard.press('Shift'); await page.click('#openSettings');
       await verify('soft', .15);
       assert.deepEqual(errors, []); await context.close();

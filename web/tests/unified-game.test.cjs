@@ -60,7 +60,7 @@ test('custom controls, worker fallback, and offline saves use the same game', { 
     await page.click('[data-level="35"]'); await ready(page);
     assert.deepEqual(await page.evaluate(() => __game.options), { width: 8, height: 8, kind: 'custom', seed: 'MONKEYFIST', grid: 'mixed', count: 35, min: 20, max: 85, mirrors: true, springs: true });
     const before = await page.evaluate(() => JSON.stringify(__game.G.level));
-    await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { polling: 50 });
+    await page.waitForFunction(() => window.appUpdate?.offlineReady); await page.evaluate(() => appUpdate.offlineReady); // the whole version is on the device
     await context.setOffline(true); await page.reload(); await ready(page);
     assert.equal(await page.evaluate(() => JSON.stringify(__game.G.level)), before);
     await page.click('#levels'); await page.click('#journey'); assert.equal(await page.locator('#grid button:enabled').count(), 10);
