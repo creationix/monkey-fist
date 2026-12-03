@@ -6,7 +6,8 @@ for the web game and the native apps alike:
 - **Web:** compiled to plain WebAssembly with no imports. `dist/core.wasm` is tracked,
   since the game has no build step; the web game loads it through `web/encantis`, a
   link to this folder.
-- **Native apps:** the same program as C, from `encantis lib`. `c/` is tracked, so
+- **Native apps:** the same program as C, from `encantis lib --release`: the wasm2c translation of
+  the same release build as `dist/core.wasm`. `c/` is tracked, so
   building the apps doesn't need Encantis or wabt; `flutter/hook/build.dart` compiles
   it into each app, and `flutter/lib/core/generator.dart` calls it through dart:ffi.
 

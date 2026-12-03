@@ -15,5 +15,6 @@ for f in src/*.ents src/lib/*.ents; do
   fi
 done
 $ENCANTIS wasm src/core.ents --release -o dist/core.wasm
-# Bounds checks, not guard pages: an app's signal handlers are its own (c/README.md).
-$ENCANTIS lib src/core.ents -o c --checks bounds
+# From the same release build as dist/core.wasm. Bounds checks, not guard pages:
+# an app's signal handlers are its own (c/README.md).
+$ENCANTIS lib src/core.ents -o c --checks bounds --release
