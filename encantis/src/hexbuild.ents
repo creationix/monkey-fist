@@ -46,7 +46,6 @@ import "./lib/vec" (
   "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
   "push" func push(comptime T: type, v: *mut Vec(T), x: T)
   "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
-  "last" func last_of(comptime T: type, v: *Vec(T)) -> T
   "items" func items(comptime T: type, v: *Vec(T)) -> []T
   "clear" func clear(comptime T: type, v: *mut Vec(T))
 )

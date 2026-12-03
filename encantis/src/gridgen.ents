@@ -42,7 +42,6 @@ import "./random" (
   "dec" func dec(comptime S: type, s: S, v: i32, comptime put: (S, u8) -> S) -> S
   "round_i" func round_i(x: f64) -> i32
   "floor_div" func floor_div(a: i32, b: i32) -> i32
-  "contains" func contains(comptime T: type, xs: []T, x: T) -> bool
 )
 import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
