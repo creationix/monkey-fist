@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const base = process.env.MF_TEST_URL || 'http://127.0.0.1:4173/';
+const { base } = require('./browser-helpers.cjs');
 
 test('the sound and music settings choose actual mix levels and persist offline', { timeout: 60000 }, async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });

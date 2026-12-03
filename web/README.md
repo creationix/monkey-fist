@@ -271,25 +271,20 @@ install action. Installed play supports both portrait and landscape.
 
 ## Run and test
 
-The game is this folder (`web/` in the repository). Run these commands here:
+The game is this folder (`web/` in the repository), and it runs on revision, not a
+local server: revision's live session serves the working tree at
+`https://monkey-fist---<id>.revision.site/web/` as you save, a pushed branch is at
+`https://monkey-fist--<branch>.revision.site/web/`, and `git push revision main`
+publishes https://monkey-fist.revision.site/web/. `encantis` here links to the
+repository's `encantis/` folder, which holds the generator the game loads
+(`dist/core.wasm`). Revision also serves the service worker (at `/_revision/`) that
+offline play and the offline tests need.
 
-```sh
-python -m http.server 4173
-```
-
-Open http://localhost:4173/. `encantis` here links to the repository's
-`encantis/` folder, which holds the generator the game loads (`dist/core.wasm`).
-`git push revision main` publishes it at https://monkey-fist.revision.site/web/,
-and revision's live session serves the working tree as you save. Tests use Node and Playwright with
-Chromium, against the live session (or a pushed branch's address):
+Tests use Node and Playwright with Chromium, run here against one of those addresses:
 
 ```sh
 MF_TEST_URL=https://monkey-fist---<id>.revision.site/web/ node --test tests/*.test.cjs experiments/mechanics/*.test.cjs
 ```
-
-The local server above has no service worker (revision serves it, at `/_revision/`), so
-the offline reload in `unified-game.test.cjs` waits there until it times out; the other
-tests pass on it.
 
 Set `CHROMIUM_PATH` if Chromium is not at `/usr/bin/chromium`.
 The automated tests replay all 120 journey levels,
