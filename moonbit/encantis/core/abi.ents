@@ -285,12 +285,12 @@ func word_to(w: *mut Words, x: i32) -> *mut Words {
   return w
 }
 
-// Level l as put_level's words, with an empty layout key, into buf (room words): a level that
+// Level l as put_level's words, with an empty layout key, into buf (cap words): a level that
 // must outlive the stack, read back with read_level. The doubles are not in the words. The
 // words, a view of buf.
-export func keep_level(l: *Level, buf: [*]mut i32, room: u32) -> []i32 {
+export func keep_level(l: *Level, buf: [*]mut i32, cap: u32) -> []i32 {
   let w = alloc(sizeof(Words)) as *mut Words
-  w.* = Words(buf, 0, room)
+  w.* = Words(buf, 0, cap)
   level_stats(level_head(w, l, word_to).word_to(0), l, word_to)
   return buf[0..w.n]
 }
