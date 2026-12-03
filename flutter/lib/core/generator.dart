@@ -45,13 +45,19 @@ Level? generateCode(String code, int index) {
   final p = _new();
   try {
     if (p == nullptr) throw StateError('The board generator could not start');
+    // A trap is only the last call's, so each is checked before the next call.
+    void check() {
+      final trap = _trap(p);
+      if (trap != 0) throw StateError('The board generator stopped: ${_text(_trapText(trap))}');
+    }
+
     _inReset(p);
     for (final c in code.codeUnits) {
-      _inPush(p, c);
+      _inPush(p, c); // traps if the code is longer than the core's input
+      check();
     }
     final made = _generate(p, index);
-    final trap = _trap(p);
-    if (trap != 0) throw StateError('The board generator stopped: ${_text(_trapText(trap))}');
+    check();
     return made == 0 ? null : _decode(p);
   } finally {
     _delete(p); // (does nothing for nullptr)

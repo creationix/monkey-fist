@@ -95,4 +95,9 @@ void main() {
     }
     expect(parseCode('u3-m-1-100-10-14-120-ms-monkeyfist'), isNotNull);
   });
+
+  test('a code longer than the core takes is an error, not its prefix\'s board', () {
+    expect(() => generateCode('$journeyCode${' ' * 65536}!', 0), throwsStateError);
+    expect(generateCode(journeyCode, 0), isNotNull);
+  });
 }
