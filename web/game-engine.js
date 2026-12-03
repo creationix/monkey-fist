@@ -1,9 +1,13 @@
 // One set format and gameplay API for square and Hex. Board coordinates are q/r
 // in the view; the original square kernels keep their own x/y representation.
+// The game plays by the Encantis core's rules (encantis/web/generator.js); these JS rules
+// (tap, replay, solve and the rest) are the reference it is tested against, in Node, so a
+// browser loads none of their modules.
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
-  const L = node ? require('./levels.js') : MFLevels;
+  const { hashString } = node ? require('./random.js') : root.MFRandom;
+  const L = node ? require('./levels.js') : root.MFLevels;
   const M = node ? require('./mechanics.js') : root.MFMechanics;
   const H = node ? require('./hex/engine.js') : root.MFHex;
   const R = node ? require('./hex/mechanics.js') : root.MFHexMechanics;
@@ -42,7 +46,7 @@
     const o = normalize(input), i = clamp(index, 0, o.count - 1, 0);
     if (o.kind === 'journey') return { ...K[i], index: i };
     return { grid: o.grid === 'mixed' ? i % 2 ? 'hex' : 'square' : o.grid, difficulty: o.min + (o.max - o.min) * i / Math.max(1, o.count - 1), ...(o.colossal ? { colossal: true } : {}),
-      W: o.width, H: o.height, seed: L.hashString('grid/3/' + code(o) + '/' + i).toString(36).toUpperCase(), index: i, mirrors: o.mirrors, springs: o.springs };
+      W: o.width, H: o.height, seed: hashString('grid/3/' + code(o) + '/' + i).toString(36).toUpperCase(), index: i, mirrors: o.mirrors, springs: o.springs };
   }
   const xy = paths => paths.map(path => path && path.map(p => ({ x: p.q, y: p.r })));
   const qr = paths => paths.map(path => path && path.map(p => ({ q: p.x, r: p.y })));
@@ -109,8 +113,13 @@
     if (current.every(p => !p)) return { solved: true, moves, nodes: 0 };
     return solve(b, paths, budget, prefer);
   }
+  // The way a rope's head points: from the cell before it, turned by a mirror under the head
+  // (on Hex, direction d becomes 2 * axis - d).
   function direction(b, path) {
-    return b.grid === 'hex' ? R.direction(b, path) : M.direction(native(b), xy([path])[0]);
+    const h = path.at(-1), p = path.at(-2), d = [h.q - p.q, h.r - p.r], m = (b.mirrors || []).find(m => m.cell.q === h.q && m.cell.r === h.r);
+    if (!m) return d;
+    if (b.grid === 'hex') return H.DIRS[(2 * m.axis - H.DIRS.findIndex(e => e + '' === d + '') + 6) % 6];
+    return m.slope === '/' ? [0 - d[1], 0 - d[0]] : d.reverse();
   }
   function reachableFeatures(b, paths = b.ropes, budget = 10000) {
     // Cells are 16-bit integers (coordinates within ±127) and a state is one
@@ -198,7 +207,7 @@
       board.ropes.map(path => path.map(p => [p.q, p.r])),
       (board.mirrors || []).map(m => [m.cell.q, m.cell.r, m.axis ?? m.slope]),
       (board.springs || []).map(p => [p.q, p.r])]);
-    return L.hashString(data).toString(36) + '-' + L.hashString('layout:' + data).toString(36);
+    return hashString(data).toString(36) + '-' + hashString('layout:' + data).toString(36);
   }
   function generate(options = {}) {
     const board = F.generate(spec(options, options.index), api);

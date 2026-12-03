@@ -88,7 +88,7 @@ test('hint assistance survives expiry and undo; blocked taps cost one and there 
       await clickNext(page); await settle(page); assert.equal(await page.evaluate(() => __game.G.combo), 0);
       const result = await solve(page); assert.equal(result.ended, true); assert.equal(result.taps, result.par + 8);
       await page.click('#again'); await ready(page);
-      const blocked = await page.evaluate(() => { const g = __game.G; return g.paths.findIndex((p, i) => p && !MFGame.tap(g.level, g.paths, i)); });
+      const blocked = await page.evaluate(() => { const g = __game.G; return g.paths.findIndex((p, i) => p && !MFRules.tap(g.level, g.paths, i)); });
       assert.ok(blocked >= 0); await page.evaluate(i => __game.tap(i), blocked); assert.equal(await page.evaluate(() => __game.G.taps), 1);
     }
   } finally { await browser.close(); }
@@ -106,7 +106,7 @@ test('rotation and zoom preserve the logical board and departing ropes animate t
       assert.equal(await page.evaluate(() => JSON.stringify([__game.G.paths, __game.G.plan])), original);
       await page.setViewportSize({ width: 1366, height: 768 }); await page.evaluate(() => resize());
       const animation = await page.evaluate(() => {
-        const g = __game.G, id = g.paths.findIndex((p, i) => p && MFGame.tap(g.level, g.paths, i)?.event === 'exit');
+        const g = __game.G, id = g.paths.findIndex((p, i) => p && MFRules.tap(g.level, g.paths, i)?.event === 'exit');
         __game.tap(id); __game.update(1 / 60); const move = g.moves.get(id), progress = move.progress;
         move.progress = move.distance; const tail = __game.screen(visiblePath(id)[0]); move.progress = progress;
         __game.draw(0); return { moving: g.moves.has(id), progress, tail, w: innerWidth, h: innerHeight };

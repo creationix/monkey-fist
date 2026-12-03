@@ -10,9 +10,9 @@ test('spring 180-degree reflections keep the arrow visible and preserve solver r
       await page.goto(base); await ready(page);
       const result = await page.evaluate(grid => {
         const p = (q, r) => ({ q, r }), paths = [[p(2, 5), p(1, 5), p(1, 4), p(2, 4), p(2, 3), p(3, 3)], [p(0, 4), p(0, 5)], [p(6, 2), p(6, 1)]];
-        const level = { grid, W: 8, H: 8, mirrors: [], springs: [p(5, 3)], par: 4 };
+        const level = { grid, W: 8, H: 8, mirrors: [], springs: [p(5, 3)], par: 4, ropes: paths };
         Object.assign(G, { level, paths, plan: [0, 2, 1, 0], moves: new Map(), auto: false, ended: false, lost: false, loading: false, history: [], camera: { zoom: 1, x: 0, y: 0 } }); resize();
-        const expected = MFGame.tap(level, paths, 0).paths[0], poses = [];
+        const expected = MFRules.tap(level, paths, 0).paths[0], poses = [];
         let hits = 0, rebuilds = 0; sfx.spring = () => hits++;
         const original = drawRestingBoard; drawRestingBoard = (...args) => { rebuilds++; return original(...args); };
         tap(0); const move = G.moves.get(0), beforeImpact = hits, committed = JSON.stringify(G.paths[0]) === JSON.stringify(expected);

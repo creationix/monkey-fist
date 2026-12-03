@@ -64,7 +64,7 @@ test('the real level 11 recovers from its first worker asset request failing',{t
     await context.route('**/generator-worker.js*',route=>{requests++;return requests===1?route.abort('failed'):route.continue();});
     await page.goto(base+'?set=J3-MONKEYFIST&level=11');await ready(page);
     assert.ok(requests>=2);assert.equal(await page.evaluate(()=>__game.G.index),10);
-    assert.equal(await page.evaluate(()=>MFGame.replay(__game.G.level,__game.G.plan).solved),true);
+    assert.equal(await page.evaluate(()=>MFRules.replay(__game.G.level,__game.G.plan).solved),true);
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
 });

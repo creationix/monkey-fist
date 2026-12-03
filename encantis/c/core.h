@@ -327,6 +327,18 @@ f64 w2c_core_target_challenge(w2c_core*, f64);
 /* export: 'win_ceiling' */
 f64 w2c_core_win_ceiling(w2c_core*, f64);
 
+/* export: 'tap' */
+u32 w2c_core_tap(w2c_core*, u32);
+
+/* export: 'all_free' */
+u32 w2c_core_all_free(w2c_core*);
+
+/* export: 'replay' */
+u32 w2c_core_replay(w2c_core*);
+
+/* export: 'frozen' */
+void w2c_core_frozen(w2c_core*);
+
 /* export: 'guide' */
 void w2c_core_guide(w2c_core*);
 

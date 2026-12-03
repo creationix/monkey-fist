@@ -2,7 +2,6 @@
 // earns three stars, auto-solve earns zero, undo restores the board and costs a
 // tap, a hint costs two, and chapter unlocks follow game-engine.js.
 import 'package:monkey_fist/core/engine.dart';
-import 'package:monkey_fist/core/mech.dart';
 import 'package:monkey_fist/game/game_state.dart';
 import 'package:test/test.dart';
 
@@ -87,16 +86,15 @@ void main() {
   });
 
   // A tester saw Hint find no route where Solve then solved the board: Hint
-  // searched less far than Solve. On level 60, one tap off the plan reaches
-  // positions that need the longer search.
+  // searched less far than Solve. Both now ask the core's guide, which searches
+  // as far for each (encantis/tests/assist.test.cjs checks the positions a short
+  // search misses). Wherever it finds a route, so does Hint.
   test('Hint finds a route wherever Solve would', () {
     var checked = 0;
     final start = _start(59, <Sfx>[]);
     for (var first = 0; first < start.paths.length; first++) {
-      final moved = start.geo.tap(start.paths, first);
-      if (moved == null) continue;
-      if (start.board.solve(start.geo, moved.paths, 900, const []).solved == true) continue;
-      if (start.board.solve(start.geo, moved.paths, 5000, const []).solved != true) continue;
+      final moved = start.rules.tap(start.paths, first);
+      if (moved == null || start.rules.guide(moved.paths, const []).solved != true) continue;
       final g = _start(59, <Sfx>[])
         ..paths = moved.paths
         ..plan = <int>[];
@@ -104,7 +102,7 @@ void main() {
       expect(g.hint, isNot(-1), reason: 'after rope $first moved first');
       checked++;
     }
-    expect(checked, greaterThan(0), reason: 'level 60 should still have such a position');
+    expect(checked, greaterThan(0), reason: 'level 60 should have routes one tap in');
   });
 
   test('a knot is only a knot while no rope can move', () {

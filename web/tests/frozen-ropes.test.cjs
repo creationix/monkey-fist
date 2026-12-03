@@ -65,7 +65,7 @@ test('knots darken after a fatal slide, reuse the resting cache, and brighten af
     for (const grid of ['square', 'hex']) for (const features of [false, true]) {
       const result = await page.evaluate(({ grid, features }) => {
         const p = (q, r) => ({ q, r }), paths = [[p(0, 2), p(1, 2)], [p(4, 2), p(3, 2)], [p(0, 4), p(1, 4)]];
-        cancelGuide(); Object.assign(G, { level: { grid, W: 6, H: 5, mirrors: [], springs: features ? [p(5, 0)] : [], locks: [], par: 3 },
+        cancelGuide(); Object.assign(G, { level: { ropes: paths, grid, W: 6, H: 5, mirrors: [], springs: features ? [p(5, 0)] : [], locks: [], par: 3 },
           paths, plan: [], moves: new Map(), history: [], undos: 3, loading: false, ended: false, lost: false, auto: false, frozen: new Set(), camera: { zoom: 1, x: 0, y: 0 } });
         resize(); refreshFrozen(); const before = color(0); tap(0);
         for (let i = 0; i < 1000 && G.moving; i++) update(.01);

@@ -184,7 +184,12 @@ The [generator design note](docs/generator-design.md) separates the desired
 puzzle qualities from the techniques currently used to produce them.
 
 [`game-engine.js`](game-engine.js) is the common set format, progression schedule,
-and gameplay adapter. Every published board must have at least two ropes, at
+and gameplay adapter. The game plays by the Encantis core's rules
+([`encantis/web/generator.js`](../encantis/web/generator.js)'s `rules`, the same calls),
+on the main thread and in [`generator-worker.js`](generator-worker.js); the JavaScript
+rules below are the reference the core is tested against
+(`encantis/tests/rules.test.cjs`) and run only in Node, so the page loads none of
+`levels.js`, `mechanics.js` and `hex/mechanics.js`. Every published board must have at least two ropes, at
 least one blocked rope at startup, and a fully replayable solution certificate.
 Deterministic, bounded retries reject trivial candidates. The main thread loads
 boards through [`generator-worker.js`](generator-worker.js), with a synchronous
@@ -212,7 +217,7 @@ offset kernels (`levels.js`, `hex/engine.js`) and prune boards a relaxation
 proves lost. Spinners reverse ropes and can revisit states, so spinner boards
 replay and search on the full-geometry kernels (`mechanics.js`,
 `hex/mechanics.js`), which store full rope geometry and enforce search budgets.
-Every tap, and the route it animates, comes from the full-geometry kernels. Exhausting
+Every tap, and the route it animates, comes from the full-geometry kernels (the core's, in the game). Exhausting
 a budget means unknown, not a false declaration that a board is lost. A valid
 remaining certificate is reused before attempting another search.
 Checks after off-certificate moves and hint searches run in a cancellable worker,

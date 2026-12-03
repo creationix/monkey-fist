@@ -1,7 +1,9 @@
-# The generator in Encantis
+# The core in Encantis
 
-The game's board generator, written in [Encantis](https://github.com/creationix/encantis),
-for the web game and the native apps alike:
+The game's board generator and its rules of play, written in
+[Encantis](https://github.com/creationix/encantis), for the web game and the native apps
+alike. Every board, every tap and its route, every knot, frozen rope, hint and auto-solve
+route comes from here, on every platform:
 
 - **Web:** compiled to plain WebAssembly with no imports. `dist/core.wasm` is tracked,
   since the game has no build step; the web game loads it through `web/encantis`, a
@@ -9,11 +11,13 @@ for the web game and the native apps alike:
 - **Native apps:** the same program as C, from `encantis lib --release`: the wasm2c translation of
   the same release build as `dist/core.wasm`. `c/` is tracked, so
   building the apps doesn't need Encantis or wabt; `flutter/hook/build.dart` compiles
-  it into each app, and `flutter/lib/core/generator.dart` calls it through dart:ffi.
+  it into each app, and `flutter/lib/core/generator.dart` calls it through dart:ffi
+  (`generateCode`, and `Rules` for play).
 
 - `src/`: the generator. `core.ents` lists the exports; `journey.ents` is written
   from `web/grid-journey.js` by `scripts/journey.cjs`.
-- `web/generator.js`: the glue, behind `MFGame.generate`'s interface. The game has
+- `web/generator.js`: the glue, behind `MFGame.generate`'s interface, and `rules`, the rules of
+  play with `MFGame`'s call shapes, which `web/app.js` and its worker use. The game has
   no other generator: `web/grid-generator.js`, the JS it was ported from, is used
   only in Node, by the Journey builder and the tests.
 - `build.sh`: writes the Journey table, runs each module's inline tests and builds
@@ -25,6 +29,10 @@ for the web game and the native apps alike:
   these on Linux and fails if it differs from what's committed.
 - `tests/generator.test.cjs`: the Journey as measured, square levels as the JS makes
   them, every level solved at par (`node --test encantis/tests/`).
+- `tests/rules.test.cjs`: the rules of play against the game's JavaScript rules
+  (`web/game-engine.js`), call by call over random play on both grids: every tap's event,
+  distance, route and paths after, allFree, frozen ropes, knots, replays, guides and the
+  features in reach.
 - `tests/assist.test.cjs`: the play exports against the game's rules. `guide()` searches
   as far for a hint as for an auto-solve (`route_budget`, in `gen.ents`), and `knotted()`
   is true exactly where no rope can move.

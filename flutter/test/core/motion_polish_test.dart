@@ -25,7 +25,7 @@ void main() {
       [Pt(0, 4), Pt(0, 5)],
       [Pt(6, 2), Pt(6, 1)],
     ], springs: [spring]);
-    final expected = g.geo.tap(g.paths, 0)!.paths[0];
+    final expected = g.rules.tap(g.paths, 0)!.paths[0];
     g.tap(0);
     final m = g.moves[0]!;
     while (!m.impacted) {

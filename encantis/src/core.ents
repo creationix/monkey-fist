@@ -1,5 +1,6 @@
-// The Monkey Fist core in Encantis: dist/core.wasm, the board generator the web game loads
-// (encantis/web/generator.js). i32 and f64 only, and no imports.
+// The Monkey Fist core in Encantis: dist/core.wasm, the board generator and rules of play the
+// web game loads (encantis/web/generator.js), and the apps' C (encantis/c). i32 and f64 only,
+// and no imports.
 //
 //   in_reset, in_push       the input: the code units of a set code or seed, or a position's words
 //   out_len, out_get        the output words; outf_get: 0 casual wins, 1 challenge, 2 coverage
@@ -7,6 +8,9 @@
 //   generate_spec(...)      the level of a specification whose seed is in the input (1), or 0
 //   measure(games)          the casual win rate of the current level, seeded by the input's text
 //   target_challenge(d), win_ceiling(d)
+//   tap(i)                  a tap of rope i from the input's position: the event, and its route and path after
+//   all_free(), replay()    whether every rope left can leave; whether the input's moves clear the board
+//   frozen()                the ropes in the input's position that can never move again
 //   guide()                 a plan from the input's position, searched as far for a hint as a solve
 //   knotted()               whether the input's position is a knot (no rope can move)
 //   features(budget)        the features in reach from the input's position
@@ -36,6 +40,10 @@ import "./gen" (
   "generate_spec" func gen_generate_spec(hex: i32, w: i32, h: i32, difficulty: f64, mirrors: i32, springs: i32,
                                          require_slide: i32, min_mirrors: i32, min_springs: i32, colossal: i32) -> i32
   "measure" func gen_measure(games: i32) -> f64
+  "tap" func gen_tap(i: i32) -> i32
+  "all_free" func gen_all_free() -> i32
+  "replay" func gen_replay() -> i32
+  "frozen" func gen_frozen()
   "guide" func gen_guide()
   "knotted" func gen_knotted() -> i32
   "features" func gen_features(budget: i32)
@@ -71,6 +79,16 @@ export func measure(games: i32) -> f64 => gen_measure(games)
 export func target_challenge(d: f64) -> f64 => codes_target_challenge(d)
 
 export func win_ceiling(d: f64) -> f64 => codes_win_ceiling(d)
+
+export func tap(i: i32) -> i32 => gen_tap(i)
+
+export func all_free() -> i32 => gen_all_free()
+
+export func replay() -> i32 => gen_replay()
+
+export func frozen() {
+  gen_frozen()
+}
 
 export func guide() {
   gen_guide()

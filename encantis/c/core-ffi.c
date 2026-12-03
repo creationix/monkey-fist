@@ -184,6 +184,40 @@ double core_win_ceiling(core_ffi* p, double a0) {
   return r;
 }
 
+uint32_t core_tap(core_ffi* p, uint32_t a0) {
+  ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
+  volatile uint32_t r = 0;
+  p->trap = (int32_t)wasm_rt_impl_try();
+  if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_tap(&p->m, a0);
+  return r;
+}
+
+uint32_t core_all_free(core_ffi* p) {
+  ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
+  volatile uint32_t r = 0;
+  p->trap = (int32_t)wasm_rt_impl_try();
+  if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_all_free(&p->m);
+  return r;
+}
+
+uint32_t core_replay(core_ffi* p) {
+  ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return 0; /* trapped before: it stays so */
+  volatile uint32_t r = 0;
+  p->trap = (int32_t)wasm_rt_impl_try();
+  if (p->trap == WASM_RT_TRAP_NONE) r = w2c_core_replay(&p->m);
+  return r;
+}
+
+void core_frozen(core_ffi* p) {
+  ready();
+  if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
+  p->trap = (int32_t)wasm_rt_impl_try();
+  if (p->trap == WASM_RT_TRAP_NONE) w2c_core_frozen(&p->m);
+}
+
 void core_guide(core_ffi* p) {
   ready();
   if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
