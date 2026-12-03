@@ -20,6 +20,9 @@ for the web game and the native apps alike:
   wabt's `wasm2c`, from `brew install wabt`).
 - `tests/generator.test.cjs`: the Journey as measured, square levels as the JS makes
   them, every level solved at par (`node --test encantis/tests/`).
+- `tests/assist.test.cjs`: the play exports against the game's rules. `guide()` searches
+  as far for a hint as for an auto-solve (`route_budget`, in `gen.ents`), and `knotted()`
+  is true exactly where no rope can move.
 
 After changing the Journey plan, run `node web/scripts/build-grid-journey.cjs` (it
 searches seeds with this generator), then `encantis/build.sh`, and `node flutter/tool/gen_journey.cjs` for the apps' tests.

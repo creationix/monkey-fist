@@ -377,7 +377,10 @@ f64 w2c_core_target_challenge(w2c_core*, f64);
 f64 w2c_core_win_ceiling(w2c_core*, f64);
 
 /* export: 'guide' */
-void w2c_core_guide(w2c_core*, u32);
+void w2c_core_guide(w2c_core*);
+
+/* export: 'knotted' */
+u32 w2c_core_knotted(w2c_core*);
 
 /* export: 'features' */
 void w2c_core_features(w2c_core*, u32);

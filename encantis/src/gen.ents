@@ -40,6 +40,7 @@ import "./mech" (
 )
 import "./assist" (
   "guide" func assist_guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved
+  "knotted" func assist_knotted(g: *mut Geo, paths: []?[]Pt) -> bool
   "reachable_features" func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i32
 )
 import "./play" (
@@ -144,19 +145,33 @@ export func measure(games: i32) -> f64 {
   return -1.0
 }
 
-// A plan from the position in the input (game-engine.js guide): solved (1, 0, or -1 when the
-// budget ran out), the nodes searched, then the moves.
-export func guide(budget: i32) {
+// How far a hint and an auto-solve search for a route (positions looked at). The same for both, and
+// the core's, so a hint never says there is no route where an auto-solve would find one.
+def route_budget = 5000:i32
+
+// A plan from the position in the input (game-engine.js guide), for a hint or an auto-solve:
+// solved (1; 0 for a knot, no route at all; -1 when route_budget ran out first), the nodes
+// searched, then the moves.
+export func guide() {
   clear()
   defer release()
   let (board:, paths:, prefer:) = read_position()
-  let s = geo(board).assist_guide(paths, budget, prefer)
+  let s = geo(board).assist_guide(paths, route_budget, prefer)
   out_clear()
   put(match s.solved { Yes => 1, No => 0, Unknown => -1 })
   put(s.nodes)
   for m in s.moves {
     put(m)
   }
+}
+
+// Whether the position in the input is a knot (1: ropes are left and none can move) or not (0).
+// A game asks after every move, the player's and its own.
+export func knotted() -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  return if geo(board).assist_knotted(paths) { 1 } else { 0 }
 }
 
 // The mirrors and springs still within reach from the position in the input, as indices (mirrors

@@ -7,7 +7,9 @@
 //   generate_spec(...)      the level of a specification whose seed is in the input (1), or 0
 //   measure(games)          the casual win rate of the current level, seeded by the input's text
 //   target_challenge(d), win_ceiling(d)
-//   guide(budget), features(budget)    a plan, and the features in reach, from the input's position
+//   guide()                 a plan from the input's position, searched as far for a hint as a solve
+//   knotted()               whether the input's position is a knot (no rope can move)
+//   features(budget)        the features in reach from the input's position
 //   bench_casual(games), bench_par(), bench_solve(budget)    on the current level
 //   stack_peak()            the most bytes of stack the last call used (not in the contract)
 //
@@ -34,7 +36,8 @@ import "./gen" (
   "generate_spec" func gen_generate_spec(hex: i32, w: i32, h: i32, difficulty: f64, mirrors: i32, springs: i32,
                                          require_slide: i32, min_mirrors: i32, min_springs: i32, colossal: i32) -> i32
   "measure" func gen_measure(games: i32) -> f64
-  "guide" func gen_guide(budget: i32)
+  "guide" func gen_guide()
+  "knotted" func gen_knotted() -> i32
   "features" func gen_features(budget: i32)
   "bench_casual" func gen_bench_casual(games: i32) -> f64
   "bench_par" func gen_bench_par() -> i32
@@ -69,9 +72,11 @@ export func target_challenge(d: f64) -> f64 => codes_target_challenge(d)
 
 export func win_ceiling(d: f64) -> f64 => codes_win_ceiling(d)
 
-export func guide(budget: i32) {
-  gen_guide(budget)
+export func guide() {
+  gen_guide()
 }
+
+export func knotted() -> i32 => gen_knotted()
 
 export func features(budget: i32) {
   gen_features(budget)
