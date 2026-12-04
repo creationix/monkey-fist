@@ -1,7 +1,7 @@
 # Monkey Fist privacy policy
 
 Monkey Fist doesn't collect, store or share any information about you, except
-an email address you choose to send to join the beta.
+what you choose to send: an email address to join the beta, or feedback.
 
 - **No accounts, no tracking, no ads.** The game has no sign-in, no analytics, no
   advertising and no third-party services.
@@ -18,6 +18,10 @@ an email address you choose to send to join the beta.
   site's server. Only the developer can read it, and it's used only to add you to
   the test in TestFlight or Google Play and to write to you about it. It's never
   shared or sold. To have it removed, email tim@creationix.com.
+- **Sending feedback.** The feedback page sends what you write, the email address
+  you add if you'd like a reply, and your browser's description of itself (such as
+  "Android 16, Chrome"), to help find a problem. Only the developer reads it, and
+  it's never shared or sold.
 - **Sharing is up to you.** "Copy set link" copies a link to a custom level set to
   your clipboard. Nothing is sent unless you paste it somewhere.
 
