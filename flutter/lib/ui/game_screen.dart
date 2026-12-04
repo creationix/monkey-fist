@@ -13,6 +13,7 @@ import '../game/levels.dart';
 import '../game/progress.dart';
 import 'audio.dart';
 import 'desktop_window.dart';
+import 'board_input.dart';
 import 'board_painter.dart';
 import 'theme.dart';
 import 'settings_screen.dart';
@@ -61,7 +62,19 @@ class _GameScreenState extends State<GameScreen>
   int _frame = 0;
   Size _size = Size.zero;
   EdgeInsets _bands = EdgeInsets.zero;
-  double _lastScale = 1;
+  double _lastScale = 1; // a trackpad pinch's scale so far
+  late final BoardInput _input = BoardInput(
+    size: () => _size,
+    zoom: () => (zoom: game?.zoom ?? 1, zoomable: game?.zoomable ?? false),
+    tap: (at) {
+      final g = game;
+      if (g == null) return;
+      widget.audio.music.activity();
+      setState(() => g.pointer(at.dx, at.dy));
+    },
+    zoomAt: (factor, at) => setState(() => game?.zoomAt(factor, at.dx, at.dy)),
+    panBy: (d) => setState(() => game?.panBy(d.dx, d.dy)),
+  );
   bool _resultShown = false;
   bool _settingsOpen = false;
 
@@ -71,7 +84,9 @@ class _GameScreenState extends State<GameScreen>
     _ticker = createTicker(_tick)..start();
     widget.audio.warmUp();
     final session = widget.session;
-    if (session.active && session.index == index && setCode(session.opts) == code) {
+    if (session.active &&
+        session.index == index &&
+        setCode(session.opts) == code) {
       _adopt(session.game!);
       _startMusic();
     } else {
@@ -167,7 +182,9 @@ class _GameScreenState extends State<GameScreen>
     final hasNext = index + 1 < p.availableFor(opts);
     final unlocked = opened > 0
         ? 'Levels ${(p.chapters - opened) * 10 + 1}–${p.chapters * 10} unlocked!'
-        : (opts.journey && index == 119 ? 'Journey complete. Make a new tangle in Custom.' : '');
+        : (opts.journey && index == 119
+              ? 'Journey complete. Make a new tangle in Custom.'
+              : '');
     final choice = await showDialog<String>(
       context: context,
       barrierDismissible: false,
@@ -223,26 +240,28 @@ class _GameScreenState extends State<GameScreen>
               children: [
                 if (g != null)
                   Positioned.fill(
-                    child: GestureDetector(
+                    // Each finger on its own (board_input.dart), so a resting hand
+                    // never swallows a tap.
+                    child: Listener(
                       behavior: HitTestBehavior.opaque,
-                      onTapUp: (d) {
-                        widget.audio.music.activity();
-                        setState(
-                          () =>
-                              g.pointer(d.localPosition.dx, d.localPosition.dy),
-                        );
-                      },
-                      onScaleStart: (d) => _lastScale = 1,
-                      onScaleUpdate: (d) => setState(() {
-                        if (d.pointerCount >= 2) {
+                      onPointerDown: (e) =>
+                          _input.down(e.pointer, e.localPosition, e.kind),
+                      onPointerMove: (e) =>
+                          _input.move(e.pointer, e.localPosition),
+                      onPointerUp: (e) => _input.up(e.pointer, e.localPosition),
+                      onPointerCancel: (e) => _input.cancel(e.pointer),
+                      // A trackpad's pinch and two-finger scroll (macOS, Windows).
+                      onPointerPanZoomStart: (e) => _lastScale = 1,
+                      onPointerPanZoomUpdate: (e) => setState(() {
+                        if (e.scale != _lastScale) {
                           g.zoomAt(
-                            d.scale / _lastScale,
-                            d.localFocalPoint.dx,
-                            d.localFocalPoint.dy,
+                            e.scale / _lastScale,
+                            e.localPosition.dx,
+                            e.localPosition.dy,
                           );
-                          _lastScale = d.scale;
                         }
-                        g.panBy(d.focalPointDelta.dx, d.focalPointDelta.dy);
+                        _lastScale = e.scale;
+                        g.panBy(e.localPanDelta.dx, e.localPanDelta.dy);
                       }),
                       child: CustomPaint(
                         painter: BoardPainter(
@@ -655,7 +674,13 @@ class _Layout {
     ];
   }
 
-  factory _Layout(BuildContext context, Size size, SetOpts opts, int index, GameState? g) {
+  factory _Layout(
+    BuildContext context,
+    Size size,
+    SetOpts opts,
+    int index,
+    GameState? g,
+  ) {
     final mq = MediaQuery.of(context);
     final scaler = mq.textScaler;
     final pad = mq.padding;
@@ -732,7 +757,9 @@ class _Layout {
             gap,
         14,
         // The corner holds Settings, and on the desktop apps fullscreen beside it.
-        layout.scoreRight + math.max(DesktopWindow.supported ? 102 : 48, scoreWidth) + gap,
+        layout.scoreRight +
+            math.max(DesktopWindow.supported ? 102 : 48, scoreWidth) +
+            gap,
         14,
       );
     } else {
