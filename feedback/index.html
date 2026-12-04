@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Send feedback · Monkey Fist</title>
+<link rel="icon" href="../web/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root { color-scheme: dark; --surface: #102c38; --line: #29444f; --text: #eff8f6; --muted: #94b5bb; --accent: #f5bd69; --on-accent: #14242a;
+  font-family: system-ui, -apple-system, sans-serif; color: var(--text); background: #000; }
+body { margin: 0 auto; padding: 24px 20px 48px; max-width: 600px; }
+h1 { font-size: 28px; margin: 0 0 6px; }
+p { color: var(--muted); line-height: 1.5; }
+a { color: var(--accent); }
+form { display: grid; gap: 18px; margin-top: 24px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+legend, label.field { font-weight: 600; margin-bottom: 8px; display: block; }
+.choice input { position: absolute; opacity: 0; }
+.choice span { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.choice input:checked + span { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+.choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea, input[type=email] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+textarea { min-height: 10em; resize: vertical; }
+.hint { font-weight: 400; color: var(--muted); font-size: 14px; }
+button { justify-self: start; font: inherit; font-weight: 700; font-size: 16px; padding: 12px 24px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.note { margin: 0; min-height: 1.5em; color: var(--text); }
+</style>
+</head>
+<body>
+<h1>Send feedback</h1>
+<p>A bug, a level that felt wrong, an idea: anything helps. Only the developer reads it.</p>
+<form id="feedback">
+  <fieldset>
+    <legend>Which version?</legend>
+    <label class="choice"><input type="radio" name="platform" value="android" required><span>Android</span></label>
+    <label class="choice"><input type="radio" name="platform" value="ios"><span>iPhone or iPad</span></label>
+    <label class="choice"><input type="radio" name="platform" value="web"><span>Web</span></label>
+  </fieldset>
+  <div>
+    <label class="field" for="words">What happened, or what would you change?</label>
+    <textarea id="words" name="words" required maxlength="4000" placeholder="If something went wrong, say what you were doing, and which level if you know."></textarea>
+  </div>
+  <div>
+    <label class="field" for="email">Email <span class="hint">(optional, if you'd like a reply)</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+  </div>
+  <button type="submit">Send</button>
+  <p class="note" role="status"></p>
+</form>
+<p><a href="../">Monkey Fist home</a> · <a href="../privacy.md">Privacy</a></p>
+
+<script type="module">
+// Sends feedback (_sql/actions/send-feedback.sql); the owner reads it on testers/.
+// ?platform=android (Play's feedback URL for the closed test), ios or web chooses the version.
+const form = document.getElementById('feedback'), note = form.querySelector('.note'), button = form.querySelector('button');
+const choose = () => {
+  const radio = form.querySelector(`input[name=platform][value="${CSS.escape(new URLSearchParams(location.search).get('platform') || '')}"]`);
+  if (radio) radio.checked = true;
+};
+choose();
+let sql = null;
+try { ({ sql } = await import('/_revision/sql.js')); } catch {}
+const failed = () => note.replaceChildren("Couldn't send that. Try again later, or use Contact at the foot of the ",
+  Object.assign(document.createElement('a'), { href: '../', textContent: 'home page' }), '.');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!sql) return failed();
+  button.disabled = true; note.textContent = 'Sending…';
+  try {
+    await sql('send-feedback', { platform: form.platform.value, words: form.words.value, email: form.email.value, device: navigator.userAgent.slice(0, 600) });
+    form.reset(); choose();
+    note.textContent = 'Thank you! It’s sent.';
+  } catch (error) {
+    if (error.refused) note.textContent = error.message; else failed();
+  } finally { button.disabled = false; }
+});
+navigator.serviceWorker?.register('/_revision/sw.js', { scope: '/' }).catch(() => {});
+</script>
+</body>
+</html>
