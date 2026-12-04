@@ -22,7 +22,7 @@ test('saved Slow, Normal and Fast settings scale exits and bounces on both grids
         cancelGuide(); save.moveSpeed = speed;
         Object.assign(G, { level: { grid, W: 8, H: 8, mirrors: [], springs: [p(5, 3)], locks: [], par: 4 },
           paths: [[p(2, 5), p(1, 5), p(1, 4), p(2, 4), p(2, 3), p(3, 3)], [p(0, 4), p(0, 5)], [p(6, 2), p(6, 1)]],
-          plan: [0, 2, 1, 0], moves: new Map(), history: [], loading: false, auto: false, ended: false, lost: false, camera: { zoom: 1, x: 0, y: 0 } });
+          plan: [0, 2, 1, 0], moves: new Map(), history: [], loading: false, auto: false, ended: false, lost: false, camera: { zoom: 1, x: 0, y: 0 } }); G.level.ropes = G.paths;
         resize(); tap(id); let time = 0;
         while (G.moves.has(id) && time < 10) { update(.001); time += .001; }
         results.push({ grid, id, speed, time, finished: !G.moves.has(id) });

@@ -27,7 +27,7 @@ test('queued exits yield at crossings while separate routes remain concurrent on
           const paths = [routed ? [p(1, 1), p(2, 1)] : [p(2, 3), p(3, 3), p(4, 3)],
             !routed ? [p(3, 5), p(3, 4)] : grid === 'square' ? [p(5, 3), p(4, 3)] : [p(-1, 3), p(0, 3)],
             [p(5, 0), p(6, 0)], [p(7, 9), p(7, 8)], [p(6, 7), p(7, 7)]];
-          const level = { grid, W: 12, H: 12, mirrors, springs: [], locks: [], par: 5 };
+          const level = { grid, W: 12, H: 12, mirrors, springs: [], locks: [], par: 5, ropes: paths };
           Object.assign(G, { level, paths, plan: [0, 1, 2, 4, 3], taps: 0, moves: new Map(), auto: false, ended: false, lost: false, loading: false, history: [], camera: { zoom: 1, x: 0, y: 0 } }); resize();
           let swishes = 0, activations = 0; sfx.slide = () => swishes++; sfx.activate = () => activations++;
           for (const name of ['reflect', 'spring', 'pop', 'thud', 'win']) sfx[name] = () => {};

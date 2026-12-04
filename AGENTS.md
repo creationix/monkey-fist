@@ -58,9 +58,9 @@ Each is one page. Read it before the work it's about, not all of them at the sta
 ## Monkey Fist
 
 See README.md for the layout: `web/` (the browser game, plain JavaScript, no
-build step), `flutter/` (the native apps) and `encantis/` (the web game's
-generator, compiled to WebAssembly, with its output tracked in
-`encantis/dist/`; `encantis/build.sh` builds it).
+build step), `flutter/` (the native apps) and `encantis/` (the game's generator and
+rules of play for the web and the apps, compiled to WebAssembly and C, with its
+output tracked in `encantis/dist/` and `encantis/c/`; `encantis/build.sh` builds it).
 
 - The whole repository is served, so the game is at `<url>/web/`, and `<url>/`
   shows README.md. The web app's manifest scope is `web/`, so the installed

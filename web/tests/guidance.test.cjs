@@ -1,13 +1,13 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { base, launch, ready } = require('./browser-helpers.cjs');
-const G = require('../game-engine.js');
+const G = require('../game-engine.js'), { C, R } = require('./core.cjs');
 
 test('guidance removes redundant certificate taps before trying a new search', () => {
   for (const grid of ['square', 'hex']) {
-    const level = G.generate({ grid, seed: 'BRAID', count: 1, min: 70, max: 70, mirrors: true, springs: true });
-    const doubled = level.plan.flatMap(i => [i, ...(G.tap(level, level.ropes, i)?.event === 'exit' ? [i] : [])]);
-    const guide = G.guide(level, level.ropes, 0, doubled);
-    assert.equal(guide.solved, true); assert.equal(guide.nodes, 0); assert.equal(G.replay(level, guide.moves).solved, true);
+    const level = C.generate({ grid, seed: 'BRAID', count: 1, min: 70, max: 70, mirrors: true, springs: true });
+    const doubled = level.plan.flatMap(i => [i, ...(R.tap(level, level.ropes, i)?.event === 'exit' ? [i] : [])]);
+    const guide = R.guide(level, level.ropes, doubled);
+    assert.equal(guide.solved, true); assert.equal(guide.nodes, 0); assert.equal(R.replay(level, guide.moves).solved, true);
   }
 });
 
@@ -19,19 +19,19 @@ test('off-certificate moves search in a worker; undo and restart reject stale an
       await page.goto(base + `?set=U3-${grid}-100-100-8-8-1-MS-BRAID`); await ready(page);
       const original = await page.evaluate(() => JSON.stringify(__game.G.paths));
       const state = await page.evaluate(() => {
-        const g = __game.G, i = g.paths.findLastIndex((p, i) => p && i !== g.plan[0] && MFGame.tap(g.level, g.paths, i));
+        const g = __game.G, i = g.paths.findLastIndex((p, i) => p && i !== g.plan[0] && MFRules.tap(g.level, g.paths, i));
         __game.tap(i); return { solving: g.solving, moving: g.moves.size };
       });
       assert.equal(state.solving, true); assert.equal(state.moving, 1);
       await page.evaluate(() => __game.undo());
       await page.waitForFunction(() => !__game.G.solving, null, { polling: 25 });
       assert.equal(await page.evaluate(() => JSON.stringify(__game.G.paths)), original);
-      assert.equal(await page.evaluate(() => MFGame.replay(__game.G.level, __game.G.plan, __game.G.paths).solved), true);
+      assert.equal(await page.evaluate(() => MFRules.replay(__game.G.level, __game.G.plan, __game.G.paths).solved), true);
       // An off-certificate move that keeps the board solvable, so the hint finds a route.
-      await page.evaluate(() => { const g = __game.G, i = g.paths.findLastIndex((p, i) => { const m = p && i !== g.plan[0] && MFGame.tap(g.level, g.paths, i); return m && MFGame.solve(g.level, m.paths, 20000).solved === true; }); __game.tap(i); __game.hint(); });
+      await page.evaluate(() => { const g = __game.G, i = g.paths.findLastIndex((p, i) => { const m = p && i !== g.plan[0] && MFRules.tap(g.level, g.paths, i); return m && MFRules.guide(g.level, m.paths).solved === true; }); __game.tap(i); __game.hint(); });
       await page.waitForFunction(() => !__game.G.solving, null, { polling: 25 });
       assert.equal(await page.evaluate(() => __game.G.taps), 5, 'hint charges only after the worker finds a route');
-      assert.equal(await page.evaluate(() => MFGame.replay(__game.G.level, __game.G.plan, __game.G.paths).solved), true);
+      assert.equal(await page.evaluate(() => MFRules.replay(__game.G.level, __game.G.plan, __game.G.paths).solved), true);
       await page.evaluate(() => { __game.G.plan = []; __game.hint(); return __game.start(0); });
       assert.equal(await page.evaluate(() => __game.G.taps), 0);
       assert.equal(await page.evaluate(() => JSON.stringify(__game.G.paths)), original);

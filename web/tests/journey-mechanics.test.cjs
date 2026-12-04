@@ -1,8 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const G = require('../game-engine');
-const C = require('../../encantis/web/generator.js').local(); // the game's generator, for Journey levels
-const F = require('../grid-generator');
+const { C, R } = require('./core.cjs');
 const key = p => p.q+','+p.r;
 
 function observedUse(b) {
@@ -10,7 +9,7 @@ function observedUse(b) {
   const turned = new Set(), bounced = new Set(), manualTurns = new Set(), manualBounces = new Set();
   let paths = b.ropes, bounceActions = 0;
   for (const [step,id] of b.plan.entries()) {
-    const before = paths[id], move = G.tap(b,paths,id); assert.ok(move);
+    const before = paths[id], move = R.tap(b,paths,id); assert.ok(move);
     for (let at = before.length; at < move.route.length; at++) {
       const p = move.route[at]; if (!mirrors.has(key(p))) continue;
       const a = move.route[at-1], incoming = [p.q-a.q,p.r-a.r];
@@ -64,9 +63,9 @@ test('later mechanic tiles are used by the final manual solution, not placed as 
   }
   for (const index of selected) {
     const metadata = levels[index], b = C.generate({ ...G.DEFAULT,index });
-    const replayed = G.replay(b,b.plan); assert.equal(replayed.solved,true); assert.equal(replayed.taps,b.par);
+    const replayed = R.replay(b,b.plan); assert.equal(replayed.solved,true); assert.equal(replayed.taps,b.par);
     assert.deepEqual([b.W,b.H],[metadata.W,metadata.H]); assert.ok(b.coverage >= .8);
-    const observed = observedUse(b), reported = F.featureStats(b,b.plan,b.par,G);
+    const observed = observedUse(b), reported = b.mechanicStats; // as the generator counted them
     const { bounceActions,...distinct } = observed; assert.deepEqual(reported,distinct);
     assert.equal(observed.usedMirrors,b.mirrors.length,'every placed mirror changes an actual route direction');
     assert.equal(observed.usedSprings,b.springs.length,'every distinct spinner reverses a rope');
@@ -87,9 +86,9 @@ test('the opening is seeded, varied, compact and nontrivial without pinned layou
     assert.equal(Object.hasOwn(metadata,'introSource'),false);
     assert.ok(index<5?b.ropes.length<=5:b.ropes.length>=5&&b.ropes.length<=7,'five ropes at most in the introductions, five to seven in the next five'); assert.ok(b.W*b.H<=48);
     assert.equal(b.mirrors.length,0); assert.equal(b.springs.length,0);
-    assert.equal(G.allFree(b,b.ropes),false,'an opening board starts with an actual blocked rope');
+    assert.equal(R.allFree(b,b.ropes),false,'an opening board starts with an actual blocked rope');
     assert.ok(b.par*3>=b.ropes.length);
-    assert.equal(G.replay(b,b.plan).solved,true);
+    assert.equal(R.replay(b,b.plan).solved,true);
     assert.equal(b.layoutKey,metadata.layoutKey); assert.equal(G.layoutKey(b),metadata.layoutKey);
     if(metadata.requireSlide) assert.ok(b.slideStats.manualSlides>0);
   }
@@ -121,9 +120,9 @@ test('the master seed deterministically derives every Journey slot, including th
 });
 
 test('every Journey seed is derived from the master seed, its position and an attempt number', () => {
-  const L = require('../levels'), levels = require('../scripts/grid-journey-measurements.json');
+  const { hashString } = require('../random.js'), levels = require('../scripts/grid-journey-measurements.json');
   assert.equal(new Set(levels.map(b => b.seed)).size,120,'each level has its own seed');
-  for (const b of levels) assert.equal(b.seed,L.hashString('journey/5/'+b.journeySeed+'/map/'+b.chapter+'/'+b.slot+'/'+b.seedAttempt).toString(36).toUpperCase(),'no hand-picked seed');
+  for (const b of levels) assert.equal(b.seed,hashString('journey/5/'+b.journeySeed+'/map/'+b.chapter+'/'+b.slot+'/'+b.seedAttempt).toString(36).toUpperCase(),'no hand-picked seed');
 });
 
 test('Journey difficulty is measured by play and rises across chapters', () => {

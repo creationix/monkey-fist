@@ -1,4 +1,4 @@
-// The game's assistance, as game-engine.js gives it.
+// The game's assistance, as the JS's game-engine.js gave it.
 // guide is a hint or an auto-solve: the preferred order replayed first, then the search.
 // reachable_features is which mirrors and springs (spinners) some rope could still reach.
 //
@@ -57,7 +57,7 @@ type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // --- guide ---
 
-// A plan from paths (game-engine.js guide). The preferred order is tried first, skipping the
+// A plan from paths (the JS's guide). The preferred order is tried first, skipping the
 // ropes that have already left: an earlier exit can make later taps of the same rope
 // redundant, and the old plan often still clears the board (nodes 0 then). Otherwise the
 // search from paths, with the budget. The moves are in the caller's scope.
@@ -97,7 +97,7 @@ export func knotted(g: *mut Geo, paths: []?[]Pt) -> bool {
 // --- reachable_features ---
 
 // The mirrors and springs (by index: the mirrors first, then the springs) that some rope could
-// still pass, in the order they were first reached (game-engine.js reachableFeatures). Each rope
+// still pass, in the order they were first reached (the JS's reachableFeatures). Each rope
 // runs alone, and may stop after any unit step: a superset of real play, so only a feature no
 // trajectory reaches is reported gone. Running out of budget (rope states looked at, over all
 // ropes) gives every feature, rather than guessing. In the caller's scope.

@@ -79,7 +79,7 @@ test('exit sounds fire when the entire rope clears the board and viewport, befor
     for (const grid of ['S', 'H']) {
       await page.goto(base + `?set=U3-${grid}-65-65-8-8-1-N-EXIT`); await ready(page);
       const result = await page.evaluate(() => {
-        const g = __game.G, id = g.paths.findIndex((p, i) => p && MFGame.tap(g.level, g.paths, i)?.event === 'exit');
+        const g = __game.G, id = g.paths.findIndex((p, i) => p && MFRules.tap(g.level, g.paths, i)?.event === 'exit');
         let sounds = 0; sfx.pop = () => sounds++; __game.tap(id); const move = g.moves.get(id); let premature = false;
         for (let n = 0; n < 10000 && g.moves.has(id); n++) {
           __game.update(1 / 120);

@@ -1,7 +1,7 @@
-// Full-geometry movement for both grids (mechanics.js and hex/mechanics.js): every tap and its route, mirrors turning a rope, springs
-// (spinners) reversing it, and the bounded full-path searches; plus the routing of
-// game-engine.js, which sends a board without springs to the offset kernels (square.ents,
-// hex.ents) and every other board here.
+// Full-geometry movement for both grids (the JS's mechanics.js and hex/mechanics.js): every tap and
+// its route, mirrors turning a rope, springs (spinners) reversing it, and the bounded full-path
+// searches; plus which kernels a board runs on: one without springs on the offset kernels
+// (square.ents, hex.ents), every other board here.
 //
 // A board's lookup tables are a Geo behind a *mut, made on the stack by geo(b): the mirror
 // and spring of each cell, the stamp table that marks the cells ropes occupy, and whether the

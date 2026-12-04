@@ -1,4 +1,4 @@
-/* global MFGame, MFHex, MFAudio, MFRopeArt, MFInput, MFEncantis */
+/* global MFGame, MFAudio, MFRopeArt, MFInput, MFEncantis */
 'use strict';
 const H = MFGame, $ = id => document.getElementById(id), canvas = $('board'), mainContext = canvas.getContext('2d');
 let ctx = mainContext;
@@ -30,7 +30,7 @@ syncDisplay();
 const G = { level: null, loading: false, solving: false, paths: [], plan: [], moves: new Map(), activations: new Map(), get moving() { return this.moves.size > 0; }, taps: 0, undos: 3, history: [], auto: false, ended: false, hint: -1, selected: -1, view: {}, camera: { zoom: 1, x: 0, y: 0 }, bump: null };
 const springRotations = new WeakMap();
 const springKey = p => p.q + ',' + p.r;
-const rules = () => H;
+let rules; // The rules of play: the Encantis core's (encantis/web/generator.js), loaded with the first level.
 const headDirection = path => H.direction(G.level, path);
 let noticeTimer, lastTime = 0, width = 1, height = 1, drawNext = true, cameraTween = null, motionNo = 0;
 const gameAudio = MFAudio.createAudio(() => ({
@@ -45,7 +45,7 @@ const color = i => {
   return '#' + base.slice(1).match(/../g).map(c => Math.round(parseInt(c, 16) * .45).toString(16).padStart(2, '0')).join('');
 };
 function refreshFrozen() {
-  G.frozen = new Set(G.level && !G.auto && !G.plan.length ? H.frozenRopes(G.level, G.paths) : []);
+  G.frozen = new Set(G.level && !G.auto && !G.plan.length ? rules.frozenRopes(G.level, G.paths) : []);
 }
 function notice(text) { $('notice').textContent = text; $('notice').classList.add('show'); clearTimeout(noticeTimer); noticeTimer = setTimeout(() => $('notice').classList.remove('show'), 2400); }
 const menuOpen = () => $('chooser').open || $('settings').open || $('result').open;
@@ -90,7 +90,7 @@ function requestFeatureCheck() {
     if (request !== featureVersion) return;
     featureWorker = startWorker({ type: 'features', level, paths, budget: 10000 },
       data => { if (data.features) done(data.features); else if (request === featureVersion) { featureWorker?.terminate(); featureWorker = null; } }, // Keep uncertain features visible.
-      () => { if (request === featureVersion) done(H.reachableFeatures(level, paths, 500)); });
+      () => { if (request === featureVersion) done(rules.reachableFeatures(level, paths, 500)); });
   });
 }
 function updateFeatureVisibility(dt) {
@@ -172,7 +172,7 @@ function weave(options) {
 
 let guideVersion = 0, guideWorker = null;
 function cancelGuide() { G.autoSolveRequested = false; guideVersion++; guideWorker?.terminate(); guideWorker = null; G.solving = false; G.hintRequested = false; }
-function seekPlan(prefer = [], budget = 900, wantHint = false) {
+function seekPlan(prefer = [], wantHint = false) {
   cancelGuide(); const request = guideVersion, level = G.level, paths = G.paths;
   G.solving = true; G.hintRequested = wantHint;
   const done = answer => {
@@ -191,9 +191,8 @@ function seekPlan(prefer = [], budget = 900, wantHint = false) {
       if (G.plan.length) hint(); else notice(G.lost ? 'Knotted. Try undo.' : 'No route found yet. Try undo.');
     }
   };
-  // Keep the main-thread fallback bounded much more tightly.
-  guideWorker = startWorker({ type: 'guide', level, paths, prefer, budget }, data => done(data.solution || { solved: null, moves: [] }),
-    () => setTimeout(() => { if (request === guideVersion) done(H.guide(level, paths, Math.min(40, budget), prefer)); }, 0));
+  guideWorker = startWorker({ type: 'guide', level, paths, prefer }, data => done(data.solution || { solved: null, moves: [] }),
+    () => setTimeout(() => { if (request === guideVersion) done(rules.guide(level, paths, prefer)); }, 0));
 }
 async function start(index) {
   document.body.classList.remove('auto-solving'); cancelFeatureCheck();
@@ -207,6 +206,7 @@ async function start(index) {
   // A new version loads between levels; the URL already names this one.
   if (window.appUpdate?.waiting) window.appUpdate.reload();
   try {
+    rules ||= (await MFEncantis.core()).rules;
     const level = await weave({ ...opts, index: G.index }); if (request !== generation || !level) return;
     G.level = level; springRotations.delete(level); G.paths = level.ropes; G.plan = level.plan.slice(); G.loading = false;
     Object.assign(G, { frozen: new Set(), taps: 0, undos: 3, history: [], auto: false, usedAutoSolve: false, clearOutro: null, ended: false, hint: -1, hintTime: 0, selected: -1, bump: null, lost: false, clearNo: 0, combo: 0, assisted: new Set(), camera: { zoom: 1, x: 0, y: 0 } });
@@ -263,7 +263,7 @@ function tap(i, automatic = false, solveFast = false) {
   if (solveFast) while (previous?.queued) previous = previous.queued;
   if (G.loading || !G.paths[i] || !solveFast && previous && (previous.event !== 'bounce' || previous.queued) || G.ended || (G.auto && !automatic)) return;
   if (!automatic) { audio(); gameAudio.music?.activity(); G.taps++; G.hint = -1; }
-  const m = rules().tap(G.level, G.paths, i);
+  const m = rules.tap(G.level, G.paths, i);
   // The bounce animation shows the rope is blocked; a light sound confirms it.
   if (!m) { G.bump = { i, time: .25 }; G.combo = 0; if (!automatic) sfx.blocked(); hud(); return; }
   if (!automatic) G.history.push({ paths: G.paths, plan: G.plan.slice(), lost: G.lost });
@@ -297,12 +297,9 @@ function commit(m) {
   if (!m.automatic) {
     G.plan = previousPlan[0] === m.i ? previousPlan.slice(1) : [];
     G.lost = false;
-    G.auto = rules().allFree(G.level, G.paths);
+    G.auto = rules.allFree(G.level, G.paths);
   }
-  if (G.level.grid === 'hex' && !G.level.mirrors.length && !G.level.springs.length) {
-    const board = MFHex.compile(G.level, G.paths);
-    if (board.left && !G.paths.some((p, i) => p && board.to(i) !== board.offsets[i])) G.lost = true;
-  } else if (G.paths.some(Boolean) && !G.paths.some((p, i) => p && H.tap(G.level, G.paths, i))) G.lost = true;
+  G.lost ||= rules.knotted(G.level, G.paths);
   if (!m.automatic && !G.auto && !G.lost && !G.plan.length) seekPlan(previousPlan.filter(i => G.paths[i]));
   refreshFrozen(); requestFeatureCheck();
   if (G.lost && !wasLost) { sfx.bump(); notice('Knotted. Undo or restart.'); }
@@ -319,7 +316,7 @@ function hint() {
   if (G.loading || !G.level || G.auto || G.ended || G.lost || G.moves.has(G.plan[0])) return;
   if (!G.plan.length) {
     if (G.solving) G.hintRequested = true;
-    else seekPlan([], 900, true);
+    else seekPlan([], true);
     notice('Finding a route…'); return;
   }
   if (G.hint === G.plan[0] && G.hintTime > 0) { G.hintTime = 3; focusRope(G.hint); return; }
@@ -327,9 +324,9 @@ function hint() {
 }
 function autoSolve() {
   if (G.loading || !G.level || G.ended || G.usedAutoSolve || G.autoSolveRequested || G.paths.every(p => !p)) return;
-  const plan = H.allFree(G.level, G.paths) ? G.paths.flatMap((p, i) => p ? [i] : []) : G.plan.slice();
-  if (!plan.length || !H.replay(G.level, plan, G.paths).solved) {
-    seekPlan([], 5000); G.autoSolveRequested = true; notice('Finding a route…'); hud(); return;
+  const plan = rules.allFree(G.level, G.paths) ? G.paths.flatMap((p, i) => p ? [i] : []) : G.plan.slice();
+  if (!plan.length || !rules.replay(G.level, plan, G.paths).solved) {
+    seekPlan(); G.autoSolveRequested = true; notice('Finding a route…'); hud(); return;
   }
   cancelGuide(); audio(); document.body.classList.add('auto-solving'); clearTimeout(noticeTimer); $('notice').classList.remove('show'); G.usedAutoSolve = true; G.clearOutro = null; G.combo = 0; G.hint = -1;
   for (const i of plan) if (G.paths[i]) tap(i, true, true);
@@ -969,6 +966,6 @@ function resume(level) {
   notice('Updated. Your progress is kept.'); return true;
 }
 // Offline support: revision's worker keeps each version's files, minus these folders.
-const SKIP = 'tests/,experiments/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
+const SKIP = 'tests/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
 navigator.serviceWorker?.register('/_revision/sw.js?skip=' + SKIP, { scope: location.pathname.replace(/[^/]*$/, '') }).catch(() => {});
 window.__game = { G, start, tap, undo, hint, autoSolve, update, draw, screen, get options() { return opts; }, save, get sound() { return gameAudio.sound; }, get music() { return gameAudio.music; } };

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const G=require('../game-engine');
+const G=require('../game-engine'),{C,R}=require('./core.cjs');
 test('colossal sizes are explicit and remain out of the default settings',()=>{
  for(const flags of ['C','MC','SC','MSC']){
   const code=`U3-H-40-80-48-32-1-${flags}-GIANT`,o=G.parseCode(code);
@@ -13,8 +13,8 @@ test('colossal sizes are explicit and remain out of the default settings',()=>{
 });
 test('explicit colossal square and Hex grids remain dense and solvable without changing their size',{timeout:120000},()=>{
  for(const grid of ['square','hex']){
-  const b=G.generate({colossal:true,grid,width:32,height:32,min:80,max:80,count:1,seed:'COLOSSAL',mirrors:true,springs:true});
+  const b=C.generate({colossal:true,grid,width:32,height:32,min:80,max:80,count:1,seed:'COLOSSAL',mirrors:true,springs:true});
   assert.deepEqual([b.W,b.H],[32,32]);assert.ok(b.coverage>=.8);assert.ok(b.par*3>=b.ropes.length);
-  const r=G.replay(b,b.plan);assert.ok(r.solved);assert.equal(r.taps,b.par);
+  const r=R.replay(b,b.plan);assert.ok(r.solved);assert.equal(r.taps,b.par);
  }
 });

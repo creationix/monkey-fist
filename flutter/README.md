@@ -48,13 +48,14 @@ screens, landscape and larger text.
 
 ```
 flutter/
-  hook/build.dart  compiles the generator, ../encantis/c, into the app (native assets)
-  lib/core/      the rules, pure Dart (no Flutter imports; runs under `dart test`)
-    generator.dart   the generator through dart:ffi, and its boards as Levels
+  hook/build.dart  compiles the Encantis core, ../encantis/c, into the app (native assets)
+  lib/core/      boards and their rules, pure Dart (no Flutter imports; runs under `dart test`)
+    generator.dart   the Encantis core through dart:ffi: the generator (boards as Levels)
+                     and the rules of play (Rules: taps and routes, knots, frozen ropes,
+                     hints and auto-solve routes, features in reach), the web game's own
     util.dart        Pt/Board types, floor division, stable sort
-    square.dart      square offset kernels (levels.js)
-    hex.dart         Hex kernels (hex/engine.js)
-    mech.dart        full-geometry taps, mirrors, spinners, solvers (mechanics.js, hex/mechanics.js)
+    hex.dart         Hex geometry: cells, directions, mirror turns
+    mech.dart        a board's geometry for drawing and touch (Geo)
     engine.dart      set codes, which levels are Hex, generate, unlocks (game-engine.js)
     journey_data.dart  which Journey levels are Hex, generated from ../web/grid-journey.js
   lib/game/      game logic, pure Dart except progress.dart

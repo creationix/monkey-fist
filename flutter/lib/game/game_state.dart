@@ -4,10 +4,9 @@
 // widgets only draw what this exposes, forward taps and play the effects it emits.
 import 'dart:math' as math;
 
-import '../core/engine.dart';
+import '../core/generator.dart';
 import '../core/hex.dart';
 import '../core/mech.dart';
-import '../core/square.dart';
 import '../core/util.dart';
 import 'curve.dart';
 
@@ -87,6 +86,8 @@ int _cellKey(Pt p) => (p.q + 4096) * 8192 + p.r + 4096;
 class GameState {
   final Level level;
   final Geo geo;
+  /// The rules of play: the Encantis core's.
+  final Rules rules;
   final SfxSink sfx;
   late List<Path?> paths;
   late List<int> plan;
@@ -133,6 +134,7 @@ class GameState {
 
   GameState(this.level, {SfxSink? sfx})
       : geo = level.board.geo(),
+        rules = Rules(level.board),
         sfx = sfx ?? ((_, _) {}) {
     restart();
   }
@@ -190,7 +192,7 @@ class GameState {
     if (_featureAlpha.isEmpty) return;
     if (_featuresDirty) {
       _featuresDirty = false;
-      _liveFeatures = allGone(paths) ? <int>{} : reachableFeatures(geo, paths, 10000);
+      _liveFeatures = allGone(paths) ? <int>{} : {for (final p in rules.features(paths, 10000)) geo.cell(p)};
     }
     final live = Set<int>.of(_liveFeatures);
     void keep(Pt p) {
@@ -427,7 +429,7 @@ class GameState {
       hint = -1;
     }
     final path = paths[i]!;
-    final mv = geo.tap(paths, i);
+    final mv = rules.tap(paths, i);
     if (mv == null) {
       bump = i;
       bumpTime = 0.25;
@@ -496,17 +498,13 @@ class GameState {
     paths = next;
     if (!m.automatic) {
       plan = previousPlan.isNotEmpty && previousPlan[0] == m.i ? previousPlan.sublist(1) : <int>[];
-      auto = board.allFree(geo, paths);
+      auto = rules.allFree(paths);
     }
     // Knotted only while no rope can move, after any move, the game's own too:
     // one set while ropes were in flight must not outlast them.
-    var any = false;
-    for (var k = 0; k < paths.length && !any; k++) {
-      any = paths[k] != null && geo.tap(paths, k) != null;
-    }
-    lost = ropesLeft > 0 && !any;
+    lost = rules.knotted(paths);
     if (!m.automatic && !auto && !lost && plan.isEmpty) {
-      _seekPlan(previousPlan.where((k) => paths[k] != null).toList(), 900);
+      _seekPlan(previousPlan.where((k) => paths[k] != null).toList());
     }
     _refreshFrozen();
     _featuresDirty = true;
@@ -516,28 +514,16 @@ class GameState {
     }
   }
 
-  /// game-engine.js guide(): try the preferred order first, then a bounded
-  /// search. Fast enough in Dart to run synchronously on a tap.
-  void _seekPlan(List<int> prefer, int budget) {
-    var current = paths;
-    final out = <int>[];
-    for (final i in prefer) {
-      if (current[i] == null) continue;
-      final mv = geo.tap(current, i);
-      if (mv == null) break;
-      out.add(i);
-      current = mv.paths;
-    }
-    if (allGone(current)) {
-      plan = out;
-      return;
-    }
-    final s = board.solve(geo, paths, budget, prefer);
-    if (s.solved == true) plan = s.moves;
+  /// A route from here, the preferred order first, by the core's guide: the
+  /// same search for a hint, an auto-solve and after a move. Fast enough to run
+  /// synchronously on a tap.
+  void _seekPlan([List<int> prefer = const []]) {
+    final g = rules.guide(paths, prefer);
+    if (g.solved == true) plan = g.moves;
   }
 
   void _refreshFrozen() {
-    frozen = (!auto && plan.isEmpty) ? board.frozen(geo, paths) : <int>[];
+    frozen = (!auto && plan.isEmpty) ? rules.frozen(paths) : <int>[];
   }
 
   bool get canUndo => undos > 0 && history.isNotEmpty && !auto && !ended;
@@ -557,21 +543,17 @@ class GameState {
     taps++;
     hint = -1;
     _refreshFrozen();
-    if (plan.isEmpty && !lost) _seekPlan(<int>[], 900);
+    if (plan.isEmpty && !lost) _seekPlan();
     sfx(Sfx.undo, 0);
     _say('Undo · +1 tap');
   }
-
-  /// How far Hint and Solve search for a route when there is no plan. The same
-  /// for both, so Hint never says there is no route where Solve finds one.
-  static const int routeBudget = 5000;
 
   bool get canHint => !auto && !ended && !lost;
 
   void showHint() {
     if (!canHint) return;
     if (plan.isEmpty) {
-      _seekPlan(<int>[], routeBudget);
+      _seekPlan();
       if (plan.isEmpty) {
         _say('No route found.');
         return;
@@ -595,11 +577,11 @@ class GameState {
 
   void autoSolve() {
     if (!canAutoSolve) return;
-    var p = board.allFree(geo, paths)
+    var p = rules.allFree(paths)
         ? [for (var i = 0; i < paths.length; i++) if (paths[i] != null) i]
         : List<int>.of(plan);
-    if (p.isEmpty || !board.replay(geo, p, paths).solved) {
-      _seekPlan(<int>[], routeBudget);
+    if (p.isEmpty || !rules.replay(p, paths)) {
+      _seekPlan();
       p = List<int>.of(plan);
       if (p.isEmpty) {
         _say('No route found.');

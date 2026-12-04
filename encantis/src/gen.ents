@@ -37,6 +37,10 @@ import "./gridgen" (
 import "./mech" (
   "geo" func geo(b: Board) -> *mut Geo
   "solve" func solve(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved
+  "tap" func mech_tap(g: *mut Geo, paths: []?[]Pt, i: i32) -> ?*Move
+  "all_free" func mech_all_free(g: *mut Geo, paths: []?[]Pt) -> bool
+  "replay" func mech_replay(g: *mut Geo, moves: []i32, paths: []?[]Pt) -> Replayed
+  "frozen" func mech_frozen(g: *mut Geo, paths: []?[]Pt) -> []i32
 )
 import "./assist" (
   "guide" func assist_guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved
@@ -67,6 +71,9 @@ enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
+enum Event { Exit, Bounce, Slide, Refused }
+type Move = (paths: []?[]Pt, event: Event, distance: i32, route: []Pt)
+type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 // The most cells a board has (board.ents's max_area: the 48x48 a set code allows).
 def max_area = 2304
@@ -149,7 +156,7 @@ export func measure(games: i32) -> f64 {
 // the core's, so a hint never says there is no route where an auto-solve would find one.
 def route_budget = 5000:i32
 
-// A plan from the position in the input (game-engine.js guide), for a hint or an auto-solve:
+// A plan from the position in the input, for a hint or an auto-solve:
 // solved (1; 0 for a knot, no route at all; -1 when route_budget ran out first), the nodes
 // searched, then the moves.
 export func guide() {
@@ -162,6 +169,72 @@ export func guide() {
   put(s.nodes)
   for m in s.moves {
     put(m)
+  }
+}
+
+// --- The rules of play, for the game: each reads a position from the input (read_position) ---
+
+// The cells of a path to the output: a count, then q and r of each.
+func put_cells(p: []Pt) {
+  put(p.len as i32)
+  for c in p {
+    put(c.q)
+    put(c.r)
+  }
+}
+
+// A tap of rope i, as the game makes it: 0 the rope leaves, 1 it bounces
+// off a spring, 2 it slides; -1 where the tap isn't allowed (nothing is output then). The
+// output: the distance its head went, the route it took (the old path, then each cell the head
+// entered, as put_cells), and the rope's path after (a count of 0 once it has left).
+export func tap(i: i32) -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  out_clear()
+  return -1 when i < 0 || i as u32 >= paths.len
+  if let m = geo(board).mech_tap(paths, i) {
+    put(m.distance)
+    put_cells(m.route)
+    if let p = m.paths[i as u32] {
+      put_cells(p)
+    } else {
+      put(0)
+    }
+    return match m.event { Exit => 0, Bounce => 1, Slide => 2, Refused => -1 }
+  }
+  return -1
+}
+
+// Whether every rope left can leave with one tap (1) or not (0): the rest of the game plays itself.
+export func all_free() -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  return if geo(board).mech_all_free(paths) { 1 } else { 0 }
+}
+
+// Replays the input's moves (its preferred order) from its paths, as the game does: 1 if they
+// clear the board, else 0. The output: the player's taps they take.
+export func replay() -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  let r = geo(board).mech_replay(prefer, paths)
+  out_clear()
+  put(r.taps)
+  return if r.solved { 1 } else { 0 }
+}
+
+// The ropes that can never move again, whatever else moves, to the output.
+export func frozen() {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  let f = geo(board).mech_frozen(paths)
+  out_clear()
+  for i in f {
+    put(i)
   }
 }
 

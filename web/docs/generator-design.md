@@ -104,13 +104,13 @@ which is all the game loads; the builder's measurements go to
 hand-authored maps or solution paths; boards are constructed when opened.
 
 Every board, at every size and with any mechanics, comes from the same woven
-construction. `grid-generator.js` chooses a seeded short/medium/twisty style once
+construction. The generator (the Encantis core's `gridgen.ents`) chooses a seeded short/medium/twisty style once
 per square level. Hex uses its own strand-building rules. Both try a bounded pool
 of candidates inside the exact requested dimensions.
 
-For square boards, `levels.js` constructs ropes together with a
+For square boards, the woven builder (`weave.ents`) constructs ropes together with a
 replayable sequence of intermediate stops and exits, then packs remaining gaps.
-For Hex boards, `hex/engine.js` seeds mutual-wait pairs and adds long
+For Hex boards, `hexbuild.ents` seeds mutual-wait pairs and adds long
 strands while maintaining a complete certificate. It also places traps: a rope
 with a one-to-three-cell gap ahead of its head, kept empty, accepted only if
 sliding into the gap leaves some rope that can never leave. It prefers gaps that
@@ -120,8 +120,8 @@ forward ray.
 
 Mirrors no longer need a separate construction. Without spinners, a rope's
 future cells are one fixed sequence even with fixed mirrors: its body, then its
-way out as the mirrors bend it. `levels.js` and `hex/engine.js` build tracks
-that way (`rayCells`, `rayTrack`), and refuse a rope whose way out would enter a
+way out as the mirrors bend it. Both builders build tracks
+that way (`ray_track`), and refuse a rope whose way out would enter a
 cell twice. The replay, knots, traps, relaxation and exact searches then work
 unchanged. A mirror-only level places its mirrors first, away from the edges and
 from any repeated-slide core's ways out, weaves knots and traps around them, aims
@@ -202,7 +202,7 @@ a budget is not permission to publish an invalid or sparse result.
 
 ### Measuring dependencies instead of rewarding trivial chains
 
-`dependency-metrics.js` observes the manual part of a verified solution. A causal
+`metrics.ents` observes the manual part of a verified solution. A causal
 edge is recorded when moving a blocker gives another rope more legal travel.
 It measures converging prerequisites, forks, mutual-wait groups, branching
 depth, and ropes revisited after another rope actually unblocked them.

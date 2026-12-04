@@ -1,10 +1,10 @@
 # Generator background
 
-This describes the original game's square generator, its difficulty metrics, and solver research. That generator (`construct`, `plan`, `generateSet` and the old mode names and ranges) was removed before release; read it at commit [d3abcdc](https://github.com/creationix/monkey-fist/blob/d3abcdc/levels.js). The woven builder and kernels in `levels.js` grew from it. The current journey and custom settings are described in the [README](../README.md) and [generator design](generator-design.md).
+This describes the original game's square generator, its difficulty metrics, and solver research. That generator (`construct`, `plan`, `generateSet` and the old mode names and ranges) was removed before release; read it at commit [d3abcdc](https://github.com/creationix/monkey-fist/blob/d3abcdc/levels.js). The woven builder and kernels in `levels.js` grew from it; they are now the Encantis core's `weave.ents` and `square.ents` (the JS is at commit 55ec0be). The current journey and custom settings are described in the [README](../README.md) and [generator design](generator-design.md).
 
 ## How levels are made
 
-Procedural straight-track generation is in [`levels.js`](../levels.js), which has no dependency on the page. This section describes the original game; the sliding game builds on it and is described after. Twists orchestration (`twists.js`) and route-first construction (`twist-circuits.js`) were removed at the same time; full-geometry movement remains in [`mechanics.js`](../mechanics.js).
+Procedural straight-track generation was in `levels.js`, which had no dependency on the page. This section describes the original game; the sliding game builds on it and is described after. Twists orchestration (`twists.js`) and route-first construction (`twist-circuits.js`) were removed at the same time; full-geometry movement remained in `mechanics.js`, now the core's `mech.ents`.
 
 **Difficulty (tangle).** A rope's *block cost* is how many layers of other ropes must leave before it can: a free rope costs 0, and a blocked rope costs 1 more than the deepest rope in its way. A rope waiting on a chain seven ropes deep costs 7.
 
@@ -77,7 +77,7 @@ In the original game no tap can make the board worse, so any rope that can leave
 
 ### Building backwards
 
-Random sliding boards are almost never good puzzles: most are either impossible or trivial. The standard answer for puzzles whose moves cannot be taken back is to generate them in reverse, starting from the solved position and un-making moves, so that every level comes with a solution by construction. It is the idea behind retrograde analysis of chess endgames [1] and behind several Sokoban generators [2, 3]. The builder here, `weave` in [`levels.js`](../levels.js), does the same.
+Random sliding boards are almost never good puzzles: most are either impossible or trivial. The standard answer for puzzles whose moves cannot be taken back is to generate them in reverse, starting from the solved position and un-making moves, so that every level comes with a solution by construction. It is the idea behind retrograde analysis of chess endgames [1] and behind several Sokoban generators [2, 3]. The builder here, `weave` in `levels.js`, does the same.
 
 A level under construction is a board together with a way to solve it. The solution is not kept as a list of taps. It is kept as **intentions**: for each rope, the places it is meant to slide to and stop, in order, before it finally leaves. A **replay** plays the intentions out. It goes round the ropes, tapping any rope whose tap would do exactly what is meant for it next (stop on that very cell, or leave the board), until the board is empty or nothing more can be done. A board whose intentions replay to an empty board is solvable, and the taps the replay made are a solution.
 

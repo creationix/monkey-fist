@@ -16,7 +16,7 @@ test('mirror arrowheads have a joined neck and continuous poses when stopping an
           const outgoing = MFGame.direction(level, [approach.at(-1), center]);
           if (outgoing[0] === incoming[0] && outgoing[1] === incoming[1]) continue;
           const paths = [approach, [MFGame.add(center, outgoing), MFGame.add(center, outgoing, 2)]];
-          Object.assign(G, { level, paths, plan: [0, 1, 0], moves: new Map(), auto: false, ended: false, lost: false, loading: false, history: [], camera: { zoom: 1, x: 0, y: 0 } });
+          Object.assign(G, { level: { ...level, ropes: paths }, paths, plan: [0, 1, 0], moves: new Map(), auto: false, ended: false, lost: false, loading: false, history: [], camera: { zoom: 1, x: 0, y: 0 } });
           resize(); tap(0); const move = G.moves.get(0); move.progress = move.distance - .000001;
           const near = ropeDrawing(0); update(.001); const stopped = ropeDrawing(0), at = screen(center), to = screen(MFGame.add(center, outgoing));
           const length = Math.hypot(to.x - at.x, to.y - at.y), head = stopped.points.at(-1), join = stopped.points.at(-2);
@@ -52,7 +52,7 @@ test('reflection sounds follow head arrivals once, including a stop on a mirror,
       sfx.thud = () => {}; sfx.pop = () => {}; sfx.win = () => {};
       function setup(grid, mirrors, paths, plan, springs = []) {
         cancelGuide(); $('result').close();
-        Object.assign(G, { level: { grid, W: 9, H: 9, mirrors, springs, par: 3 }, paths, plan,
+        Object.assign(G, { level: { grid, W: 9, H: 9, mirrors, springs, par: 3, ropes: paths }, paths, plan,
           moves: new Map(), auto: false, ended: false, lost: false, loading: false, history: [], camera: { zoom: 1, x: 0, y: 0 } }); resize();
       }
       for (const grid of ['square', 'hex']) {

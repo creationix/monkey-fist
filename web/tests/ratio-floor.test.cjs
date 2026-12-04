@@ -1,18 +1,18 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const G = require('../game-engine');
-const C = require('../../encantis/web/generator.js').local(); // the game's generator, for Journey levels
+const { C, R, play } = require('./core.cjs');
 
 function verify(board) {
   const count = board.ropes.length;
   assert.ok(board.par * 3 >= count, `${board.grid}: ${board.par} taps for ${count} ropes falls below the difficulty floor`);
-  const played = G.replay(board, board.plan);
+  const played = play(board, board.plan);
   assert.equal(played.solved, true); assert.equal(played.taps, board.par);
   const minimum = board.W * board.H <= 48 && played.events.includes('slide') ? .8 : .85;
   assert.ok(board.coverage >= minimum, 'the ratio floor must not be bought by making the grid sparse');
   if (count > 3) for (let i = 0; i < count; i++) {
-    const move = G.tap(board, board.ropes, i);
-    assert.ok(!move || !G.allFree(board, move.paths), 'a longer certificate must not conceal a one-tap solution');
+    const move = R.tap(board, board.ropes, i);
+    assert.ok(!move || !R.allFree(board, move.paths), 'a longer certificate must not conceal a one-tap solution');
   }
   return played;
 }
@@ -40,7 +40,7 @@ test('twenty low-difficulty seeds per grid retain the ratio floor and varied den
     const signatures = dimensions.map(() => new Set());
     for (let seed = 0; seed < 20; seed++) {
       const slot = seed % dimensions.length, [width, height] = dimensions[slot];
-      const board = G.generate({ grid, width, height, min: 1, max: 1, count: 1, seed: 'FLOOR' + seed });
+      const board = C.generate({ grid, width, height, min: 1, max: 1, count: 1, seed: 'FLOOR' + seed });
       assert.deepEqual([board.W, board.H], [width, height]); verify(board);
       signatures[slot].add(shape(board));
     }
@@ -62,7 +62,7 @@ test('the opening Journey has no below-floor or concealed one-tap fan levels', {
     const board = C.generate({ ...G.DEFAULT, index }), played = verify(board);
     assert.equal(board.seed,intro[index].seed);
     assert.equal(intro[index].journeySeed,G.DEFAULT.seed);
-    assert.equal(G.allFree(board,board.ropes),false);
+    assert.equal(R.allFree(board,board.ropes),false);
     const rebuilt=C.generateSpec(intro[index]);
     assert.deepEqual(rebuilt.ropes,board.ropes,'the stored seeded settings regenerate each opening board');
     assert.equal(G.layoutKey(rebuilt),intro[index].layoutKey);

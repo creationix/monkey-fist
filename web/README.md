@@ -183,54 +183,50 @@ documents gesture handling, device testing, and native iOS/Android options.
 The [generator design note](docs/generator-design.md) separates the desired
 puzzle qualities from the techniques currently used to produce them.
 
-[`game-engine.js`](game-engine.js) is the common set format, progression schedule,
-and gameplay adapter. Every published board must have at least two ropes, at
-least one blocked rope at startup, and a fully replayable solution certificate.
-Deterministic, bounded retries reject trivial candidates. The main thread loads
-boards through [`generator-worker.js`](generator-worker.js), with a synchronous
-fallback if workers are unavailable.
-
-The underlying engines remain specialized:
+The generator and the rules of play are the Encantis core
+([`encantis/`](../encantis/README.md)), compiled to WebAssembly for the game and to C for
+the native apps, so every platform makes the same boards and plays them by the same rules.
+[`encantis/web/generator.js`](../encantis/web/generator.js) loads it: `generate` makes a
+level, and `rules` gives every tap and the route it animates, whether all ropes are free,
+replays, frozen ropes, knots, hint and auto-solve routes, and the mirrors and springs still in
+reach. Every published board has at least two ropes, at least one blocked rope at startup,
+and a fully replayable solution certificate. The main thread loads boards through
+[`generator-worker.js`](generator-worker.js), with a synchronous fallback if workers are
+unavailable.
 
 | Module | Responsibility |
 | --- | --- |
+| `game-engine.js` | Set codes, each level's specification, layout keys, unlocks, and the geometry the game draws with |
 | `grid-journey.js` | The Journey's level specifications |
-| `grid-generator.js`, `dependency-metrics.js` | The JS generator (dense packing, independent difficulty; causal joins, mutual waits, repeated slides, branching depth) that `encantis/` was ported from, used only in Node by the Journey builder and tests; the game generates with `encantis/dist/core.wasm` |
-| `levels.js` | Square woven builder (long ropes, sliding knots and traps, fixed tracks that bend on mirrors) and the compact offset kernels: replay, solver, par search and casual playouts |
-| `mechanics.js` | Square full-geometry movement: every tap and its route, mirrors and spinners, bounded full-path solving |
-| `hex/engine.js` | Hex woven builder (mutual-wait pairs, long strands, traps, mirrors) and the compact offset kernels |
-| `hex/mechanics.js` | Hex full-geometry movement: every tap and its route, mirrors and spinners, bounded full-path solving |
+| `random.js` | Seeded randomness and hashing shared by set codes and the Journey builder |
 | `app.js` | Shared interaction, animation, camera, scoring, persistence and menus |
 | `input.js` | Independent touch contacts, intentional pan/pinch recognition, and centered camera bounds |
 | `rope-art.js` | Cached braid geometry that follows rounded bends, matching arrowheads, and reduced detail at small sizes |
 | `audio.js`, `music.js`, `sounds.js` | Shared Web Audio session, arrangements, and effects |
 
-Each grid has two kernels, and both grids use them the same way. Without
-spinners, every rope only advances along a fixed track (its body, then its way
-out as fixed mirrors bend it), so replays, checks and solvers use the compact
-offset kernels (`levels.js`, `hex/engine.js`) and prune boards a relaxation
-proves lost. Spinners reverse ropes and can revisit states, so spinner boards
-replay and search on the full-geometry kernels (`mechanics.js`,
-`hex/mechanics.js`), which store full rope geometry and enforce search budgets.
-Every tap, and the route it animates, comes from the full-geometry kernels. Exhausting
-a budget means unknown, not a false declaration that a board is lost. A valid
-remaining certificate is reused before attempting another search.
-Checks after off-certificate moves and hint searches run in a cancellable worker,
-so the next tap and animations do not wait for search. New moves, undo, and restart
-discard stale results. The workerless fallback uses a much smaller search budget.
+Inside the core, each grid has two kernels, and both grids use them the same way. Without
+spinners, every rope only advances along a fixed track (its body, then its way out as fixed
+mirrors bend it), so replays, checks and solvers use compact offset kernels and prune boards a
+relaxation proves lost. Spinners reverse ropes and can revisit states, so spinner boards
+replay and search on full-geometry kernels, which store full rope geometry and enforce search
+budgets. Every tap, and the route it animates, comes from the full-geometry kernels.
+Exhausting a budget means unknown, not a false declaration that a board is lost. A hint and
+an auto-solve search equally far. A valid remaining certificate is reused before attempting
+another search. Searches after off-certificate moves and hint searches run in a cancellable
+worker, so the next tap and animations do not wait for search. New moves, undo, and restart
+discard stale results.
 
 Every board, colossal maps included, is woven the same way. Difficulty changes
 blocking depth, knots, traps and sliding while keeping the chosen dimensions
 fixed, and packing continues into small gaps while preserving the solution
 certificate.
 
-The historical [`mechanics playground`](https://monkey-fist.creationix.com/web/experiments/mechanics/)
-is still available as a separate sandbox. Its older gate/wall fixtures and pure
-kernel tests remain useful; those features are not part of generated gameplay.
 The [generator background](docs/generation.md) retains the original square
 algorithm notes, difficulty metrics, and research references. The
 [research note](docs/research/generating-hard-compact-puzzles.md) surveys puzzle
-generation research and measures each Journey revision.
+generation research and measures each Journey revision. Both name the JavaScript generator
+the core was ported from; [`encantis/README.md`](../encantis/README.md) says where it is in
+the history.
 
 ## Sound, saves, and offline play
 
@@ -284,7 +280,7 @@ offline play and the offline tests need.
 Tests use Node and Playwright with Chromium, run here against one of those addresses:
 
 ```sh
-MF_TEST_URL=https://monkey-fist---<id>.revision.site/web/ node --test tests/*.test.cjs experiments/mechanics/*.test.cjs
+MF_TEST_URL=https://monkey-fist---<id>.revision.site/web/ node --test tests/*.test.cjs
 ```
 
 Set `CHROMIUM_PATH` if Chromium is not at `/usr/bin/chromium`.
@@ -304,6 +300,3 @@ suite checks game code against `scripts/code-budget.json` (current size plus 2 %
 headroom): simplify, or run `--update` when growth is deliberate. Removing code can
 lower the budget the same way.
 
-The [generator benchmark](docs/research/puzzle-benchmark.md) compares Git revisions
-or independent generators under common movement rules, with separate tap/slide
-searches and seeded player policies. It runs offline and does not change gameplay.
