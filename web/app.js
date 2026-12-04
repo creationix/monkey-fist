@@ -324,7 +324,8 @@ function hint() {
 }
 function autoSolve() {
   if (G.loading || !G.level || G.ended || G.usedAutoSolve || G.autoSolveRequested || G.paths.every(p => !p)) return;
-  const plan = rules.allFree(G.level, G.paths) ? G.paths.flatMap((p, i) => p ? [i] : []) : G.plan.slice();
+  // A random way out, not the level's best, so solving doesn't give away par (#22).
+  const route = rules.wander(G.level, G.paths, G.plan, Math.random() * 2 ** 31), plan = route.solved ? route.moves : [];
   if (!plan.length || !rules.replay(G.level, plan, G.paths).solved) {
     seekPlan(); G.autoSolveRequested = true; notice('Finding a route…'); hud(); return;
   }

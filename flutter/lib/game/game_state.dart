@@ -577,9 +577,9 @@ class GameState {
 
   void autoSolve() {
     if (!canAutoSolve) return;
-    var p = rules.allFree(paths)
-        ? [for (var i = 0; i < paths.length; i++) if (paths[i] != null) i]
-        : List<int>.of(plan);
+    // A random way out, not the level's best, so solving doesn't give away par (#22).
+    final w = rules.wander(paths, plan, math.Random().nextInt(1 << 31));
+    var p = w.solved == true ? w.moves : <int>[];
     if (p.isEmpty || !rules.replay(p, paths)) {
       _seekPlan();
       p = List<int>.of(plan);

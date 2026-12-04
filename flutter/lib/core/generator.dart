@@ -44,6 +44,8 @@ external void _features(Pointer<_Core> p, int budget);
 // Not a leaf: a search can take tens of milliseconds.
 @Native<Void Function(Pointer<_Core>)>(symbol: 'core_guide')
 external void _guide(Pointer<_Core> p);
+@Native<Void Function(Pointer<_Core>, Uint32)>(symbol: 'core_wander')
+external void _wander(Pointer<_Core> p, int seed);
 
 class Level {
   final Board board;
@@ -224,6 +226,15 @@ class Rules {
   /// as for an auto-solve (the core's budget).
   Guide guide(List<Path?> paths, List<int> prefer) {
     _guide(_position(paths, prefer));
+    final out = _out();
+    return (solved: out[0] == 1 ? true : out[0] == 0 ? false : null, moves: out.sublist(2));
+  }
+
+  /// A random route from paths, for an auto-solve that doesn't give away the
+  /// best one: as [guide]'s answer. The seed picks the route; [prefer] (the
+  /// route the game knows) makes it quick.
+  Guide wander(List<Path?> paths, List<int> prefer, int seed) {
+    _wander(_position(paths, prefer), seed);
     final out = _out();
     return (solved: out[0] == 1 ? true : out[0] == 0 ? false : null, moves: out.sublist(2));
   }

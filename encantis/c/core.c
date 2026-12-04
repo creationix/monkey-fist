@@ -860,270 +860,272 @@ static u32 w2c_core_all_free_0(w2c_core*);
 static u32 w2c_core_replay_0(w2c_core*);
 static void w2c_core_frozen_0(w2c_core*);
 static void w2c_core_guide_0(w2c_core*);
+static void w2c_core_wander_0(w2c_core*, u32);
 static u32 w2c_core_knotted_0(w2c_core*);
 static void w2c_core_features_0(w2c_core*, u32);
 static f64 w2c_core_bench_casual_0(w2c_core*, u32);
 static u32 w2c_core_bench_par_0(w2c_core*);
 static u32 w2c_core_bench_solve_0(w2c_core*, u32);
 static u32 w2c_core_stack_peak_0(w2c_core*);
-static u32 w2c_core_f21(w2c_core*);
-static void w2c_core_f22(w2c_core*, u32);
-static void w2c_core_f23(w2c_core*);
-static u32 w2c_core_f24(w2c_core*, u32);
-static void w2c_core_f25(w2c_core*, u32);
-static u32 w2c_core_f26(w2c_core*, u32);
-static u32 w2c_core_f27(w2c_core*, u32, u32, u32);
-static struct wasm_multi_iii w2c_core_f28(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f29(w2c_core*, u32);
-static u32 w2c_core_f30(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f31(w2c_core*, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f32(w2c_core*, u32, u32, u32);
-static f64 w2c_core_f33(w2c_core*, f64);
+static u32 w2c_core_f22(w2c_core*);
+static void w2c_core_f23(w2c_core*, u32);
+static void w2c_core_f24(w2c_core*);
+static u32 w2c_core_f25(w2c_core*, u32);
+static void w2c_core_f26(w2c_core*, u32);
+static u32 w2c_core_f27(w2c_core*, u32);
+static u32 w2c_core_f28(w2c_core*, u32, u32, u32);
+static struct wasm_multi_iii w2c_core_f29(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f30(w2c_core*, u32);
+static u32 w2c_core_f31(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f32(w2c_core*, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f33(w2c_core*, u32, u32, u32);
 static f64 w2c_core_f34(w2c_core*, f64);
-static u32 w2c_core_f35(w2c_core*, u32);
+static f64 w2c_core_f35(w2c_core*, f64);
 static u32 w2c_core_f36(w2c_core*, u32);
 static u32 w2c_core_f37(w2c_core*, u32);
 static u32 w2c_core_f38(w2c_core*, u32);
 static u32 w2c_core_f39(w2c_core*, u32);
 static u32 w2c_core_f40(w2c_core*, u32);
-static void w2c_core_f41(w2c_core*, u32, u32, u32);
-static void w2c_core_f42(w2c_core*, u32, u32, u32, u32, u32);
-static void w2c_core_f43(w2c_core*, u32, u32, u32, u32, u32, u32);
-static void w2c_core_f44(w2c_core*, u32, u32, u32, u32);
-static void w2c_core_f45(w2c_core*, u32, u32);
+static u32 w2c_core_f41(w2c_core*, u32);
+static void w2c_core_f42(w2c_core*, u32, u32, u32);
+static void w2c_core_f43(w2c_core*, u32, u32, u32, u32, u32);
+static void w2c_core_f44(w2c_core*, u32, u32, u32, u32, u32, u32);
+static void w2c_core_f45(w2c_core*, u32, u32, u32, u32);
 static void w2c_core_f46(w2c_core*, u32, u32);
-static void w2c_core_f47(w2c_core*, u32);
-static u32 w2c_core_f48(w2c_core*, u32);
+static void w2c_core_f47(w2c_core*, u32, u32);
+static void w2c_core_f48(w2c_core*, u32);
 static u32 w2c_core_f49(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f50(w2c_core*, u32);
-static void w2c_core_f51(w2c_core*, u32);
-static u32 w2c_core_f52(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f53(w2c_core*, u32);
-static f64 w2c_core_f54(w2c_core*, u32);
-static u32 w2c_core_f55(w2c_core*, u32, u32);
-static struct wasm_multi_iii w2c_core_f56(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f57(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f58(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f59(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f60(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f61(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f62(w2c_core*, u32, u32);
+static u32 w2c_core_f50(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f51(w2c_core*, u32);
+static void w2c_core_f52(w2c_core*, u32);
+static u32 w2c_core_f53(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f54(w2c_core*, u32);
+static f64 w2c_core_f55(w2c_core*, u32);
+static u32 w2c_core_f56(w2c_core*, u32, u32);
+static struct wasm_multi_iii w2c_core_f57(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f58(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f59(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f60(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f61(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f62(w2c_core*, u32, u32, u32);
 static u32 w2c_core_f63(w2c_core*, u32, u32);
-static f64 w2c_core_f64(w2c_core*, f64);
-static u32 w2c_core_f65(w2c_core*, f64);
-static u32 w2c_core_f66(w2c_core*, u32);
-static u32 w2c_core_f67(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f68(w2c_core*, u32, u32, u32);
-static void w2c_core_f69(w2c_core*, u32, u32);
-static u32 w2c_core_f70(w2c_core*, f64);
+static u32 w2c_core_f64(w2c_core*, u32, u32);
+static f64 w2c_core_f65(w2c_core*, f64);
+static u32 w2c_core_f66(w2c_core*, f64);
+static u32 w2c_core_f67(w2c_core*, u32);
+static u32 w2c_core_f68(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f69(w2c_core*, u32, u32, u32);
+static void w2c_core_f70(w2c_core*, u32, u32);
 static u32 w2c_core_f71(w2c_core*, f64);
-static f64 w2c_core_f72(w2c_core*, u32, u32);
-static f64 w2c_core_f73(w2c_core*, f64);
-static f64 w2c_core_f74(w2c_core*, f64, u32);
-static f64 w2c_core_f75(w2c_core*, f64);
-static f64 w2c_core_f76(w2c_core*, f64, u32);
-static u32 w2c_core_f77(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f78(w2c_core*);
+static u32 w2c_core_f72(w2c_core*, f64);
+static f64 w2c_core_f73(w2c_core*, u32, u32);
+static f64 w2c_core_f74(w2c_core*, f64);
+static f64 w2c_core_f75(w2c_core*, f64, u32);
+static f64 w2c_core_f76(w2c_core*, f64);
+static f64 w2c_core_f77(w2c_core*, f64, u32);
+static u32 w2c_core_f78(w2c_core*, u32);
 static struct wasm_multi_ii w2c_core_f79(w2c_core*);
-static void w2c_core_f80(w2c_core*, u32);
-static void w2c_core_f81(w2c_core*, u32, f64);
-static u32 w2c_core_f82(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f83(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f84(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f85(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f80(w2c_core*);
+static void w2c_core_f81(w2c_core*, u32);
+static void w2c_core_f82(w2c_core*, u32, f64);
+static u32 w2c_core_f83(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f84(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f85(w2c_core*, u32);
 static struct wasm_multi_ii w2c_core_f86(w2c_core*, u32);
-static struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f88(w2c_core*, u32, u32);
-static struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core*);
-static struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core*, u32, u32);
-static u32 w2c_core_f91(w2c_core*, u32, u32);
-static u32 w2c_core_f92(w2c_core*);
-static u32 w2c_core_f93(w2c_core*, u32);
-static void w2c_core_f94(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f95(w2c_core*, u32, u32);
-static u32 w2c_core_f96(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f97(w2c_core*, u32, u32);
-static u32 w2c_core_f98(w2c_core*);
-static u32 w2c_core_f99(w2c_core*, u32);
-static void w2c_core_f100(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f101(w2c_core*, u32, u32);
-static u32 w2c_core_f102(w2c_core*, u32);
-static u32 w2c_core_f103(w2c_core*, u32, u32);
-static u32 w2c_core_f104(w2c_core*, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f87(w2c_core*, u32);
+static struct wasm_multi_iiiiiiiiiii w2c_core_f88(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f89(w2c_core*, u32, u32);
+static struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f90(w2c_core*);
+static struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f91(w2c_core*, u32, u32);
+static u32 w2c_core_f92(w2c_core*, u32, u32);
+static u32 w2c_core_f93(w2c_core*);
+static u32 w2c_core_f94(w2c_core*, u32);
+static void w2c_core_f95(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f96(w2c_core*, u32, u32);
+static u32 w2c_core_f97(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f98(w2c_core*, u32, u32);
+static u32 w2c_core_f99(w2c_core*);
+static u32 w2c_core_f100(w2c_core*, u32);
+static void w2c_core_f101(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f102(w2c_core*, u32, u32);
+static u32 w2c_core_f103(w2c_core*, u32);
+static u32 w2c_core_f104(w2c_core*, u32, u32);
 static u32 w2c_core_f105(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f106(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f107(w2c_core*, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f108(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f109(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f110(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f111(w2c_core*, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f112(w2c_core*, u32);
-static u32 w2c_core_f113(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f114(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f115(w2c_core*, u32, u32);
-static u32 w2c_core_f116(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f106(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f107(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f108(w2c_core*, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f109(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f110(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f111(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f112(w2c_core*, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f113(w2c_core*, u32);
+static u32 w2c_core_f114(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f115(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f116(w2c_core*, u32, u32);
 static u32 w2c_core_f117(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f118(w2c_core*, u32, u32);
-static void w2c_core_f119(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f120(w2c_core*, u32);
+static u32 w2c_core_f118(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f119(w2c_core*, u32, u32);
+static void w2c_core_f120(w2c_core*, u32, u32, u32);
 static u32 w2c_core_f121(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f122(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f123(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f124(w2c_core*, u32, u32, u32, u32);
-static void w2c_core_f125(w2c_core*, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f126(w2c_core*, u32, u32);
-static struct wasm_multi_iii w2c_core_f127(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f128(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f129(w2c_core*, u32, u32);
-static struct wasm_multi_iii w2c_core_f130(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static void w2c_core_f131(w2c_core*, u32, u32);
-static u32 w2c_core_f132(w2c_core*, u32, u32);
+static u32 w2c_core_f122(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f123(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f124(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f125(w2c_core*, u32, u32, u32, u32);
+static void w2c_core_f126(w2c_core*, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f127(w2c_core*, u32, u32);
+static struct wasm_multi_iii w2c_core_f128(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f129(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f130(w2c_core*, u32, u32);
+static struct wasm_multi_iii w2c_core_f131(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static void w2c_core_f132(w2c_core*, u32, u32);
 static u32 w2c_core_f133(w2c_core*, u32, u32);
 static u32 w2c_core_f134(w2c_core*, u32, u32);
-static u32 w2c_core_f135(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f135(w2c_core*, u32, u32);
 static u32 w2c_core_f136(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f137(w2c_core*, u32, u32, u32);
-static void w2c_core_f138(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f139(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f140(w2c_core*, u32, u32);
-static void w2c_core_f141(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f142(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f143(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f144(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f145(w2c_core*, u32, u32);
-static u32 w2c_core_f146(w2c_core*, u32, u32);
+static u32 w2c_core_f137(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f138(w2c_core*, u32, u32, u32);
+static void w2c_core_f139(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f140(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f141(w2c_core*, u32, u32);
+static void w2c_core_f142(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f143(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f144(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f145(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f146(w2c_core*, u32, u32);
 static u32 w2c_core_f147(w2c_core*, u32, u32);
-static u32 w2c_core_f148(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f149(w2c_core*, u32);
-static u32 w2c_core_f150(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f151(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f152(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f153(w2c_core*, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f148(w2c_core*, u32, u32);
+static u32 w2c_core_f149(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f150(w2c_core*, u32);
+static u32 w2c_core_f151(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f152(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f153(w2c_core*, u32, u32, u32, u32);
 static u32 w2c_core_f154(w2c_core*, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f155(w2c_core*, u32, u32);
-static void w2c_core_f156(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f157(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f158(w2c_core*, u32);
-static u32 w2c_core_f159(w2c_core*, u32);
+static u32 w2c_core_f155(w2c_core*, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f156(w2c_core*, u32, u32);
+static void w2c_core_f157(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f158(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f159(w2c_core*, u32);
 static u32 w2c_core_f160(w2c_core*, u32);
-static struct wasm_multi_iiiiii w2c_core_f161(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f162(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_iii w2c_core_f163(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f164(w2c_core*, u32, u32, u32);
-static struct wasm_multi_iii w2c_core_f165(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f166(w2c_core*, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_iiii w2c_core_f167(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f168(w2c_core*);
-static u32 w2c_core_f169(w2c_core*, u32, u32);
-static u32 w2c_core_f170(w2c_core*, u32);
-static u32 w2c_core_f171(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f172(w2c_core*, u32, u32);
-static u32 w2c_core_f173(w2c_core*, u32);
-static u32 w2c_core_f174(w2c_core*, u32, u32);
+static u32 w2c_core_f161(w2c_core*, u32);
+static struct wasm_multi_iiiiii w2c_core_f162(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f163(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_iii w2c_core_f164(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f165(w2c_core*, u32, u32, u32);
+static struct wasm_multi_iii w2c_core_f166(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f167(w2c_core*, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_iiii w2c_core_f168(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f169(w2c_core*);
+static u32 w2c_core_f170(w2c_core*, u32, u32);
+static u32 w2c_core_f171(w2c_core*, u32);
+static u32 w2c_core_f172(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f173(w2c_core*, u32, u32);
+static u32 w2c_core_f174(w2c_core*, u32);
 static u32 w2c_core_f175(w2c_core*, u32, u32);
 static u32 w2c_core_f176(w2c_core*, u32, u32);
-static void w2c_core_f177(w2c_core*, u32, u32, u32);
-static void w2c_core_f178(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f179(w2c_core*, u32, u32);
-static void w2c_core_f180(w2c_core*, u32);
-static u32 w2c_core_f181(w2c_core*, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f182(w2c_core*, u32, u32, u32, u32);
-static void w2c_core_f183(w2c_core*, u32, u32);
-static u32 w2c_core_f184(w2c_core*, u32, u32, u32);
-static void w2c_core_f185(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f186(w2c_core*, u32);
-static void w2c_core_f187(w2c_core*, u32);
-static u32 w2c_core_f188(w2c_core*, u32);
+static u32 w2c_core_f177(w2c_core*, u32, u32);
+static void w2c_core_f178(w2c_core*, u32, u32, u32);
+static void w2c_core_f179(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f180(w2c_core*, u32, u32);
+static void w2c_core_f181(w2c_core*, u32);
+static u32 w2c_core_f182(w2c_core*, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f183(w2c_core*, u32, u32, u32, u32);
+static void w2c_core_f184(w2c_core*, u32, u32);
+static u32 w2c_core_f185(w2c_core*, u32, u32, u32);
+static void w2c_core_f186(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f187(w2c_core*, u32);
+static void w2c_core_f188(w2c_core*, u32);
 static u32 w2c_core_f189(w2c_core*, u32);
-static u32 w2c_core_f190(w2c_core*, u32, u32);
+static u32 w2c_core_f190(w2c_core*, u32);
 static u32 w2c_core_f191(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f192(w2c_core*, u32, u32, f64);
-static u32 w2c_core_f193(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f194(w2c_core*, u32, u32);
+static u32 w2c_core_f192(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f193(w2c_core*, u32, u32, f64);
+static u32 w2c_core_f194(w2c_core*, u32, u32, u32, u32);
 static u32 w2c_core_f195(w2c_core*, u32, u32);
-static u32 w2c_core_f196(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f197(w2c_core*, u32, u32, u32);
-static void w2c_core_f198(w2c_core*);
-static void w2c_core_f199(w2c_core*, u32);
-static u32 w2c_core_f200(w2c_core*, u32, u32);
+static u32 w2c_core_f196(w2c_core*, u32, u32);
+static u32 w2c_core_f197(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f198(w2c_core*, u32, u32, u32);
+static void w2c_core_f199(w2c_core*);
+static void w2c_core_f200(w2c_core*, u32);
 static u32 w2c_core_f201(w2c_core*, u32, u32);
 static u32 w2c_core_f202(w2c_core*, u32, u32);
-static void w2c_core_f203(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f204(w2c_core*, u32);
-static u32 w2c_core_f205(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f206(w2c_core*, u32, u32);
-static u32 w2c_core_f207(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f208(w2c_core*, f64);
-static void w2c_core_f209(w2c_core*);
-static f64 w2c_core_f210(w2c_core*);
-static u32 w2c_core_f211(w2c_core*, u32);
-static u32 w2c_core_f212(w2c_core*, u32, u32);
-static u32 w2c_core_f213(w2c_core*, f64);
-static u32 w2c_core_f214(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f215(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f216(w2c_core*, u32);
-static u32 w2c_core_f217(w2c_core*, u32, u32);
-static struct wasm_multi_ii w2c_core_f218(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f219(w2c_core*, u32, u32, u32);
-static void w2c_core_f220(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f203(w2c_core*, u32, u32);
+static void w2c_core_f204(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f205(w2c_core*, u32);
+static u32 w2c_core_f206(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f207(w2c_core*, u32, u32);
+static u32 w2c_core_f208(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f209(w2c_core*, f64);
+static void w2c_core_f210(w2c_core*);
+static f64 w2c_core_f211(w2c_core*);
+static u32 w2c_core_f212(w2c_core*, u32);
+static u32 w2c_core_f213(w2c_core*, u32, u32);
+static u32 w2c_core_f214(w2c_core*, f64);
+static u32 w2c_core_f215(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f216(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f217(w2c_core*, u32);
+static u32 w2c_core_f218(w2c_core*, u32, u32);
+static struct wasm_multi_ii w2c_core_f219(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f220(w2c_core*, u32, u32, u32);
 static void w2c_core_f221(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f222(w2c_core*, u32, u32);
+static void w2c_core_f222(w2c_core*, u32, u32, u32);
 static struct wasm_multi_ii w2c_core_f223(w2c_core*, u32, u32);
-static u32 w2c_core_f224(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f225(w2c_core*, u32, u32);
-static u32 w2c_core_f226(w2c_core*, u32, u32, u32, u32);
-static void w2c_core_f227(w2c_core*);
-static struct wasm_multi_ii w2c_core_f228(w2c_core*, u32);
-static void w2c_core_f229(w2c_core*, u32, u32);
-static void w2c_core_f230(w2c_core*);
-static u32 w2c_core_f231(w2c_core*, u32);
-static u32 w2c_core_f232(w2c_core*);
-static u32 w2c_core_f233(w2c_core*, u32);
-static u32 w2c_core_f234(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f224(w2c_core*, u32, u32);
+static u32 w2c_core_f225(w2c_core*, u32, u32, u32, u32, u32);
+static u32 w2c_core_f226(w2c_core*, u32, u32);
+static u32 w2c_core_f227(w2c_core*, u32, u32, u32, u32);
+static void w2c_core_f228(w2c_core*);
+static struct wasm_multi_ii w2c_core_f229(w2c_core*, u32);
+static void w2c_core_f230(w2c_core*, u32, u32);
+static void w2c_core_f231(w2c_core*);
+static u32 w2c_core_f232(w2c_core*, u32);
+static u32 w2c_core_f233(w2c_core*);
+static u32 w2c_core_f234(w2c_core*, u32);
 static u32 w2c_core_f235(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f236(w2c_core*, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f237(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f238(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f236(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f237(w2c_core*, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f238(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 static u32 w2c_core_f239(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f240(w2c_core*, u32, u32, u32);
-static u32 w2c_core_f241(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f242(w2c_core*, u32, u32, u32, u32, u32);
-static void w2c_core_f243(w2c_core*, u32, u32);
-static u32 w2c_core_f244(w2c_core*, u32);
-static void w2c_core_f245(w2c_core*);
-static struct wasm_multi_iiii w2c_core_f246(w2c_core*, u32, u32, u32, u32);
-static struct wasm_multi_iiii w2c_core_f247(w2c_core*, u32, u32, u32, u32, u32);
-static void w2c_core_f248(w2c_core*, u32);
-static struct wasm_multi_ii w2c_core_f249(w2c_core*, u32, u32, u32, u32, u32, u32);
-static struct wasm_multi_iiii w2c_core_f250(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f251(w2c_core*, u32);
-static u32 w2c_core_f252(w2c_core*, u32, u32, u32);
-static struct wasm_multi_iiiiii w2c_core_f253(w2c_core*, u32, u32, u32, u32, u32);
-static struct wasm_multi_iiiiii w2c_core_f254(w2c_core*, u32, u32, u32);
-static struct wasm_multi_iiii w2c_core_f255(w2c_core*, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f256(w2c_core*, u32, u32, u32, u32);
-static void w2c_core_f257(w2c_core*, u32, u32);
-static u32 w2c_core_f258(w2c_core*, u32);
-static u32 w2c_core_f259(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f240(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f241(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f242(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f243(w2c_core*, u32, u32, u32, u32, u32);
+static void w2c_core_f244(w2c_core*, u32, u32);
+static u32 w2c_core_f245(w2c_core*, u32);
+static void w2c_core_f246(w2c_core*);
+static struct wasm_multi_iiii w2c_core_f247(w2c_core*, u32, u32, u32, u32);
+static struct wasm_multi_iiii w2c_core_f248(w2c_core*, u32, u32, u32, u32, u32);
+static void w2c_core_f249(w2c_core*, u32);
+static struct wasm_multi_ii w2c_core_f250(w2c_core*, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_iiii w2c_core_f251(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f252(w2c_core*, u32);
+static u32 w2c_core_f253(w2c_core*, u32, u32, u32);
+static struct wasm_multi_iiiiii w2c_core_f254(w2c_core*, u32, u32, u32, u32, u32);
+static struct wasm_multi_iiiiii w2c_core_f255(w2c_core*, u32, u32, u32);
+static struct wasm_multi_iiii w2c_core_f256(w2c_core*, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f257(w2c_core*, u32, u32, u32, u32);
+static void w2c_core_f258(w2c_core*, u32, u32);
+static u32 w2c_core_f259(w2c_core*, u32);
 static u32 w2c_core_f260(w2c_core*, u32, u32, u32, u32);
-static u32 w2c_core_f261(w2c_core*, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f262(w2c_core*, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f263(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f264(w2c_core*, u32);
-static u32 w2c_core_f265(w2c_core*, u32, u32, u32, u32, u32);
-static u32 w2c_core_f266(w2c_core*, u32, u32, u32);
+static u32 w2c_core_f261(w2c_core*, u32, u32, u32, u32);
+static u32 w2c_core_f262(w2c_core*, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f263(w2c_core*, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f264(w2c_core*, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f265(w2c_core*, u32);
+static u32 w2c_core_f266(w2c_core*, u32, u32, u32, u32, u32);
 static u32 w2c_core_f267(w2c_core*, u32, u32, u32);
-static struct wasm_multi_iiiii w2c_core_f268(w2c_core*, u32, u32);
-static f64 w2c_core_f269(w2c_core*, u32, u32, u32);
-static f64 w2c_core_f270(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static void w2c_core_f271(w2c_core*, u32, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f272(w2c_core*, u32, u32, u32, u32);
-static struct wasm_multi_ii w2c_core_f273(w2c_core*, u32, u32, u32);
-static struct wasm_multi_iiii w2c_core_f274(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static void w2c_core_f275(w2c_core*, u32, u32, u32);
-static void w2c_core_f276(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-static u32 w2c_core_f277(w2c_core*, u32, u32);
-static u32 w2c_core_f278(w2c_core*, u32, u32);
+static u32 w2c_core_f268(w2c_core*, u32, u32, u32);
+static struct wasm_multi_iiiii w2c_core_f269(w2c_core*, u32, u32);
+static f64 w2c_core_f270(w2c_core*, u32, u32, u32);
+static f64 w2c_core_f271(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static void w2c_core_f272(w2c_core*, u32, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f273(w2c_core*, u32, u32, u32, u32);
+static struct wasm_multi_ii w2c_core_f274(w2c_core*, u32, u32, u32);
+static struct wasm_multi_iiii w2c_core_f275(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static struct wasm_multi_iiii w2c_core_f276(w2c_core*, u32, u32, u32, u32, u32);
+static void w2c_core_f277(w2c_core*, u32, u32, u32);
+static void w2c_core_f278(w2c_core*, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+static u32 w2c_core_f279(w2c_core*, u32, u32);
+static u32 w2c_core_f280(w2c_core*, u32, u32);
 
 FUNC_TYPE_T(w2c_core_t0) = "\x5c\xa0\x9b\xf8\x03\x98\x74\x8c\xfe\x64\x8a\x49\x3b\x39\xd0\x9d\x47\x1f\xfa\x29\x29\x05\x0c\xfc\x31\xf1\x36\xfd\xf2\xb3\xe2\xac";
 FUNC_TYPE_T(w2c_core_t1) = "\x07\x80\x96\x7a\x42\xf7\x3e\xe6\x70\x5c\x2f\xac\x83\xf5\x67\xd2\xa2\xa0\x69\x41\x5f\xf8\xe7\x96\x7f\x23\xab\x00\x03\x5f\x4a\x3c";
@@ -1156,26 +1158,26 @@ FUNC_TYPE_T(w2c_core_t27) = "\x10\x4f\x63\x49\x05\xb3\x7c\x24\x3e\x8b\x77\xdc\x2
 FUNC_TYPE_T(w2c_core_t28) = "\xd8\xd3\x1a\x77\x63\x1b\x75\xc0\xa5\xb4\xf1\x7b\xa6\x39\x92\xc9\x02\xd5\xe9\xb3\xc5\xb6\x3c\x79\x8d\x48\xcc\xec\xe9\x60\x49\xb0";
 FUNC_TYPE_T(w2c_core_t29) = "\x70\x37\x79\x21\xe3\xf1\xce\x10\xea\xc6\x7b\xe6\x0e\x9f\x11\x5f\x7d\xb6\x30\x42\x63\x4b\x22\xe8\xe6\xaa\xaf\x16\x29\xee\xf0\xfa";
 FUNC_TYPE_T(w2c_core_t30) = "\x1e\x50\xdc\xcf\x7e\xfa\x1a\xc1\x60\x2d\x95\x37\x07\x01\x3a\xe3\x24\x35\xc1\x7e\x9b\xe9\xae\x59\x29\xae\xc8\x96\x23\x1e\x25\x28";
-FUNC_TYPE_T(w2c_core_t31) = "\x27\x22\x20\xf2\x97\x9c\x7d\xaa\xd0\x5f\x65\x95\x2e\x2b\xd1\x01\xa2\x07\x03\xf3\xd2\x44\x05\xe6\x14\x37\x5d\x27\x78\x6d\x31\xf2";
-FUNC_TYPE_T(w2c_core_t32) = "\xfe\x25\x30\xe2\x9b\x00\xea\x69\xb9\xd5\x80\xfe\x99\x3b\x59\x29\x77\xcb\x00\x18\x3b\x9c\x72\x83\x2d\x2e\xac\x0a\x70\xf6\x32\x31";
-FUNC_TYPE_T(w2c_core_t33) = "\x84\xfd\x5f\x84\x9c\x91\xa6\x7a\x2c\xd5\x3d\x6f\x19\x1d\x56\xb8\x17\x40\x6a\xbe\x42\x02\x42\xef\xe7\x69\xc6\x68\xed\x82\xf1\x21";
-FUNC_TYPE_T(w2c_core_t34) = "\xe4\x86\x49\x6b\x60\x0c\x7a\x58\xb1\x3b\x19\xea\x31\xd4\xe1\x7a\x30\x21\xd5\x4b\x6b\x69\xfc\x41\xc9\x51\x70\xf2\xf9\x17\x44\xed";
-FUNC_TYPE_T(w2c_core_t35) = "\x49\x2b\x16\xa9\xfc\xa1\xdf\x72\xc3\x92\x4b\x67\xb8\x86\x6d\xce\x6b\x9e\xb8\xa7\x2c\xe6\xfc\x1a\x2c\xc4\x19\x1e\x56\x7f\x9e\x26";
-FUNC_TYPE_T(w2c_core_t36) = "\xa9\x8e\xca\x4b\x0c\xc4\x0d\xa6\x0b\x02\x58\xe5\x73\x3b\x95\x8c\xbf\xd7\xc2\x54\x1c\xcd\x47\xd6\x0d\xb1\xcc\x52\xb1\x35\x30\x26";
-FUNC_TYPE_T(w2c_core_t37) = "\x53\x97\xbb\x2d\xb7\xa0\xad\x5a\xbb\x9d\x6c\xe3\xc0\x94\x0f\x6d\x0a\x2e\xda\x54\xcf\x80\x2b\x23\x7a\xea\xf0\xf5\xe1\xa1\xea\xce";
-FUNC_TYPE_T(w2c_core_t38) = "\xc6\xc2\xbc\xc6\x5b\x08\x03\xed\x27\xf5\x73\x91\x64\x1c\x95\x18\xb0\x72\xd5\x87\x0d\x3d\x02\xb8\x7c\x8b\xf7\x1f\x64\x04\x7b\x29";
-FUNC_TYPE_T(w2c_core_t39) = "\x98\x0c\x59\xd0\xdd\xda\x1d\x8b\xa4\xc6\x9a\x87\x3a\x88\xe1\x1f\xf3\x4d\x35\xf1\xa2\x2b\x52\xdf\x60\x1d\x9c\x57\x3b\xab\x5d\xd7";
-FUNC_TYPE_T(w2c_core_t40) = "\x54\x02\xcc\x23\x6f\x30\xbf\xbf\x1f\xd4\x79\x91\xd2\x49\x9b\xe3\xd9\x72\x5b\xa0\x99\x9e\x60\xc1\xd4\xc3\x57\x01\xcd\xe6\xf6\xb9";
-FUNC_TYPE_T(w2c_core_t41) = "\xce\x40\xb0\x31\x2a\x25\xb9\xa1\x87\x4a\x3a\x6e\xfa\x31\xea\x39\x8d\x53\xd8\xbd\xff\x92\x05\xcd\xd8\x52\x31\x1e\xdc\x25\xb3\x38";
-FUNC_TYPE_T(w2c_core_t42) = "\xec\x15\x74\xa0\x58\xec\x8c\xc1\xa5\xd4\x46\x9b\xfd\x1a\x1b\x6d\xc4\xca\x6b\xb5\x3f\xd1\x0a\x3c\x00\xa2\xdf\xf8\x04\xd7\x60\x19";
-FUNC_TYPE_T(w2c_core_t43) = "\xc8\x50\x67\x00\x60\x96\xc5\x11\x8e\x1b\x5c\x1b\xde\x16\xba\xbf\xcc\x05\x7a\x71\x36\xcd\xc3\x8a\xbd\x1f\xbc\xe3\xd4\xd4\x9d\xdb";
-FUNC_TYPE_T(w2c_core_t44) = "\xfd\x64\xa6\x0e\x64\xcb\x5b\xd3\x69\x2b\xbe\x66\x62\xa9\xb2\x21\x09\x1f\xfb\xb4\xfb\xf5\x65\xd6\x51\x3d\x4e\x81\x52\xc9\xa7\x40";
-FUNC_TYPE_T(w2c_core_t45) = "\x66\xe9\x0f\x37\xf7\x8e\xfe\x6c\xf1\xb1\xcc\x9d\x74\x3f\x53\x70\x1c\xd0\x64\x11\x0b\xef\xe7\x7b\xf4\x3e\x46\xf7\x5e\xe6\x09\x8e";
-FUNC_TYPE_T(w2c_core_t46) = "\xa2\x6b\xdd\x6b\x8b\xf9\x1a\x68\xb2\x64\xcc\x3d\x18\x9d\x89\xa7\x92\x04\x85\x33\x0d\xe7\x95\x54\xeb\x44\xc7\xa8\xff\xf6\x68\x3a";
-FUNC_TYPE_T(w2c_core_t47) = "\xba\xa5\xc9\x95\x73\x20\x33\x01\x21\x92\x2a\x4d\x71\x30\xec\x53\xa9\x35\x2b\xa7\x73\x00\x57\xe3\x3a\x04\x86\x40\xa9\xc5\xf4\xbe";
-FUNC_TYPE_T(w2c_core_t48) = "\x3c\x4c\x4c\x8a\x96\xd8\x1e\x37\xa6\xb8\xdf\xc1\x62\x64\x57\x83\xfd\x1a\xb2\x33\xa0\xe6\x41\xf1\x85\x66\x6a\x0d\xef\x6b\x0d\xcc";
-FUNC_TYPE_T(w2c_core_t49) = "\x64\xff\x06\x6f\x6d\x8b\xe6\x64\xc3\x33\xdc\xeb\x55\x0b\x1e\x99\x65\xff\x8a\x65\x98\x41\x6d\x1b\x9a\xf3\xd4\x82\x43\xf0\x60\x41";
-FUNC_TYPE_T(w2c_core_t50) = "\x09\x97\x51\xba\x02\x86\xa5\xa2\xed\xae\xbb\xe8\x40\xad\xe4\x5d\x0b\xf5\xfa\x10\x26\xda\x7f\x90\x98\xb4\x3a\x18\xdc\x9b\xeb\xfc";
+FUNC_TYPE_T(w2c_core_t31) = "\x09\x97\x51\xba\x02\x86\xa5\xa2\xed\xae\xbb\xe8\x40\xad\xe4\x5d\x0b\xf5\xfa\x10\x26\xda\x7f\x90\x98\xb4\x3a\x18\xdc\x9b\xeb\xfc";
+FUNC_TYPE_T(w2c_core_t32) = "\x27\x22\x20\xf2\x97\x9c\x7d\xaa\xd0\x5f\x65\x95\x2e\x2b\xd1\x01\xa2\x07\x03\xf3\xd2\x44\x05\xe6\x14\x37\x5d\x27\x78\x6d\x31\xf2";
+FUNC_TYPE_T(w2c_core_t33) = "\xfe\x25\x30\xe2\x9b\x00\xea\x69\xb9\xd5\x80\xfe\x99\x3b\x59\x29\x77\xcb\x00\x18\x3b\x9c\x72\x83\x2d\x2e\xac\x0a\x70\xf6\x32\x31";
+FUNC_TYPE_T(w2c_core_t34) = "\x84\xfd\x5f\x84\x9c\x91\xa6\x7a\x2c\xd5\x3d\x6f\x19\x1d\x56\xb8\x17\x40\x6a\xbe\x42\x02\x42\xef\xe7\x69\xc6\x68\xed\x82\xf1\x21";
+FUNC_TYPE_T(w2c_core_t35) = "\xe4\x86\x49\x6b\x60\x0c\x7a\x58\xb1\x3b\x19\xea\x31\xd4\xe1\x7a\x30\x21\xd5\x4b\x6b\x69\xfc\x41\xc9\x51\x70\xf2\xf9\x17\x44\xed";
+FUNC_TYPE_T(w2c_core_t36) = "\x49\x2b\x16\xa9\xfc\xa1\xdf\x72\xc3\x92\x4b\x67\xb8\x86\x6d\xce\x6b\x9e\xb8\xa7\x2c\xe6\xfc\x1a\x2c\xc4\x19\x1e\x56\x7f\x9e\x26";
+FUNC_TYPE_T(w2c_core_t37) = "\xa9\x8e\xca\x4b\x0c\xc4\x0d\xa6\x0b\x02\x58\xe5\x73\x3b\x95\x8c\xbf\xd7\xc2\x54\x1c\xcd\x47\xd6\x0d\xb1\xcc\x52\xb1\x35\x30\x26";
+FUNC_TYPE_T(w2c_core_t38) = "\x53\x97\xbb\x2d\xb7\xa0\xad\x5a\xbb\x9d\x6c\xe3\xc0\x94\x0f\x6d\x0a\x2e\xda\x54\xcf\x80\x2b\x23\x7a\xea\xf0\xf5\xe1\xa1\xea\xce";
+FUNC_TYPE_T(w2c_core_t39) = "\xc6\xc2\xbc\xc6\x5b\x08\x03\xed\x27\xf5\x73\x91\x64\x1c\x95\x18\xb0\x72\xd5\x87\x0d\x3d\x02\xb8\x7c\x8b\xf7\x1f\x64\x04\x7b\x29";
+FUNC_TYPE_T(w2c_core_t40) = "\x98\x0c\x59\xd0\xdd\xda\x1d\x8b\xa4\xc6\x9a\x87\x3a\x88\xe1\x1f\xf3\x4d\x35\xf1\xa2\x2b\x52\xdf\x60\x1d\x9c\x57\x3b\xab\x5d\xd7";
+FUNC_TYPE_T(w2c_core_t41) = "\x54\x02\xcc\x23\x6f\x30\xbf\xbf\x1f\xd4\x79\x91\xd2\x49\x9b\xe3\xd9\x72\x5b\xa0\x99\x9e\x60\xc1\xd4\xc3\x57\x01\xcd\xe6\xf6\xb9";
+FUNC_TYPE_T(w2c_core_t42) = "\xce\x40\xb0\x31\x2a\x25\xb9\xa1\x87\x4a\x3a\x6e\xfa\x31\xea\x39\x8d\x53\xd8\xbd\xff\x92\x05\xcd\xd8\x52\x31\x1e\xdc\x25\xb3\x38";
+FUNC_TYPE_T(w2c_core_t43) = "\xec\x15\x74\xa0\x58\xec\x8c\xc1\xa5\xd4\x46\x9b\xfd\x1a\x1b\x6d\xc4\xca\x6b\xb5\x3f\xd1\x0a\x3c\x00\xa2\xdf\xf8\x04\xd7\x60\x19";
+FUNC_TYPE_T(w2c_core_t44) = "\xc8\x50\x67\x00\x60\x96\xc5\x11\x8e\x1b\x5c\x1b\xde\x16\xba\xbf\xcc\x05\x7a\x71\x36\xcd\xc3\x8a\xbd\x1f\xbc\xe3\xd4\xd4\x9d\xdb";
+FUNC_TYPE_T(w2c_core_t45) = "\xfd\x64\xa6\x0e\x64\xcb\x5b\xd3\x69\x2b\xbe\x66\x62\xa9\xb2\x21\x09\x1f\xfb\xb4\xfb\xf5\x65\xd6\x51\x3d\x4e\x81\x52\xc9\xa7\x40";
+FUNC_TYPE_T(w2c_core_t46) = "\x66\xe9\x0f\x37\xf7\x8e\xfe\x6c\xf1\xb1\xcc\x9d\x74\x3f\x53\x70\x1c\xd0\x64\x11\x0b\xef\xe7\x7b\xf4\x3e\x46\xf7\x5e\xe6\x09\x8e";
+FUNC_TYPE_T(w2c_core_t47) = "\xa2\x6b\xdd\x6b\x8b\xf9\x1a\x68\xb2\x64\xcc\x3d\x18\x9d\x89\xa7\x92\x04\x85\x33\x0d\xe7\x95\x54\xeb\x44\xc7\xa8\xff\xf6\x68\x3a";
+FUNC_TYPE_T(w2c_core_t48) = "\xba\xa5\xc9\x95\x73\x20\x33\x01\x21\x92\x2a\x4d\x71\x30\xec\x53\xa9\x35\x2b\xa7\x73\x00\x57\xe3\x3a\x04\x86\x40\xa9\xc5\xf4\xbe";
+FUNC_TYPE_T(w2c_core_t49) = "\x3c\x4c\x4c\x8a\x96\xd8\x1e\x37\xa6\xb8\xdf\xc1\x62\x64\x57\x83\xfd\x1a\xb2\x33\xa0\xe6\x41\xf1\x85\x66\x6a\x0d\xef\x6b\x0d\xcc";
+FUNC_TYPE_T(w2c_core_t50) = "\x64\xff\x06\x6f\x6d\x8b\xe6\x64\xc3\x33\xdc\xeb\x55\x0b\x1e\x99\x65\xff\x8a\x65\x98\x41\x6d\x1b\x9a\xf3\xd4\x82\x43\xf0\x60\x41";
 FUNC_TYPE_T(w2c_core_t51) = "\xc6\xa7\x9a\x09\xc3\xa2\x36\x83\x85\x3e\x30\xeb\xf1\xd6\x10\xfc\x23\xc2\xd1\x3b\x41\x97\x22\x43\xf8\x79\x57\xfa\xd1\x24\x2c\xee";
 FUNC_TYPE_T(w2c_core_t52) = "\x1a\x66\xd9\xa8\x7b\xd3\xa6\xd6\xe5\xb3\x9f\xae\xe3\xf3\x99\xc1\xae\x1e\x85\x12\xea\x0e\x2b\x8b\x41\x26\x20\x54\xf8\xb7\x28\xd8";
 FUNC_TYPE_T(w2c_core_t53) = "\xba\x44\x30\xc9\x29\x93\x4a\x42\x4e\x29\xdf\xf4\xcf\xab\x56\x80\x8f\x3c\xd4\xb1\x9b\xcd\xf8\xed\xf0\xbf\x2d\x3f\x13\x7f\x59\x3e";
@@ -2939,6 +2941,20 @@ void w2c_core_guide(w2c_core* instance) {
 #endif
 }
 
+/* export: 'wander' */
+void w2c_core_wander(w2c_core* instance, u32 var_p0) {
+#if WASM_RT_USE_SEGUE_FOR_THIS_MODULE
+#if !WASM_RT_SEGUE_FREE_SEGMENT
+  void* segue_saved_base = wasm_rt_segue_read_base();
+#endif
+  wasm_rt_segue_write_base(instance->w2c_memory.data);
+#endif
+  w2c_core_wander_0(instance, var_p0);
+#if WASM_RT_USE_SEGUE_FOR_THIS_MODULE && !WASM_RT_SEGUE_FREE_SEGMENT
+  wasm_rt_segue_write_base(segue_saved_base);
+#endif
+}
+
 /* export: 'knotted' */
 u32 w2c_core_knotted(w2c_core* instance) {
 #if WASM_RT_USE_SEGUE_FOR_THIS_MODULE
@@ -3330,11 +3346,20 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_end(args);
   }
   
+  if (param_count == 5 && result_count == 4) {
+    va_start(args, result_count);
+    if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
+      va_end(args);
+      return w2c_core_t31;
+    }
+    va_end(args);
+  }
+  
   if (param_count == 10 && result_count == 1) {
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_F64 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t31;
+      return w2c_core_t32;
     }
     va_end(args);
   }
@@ -3343,7 +3368,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t32;
+      return w2c_core_t33;
     }
     va_end(args);
   }
@@ -3352,7 +3377,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_F64) {
       va_end(args);
-      return w2c_core_t33;
+      return w2c_core_t34;
     }
     va_end(args);
   }
@@ -3361,7 +3386,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_F64) {
       va_end(args);
-      return w2c_core_t34;
+      return w2c_core_t35;
     }
     va_end(args);
   }
@@ -3370,7 +3395,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t35;
+      return w2c_core_t36;
     }
     va_end(args);
   }
@@ -3379,7 +3404,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_F64 && va_arg(args, int) == WASM_RT_F64 && va_arg(args, int) == WASM_RT_F64 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t36;
+      return w2c_core_t37;
     }
     va_end(args);
   }
@@ -3388,7 +3413,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t37;
+      return w2c_core_t38;
     }
     va_end(args);
   }
@@ -3397,7 +3422,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t38;
+      return w2c_core_t39;
     }
     va_end(args);
   }
@@ -3406,7 +3431,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t39;
+      return w2c_core_t40;
     }
     va_end(args);
   }
@@ -3415,7 +3440,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t40;
+      return w2c_core_t41;
     }
     va_end(args);
   }
@@ -3424,7 +3449,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t41;
+      return w2c_core_t42;
     }
     va_end(args);
   }
@@ -3433,7 +3458,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t42;
+      return w2c_core_t43;
     }
     va_end(args);
   }
@@ -3442,7 +3467,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t43;
+      return w2c_core_t44;
     }
     va_end(args);
   }
@@ -3451,7 +3476,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t44;
+      return w2c_core_t45;
     }
     va_end(args);
   }
@@ -3460,7 +3485,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_F64 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t45;
+      return w2c_core_t46;
     }
     va_end(args);
   }
@@ -3469,7 +3494,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_F64) {
       va_end(args);
-      return w2c_core_t46;
+      return w2c_core_t47;
     }
     va_end(args);
   }
@@ -3478,7 +3503,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t47;
+      return w2c_core_t48;
     }
     va_end(args);
   }
@@ -3487,7 +3512,7 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
-      return w2c_core_t48;
+      return w2c_core_t49;
     }
     va_end(args);
   }
@@ -3495,15 +3520,6 @@ wasm_rt_func_type_t wasm2c_core_get_func_type(uint32_t param_count, uint32_t res
   if (param_count == 4 && result_count == 4) {
     va_start(args, result_count);
     if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
-      va_end(args);
-      return w2c_core_t49;
-    }
-    va_end(args);
-  }
-  
-  if (param_count == 5 && result_count == 4) {
-    va_start(args, result_count);
-    if (true && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32 && va_arg(args, int) == WASM_RT_I32) {
       va_end(args);
       return w2c_core_t50;
     }
@@ -3707,7 +3723,7 @@ u32 w2c_core_out_get_0(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f77(instance, var_i0);
+  var_i0 = w2c_core_f78(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
@@ -3755,10 +3771,10 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13;
   f64 var_d1, var_d2, var_d3, var_d4;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_ii tmp = w2c_core_f78(instance);
+    struct wasm_multi_ii tmp = w2c_core_f79(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -3787,7 +3803,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
       } else {
         var_i0 = 0u;
       }
-      var_i0 = w2c_core_f29(instance, var_i0);
+      var_i0 = w2c_core_f30(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = 0u;
@@ -3820,7 +3836,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
       } else {
         var_i0 = 0u;
       }
-      var_i0 = w2c_core_f29(instance, var_i0);
+      var_i0 = w2c_core_f30(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = 0u;
@@ -3836,7 +3852,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i1 = var_l4;
   var_i0 -= var_i1;
   var_l1 = var_i0;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = var_l1;
@@ -3895,14 +3911,14 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
       if (var_i0) {goto var_L12;}
   }
   var_i0 = 33u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_l3;
   var_i1 = var_l1;
   var_i2 = 17044607u;
   var_i3 = 13u;
-  var_i0 = w2c_core_f52(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f53(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = var_l2;
@@ -3948,7 +3964,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i1 = var_l1;
   var_i2 = 0u;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -3964,7 +3980,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i1 = var_l1;
   var_i2 = var_l22;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -3980,7 +3996,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i1 = var_l1;
   var_i2 = var_l22;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -3993,7 +4009,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i2 = var_l1;
   var_i3 = var_l22;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4007,7 +4023,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i2 = var_l1;
   var_i3 = var_l34;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4021,7 +4037,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i2 = var_l1;
   var_i3 = var_l37;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4035,7 +4051,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i2 = var_l1;
   var_i3 = var_l40;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4049,7 +4065,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i2 = var_l1;
   var_i3 = var_l43;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4064,7 +4080,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i3 = var_l46;
   var_l3 = var_i3;
   {
-    struct wasm_multi_iii tmp = w2c_core_f28(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iii tmp = w2c_core_f29(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4090,7 +4106,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     var_i2 = var_l19;
     var_i3 = 17039714u;
     var_i4 = 2u;
-    var_i1 = w2c_core_f52(instance, var_i1, var_i2, var_i3, var_i4);
+    var_i1 = w2c_core_f53(instance, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_i1 = !(var_i1);
@@ -4120,31 +4136,31 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   if (var_i1) {goto var_B10;}
   var_i1 = var_l21;
   var_i2 = 3u;
-  var_i0 = w2c_core_f27(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f28(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i0 = var_l25;
   var_i1 = var_l33;
   var_i2 = 3u;
-  var_i0 = w2c_core_f27(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f28(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l19 = var_i0;
   var_i0 = var_l27;
   var_i1 = var_l36;
   var_i2 = 2u;
-  var_i0 = w2c_core_f27(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f28(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l23 = var_i0;
   var_i0 = var_l30;
   var_i1 = var_l39;
   var_i2 = 2u;
-  var_i0 = w2c_core_f27(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f28(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l24 = var_i0;
   var_i0 = var_l50;
   var_i1 = var_l42;
   var_i2 = 3u;
-  var_i0 = w2c_core_f27(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f28(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l27 = var_i0;
   var_i1 = var_l7;
@@ -4179,7 +4195,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
       var_i1 = var_l25;
       var_i2 = var_l30;
       var_i3 = var_l4;
-      var_i0 = w2c_core_f52(instance, var_i0, var_i1, var_i2, var_i3);
+      var_i0 = w2c_core_f53(instance, var_i0, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     }
     var_l26 = var_i0;
@@ -4239,7 +4255,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i0 = var_l5;
   var_i1 = var_l25;
   var_i2 = 77u;
-  var_i0 = w2c_core_f30(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f31(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i0 = var_l7;
@@ -4259,7 +4275,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i4 = var_l5;
   var_i5 = var_l25;
   var_i6 = 83u;
-  var_i4 = w2c_core_f30(instance, var_i4, var_i5, var_i6);
+  var_i4 = w2c_core_f31(instance, var_i4, var_i5, var_i6);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i4;
   var_i5 = var_l1;
@@ -4274,7 +4290,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_i3 = var_l5;
   var_i4 = var_l25;
   var_i5 = 67u;
-  var_i3 = w2c_core_f30(instance, var_i3, var_i4, var_i5);
+  var_i3 = w2c_core_f31(instance, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i3;
   var_i1 = var_i3 ? var_i1 : var_i2;
@@ -4343,7 +4359,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
   var_l1 = var_i0;
   if (var_i0) {
     var_i0 = 37u;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l4 = var_i0;
     var_i1 = var_l1;
@@ -4444,7 +4460,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     var_i1 = 2166136261u;
     var_i2 = 17044782u;
     var_i3 = 7u;
-    var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+    var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i1;
     var_i1 = var_l1;
@@ -4453,68 +4469,68 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
       var_i1 = var_p0;
       var_i2 = 17044607u;
       var_i3 = 13u;
-      var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+      var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       goto var_B25;
     }
     var_i1 = var_p0;
     var_i2 = 17044779u;
     var_i3 = 3u;
-    var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+    var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 1u;
     var_i2 += var_i3;
     var_i2 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 2u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f63(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 6u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f63(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 10u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f63(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 14u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f63(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 18u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f63(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i1;
     var_i1 = var_l1;
@@ -4541,7 +4557,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     if (var_i1) {
       var_i1 = var_p0;
       var_i2 = 78u;
-      var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f59(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i1;
     }
@@ -4552,7 +4568,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     if (var_i1) {
       var_i1 = var_p0;
       var_i2 = 77u;
-      var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f59(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i1;
     }
@@ -4563,7 +4579,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     if (var_i1) {
       var_i1 = var_p0;
       var_i2 = 83u;
-      var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f59(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i1;
     }
@@ -4574,13 +4590,13 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     if (var_i1) {
       var_i1 = var_p0;
       var_i2 = 67u;
-      var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f59(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i1 = var_p0;
     }
     var_i2 = 45u;
-    var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f59(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l1;
     var_i3 = 25u;
@@ -4589,19 +4605,19 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
     var_i3 = var_p0;
     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-    var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+    var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_B25:;
     var_i2 = 17041510u;
     var_i3 = 1u;
-    var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+    var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l6;
-    var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f63(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l19 = var_i1;
     var_i1 = 7u;
-    var_i1 = w2c_core_f39(instance, var_i1);
+    var_i1 = w2c_core_f40(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l3 = var_i1;
     var_i1 = 1u;
@@ -4653,18 +4669,18 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
         var_i2 = var_l5;
         var_i1 += var_i2;
-        var_i2 = w2c_core_f21(instance);
+        var_i2 = w2c_core_f22(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = var_i1 == var_i2;
         if (var_i1) {
           var_i1 = var_l5;
-          w2c_core_f25(instance, var_i1);
+          w2c_core_f26(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i1 = var_l5;
           var_i2 = 1u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l5 = var_i1;
           var_i1 = var_l3;
@@ -4763,7 +4779,7 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     var_i6 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6));
     var_i7 = var_l3;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i7);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i7);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i7 = tmp.i0;
       var_i8 = tmp.i1;
@@ -4826,9 +4842,9 @@ u32 w2c_core_generate_0(w2c_core* instance, u32 var_p0) {
     var_i1 = var_l18;
     i32_store8_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 36u, var_i1);
     var_i0 = var_l4;
-    var_i0 = w2c_core_f112(instance, var_i0);
+    var_i0 = w2c_core_f113(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-    var_i0 = w2c_core_f93(instance, var_i0);
+    var_i0 = w2c_core_f94(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 0u;
     instance->w2c_g0 = var_i1;
@@ -4852,7 +4868,7 @@ u32 w2c_core_generate_spec_0(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   f64 var_d1;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p2;
   var_i1 = 0u;
@@ -4882,11 +4898,11 @@ u32 w2c_core_generate_spec_0(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var
     goto var_B0;
   }
   var_i0 = 37u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f79(instance);
+    struct wasm_multi_ii tmp = w2c_core_f80(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -4940,9 +4956,9 @@ u32 w2c_core_generate_spec_0(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var
   var_i1 = var_i1 == var_i2;
   i32_store8_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 36u, var_i1);
   var_i0 = var_l10;
-  var_i0 = w2c_core_f112(instance, var_i0);
+  var_i0 = w2c_core_f113(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f93(instance, var_i0);
+  var_i0 = w2c_core_f94(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   instance->w2c_g0 = var_i1;
@@ -4962,9 +4978,9 @@ f64 w2c_core_measure_0(w2c_core* instance, u32 var_p0) {
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13;
   f64 var_d0;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f92(instance);
+  var_i0 = w2c_core_f93(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   if (var_i0) {
@@ -4991,7 +5007,7 @@ f64 w2c_core_measure_0(w2c_core* instance, u32 var_p0) {
     var_i10 = var_l1;
     var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 37u);
     {
-      struct wasm_multi_ii tmp = w2c_core_f79(instance);
+      struct wasm_multi_ii tmp = w2c_core_f80(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i11 = tmp.i0;
       var_i12 = tmp.i1;
@@ -5000,7 +5016,7 @@ f64 w2c_core_measure_0(w2c_core* instance, u32 var_p0) {
     var_l2 = var_i11;
     var_i12 = var_l3;
     var_i13 = var_p0;
-    var_d0 = w2c_core_f270(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+    var_d0 = w2c_core_f271(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 0u;
     instance->w2c_g0 = var_i1;
@@ -5022,7 +5038,7 @@ f64 w2c_core_target_challenge_0(w2c_core* instance, f64 var_p0) {
   (void)wasm_rt_local_memory_size;
   f64 var_d0;
   var_d0 = var_p0;
-  var_d0 = w2c_core_f33(instance, var_d0);
+  var_d0 = w2c_core_f34(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_d0;
@@ -5036,7 +5052,7 @@ f64 w2c_core_win_ceiling_0(w2c_core* instance, f64 var_p0) {
   (void)wasm_rt_local_memory_size;
   f64 var_d0;
   var_d0 = var_p0;
-  var_d0 = w2c_core_f34(instance, var_d0);
+  var_d0 = w2c_core_f35(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_d0;
@@ -5055,10 +5071,10 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5117,14 +5133,14 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
   var_i8 = var_l10;
   var_i9 = var_l11;
   var_i10 = var_l12;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l13;
   var_l28 = var_i1;
   var_i2 = var_l25;
   var_i3 = var_p0;
   {
-    struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+    struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5149,7 +5165,7 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
     var_l32 = var_i0;
     var_i0 = 17961192u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -5161,7 +5177,7 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
     var_l17 = var_i0;
     var_i1 = 3u;
     var_i0 <<= (var_i1 & 31);
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l26 = var_i0;
     var_i0 = var_l17;
@@ -5199,7 +5215,7 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
         goto var_L3;
       }
     var_i0 = 21u;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l1 = var_i0;
     var_i1 = var_l28;
@@ -5208,7 +5224,7 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
     var_i4 = var_l31;
     var_i5 = var_l30;
     {
-      struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+      struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -5239,7 +5255,7 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
     var_i1 = 9u;
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-    w2c_core_f80(instance, var_i0);
+    w2c_core_f81(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l1;
     var_i1 = 13u;
@@ -5248,7 +5264,7 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     var_i1 = var_l17;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
-    w2c_core_f94(instance, var_i0, var_i1);
+    w2c_core_f95(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
@@ -5277,11 +5293,11 @@ u32 w2c_core_tap_0(w2c_core* instance, u32 var_p0) {
     if (var_i0) {
       var_i0 = var_p0;
       var_i1 = var_l19;
-      w2c_core_f94(instance, var_i0, var_i1);
+      w2c_core_f95(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = 0u;
-      w2c_core_f80(instance, var_i0);
+      w2c_core_f81(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     }
     var_i0 = var_l1;
@@ -5337,10 +5353,10 @@ u32 w2c_core_all_free_0(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5383,11 +5399,11 @@ u32 w2c_core_all_free_0(w2c_core* instance) {
   var_i8 = var_l8;
   var_i9 = var_l9;
   var_i10 = var_l10;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l11;
   var_i2 = var_l12;
-  var_i0 = w2c_core_f252(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f253(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   var_i0 = !(var_i0);
@@ -5408,10 +5424,10 @@ u32 w2c_core_replay_0(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5454,14 +5470,14 @@ u32 w2c_core_replay_0(w2c_core* instance) {
   var_i8 = var_l8;
   var_i9 = var_l9;
   var_i10 = var_l10;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l13;
   var_i2 = var_l14;
   var_i3 = var_l11;
   var_i4 = var_l12;
   {
-    struct wasm_multi_iiiiii tmp = w2c_core_f253(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5479,7 +5495,7 @@ u32 w2c_core_replay_0(w2c_core* instance) {
   var_i1 = 0u;
   instance->w2c_g4 = var_i1;
   var_i1 = var_l16;
-  w2c_core_f80(instance, var_i1);
+  w2c_core_f81(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   instance->w2c_g0 = var_i1;
@@ -5501,10 +5517,10 @@ void w2c_core_frozen_0(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5547,7 +5563,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
   var_i8 = var_l12;
   var_i9 = var_l13;
   var_i10 = var_l14;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l0 = var_i0;
   var_i0 = var_l15;
@@ -5555,7 +5571,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
   var_i0 = var_l16;
   var_l1 = var_i0;
   var_i0 = var_l0;
-  var_i0 = w2c_core_f251(instance, var_i0);
+  var_i0 = w2c_core_f252(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = var_l0;
@@ -5578,14 +5594,14 @@ void w2c_core_frozen_0(w2c_core* instance) {
       var_i5 = 67u;
       var_i4 += var_i5;
       var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
-      var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+      var_i0 = w2c_core_f118(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l0 = var_i0;
-      var_i0 = w2c_core_f120(instance, var_i0);
+      var_i0 = w2c_core_f121(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l0;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-      var_i0 = w2c_core_f40(instance, var_i0);
+      var_i0 = w2c_core_f41(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l1 = var_i0;
       var_i0 = var_l0;
@@ -5616,7 +5632,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
           if (var_i0) {
             var_i0 = var_l1;
             var_i1 = var_l2;
-            w2c_core_f46(instance, var_i0, var_i1);
+            w2c_core_f47(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i0 = var_l2;
@@ -5629,7 +5645,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
       }
       var_i0 = var_l1;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -5653,17 +5669,17 @@ void w2c_core_frozen_0(w2c_core* instance) {
     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
     var_i4 = var_l3;
     var_i5 = var_l1;
-    var_i0 = w2c_core_f154(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+    var_i0 = w2c_core_f155(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l0 = var_i0;
-    var_i0 = w2c_core_f159(instance, var_i0);
+    var_i0 = w2c_core_f160(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l3 = var_i0;
     var_i0 = var_l0;
     var_i1 = 4u;
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-    var_i0 = w2c_core_f40(instance, var_i0);
+    var_i0 = w2c_core_f41(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l1 = var_i0;
     var_i0 = var_l0;
@@ -5701,7 +5717,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
         if (var_i0) {
           var_i0 = var_l1;
           var_i1 = var_l2;
-          w2c_core_f46(instance, var_i0, var_i1);
+          w2c_core_f47(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_i0 = var_l2;
@@ -5714,7 +5730,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
     }
     var_i0 = var_l1;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -5722,10 +5738,10 @@ void w2c_core_frozen_0(w2c_core* instance) {
     goto var_B0;
   }
   var_i0 = var_l1;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l22 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 1u;
   var_l19 = var_i1;
@@ -5733,7 +5749,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
   var_i2 = var_l3;
   var_i3 = var_l1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i2, var_i3);
+    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = tmp.i0;
     var_i3 = tmp.i1;
@@ -5743,7 +5759,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
   var_l2 = var_i2;
   var_i3 = var_l21;
   var_l3 = var_i3;
-  var_i1 = w2c_core_f241(instance, var_i1, var_i2, var_i3);
+  var_i1 = w2c_core_f242(instance, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l23 = var_i1;
   var_L10: 
@@ -5780,7 +5796,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
             var_i4 = var_l1;
             var_i5 = var_l23;
             {
-              struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+              struct wasm_multi_iiii tmp = w2c_core_f248(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -5804,7 +5820,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
               var_i1 = var_l0;
               var_i2 = var_l2;
               var_i3 = var_l3;
-              var_i1 = w2c_core_f241(instance, var_i1, var_i2, var_i3);
+              var_i1 = w2c_core_f242(instance, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l23 = var_i1;
               var_i1 = 1u;
@@ -5833,7 +5849,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
       if (var_i1) {
         var_i1 = var_l22;
         var_i2 = var_l1;
-        w2c_core_f46(instance, var_i1, var_i2);
+        w2c_core_f47(instance, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i1 = var_l2;
@@ -5852,14 +5868,14 @@ void w2c_core_frozen_0(w2c_core* instance) {
     }
   var_i1 = var_l22;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
   }
   var_l21 = var_i2;
   var_l20 = var_i1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l20;
   var_i1 = var_l21;
@@ -5876,7 +5892,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
     if (var_i0) {
       var_i0 = var_l2;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-      w2c_core_f80(instance, var_i0);
+      w2c_core_f81(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l2;
       var_i1 = 4u;
@@ -5896,9 +5912,7 @@ void w2c_core_frozen_0(w2c_core* instance) {
 void w2c_core_guide_0(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, 
       var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, 
-      var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, 
-      var_l24 = 0, var_l25 = 0, var_l26 = 0, var_l27 = 0, var_l28 = 0, var_l29 = 0, var_l30 = 0, var_l31 = 0, 
-      var_l32 = 0, var_l33 = 0;
+      var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -5906,10 +5920,10 @@ void w2c_core_guide_0(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -5952,164 +5966,45 @@ void w2c_core_guide_0(w2c_core* instance) {
   var_i8 = var_l8;
   var_i9 = var_l9;
   var_i10 = var_l10;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
-  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_l27 = var_i0;
-  var_i0 = var_l14;
-  var_l18 = var_i0;
-  var_i0 = w2c_core_f40(instance, var_i0);
-  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_l28 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l11;
-  var_l30 = var_i1;
-  var_l15 = var_i1;
-  var_i1 = var_l12;
-  var_l31 = var_i1;
-  var_l17 = var_i1;
-  var_i1 = var_l18;
-  var_l16 = var_i1;
-  var_i1 = var_l13;
-  var_l32 = var_i1;
-  var_l24 = var_i1;
-  var_L1: 
-    var_i1 = var_l16;
-    var_i1 = !(var_i1);
-    if (var_i1) {goto var_B2;}
-    var_i1 = var_l24;
-    var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_l23 = var_i1;
-    var_i2 = var_l17;
-    var_i1 = var_i1 < var_i2;
-    if (var_i1) {
-      var_i1 = var_l15;
-      var_i2 = var_l23;
-      var_i3 = 3u;
-      var_i2 <<= (var_i3 & 31);
-      var_i1 += var_i2;
-      var_l33 = var_i1;
-      var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-      var_i2 = var_l33;
-      var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-    } else {
-      var_i1 = 0u;
-      var_i2 = 0u;
-    }
-    if (var_i1) {
-      var_i1 = var_l27;
-      var_i2 = var_l15;
-      var_i3 = var_l17;
-      var_i4 = var_l23;
-      {
-        struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i1, var_i2, var_i3, var_i4);
-        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-        var_i1 = tmp.i0;
-        var_i2 = tmp.i1;
-        var_i3 = tmp.i2;
-        var_i4 = tmp.i3;
-      }
-      var_l22 = var_i4;
-      var_l21 = var_i3;
-      var_l20 = var_i2;
-      var_l19 = var_i1;
-      var_i2 = 3u;
-      var_i1 = var_i1 == var_i2;
-      if (var_i1) {goto var_B2;}
-      var_i1 = var_l28;
-      var_i2 = var_l23;
-      w2c_core_f46(instance, var_i1, var_i2);
-      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-      var_i1 = var_l15;
-      var_i2 = var_l17;
-      var_i3 = var_l23;
-      var_i4 = var_l21;
-      var_i5 = var_l22;
-      {
-        struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
-        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-        var_i1 = tmp.i0;
-        var_i2 = tmp.i1;
-      }
-      var_l26 = var_i2;
-      var_l25 = var_i1;
-      var_l15 = var_i1;
-      var_i1 = var_l26;
-      var_l17 = var_i1;
-    }
-    var_i1 = var_l24;
-    var_i2 = 4u;
-    var_i1 += var_i2;
-    var_l24 = var_i1;
-    var_i1 = var_l16;
-    var_i2 = 1u;
-    var_i1 -= var_i2;
-    var_l16 = var_i1;
-    goto var_L1;
-    var_B2:;
-  var_i1 = var_l15;
-  var_i2 = var_l17;
-  var_i1 = w2c_core_f96(instance, var_i1, var_i2);
-  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_l16 = var_i1;
-  w2c_core_f22(instance, var_i0);
-  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = var_l16;
-  if (var_i0) {
-    var_i0 = 2u;
-    var_i1 = var_l28;
-    {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
-      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-      var_i1 = tmp.i0;
-      var_i2 = tmp.i1;
-    }
-    var_l26 = var_i2;
-    var_l25 = var_i1;
-    var_i2 = var_l26;
-    var_i3 = 0u;
-    goto var_B0;
-  }
-  var_i0 = var_l27;
-  var_i1 = var_l30;
-  var_i2 = var_l31;
-  var_i3 = 5000u;
-  var_i4 = var_l32;
-  var_i5 = var_l18;
+  var_i2 = var_l12;
+  var_i3 = var_l13;
+  var_i4 = var_l14;
   {
-    struct wasm_multi_iiii tmp = w2c_core_f255(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+    struct wasm_multi_iiii tmp = w2c_core_f276(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
     var_i2 = tmp.i2;
     var_i3 = tmp.i3;
   }
-  var_B0:;
-  var_l22 = var_i3;
-  var_l21 = var_i2;
-  var_l20 = var_i1;
+  var_l18 = var_i3;
+  var_l17 = var_i2;
+  var_l16 = var_i1;
+  var_l15 = var_i0;
   var_l19 = var_i0;
-  var_l16 = var_i0;
-  var_i0 = var_l22;
-  var_i1 = var_l21;
-  var_l18 = var_i1;
-  var_i1 = var_l20;
-  var_l15 = var_i1;
+  var_i0 = var_l18;
+  var_i1 = var_l17;
+  var_l20 = var_i1;
+  var_i1 = var_l16;
+  var_l21 = var_i1;
   var_i1 = 0u;
   instance->w2c_g4 = var_i1;
-  var_i1 = var_l16;
+  var_i1 = var_l19;
   var_i2 = 2u;
   var_i1 = var_i1 == var_i2;
   if (var_i1) {
     var_i1 = 1u;
   } else {
-    var_i1 = var_l16;
+    var_i1 = var_l19;
     var_i2 = 1u;
     var_i1 = var_i1 == var_i2;
     if (var_i1) {
       var_i1 = 0u;
     } else {
-      var_i1 = var_l16;
+      var_i1 = var_l19;
       if (var_i1) {
         UNREACHABLE;
       } else {
@@ -6117,26 +6012,550 @@ void w2c_core_guide_0(w2c_core* instance) {
       }
     }
   }
-  w2c_core_f80(instance, var_i1);
+  w2c_core_f81(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  w2c_core_f80(instance, var_i0);
+  w2c_core_f81(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_L9: 
-    var_i0 = var_l18;
+  var_L3: 
+    var_i0 = var_l20;
     if (var_i0) {
-      var_i0 = var_l15;
+      var_i0 = var_l21;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-      w2c_core_f80(instance, var_i0);
+      w2c_core_f81(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-      var_i0 = var_l15;
+      var_i0 = var_l21;
       var_i1 = 4u;
       var_i0 += var_i1;
-      var_l15 = var_i0;
-      var_i0 = var_l18;
+      var_l21 = var_i0;
+      var_i0 = var_l20;
       var_i1 = 1u;
       var_i0 -= var_i1;
-      var_l18 = var_i0;
-      goto var_L9;
+      var_l20 = var_i0;
+      goto var_L3;
+    }
+  var_i0 = 0u;
+  instance->w2c_g0 = var_i0;
+  FUNC_EPILOGUE;
+}
+
+void w2c_core_wander_0(w2c_core* instance, u32 var_p0) {
+  u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
+      var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, 
+      var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, 
+      var_l25 = 0, var_l26 = 0, var_l27 = 0, var_l28 = 0, var_l29 = 0, var_l30 = 0, var_l31 = 0, var_l32 = 0, 
+      var_l33 = 0, var_l34 = 0, var_l35 = 0, var_l36 = 0, var_l37 = 0, var_l38 = 0;
+  FUNC_PROLOGUE;
+  uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
+  uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  (void)wasm_rt_local_memory_base;
+  (void)wasm_rt_local_memory_size;
+  u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
+      var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
+  w2c_core_f24(instance);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  {
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
+    wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+    var_i0 = tmp.i0;
+    var_i1 = tmp.i1;
+    var_i2 = tmp.i2;
+    var_i3 = tmp.i3;
+    var_i4 = tmp.i4;
+    var_i5 = tmp.i5;
+    var_i6 = tmp.i6;
+    var_i7 = tmp.i7;
+    var_i8 = tmp.i8;
+    var_i9 = tmp.i9;
+    var_i10 = tmp.i10;
+    var_i11 = tmp.i11;
+    var_i12 = tmp.i12;
+    var_i13 = tmp.i13;
+    var_i14 = tmp.i14;
+  }
+  var_l21 = var_i14;
+  var_l20 = var_i13;
+  var_l19 = var_i12;
+  var_l18 = var_i11;
+  var_l17 = var_i10;
+  var_l16 = var_i9;
+  var_l15 = var_i8;
+  var_l14 = var_i7;
+  var_l13 = var_i6;
+  var_l12 = var_i5;
+  var_l11 = var_i4;
+  var_l10 = var_i3;
+  var_l9 = var_i2;
+  var_l8 = var_i1;
+  var_l7 = var_i0;
+  var_i1 = var_l8;
+  var_i2 = var_l9;
+  var_i3 = var_l10;
+  var_i4 = var_l11;
+  var_i5 = var_l12;
+  var_i6 = var_l13;
+  var_i7 = var_l14;
+  var_i8 = var_l15;
+  var_i9 = var_l16;
+  var_i10 = var_l17;
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l30 = var_i0;
+  var_i1 = var_l18;
+  var_l22 = var_i1;
+  var_i2 = var_l19;
+  var_l26 = var_i2;
+  var_i3 = var_l20;
+  var_i4 = var_l21;
+  {
+    struct wasm_multi_iiii tmp = w2c_core_f276(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+    var_i0 = tmp.i0;
+    var_i1 = tmp.i1;
+    var_i2 = tmp.i2;
+    var_i3 = tmp.i3;
+  }
+  var_l5 = var_i3;
+  var_l4 = var_i2;
+  var_l3 = var_i1;
+  var_l2 = var_i0;
+  var_l23 = var_i0;
+  var_i1 = var_l3;
+  var_l1 = var_i1;
+  var_i2 = var_l4;
+  var_l6 = var_i2;
+  var_i3 = var_l5;
+  var_i4 = var_l23;
+  var_i5 = 2u;
+  var_i4 = var_i4 != var_i5;
+  if (var_i4) {goto var_B0;}
+  var_i0 = var_l26;
+  var_i1 = 1u;
+  var_i0 <<= (var_i1 & 31);
+  var_l34 = var_i0;
+  var_i1 = 5002u;
+  var_i0 += var_i1;
+  var_i0 = w2c_core_f41(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l33 = var_i0;
+  var_i0 = w2c_core_f22(instance);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l35 = var_i0;
+  var_i0 = var_p0;
+  var_i0 = w2c_core_f54(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l36 = var_i0;
+  var_i0 = 20008u;
+  var_i0 = w2c_core_f25(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l31 = var_i0;
+  var_L1: 
+    var_i0 = var_l6;
+    if (var_i0) {
+      var_i0 = var_l31;
+      var_i1 = var_l25;
+      var_i2 = 2u;
+      var_i1 <<= (var_i2 & 31);
+      var_i0 += var_i1;
+      var_i1 = var_l1;
+      var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
+      i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
+      var_i0 = var_l25;
+      var_i1 = 1u;
+      var_i0 += var_i1;
+      var_l25 = var_i0;
+      var_i0 = var_l1;
+      var_i1 = 4u;
+      var_i0 += var_i1;
+      var_l1 = var_i0;
+      var_i0 = var_l6;
+      var_i1 = 1u;
+      var_i0 -= var_i1;
+      var_l6 = var_i0;
+      goto var_L1;
+    }
+  var_i0 = var_l26;
+  var_i1 = 2u;
+  var_i0 <<= (var_i1 & 31);
+  var_i0 = w2c_core_f25(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l32 = var_i0;
+  var_i0 = var_l26;
+  var_l6 = var_i0;
+  var_i0 = var_l34;
+  if (var_i0) {
+    var_L4: 
+      var_i0 = var_l22;
+      var_i1 = var_l6;
+      var_i0 = w2c_core_f97(instance, var_i0, var_i1);
+      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+      if (var_i0) {goto var_B5;}
+      var_i0 = 0u;
+      var_l24 = var_i0;
+      var_i0 = 0u;
+      var_l1 = var_i0;
+      var_i0 = var_l26;
+      if (var_i0) {
+        var_L7: 
+          var_i0 = var_l1;
+          var_i1 = var_l6;
+          var_i0 = var_i0 < var_i1;
+          if (var_i0) {
+            var_i0 = var_l22;
+            var_i1 = var_l1;
+            var_i2 = 3u;
+            var_i1 <<= (var_i2 & 31);
+            var_i0 += var_i1;
+            var_p0 = var_i0;
+            var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
+            var_i1 = var_p0;
+            var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
+          } else {
+            var_i0 = 0u;
+            var_i1 = 0u;
+          }
+          if (var_i0) {
+            var_i0 = var_l32;
+            var_i1 = var_l24;
+            var_i2 = 2u;
+            var_i1 <<= (var_i2 & 31);
+            var_i0 += var_i1;
+            var_i1 = var_l1;
+            i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
+            var_i0 = var_l24;
+            var_i1 = 1u;
+            var_i0 += var_i1;
+            var_l24 = var_i0;
+          }
+          var_i0 = var_l1;
+          var_i1 = 1u;
+          var_i0 += var_i1;
+          var_l1 = var_i0;
+          var_i1 = var_l26;
+          var_i0 = var_i0 < var_i1;
+          if (var_i0) {goto var_L7;}
+      }
+      var_i0 = 0u;
+      var_l23 = var_i0;
+      var_i0 = var_l24;
+      if (var_i0) {
+        var_L11: 
+          var_i0 = var_l36;
+          var_i1 = var_l24;
+          var_i2 = var_l23;
+          var_i1 -= var_i2;
+          var_i0 = w2c_core_f56(instance, var_i0, var_i1);
+          wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+          var_i1 = var_l23;
+          var_i0 += var_i1;
+          var_p0 = var_i0;
+          var_i0 = var_l32;
+          var_i1 = var_l23;
+          var_i2 = 2u;
+          var_i1 <<= (var_i2 & 31);
+          var_i0 += var_i1;
+          var_l1 = var_i0;
+          var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
+          var_l27 = var_i0;
+          var_i0 = var_l1;
+          var_i1 = var_l32;
+          var_i2 = var_p0;
+          var_i3 = 2u;
+          var_i2 <<= (var_i3 & 31);
+          var_i1 += var_i2;
+          var_p0 = var_i1;
+          var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
+          i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
+          var_i0 = var_p0;
+          var_i1 = var_l27;
+          i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
+          var_i0 = var_l23;
+          var_i1 = 1u;
+          var_i0 += var_i1;
+          var_l23 = var_i0;
+          var_i1 = var_l24;
+          var_i0 = var_i0 < var_i1;
+          if (var_i0) {goto var_L11;}
+      }
+      var_i0 = 4294967295u;
+      var_l1 = var_i0;
+      var_i0 = 0u;
+      var_l23 = var_i0;
+      var_i0 = var_l24;
+      if (var_i0) {
+        var_L13: 
+          var_i0 = var_l32;
+          var_i1 = var_l23;
+          var_i2 = 2u;
+          var_i1 <<= (var_i2 & 31);
+          var_i0 += var_i1;
+          var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
+          var_p0 = var_i0;
+          var_i0 = w2c_core_f22(instance);
+          wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+          var_i1 = var_l30;
+          var_i2 = var_l22;
+          var_i3 = var_l6;
+          var_i4 = var_p0;
+          {
+            struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i1, var_i2, var_i3, var_i4);
+            wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+            var_i1 = tmp.i0;
+            var_i2 = tmp.i1;
+            var_i3 = tmp.i2;
+            var_i4 = tmp.i3;
+          }
+          var_l5 = var_i4;
+          var_l4 = var_i3;
+          var_l3 = var_i2;
+          var_l2 = var_i1;
+          var_i2 = 3u;
+          var_i1 = var_i1 != var_i2;
+          if (var_i1) {
+            var_i1 = var_l30;
+            var_i2 = var_l22;
+            var_i3 = var_l6;
+            var_i4 = var_p0;
+            var_i5 = var_l4;
+            var_i6 = var_l5;
+            {
+              struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+              wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+              var_i2 = tmp.i0;
+              var_i3 = tmp.i1;
+            }
+            var_l29 = var_i3;
+            var_l28 = var_i2;
+            var_i3 = var_l29;
+            var_i4 = var_l31;
+            var_i5 = var_l25;
+            {
+              struct wasm_multi_iiii tmp = w2c_core_f276(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+              wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+              var_i1 = tmp.i0;
+              var_i2 = tmp.i1;
+              var_i3 = tmp.i2;
+              var_i4 = tmp.i3;
+            }
+            var_l5 = var_i4;
+            var_l4 = var_i3;
+            var_l3 = var_i2;
+            var_l2 = var_i1;
+            var_i2 = 2u;
+            var_i1 = var_i1 == var_i2;
+            if (var_i1) {
+              var_i1 = 0u;
+              var_l25 = var_i1;
+              var_i1 = var_l4;
+              var_l1 = var_i1;
+              var_i1 = var_l3;
+              var_l27 = var_i1;
+              var_L17: 
+                var_i1 = var_l1;
+                if (var_i1) {
+                  var_i1 = var_l31;
+                  var_i2 = var_l25;
+                  var_i3 = 2u;
+                  var_i2 <<= (var_i3 & 31);
+                  var_i1 += var_i2;
+                  var_i2 = var_l27;
+                  var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
+                  i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1), var_i2);
+                  var_i1 = var_l25;
+                  var_i2 = 1u;
+                  var_i1 += var_i2;
+                  var_l25 = var_i1;
+                  var_i1 = var_l27;
+                  var_i2 = 4u;
+                  var_i1 += var_i2;
+                  var_l27 = var_i1;
+                  var_i1 = var_l1;
+                  var_i2 = 1u;
+                  var_i1 -= var_i2;
+                  var_l1 = var_i1;
+                  goto var_L17;
+                }
+              var_i1 = var_p0;
+              var_l1 = var_i1;
+            }
+          }
+          w2c_core_f23(instance, var_i0);
+          wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+          var_i0 = var_l1;
+          var_i1 = 0u;
+          var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
+          if (var_i0) {goto var_B14;}
+          var_i0 = var_l23;
+          var_i1 = 1u;
+          var_i0 += var_i1;
+          var_l23 = var_i0;
+          var_i1 = var_l24;
+          var_i0 = var_i0 < var_i1;
+          if (var_i0) {goto var_L13;}
+          var_B14:;
+      }
+      var_i0 = var_l1;
+      var_i1 = 0u;
+      var_i0 = (u32)((s32)var_i0 < (s32)var_i1);
+      if (var_i0) {goto var_B5;}
+      var_i0 = var_l33;
+      var_i1 = var_l1;
+      w2c_core_f47(instance, var_i0, var_i1);
+      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+      var_i0 = var_l22;
+      var_i1 = var_l6;
+      var_i2 = var_l1;
+      var_i3 = var_l30;
+      var_i4 = var_l22;
+      var_i5 = var_l6;
+      var_i6 = var_l1;
+      {
+        struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i3, var_i4, var_i5, var_i6);
+        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+        var_i3 = tmp.i0;
+        var_i4 = tmp.i1;
+        var_i5 = tmp.i2;
+        var_i6 = tmp.i3;
+      }
+      var_l5 = var_i6;
+      var_l4 = var_i5;
+      var_l3 = var_i4;
+      var_l2 = var_i3;
+      var_i3 = var_l4;
+      var_i4 = var_l5;
+      {
+        struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+        var_i0 = tmp.i0;
+        var_i1 = tmp.i1;
+      }
+      var_l29 = var_i1;
+      var_l28 = var_i0;
+      var_l22 = var_i0;
+      var_i0 = var_l29;
+      var_l6 = var_i0;
+      var_i0 = var_l38;
+      var_i1 = 1u;
+      var_i0 += var_i1;
+      var_l38 = var_i0;
+      var_i1 = var_l34;
+      var_i0 = var_i0 < var_i1;
+      if (var_i0) {goto var_L4;}
+      var_B5:;
+  }
+  var_i0 = var_l22;
+  var_i1 = var_l6;
+  var_i0 = w2c_core_f97(instance, var_i0, var_i1);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_i0 = !(var_i0);
+  if (var_i0) {
+    var_i0 = var_l30;
+    var_i1 = var_l22;
+    var_i2 = var_l6;
+    var_i3 = var_l31;
+    var_i4 = var_l25;
+    {
+      struct wasm_multi_iiii tmp = w2c_core_f276(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+      var_i0 = tmp.i0;
+      var_i1 = tmp.i1;
+      var_i2 = tmp.i2;
+      var_i3 = tmp.i3;
+    }
+    var_l5 = var_i3;
+    var_l4 = var_i2;
+    var_l3 = var_i1;
+    var_l2 = var_i0;
+    var_i0 = var_l4;
+    var_p0 = var_i0;
+    var_i0 = var_l3;
+    var_l22 = var_i0;
+    var_L20: 
+      var_i0 = var_p0;
+      if (var_i0) {
+        var_i0 = var_l33;
+        var_i1 = var_l22;
+        var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
+        w2c_core_f47(instance, var_i0, var_i1);
+        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+        var_i0 = var_l22;
+        var_i1 = 4u;
+        var_i0 += var_i1;
+        var_l22 = var_i0;
+        var_i0 = var_p0;
+        var_i1 = 1u;
+        var_i0 -= var_i1;
+        var_p0 = var_i0;
+        goto var_L20;
+      }
+  }
+  var_i0 = 2u;
+  var_i1 = var_l33;
+  {
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
+    wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+    var_i1 = tmp.i0;
+    var_i2 = tmp.i1;
+  }
+  var_l29 = var_i2;
+  var_l28 = var_i1;
+  var_i2 = var_l29;
+  var_i3 = var_l35;
+  w2c_core_f23(instance, var_i3);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_i3 = 0u;
+  var_B0:;
+  var_l5 = var_i3;
+  var_l4 = var_i2;
+  var_l3 = var_i1;
+  var_l2 = var_i0;
+  var_l1 = var_i0;
+  var_i0 = var_l5;
+  var_i1 = var_l4;
+  var_l6 = var_i1;
+  var_i1 = var_l3;
+  var_p0 = var_i1;
+  var_i1 = 0u;
+  instance->w2c_g4 = var_i1;
+  var_i1 = var_l1;
+  var_i2 = 2u;
+  var_i1 = var_i1 == var_i2;
+  if (var_i1) {
+    var_i1 = 1u;
+  } else {
+    var_i1 = var_l1;
+    var_i2 = 1u;
+    var_i1 = var_i1 == var_i2;
+    if (var_i1) {
+      var_i1 = 0u;
+    } else {
+      var_i1 = var_l1;
+      if (var_i1) {
+        UNREACHABLE;
+      } else {
+        var_i1 = 4294967295u;
+      }
+    }
+  }
+  w2c_core_f81(instance, var_i1);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  w2c_core_f81(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_L25: 
+    var_i0 = var_l6;
+    if (var_i0) {
+      var_i0 = var_p0;
+      var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
+      w2c_core_f81(instance, var_i0);
+      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+      var_i0 = var_p0;
+      var_i1 = 4u;
+      var_i0 += var_i1;
+      var_p0 = var_i0;
+      var_i0 = var_l6;
+      var_i1 = 1u;
+      var_i0 -= var_i1;
+      var_l6 = var_i0;
+      goto var_L25;
     }
   var_i0 = 0u;
   instance->w2c_g0 = var_i0;
@@ -6154,10 +6573,10 @@ u32 w2c_core_knotted_0(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -6200,10 +6619,10 @@ u32 w2c_core_knotted_0(w2c_core* instance) {
   var_i8 = var_l8;
   var_i9 = var_l9;
   var_i10 = var_l10;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l19 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l17 = var_i0;
   var_i0 = var_l12;
@@ -6237,7 +6656,7 @@ u32 w2c_core_knotted_0(w2c_core* instance) {
         var_i2 = var_l16;
         var_i3 = var_l15;
         {
-          struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+          struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -6248,7 +6667,7 @@ u32 w2c_core_knotted_0(w2c_core* instance) {
         var_i0 = var_i0 != var_i1;
         if (var_i0) {
           var_i0 = var_l17;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = 0u;
           goto var_B0;
@@ -6263,7 +6682,7 @@ u32 w2c_core_knotted_0(w2c_core* instance) {
       if (var_i0) {goto var_L2;}
   }
   var_i0 = var_l17;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l21;
   var_B0:;
@@ -6289,10 +6708,10 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f89(instance);
+    struct wasm_multi_iiiiiiiiiiiiiii tmp = w2c_core_f90(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -6335,7 +6754,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
   var_i8 = var_l16;
   var_i9 = var_l17;
   var_i10 = var_l18;
-  var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i0;
   var_i0 = var_l19;
@@ -6372,7 +6791,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
   var_l26 = var_i1;
   var_i2 = 2u;
   var_i1 <<= (var_i2 & 31);
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l34 = var_i1;
   var_i1 = var_l26;
@@ -6401,10 +6820,10 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
   var_i1 = var_p0;
   var_l40 = var_i1;
   var_i1 = var_l26;
-  var_i1 = w2c_core_f40(instance, var_i1);
+  var_i1 = w2c_core_f41(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l31 = var_i1;
-  var_i1 = w2c_core_f21(instance);
+  var_i1 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l36 = var_i1;
   var_i1 = var_l5;
@@ -6419,7 +6838,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
   var_p0 = var_i1;
   var_i2 = 2u;
   var_i1 <<= (var_i2 & 31);
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l32 = var_i1;
   var_l2 = var_i1;
@@ -6453,7 +6872,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       var_i3 = var_p0;
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-      var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3);
+      var_i1 = w2c_core_f239(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = 2u;
       var_i1 <<= (var_i2 & 31);
@@ -6487,7 +6906,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       var_i3 = var_p0;
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-      var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3);
+      var_i1 = w2c_core_f239(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = 2u;
       var_i1 <<= (var_i2 & 31);
@@ -6511,7 +6930,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
       goto var_L7;
     }
   var_i0 = var_l26;
-  var_i0 = w2c_core_f26(instance, var_i0);
+  var_i0 = w2c_core_f27(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l37 = var_i0;
   var_L10: 
@@ -6524,7 +6943,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
       var_l1 = var_i0;
       if (var_i0) {
-        var_i0 = w2c_core_f21(instance);
+        var_i0 = w2c_core_f22(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l38 = var_i0;
         var_i0 = var_l3;
@@ -6538,11 +6957,11 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
         var_i1 = 3u;
         var_i0 <<= (var_i1 & 31);
         var_l25 = var_i0;
-        var_i0 = w2c_core_f24(instance, var_i0);
+        var_i0 = w2c_core_f25(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_p0 = var_i0;
         var_i0 = var_l25;
-        var_i0 = w2c_core_f24(instance, var_i0);
+        var_i0 = w2c_core_f25(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l25 = var_i0;
         var_i0 = 0u;
@@ -6580,7 +6999,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
             goto var_L14;
           }
         var_i0 = 4u;
-        var_i0 = w2c_core_f258(instance, var_i0);
+        var_i0 = w2c_core_f259(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l23 = var_i0;
         var_L16: 
@@ -6595,7 +7014,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           var_i0 = var_l6;
           var_i1 = 2u;
           var_i0 <<= (var_i1 & 31);
-          var_i0 = w2c_core_f24(instance, var_i0);
+          var_i0 = w2c_core_f25(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l7 = var_i0;
           var_i0 = 0u;
@@ -6618,7 +7037,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
               var_i3 = var_l3;
               var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-              var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3);
+              var_i1 = w2c_core_f239(instance, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
               var_i0 = var_l2;
@@ -6661,7 +7080,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l3;
           var_i2 = var_l7;
           var_i3 = var_l6;
-          var_i0 = w2c_core_f260(instance, var_i0, var_i1, var_i2, var_i3);
+          var_i0 = w2c_core_f261(instance, var_i0, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i0;
           var_i0 = 0u;
@@ -6697,7 +7116,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
             var_i1 = var_l4;
             var_i2 = 1u;
             var_i1 <<= (var_i2 & 31);
-            w2c_core_f257(instance, var_i0, var_i1);
+            w2c_core_f258(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = var_l4;
             if (var_i0) {
@@ -6724,7 +7143,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
                   var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
                   var_i4 = var_l24;
                   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
-                  var_i1 = w2c_core_f260(instance, var_i1, var_i2, var_i3, var_i4);
+                  var_i1 = w2c_core_f261(instance, var_i1, var_i2, var_i3, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i2 = 13u;
                   var_i1 *= var_i2;
@@ -6771,7 +7190,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
             var_i1 = var_l3;
             var_i2 = var_l7;
             var_i3 = var_l6;
-            var_i0 = w2c_core_f260(instance, var_i0, var_i1, var_i2, var_i3);
+            var_i0 = w2c_core_f261(instance, var_i0, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l1 = var_i0;
           }
@@ -6837,7 +7256,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           var_i0 = var_l5;
           var_i1 = var_l2;
           var_i2 = var_l24;
-          var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = 2u;
           var_i0 <<= (var_i1 & 31);
@@ -6858,7 +7277,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
             var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
             var_i1 = var_l31;
             var_i2 = var_l37;
-            w2c_core_f275(instance, var_i0, var_i1, var_i2);
+            w2c_core_f277(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = var_l5;
             var_i1 = 41u;
@@ -6870,7 +7289,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
               var_i0 <<= (var_i1 & 31);
               var_i1 = var_l3;
               var_i2 = var_l1;
-              var_i1 = w2c_core_f147(instance, var_i1, var_i2);
+              var_i1 = w2c_core_f148(instance, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 -= var_i1;
               var_i1 = 6u;
@@ -6878,7 +7297,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
               var_i1 = 6u;
               var_i0 = I32_REM_S(var_i0, var_i1);
               {
-                struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i0);
+                struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i0);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -6916,7 +7335,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l24;
           var_i2 += var_i3;
           var_l1 = var_i2;
-          var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = !(var_i0);
           if (var_i0) {goto var_B17;}
@@ -6925,10 +7344,10 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           var_i2 = var_l5;
           var_i3 = var_l3;
           var_i4 = var_l1;
-          var_i2 = w2c_core_f238(instance, var_i2, var_i3, var_i4);
+          var_i2 = w2c_core_f239(instance, var_i2, var_i3, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l4 = var_i2;
-          var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f69(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           if (var_i0) {goto var_B17;}
           var_i0 = var_l32;
@@ -6944,7 +7363,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
             var_i0 = var_l7;
             var_i1 = var_l31;
             var_i2 = var_l37;
-            w2c_core_f275(instance, var_i0, var_i1, var_i2);
+            w2c_core_f277(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i0 = var_l31;
@@ -7011,7 +7430,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           if (var_i0) {
             var_i0 = var_l25;
             var_i1 = var_l6;
-            w2c_core_f69(instance, var_i0, var_i1);
+            w2c_core_f70(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i0 = var_p0;
@@ -7021,7 +7440,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
           goto var_L16;
           var_B17:;
         var_i0 = var_l38;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l30;
@@ -7036,7 +7455,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
     }
   var_i0 = var_l31;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -7044,17 +7463,17 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
   var_l29 = var_i1;
   var_l28 = var_i0;
   var_i0 = var_l36;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l28;
   var_i1 = var_l29;
   goto var_B0;
   var_B9:;
   var_i0 = var_l38;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l36;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l34;
   var_i1 = var_l26;
@@ -7071,7 +7490,7 @@ void w2c_core_features_0(w2c_core* instance, u32 var_p0) {
     if (var_i0) {
       var_i0 = var_p0;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-      w2c_core_f80(instance, var_i0);
+      w2c_core_f81(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = 4u;
@@ -7099,9 +7518,9 @@ f64 w2c_core_bench_casual_0(w2c_core* instance, u32 var_p0) {
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13;
   f64 var_d0;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f92(instance);
+  var_i0 = w2c_core_f93(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   if (var_i0) {
@@ -7130,7 +7549,7 @@ f64 w2c_core_bench_casual_0(w2c_core* instance, u32 var_p0) {
     var_i11 = 18058024u;
     var_i12 = 5u;
     var_i13 = var_p0;
-    var_d0 = w2c_core_f270(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+    var_d0 = w2c_core_f271(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 0u;
     instance->w2c_g0 = var_i1;
@@ -7154,9 +7573,9 @@ u32 w2c_core_bench_par_0(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f92(instance);
+  var_i0 = w2c_core_f93(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l0 = var_i0;
   if (var_i0) {
@@ -7182,14 +7601,14 @@ u32 w2c_core_bench_par_0(w2c_core* instance) {
     var_i9 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i9) + 33u);
     var_i10 = var_l0;
     var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 37u);
-    var_i11 = w2c_core_f21(instance);
+    var_i11 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l11 = var_i11;
-    var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+    var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 0u;
     {
-      struct wasm_multi_iiiii tmp = w2c_core_f268(instance, var_i0, var_i1);
+      struct wasm_multi_iiiii tmp = w2c_core_f269(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -7200,7 +7619,7 @@ u32 w2c_core_bench_par_0(w2c_core* instance) {
     var_l12 = var_i2;
     var_i0 = var_l12;
     var_i1 = var_l11;
-    w2c_core_f22(instance, var_i1);
+    w2c_core_f23(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 0u;
     instance->w2c_g0 = var_i1;
@@ -7223,9 +7642,9 @@ u32 w2c_core_bench_solve_0(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10;
-  w2c_core_f23(instance);
+  w2c_core_f24(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f92(instance);
+  var_i0 = w2c_core_f93(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   if (var_i0) {
@@ -7253,12 +7672,12 @@ u32 w2c_core_bench_solve_0(w2c_core* instance, u32 var_p0) {
     var_i9 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i9) + 33u);
     var_i10 = var_l1;
     var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 37u);
-    var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+    var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l2;
     var_i2 = var_l3;
     {
-      struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i1, var_i2);
+      struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -7270,7 +7689,7 @@ u32 w2c_core_bench_solve_0(w2c_core* instance, u32 var_p0) {
     var_i4 = 8u;
     var_i5 = 0u;
     {
-      struct wasm_multi_iiii tmp = w2c_core_f255(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+      struct wasm_multi_iiii tmp = w2c_core_f256(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -7308,7 +7727,7 @@ u32 w2c_core_stack_peak_0(w2c_core* instance) {
   return var_i0;
 }
 
-u32 w2c_core_f21(w2c_core* instance) {
+u32 w2c_core_f22(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7322,7 +7741,7 @@ u32 w2c_core_f21(w2c_core* instance) {
   return var_i0;
 }
 
-void w2c_core_f22(w2c_core* instance, u32 var_p0) {
+void w2c_core_f23(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7336,7 +7755,7 @@ void w2c_core_f22(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f23(w2c_core* instance) {
+void w2c_core_f24(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7350,7 +7769,7 @@ void w2c_core_f23(w2c_core* instance) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f24(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f25(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7390,7 +7809,7 @@ u32 w2c_core_f24(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-void w2c_core_f25(w2c_core* instance, u32 var_p0) {
+void w2c_core_f26(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7419,7 +7838,7 @@ void w2c_core_f25(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f26(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f27(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7428,7 +7847,7 @@ u32 w2c_core_f26(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i1 = 0u;
@@ -7439,7 +7858,7 @@ u32 w2c_core_f26(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f27(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f28(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7501,7 +7920,7 @@ u32 w2c_core_f27(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_iii w2c_core_f28(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_iii w2c_core_f29(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7585,7 +8004,7 @@ struct wasm_multi_iii w2c_core_f28(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f29(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f30(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7611,7 +8030,7 @@ u32 w2c_core_f29(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f30(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7647,7 +8066,7 @@ u32 w2c_core_f30(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+struct wasm_multi_ii w2c_core_f32(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7659,7 +8078,7 @@ struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   var_i1 = var_p1;
   var_i2 = 91u;
   {
-    struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -7669,7 +8088,7 @@ struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   var_i1 = var_l5;
   var_i2 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -7679,7 +8098,7 @@ struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   var_i1 = var_l5;
   var_i2 = 44u;
   {
-    struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -7689,7 +8108,7 @@ struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   var_i1 = var_l5;
   var_i2 = var_p3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -7699,7 +8118,7 @@ struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   var_i1 = var_l5;
   var_i2 = 93u;
   {
-    struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -7713,7 +8132,7 @@ struct wasm_multi_ii w2c_core_f31(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   }
 }
 
-struct wasm_multi_ii w2c_core_f32(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f33(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7722,11 +8141,11 @@ struct wasm_multi_ii w2c_core_f32(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   u32 var_i0, var_i1, var_i2;
   var_i0 = var_p0;
   var_i1 = var_p2;
-  var_i0 = w2c_core_f58(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f59(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p1;
   var_i2 = var_p2;
-  var_i1 = w2c_core_f58(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f59(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   {
@@ -7737,7 +8156,7 @@ struct wasm_multi_ii w2c_core_f32(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   }
 }
 
-f64 w2c_core_f33(w2c_core* instance, f64 var_p0) {
+f64 w2c_core_f34(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7751,7 +8170,7 @@ f64 w2c_core_f33(w2c_core* instance, f64 var_p0) {
   var_d0 = FMAX(var_d0, var_d1);
   var_d1 = 100.0;
   var_d0 /= var_d1;
-  var_d0 = w2c_core_f75(instance, var_d0);
+  var_d0 = w2c_core_f76(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_d1 = 9.5;
   var_d0 *= var_d1;
@@ -7761,7 +8180,7 @@ f64 w2c_core_f33(w2c_core* instance, f64 var_p0) {
   return var_d0;
 }
 
-f64 w2c_core_f34(w2c_core* instance, f64 var_p0) {
+f64 w2c_core_f35(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7785,21 +8204,6 @@ f64 w2c_core_f34(w2c_core* instance, f64 var_p0) {
   return var_d0;
 }
 
-u32 w2c_core_f35(w2c_core* instance, u32 var_p0) {
-  FUNC_PROLOGUE;
-  uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
-  uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  (void)wasm_rt_local_memory_base;
-  (void)wasm_rt_local_memory_size;
-  u32 var_i0, var_i1;
-  var_i0 = var_p0;
-  var_i1 = 3u;
-  var_i0 = w2c_core_f277(instance, var_i0, var_i1);
-  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  FUNC_EPILOGUE;
-  return var_i0;
-}
-
 u32 w2c_core_f36(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7808,8 +8212,8 @@ u32 w2c_core_f36(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p0;
-  var_i1 = 4u;
-  var_i0 = w2c_core_f277(instance, var_i0, var_i1);
+  var_i1 = 3u;
+  var_i0 = w2c_core_f279(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
@@ -7823,8 +8227,8 @@ u32 w2c_core_f37(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p0;
-  var_i1 = 20u;
-  var_i0 = w2c_core_f278(instance, var_i0, var_i1);
+  var_i1 = 4u;
+  var_i0 = w2c_core_f279(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
@@ -7838,14 +8242,29 @@ u32 w2c_core_f38(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p0;
-  var_i1 = 12u;
-  var_i0 = w2c_core_f278(instance, var_i0, var_i1);
+  var_i1 = 20u;
+  var_i0 = w2c_core_f280(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
 u32 w2c_core_f39(w2c_core* instance, u32 var_p0) {
+  FUNC_PROLOGUE;
+  uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
+  uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  (void)wasm_rt_local_memory_base;
+  (void)wasm_rt_local_memory_size;
+  u32 var_i0, var_i1;
+  var_i0 = var_p0;
+  var_i1 = 12u;
+  var_i0 = w2c_core_f280(instance, var_i0, var_i1);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  FUNC_EPILOGUE;
+  return var_i0;
+}
+
+u32 w2c_core_f40(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7854,7 +8273,7 @@ u32 w2c_core_f39(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i1 = var_p0;
@@ -7862,7 +8281,7 @@ u32 w2c_core_f39(w2c_core* instance, u32 var_p0) {
   var_i3 = var_p0;
   var_i1 = var_i3 ? var_i1 : var_i2;
   var_p0 = var_i1;
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   var_i0 = var_l1;
@@ -7876,7 +8295,7 @@ u32 w2c_core_f39(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f40(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f41(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -7885,13 +8304,13 @@ u32 w2c_core_f40(w2c_core* instance, u32 var_p0) {
   u32 var_i0, var_i1;
   var_i0 = var_p0;
   var_i1 = 2u;
-  var_i0 = w2c_core_f277(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f279(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-void w2c_core_f41(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f42(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -7917,18 +8336,18 @@ void w2c_core_f41(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i1 = var_p0;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i0 += var_i1;
-    var_i1 = w2c_core_f21(instance);
+    var_i1 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_i0 == var_i1;
     if (var_i0) {
       var_i0 = var_l3;
-      w2c_core_f25(instance, var_i0);
+      w2c_core_f26(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l3;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l3 = var_i0;
       var_i0 = var_p0;
@@ -8003,7 +8422,7 @@ void w2c_core_f41(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f42(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+void w2c_core_f43(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8029,18 +8448,18 @@ void w2c_core_f42(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i1 = var_p0;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i0 += var_i1;
-    var_i1 = w2c_core_f21(instance);
+    var_i1 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_i0 == var_i1;
     if (var_i0) {
       var_i0 = var_l5;
-      w2c_core_f25(instance, var_i0);
+      w2c_core_f26(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l5;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l7 = var_i0;
       var_i0 = var_p0;
@@ -8133,7 +8552,7 @@ void w2c_core_f42(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f43(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+void w2c_core_f44(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, 
       var_l14 = 0;
   FUNC_PROLOGUE;
@@ -8160,18 +8579,18 @@ void w2c_core_f43(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i1 = var_p0;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i0 += var_i1;
-    var_i1 = w2c_core_f21(instance);
+    var_i1 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_i0 == var_i1;
     if (var_i0) {
       var_i0 = var_l6;
-      w2c_core_f25(instance, var_i0);
+      w2c_core_f26(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l6;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l8 = var_i0;
       var_i0 = var_p0;
@@ -8273,7 +8692,7 @@ void w2c_core_f43(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f44(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+void w2c_core_f45(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8299,18 +8718,18 @@ void w2c_core_f44(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i1 = var_p0;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i0 += var_i1;
-    var_i1 = w2c_core_f21(instance);
+    var_i1 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_i0 == var_i1;
     if (var_i0) {
       var_i0 = var_l4;
-      w2c_core_f25(instance, var_i0);
+      w2c_core_f26(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l4;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l4 = var_i0;
       var_i0 = var_p0;
@@ -8394,7 +8813,7 @@ void w2c_core_f44(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f45(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f46(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8417,18 +8836,18 @@ void w2c_core_f45(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     var_i1 = var_l2;
     var_i0 += var_i1;
-    var_i1 = w2c_core_f21(instance);
+    var_i1 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_i0 == var_i1;
     if (var_i0) {
       var_i0 = var_l2;
-      w2c_core_f25(instance, var_i0);
+      w2c_core_f26(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l2;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l2 = var_i0;
       var_i0 = var_p0;
@@ -8488,7 +8907,7 @@ void w2c_core_f45(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f46(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f47(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8514,18 +8933,18 @@ void w2c_core_f46(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i1 = var_p0;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i0 += var_i1;
-    var_i1 = w2c_core_f21(instance);
+    var_i1 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_i0 == var_i1;
     if (var_i0) {
       var_i0 = var_l2;
-      w2c_core_f25(instance, var_i0);
+      w2c_core_f26(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l2;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l2 = var_i0;
       var_i0 = var_p0;
@@ -8590,7 +9009,7 @@ void w2c_core_f46(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f47(w2c_core* instance, u32 var_p0) {
+void w2c_core_f48(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8629,7 +9048,7 @@ void w2c_core_f47(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f48(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f49(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8666,7 +9085,7 @@ u32 w2c_core_f48(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f49(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f50(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8697,7 +9116,7 @@ u32 w2c_core_f49(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f50(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f51(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8719,7 +9138,7 @@ struct wasm_multi_ii w2c_core_f50(w2c_core* instance, u32 var_p0) {
   }
 }
 
-void w2c_core_f51(w2c_core* instance, u32 var_p0) {
+void w2c_core_f52(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8734,7 +9153,7 @@ void w2c_core_f51(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f52(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f53(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8792,7 +9211,7 @@ u32 w2c_core_f52(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var
   return var_i0;
 }
 
-u32 w2c_core_f53(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f54(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8801,7 +9220,7 @@ u32 w2c_core_f53(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = 4u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i1 = var_p0;
@@ -8811,7 +9230,7 @@ u32 w2c_core_f53(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-f64 w2c_core_f54(w2c_core* instance, u32 var_p0) {
+f64 w2c_core_f55(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8865,7 +9284,7 @@ f64 w2c_core_f54(w2c_core* instance, u32 var_p0) {
   return var_d0;
 }
 
-u32 w2c_core_f55(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f56(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8874,7 +9293,7 @@ u32 w2c_core_f55(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_i0, var_i1;
   f64 var_d0, var_d1;
   var_i0 = var_p0;
-  var_d0 = w2c_core_f54(instance, var_i0);
+  var_d0 = w2c_core_f55(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p1;
   var_d1 = (f64)(s32)(var_i1);
@@ -8885,7 +9304,7 @@ u32 w2c_core_f55(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_iii w2c_core_f56(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_iii w2c_core_f57(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8895,7 +9314,7 @@ struct wasm_multi_iii w2c_core_f56(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = var_p1;
   var_i1 = var_p0;
   var_i2 = var_p2;
-  var_i1 = w2c_core_f55(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f56(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = 12u;
   var_i1 *= var_i2;
@@ -8916,7 +9335,7 @@ struct wasm_multi_iii w2c_core_f56(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f57(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f58(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8926,7 +9345,7 @@ u32 w2c_core_f57(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i0 = var_p1;
   var_i1 = var_p0;
   var_i2 = var_p2;
-  var_i1 = w2c_core_f55(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f56(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = 2u;
   var_i1 <<= (var_i2 & 31);
@@ -8936,7 +9355,7 @@ u32 w2c_core_f57(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f58(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f59(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -8952,7 +9371,7 @@ u32 w2c_core_f58(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f59(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+struct wasm_multi_ii w2c_core_f60(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -8968,7 +9387,7 @@ struct wasm_multi_ii w2c_core_f59(w2c_core* instance, u32 var_p0, u32 var_p1, u3
       var_i2 = var_p2;
       var_i2 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       {
-        struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -8999,7 +9418,7 @@ struct wasm_multi_ii w2c_core_f59(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   }
 }
 
-u32 w2c_core_f60(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f61(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9012,7 +9431,7 @@ u32 w2c_core_f60(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i0 = var_p0;
       var_i1 = var_p1;
       var_i1 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-      var_i0 = w2c_core_f58(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f59(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i0;
       var_i0 = var_p1;
@@ -9030,7 +9449,7 @@ u32 w2c_core_f60(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f61(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f62(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -9050,7 +9469,7 @@ struct wasm_multi_ii w2c_core_f61(w2c_core* instance, u32 var_p0, u32 var_p1, u3
     var_i1 = var_p1;
     var_i2 = 45u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+      struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -9087,7 +9506,7 @@ struct wasm_multi_ii w2c_core_f61(w2c_core* instance, u32 var_p0, u32 var_p1, u3
     var_i3 = 48u;
     var_i2 += var_i3;
     {
-      struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+      struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -9118,7 +9537,7 @@ struct wasm_multi_ii w2c_core_f61(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   }
 }
 
-u32 w2c_core_f62(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f63(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -9136,7 +9555,7 @@ u32 w2c_core_f62(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_p1 = var_i0;
     var_i0 = var_p0;
     var_i1 = 45u;
-    var_i0 = w2c_core_f58(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f59(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
   }
@@ -9164,7 +9583,7 @@ u32 w2c_core_f62(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i1 = REM_U(var_i1, var_i2);
     var_i2 = 48u;
     var_i1 += var_i2;
-    var_i0 = w2c_core_f58(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f59(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     var_i0 = var_l2;
@@ -9182,7 +9601,7 @@ u32 w2c_core_f62(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f63(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f64(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -9222,7 +9641,7 @@ u32 w2c_core_f63(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i4 = 10u;
     var_i3 = var_i3 < var_i4;
     var_i1 = var_i3 ? var_i1 : var_i2;
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     var_i0 = var_l2;
@@ -9240,7 +9659,7 @@ u32 w2c_core_f63(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-f64 w2c_core_f64(w2c_core* instance, f64 var_p0) {
+f64 w2c_core_f65(w2c_core* instance, f64 var_p0) {
   f64 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -9270,7 +9689,7 @@ f64 w2c_core_f64(w2c_core* instance, f64 var_p0) {
   return var_d0;
 }
 
-u32 w2c_core_f65(w2c_core* instance, f64 var_p0) {
+u32 w2c_core_f66(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9279,14 +9698,14 @@ u32 w2c_core_f65(w2c_core* instance, f64 var_p0) {
   u32 var_i0;
   f64 var_d0;
   var_d0 = var_p0;
-  var_d0 = w2c_core_f64(instance, var_d0);
+  var_d0 = w2c_core_f65(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = I32_TRUNC_S_F64(var_d0);
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-u32 w2c_core_f66(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f67(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9311,7 +9730,7 @@ u32 w2c_core_f66(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f67(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f68(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9349,7 +9768,7 @@ u32 w2c_core_f67(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var
   return var_i0;
 }
 
-u32 w2c_core_f68(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f69(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9360,7 +9779,7 @@ u32 w2c_core_f68(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i1 = var_p1;
   var_i2 = var_p2;
   var_i3 = 0u;
-  var_i0 = w2c_core_f67(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
@@ -9368,7 +9787,7 @@ u32 w2c_core_f68(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-void w2c_core_f69(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f70(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -9432,7 +9851,7 @@ void w2c_core_f69(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f70(w2c_core* instance, f64 var_p0) {
+u32 w2c_core_f71(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9449,7 +9868,7 @@ u32 w2c_core_f70(w2c_core* instance, f64 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f71(w2c_core* instance, f64 var_p0) {
+u32 w2c_core_f72(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9466,7 +9885,7 @@ u32 w2c_core_f71(w2c_core* instance, f64 var_p0) {
   return var_i0;
 }
 
-f64 w2c_core_f72(w2c_core* instance, u32 var_p0, u32 var_p1) {
+f64 w2c_core_f73(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9486,7 +9905,7 @@ f64 w2c_core_f72(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_d0;
 }
 
-f64 w2c_core_f73(w2c_core* instance, f64 var_p0) {
+f64 w2c_core_f74(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9495,16 +9914,16 @@ f64 w2c_core_f73(w2c_core* instance, f64 var_p0) {
   u32 var_i0, var_i1;
   f64 var_d0;
   var_d0 = var_p0;
-  var_i0 = w2c_core_f70(instance, var_d0);
+  var_i0 = w2c_core_f71(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
-  var_d0 = w2c_core_f72(instance, var_i0, var_i1);
+  var_d0 = w2c_core_f73(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_d0;
 }
 
-f64 w2c_core_f74(w2c_core* instance, f64 var_p0, u32 var_p1) {
+f64 w2c_core_f75(w2c_core* instance, f64 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -9514,15 +9933,15 @@ f64 w2c_core_f74(w2c_core* instance, f64 var_p0, u32 var_p1) {
   f64 var_d0, var_d1;
   var_i0 = var_p1;
   var_d1 = var_p0;
-  var_i1 = w2c_core_f71(instance, var_d1);
+  var_i1 = w2c_core_f72(instance, var_d1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_d0 = w2c_core_f72(instance, var_i0, var_i1);
+  var_d0 = w2c_core_f73(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_d0;
 }
 
-f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
+f64 w2c_core_f76(w2c_core* instance, f64 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   f64 var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0;
   FUNC_PROLOGUE;
@@ -9534,15 +9953,15 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   f64 var_d0, var_d1, var_d2, var_d3, var_d4, var_d5, var_d6, var_d7, 
       var_d8, var_d9;
   var_d0 = var_p0;
-  var_i0 = w2c_core_f70(instance, var_d0);
+  var_i0 = w2c_core_f71(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i0;
   var_d0 = var_p0;
-  var_i0 = w2c_core_f71(instance, var_d0);
+  var_i0 = w2c_core_f72(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_d0 = 1.3;
-  var_i0 = w2c_core_f70(instance, var_d0);
+  var_i0 = w2c_core_f71(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_l5;
@@ -9550,7 +9969,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   var_i0 &= var_i1;
   var_l1 = var_i0;
   var_d0 = 1.3;
-  var_i0 = w2c_core_f71(instance, var_d0);
+  var_i0 = w2c_core_f72(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_i1 = var_l2;
@@ -9789,7 +10208,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
       } else {
         var_i0 = 2146959360u;
         var_i1 = 0u;
-        var_d0 = w2c_core_f72(instance, var_i0, var_i1);
+        var_d0 = w2c_core_f73(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
     } else {
@@ -9809,7 +10228,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   if (var_i0) {
     var_i0 = 2146959360u;
     var_i1 = 0u;
-    var_d0 = w2c_core_f72(instance, var_i0, var_i1);
+    var_d0 = w2c_core_f73(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_Bfunc;
   }
@@ -9923,7 +10342,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_d1 -= var_d2;
     var_l11 = var_d1;
     var_d0 += var_d1;
-    var_d0 = w2c_core_f73(instance, var_d0);
+    var_d0 = w2c_core_f74(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_d0;
     var_d0 = var_l11;
@@ -9944,7 +10363,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
       var_d1 = 9007199254740992.0;
       var_d0 *= var_d1;
       var_p0 = var_d0;
-      var_i0 = w2c_core_f70(instance, var_d0);
+      var_i0 = w2c_core_f71(instance, var_d0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l1 = var_i0;
     }
@@ -9989,7 +10408,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_l3 = var_i0;
     var_d0 = var_p0;
     var_i1 = var_l1;
-    var_d0 = w2c_core_f74(instance, var_d0, var_i1);
+    var_d0 = w2c_core_f75(instance, var_d0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l12 = var_d0;
     var_d1 = 1.5;
@@ -10007,7 +10426,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_l15 = var_d1;
     var_d0 *= var_d1;
     var_l11 = var_d0;
-    var_d0 = w2c_core_f73(instance, var_d0);
+    var_d0 = w2c_core_f74(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l9 = var_d0;
     var_d1 = var_l9;
@@ -10059,7 +10478,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_i7 <<= (var_i8 & 31);
     var_i6 += var_i7;
     var_i7 = 0u;
-    var_d6 = w2c_core_f72(instance, var_i6, var_i7);
+    var_d6 = w2c_core_f73(instance, var_i6, var_i7);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_d6;
     var_d5 *= var_d6;
@@ -10081,7 +10500,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_d2 += var_d3;
     var_l9 = var_d2;
     var_d1 += var_d2;
-    var_d1 = w2c_core_f73(instance, var_d1);
+    var_d1 = w2c_core_f74(instance, var_d1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_d1;
     var_d0 *= var_d1;
@@ -10101,7 +10520,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_d1 += var_d2;
     var_l9 = var_d1;
     var_d0 += var_d1;
-    var_d0 = w2c_core_f73(instance, var_d0);
+    var_d0 = w2c_core_f74(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_d0;
     var_d1 = 0.96179670095443726;
@@ -10135,7 +10554,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_d1 = (f64)(s32)(var_i1);
     var_l13 = var_d1;
     var_d0 += var_d1;
-    var_d0 = w2c_core_f73(instance, var_d0);
+    var_d0 = w2c_core_f74(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_d0;
     var_d0 = var_l9;
@@ -10151,7 +10570,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   var_l9 = var_d0;
   var_d0 = 1.3;
   var_d1 = 1.3;
-  var_d1 = w2c_core_f73(instance, var_d1);
+  var_d1 = w2c_core_f74(instance, var_d1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_d1;
   var_d0 -= var_d1;
@@ -10168,11 +10587,11 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   var_p0 = var_d1;
   var_d0 += var_d1;
   var_l11 = var_d0;
-  var_i0 = w2c_core_f70(instance, var_d0);
+  var_i0 = w2c_core_f71(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_d0 = var_l11;
-  var_i0 = w2c_core_f71(instance, var_d0);
+  var_i0 = w2c_core_f72(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_l1;
@@ -10247,7 +10666,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_i1 = var_l2;
     var_i0 &= var_i1;
     var_i1 = 0u;
-    var_d0 = w2c_core_f72(instance, var_i0, var_i1);
+    var_d0 = w2c_core_f73(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l11 = var_d0;
     var_i0 = 0u;
@@ -10278,7 +10697,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   var_d2 = var_l9;
   var_d3 = var_p0;
   var_d2 += var_d3;
-  var_d2 = w2c_core_f73(instance, var_d2);
+  var_d2 = w2c_core_f74(instance, var_d2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_d2;
   var_d3 = 0.69314718246459961;
@@ -10343,7 +10762,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   var_d2 -= var_d3;
   var_d1 -= var_d2;
   var_p0 = var_d1;
-  var_i1 = w2c_core_f70(instance, var_d1);
+  var_i1 = w2c_core_f71(instance, var_d1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = var_l2;
   var_i3 = 20u;
@@ -10433,19 +10852,19 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
     var_i3 = 20u;
     var_i2 <<= (var_i3 & 31);
     var_i3 = 0u;
-    var_d2 = w2c_core_f72(instance, var_i2, var_i3);
+    var_d2 = w2c_core_f73(instance, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_d1 *= var_d2;
   } else {
     var_d1 = var_p0;
     var_d2 = var_p0;
-    var_i2 = w2c_core_f70(instance, var_d2);
+    var_i2 = w2c_core_f71(instance, var_d2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = var_l2;
     var_i4 = 20u;
     var_i3 <<= (var_i4 & 31);
     var_i2 += var_i3;
-    var_d1 = w2c_core_f74(instance, var_d1, var_i2);
+    var_d1 = w2c_core_f75(instance, var_d1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_d0 *= var_d1;
@@ -10468,7 +10887,7 @@ f64 w2c_core_f75(w2c_core* instance, f64 var_p0) {
   return var_d0;
 }
 
-f64 w2c_core_f76(w2c_core* instance, f64 var_p0, u32 var_p1) {
+f64 w2c_core_f77(w2c_core* instance, f64 var_p0, u32 var_p1) {
   u32 var_l8 = 0;
   f64 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
@@ -10501,7 +10920,7 @@ f64 w2c_core_f76(w2c_core* instance, f64 var_p0, u32 var_p1) {
     var_d0 = var_p0;
     var_d0 = -(var_d0);
     var_i1 = var_p1;
-    var_d0 = w2c_core_f76(instance, var_d0, var_i1);
+    var_d0 = w2c_core_f77(instance, var_d0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_d0 = -(var_d0);
     goto var_Bfunc;
@@ -10596,7 +11015,7 @@ f64 w2c_core_f76(w2c_core* instance, f64 var_p0, u32 var_p1) {
   return var_d0;
 }
 
-u32 w2c_core_f77(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f78(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -10620,7 +11039,7 @@ u32 w2c_core_f77(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f78(w2c_core* instance) {
+struct wasm_multi_ii w2c_core_f79(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -10638,7 +11057,7 @@ struct wasm_multi_ii w2c_core_f78(w2c_core* instance) {
   }
 }
 
-struct wasm_multi_ii w2c_core_f79(w2c_core* instance) {
+struct wasm_multi_ii w2c_core_f80(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -10647,11 +11066,11 @@ struct wasm_multi_ii w2c_core_f79(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   var_i0 = instance->w2c_g3;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f78(instance);
+    struct wasm_multi_ii tmp = w2c_core_f79(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -10708,7 +11127,7 @@ struct wasm_multi_ii w2c_core_f79(w2c_core* instance) {
   }
 }
 
-void w2c_core_f80(w2c_core* instance, u32 var_p0) {
+void w2c_core_f81(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -10744,7 +11163,7 @@ void w2c_core_f80(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f81(w2c_core* instance, u32 var_p0, f64 var_p1) {
+void w2c_core_f82(w2c_core* instance, u32 var_p0, f64 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -10773,7 +11192,7 @@ void w2c_core_f81(w2c_core* instance, u32 var_p0, f64 var_p1) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f82(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f83(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -10781,7 +11200,7 @@ u32 w2c_core_f82(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p1;
-  w2c_core_f80(instance, var_i0);
+  w2c_core_f81(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p0;
   var_i1 = 1u;
@@ -10790,7 +11209,7 @@ u32 w2c_core_f82(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f83(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f84(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -10812,7 +11231,7 @@ struct wasm_multi_ii w2c_core_f83(w2c_core* instance, u32 var_p0, u32 var_p1, u3
   }
 }
 
-u32 w2c_core_f84(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f85(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -10855,7 +11274,7 @@ u32 w2c_core_f84(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f85(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f86(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -10864,7 +11283,7 @@ struct wasm_multi_ii w2c_core_f85(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i0 = var_p0;
@@ -10892,7 +11311,7 @@ struct wasm_multi_ii w2c_core_f85(w2c_core* instance, u32 var_p0) {
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
   var_i2 = var_l1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f83(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f84(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -10917,7 +11336,7 @@ struct wasm_multi_ii w2c_core_f85(w2c_core* instance, u32 var_p0) {
   }
 }
 
-struct wasm_multi_ii w2c_core_f86(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f87(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -10926,7 +11345,7 @@ struct wasm_multi_ii w2c_core_f86(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i0 = var_p0;
@@ -10972,7 +11391,7 @@ struct wasm_multi_ii w2c_core_f86(w2c_core* instance, u32 var_p0) {
   }
 }
 
-struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+struct wasm_multi_iiiiiiiiiii w2c_core_f88(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -10982,7 +11401,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i1 = var_p0;
@@ -10996,7 +11415,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
   var_i0 = var_l7;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l9 = var_i0;
   var_i0 = var_l7;
@@ -11010,7 +11429,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
       var_l8 = var_i0;
       var_i1 = var_p0;
       {
-        struct wasm_multi_ii tmp = w2c_core_f85(instance, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f86(instance, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -11030,7 +11449,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
       if (var_i0) {goto var_L2;}
   }
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i0;
   var_i0 = var_p0;
@@ -11058,7 +11477,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
   var_i2 = var_l4;
   {
-    struct wasm_multi_ii tmp = w2c_core_f83(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f84(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -11083,7 +11502,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
   var_i6 = var_l6;
   var_i7 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f85(instance, var_i7);
+    struct wasm_multi_ii tmp = w2c_core_f86(instance, var_i7);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i7 = tmp.i0;
     var_i8 = tmp.i1;
@@ -11112,7 +11531,7 @@ struct wasm_multi_iiiiiiiiiii w2c_core_f87(w2c_core* instance, u32 var_p0, u32 v
   }
 }
 
-u32 w2c_core_f88(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f89(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -11121,7 +11540,7 @@ u32 w2c_core_f88(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i1 = var_p0;
@@ -11137,7 +11556,7 @@ u32 w2c_core_f88(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
+struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f90(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, 
       var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, 
       var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0;
@@ -11149,7 +11568,7 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14;
   {
-    struct wasm_multi_ii tmp = w2c_core_f78(instance);
+    struct wasm_multi_ii tmp = w2c_core_f79(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -11157,10 +11576,10 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   var_l12 = var_i1;
   var_l11 = var_i0;
   var_i1 = var_l12;
-  var_i0 = w2c_core_f88(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f89(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 1u;
   var_i0 = var_i0 == var_i1;
@@ -11168,13 +11587,13 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   var_i0 = var_l13;
   var_i1 = var_l14;
   var_i2 = var_l13;
-  var_i2 = w2c_core_f84(instance, var_i2);
+  var_i2 = w2c_core_f85(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i3 = var_l13;
-  var_i3 = w2c_core_f84(instance, var_i3);
+  var_i3 = w2c_core_f85(instance, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiiiiiiiiii tmp = w2c_core_f87(instance, var_i0, var_i1, var_i2, var_i3);
+    struct wasm_multi_iiiiiiiiiii tmp = w2c_core_f88(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -11200,7 +11619,7 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   var_l1 = var_i1;
   var_l0 = var_i0;
   var_i1 = var_l13;
-  var_i1 = w2c_core_f84(instance, var_i1);
+  var_i1 = w2c_core_f85(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l14 = var_i1;
   var_i2 = var_l13;
@@ -11214,7 +11633,7 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   var_i1 = var_l14;
   var_i2 = 3u;
   var_i1 <<= (var_i2 & 31);
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l15 = var_i1;
   var_i1 = var_l14;
@@ -11222,7 +11641,7 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
     var_L2: 
       var_i1 = var_l13;
       {
-        struct wasm_multi_ii tmp = w2c_core_f85(instance, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f86(instance, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -11276,7 +11695,7 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   var_i12 = var_l14;
   var_i13 = var_l13;
   {
-    struct wasm_multi_ii tmp = w2c_core_f86(instance, var_i13);
+    struct wasm_multi_ii tmp = w2c_core_f87(instance, var_i13);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i13 = tmp.i0;
     var_i14 = tmp.i1;
@@ -11306,7 +11725,7 @@ struct wasm_multi_iiiiiiiiiiiiiii w2c_core_f89(w2c_core* instance) {
   }
 }
 
-struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f91(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, 
       var_l18 = 0;
@@ -11321,28 +11740,28 @@ struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 
   f64 var_d13, var_d14, var_d15;
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i0 = w2c_core_f88(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f89(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 1u;
   var_i0 = var_i0 == var_i1;
   var_p1 = var_i0;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l14 = var_i0;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l15 = var_i0;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f84(instance, var_i0);
+  var_i0 = w2c_core_f85(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 1u;
   var_i0 = var_i0 == var_i1;
@@ -11352,7 +11771,7 @@ struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 
   var_i2 = var_l13;
   var_i3 = var_l14;
   {
-    struct wasm_multi_iiiiiiiiiii tmp = w2c_core_f87(instance, var_i0, var_i1, var_i2, var_i3);
+    struct wasm_multi_iiiiiiiiiii tmp = w2c_core_f88(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -11379,7 +11798,7 @@ struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 
   var_l2 = var_i0;
   var_i1 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f86(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f87(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -11389,7 +11808,7 @@ struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 
   var_l13 = var_i1;
   var_i1 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f86(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f87(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -11410,28 +11829,28 @@ struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 
   var_d14 = 0.0;
   var_d15 = 0.0;
   var_i16 = var_p0;
-  var_i16 = w2c_core_f84(instance, var_i16);
+  var_i16 = w2c_core_f85(instance, var_i16);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i17 = var_p0;
-  var_i17 = w2c_core_f84(instance, var_i17);
+  var_i17 = w2c_core_f85(instance, var_i17);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i18 = var_p0;
-  var_i18 = w2c_core_f84(instance, var_i18);
+  var_i18 = w2c_core_f85(instance, var_i18);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i19 = var_p0;
-  var_i19 = w2c_core_f84(instance, var_i19);
+  var_i19 = w2c_core_f85(instance, var_i19);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i20 = var_p0;
-  var_i20 = w2c_core_f84(instance, var_i20);
+  var_i20 = w2c_core_f85(instance, var_i20);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i21 = var_p0;
-  var_i21 = w2c_core_f84(instance, var_i21);
+  var_i21 = w2c_core_f85(instance, var_i21);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i22 = var_p0;
-  var_i22 = w2c_core_f84(instance, var_i22);
+  var_i22 = w2c_core_f85(instance, var_i22);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i23 = var_p0;
-  var_i23 = w2c_core_f84(instance, var_i23);
+  var_i23 = w2c_core_f85(instance, var_i23);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   {
@@ -11464,7 +11883,7 @@ struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii w2c_core_f90(w2c_core* instance, u32 
   }
 }
 
-u32 w2c_core_f91(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f92(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -11507,7 +11926,7 @@ u32 w2c_core_f91(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f92(w2c_core* instance) {
+u32 w2c_core_f93(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, 
       var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, 
       var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0;
@@ -11528,13 +11947,13 @@ u32 w2c_core_f92(w2c_core* instance) {
     goto var_Bfunc;
   }
   var_i0 = 102u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l0 = var_i0;
   var_i1 = 18582384u;
   var_i2 = instance->w2c_g5;
   {
-    struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii tmp = w2c_core_f90(instance, var_i1, var_i2);
+    struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii tmp = w2c_core_f91(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -11676,7 +12095,7 @@ u32 w2c_core_f92(w2c_core* instance) {
   return var_i0;
 }
 
-u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f94(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, 
       var_l17 = 0, var_l18 = 0, var_l19 = 0;
@@ -11726,19 +12145,19 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
     var_i2 = !(var_i2);
     var_i2 = !(var_i2);
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_p0;
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l6;
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l3;
     var_i3 = 41u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l3;
     var_i3 = 45u;
@@ -11746,10 +12165,10 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
     var_i2 = !(var_i2);
     var_i2 = !(var_i2);
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l7;
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l6 = var_i1;
     var_L1: 
@@ -11762,7 +12181,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l10;
         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
         var_p0 = var_i2;
-        var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+        var_i1 = w2c_core_f83(instance, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l6 = var_i1;
         var_L3: 
@@ -11774,10 +12193,10 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
             var_l6 = var_i2;
             var_i2 = var_l13;
             var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-            var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+            var_i1 = w2c_core_f83(instance, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = var_l6;
-            var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+            var_i1 = w2c_core_f83(instance, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l6 = var_i1;
             var_i1 = var_l13;
@@ -11802,7 +12221,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
       }
     var_i1 = var_l6;
     var_i2 = var_l9;
-    var_i1 = w2c_core_f82(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f83(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l6 = var_i1;
     var_l7 = var_i0;
@@ -11818,13 +12237,13 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i0 = var_l6;
         var_i1 = var_l7;
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-        var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f83(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = var_l4;
-        var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f83(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = var_p0;
-        var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f83(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l6 = var_i0;
         var_i0 = var_l7;
@@ -11839,7 +12258,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
       }
     var_i0 = var_l6;
     var_i1 = var_l11;
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l6 = var_i0;
     var_i0 = var_l5;
@@ -11853,10 +12272,10 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i0 = var_l6;
         var_i1 = var_p0;
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-        var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f83(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = var_l7;
-        var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f83(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l6 = var_i0;
         var_i0 = var_p0;
@@ -11871,7 +12290,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
       }
     var_i0 = var_l6;
     var_i1 = var_l12;
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l6 = var_i0;
     var_i0 = var_l8;
@@ -11882,7 +12301,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i0 = var_l6;
         var_i1 = var_p0;
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-        var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f83(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l6 = var_i0;
         var_i0 = var_p0;
@@ -11896,7 +12315,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         goto var_L9;
       }
     var_i0 = 0u;
-    w2c_core_f80(instance, var_i0);
+    w2c_core_f81(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = instance->w2c_g4;
     var_i1 = 1u;
@@ -11938,7 +12357,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = 2166136261u;
     var_i3 = 17044818u;
     var_i4 = 7u;
-    var_i2 = w2c_core_f60(instance, var_i2, var_i3, var_i4);
+    var_i2 = w2c_core_f61(instance, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = var_l17;
     if (var_i3) {
@@ -11952,7 +12371,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_l1 = var_i3;
     var_i4 = var_l2;
     {
-      struct wasm_multi_ii tmp = w2c_core_f59(instance, var_i1, var_i2, var_i3, var_i4);
+      struct wasm_multi_ii tmp = w2c_core_f60(instance, var_i1, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -11962,7 +12381,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = var_l2;
     var_i3 = var_p0;
     {
-      struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i1, var_i2, var_i3);
+      struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -11972,7 +12391,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = var_l2;
     var_i3 = 44u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+      struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -11982,7 +12401,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = var_l2;
     var_i3 = var_l4;
     {
-      struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i1, var_i2, var_i3);
+      struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -11992,7 +12411,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = var_l2;
     var_i3 = 44u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+      struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -12002,7 +12421,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = var_l2;
     var_i3 = 91u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+      struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -12027,7 +12446,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
           var_i2 = var_l5;
           var_i3 = 44u;
           {
-            struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+            struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -12042,7 +12461,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l5;
         var_i3 = 91u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+          struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = tmp.i0;
           var_i2 = tmp.i1;
@@ -12069,7 +12488,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l5;
               var_i3 = 44u;
               {
-                struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -12085,7 +12504,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
             var_i3 = var_l19;
             var_i4 = var_l18;
             {
-              struct wasm_multi_ii tmp = w2c_core_f31(instance, var_i1, var_i2, var_i3, var_i4);
+              struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3, var_i4);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -12113,7 +12532,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l5;
         var_i3 = 93u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i1, var_i2, var_i3);
+          struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = tmp.i0;
           var_i2 = tmp.i1;
@@ -12142,7 +12561,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i3 = 17044806u;
     var_i4 = 3u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f59(instance, var_i1, var_i2, var_i3, var_i4);
+      struct wasm_multi_ii tmp = w2c_core_f60(instance, var_i1, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -12173,7 +12592,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l5;
           var_i2 = 44u;
           {
-            struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -12188,7 +12607,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = var_l5;
         var_i2 = 91u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12198,7 +12617,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = var_l2;
         var_i2 = var_l9;
         {
-          struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12208,7 +12627,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = var_l2;
         var_i2 = 44u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12218,7 +12637,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = var_l2;
         var_i2 = var_l7;
         {
-          struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12228,7 +12647,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = var_l2;
         var_i2 = 44u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12244,7 +12663,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l4;
           var_i2 = var_l6;
           {
-            struct wasm_multi_ii tmp = w2c_core_f61(instance, var_i0, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f62(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -12257,7 +12676,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
             var_i2 = 17044812u;
             var_i3 = 4u;
             {
-              struct wasm_multi_ii tmp = w2c_core_f59(instance, var_i0, var_i1, var_i2, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f60(instance, var_i0, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = tmp.i0;
               var_i1 = tmp.i1;
@@ -12268,7 +12687,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
             var_i2 = 17044809u;
             var_i3 = 3u;
             {
-              struct wasm_multi_ii tmp = w2c_core_f59(instance, var_i0, var_i1, var_i2, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f60(instance, var_i0, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = tmp.i0;
               var_i1 = tmp.i1;
@@ -12280,7 +12699,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = var_l2;
         var_i2 = 93u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12309,7 +12728,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = 17044806u;
     var_i3 = 3u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f59(instance, var_i0, var_i1, var_i2, var_i3);
+      struct wasm_multi_ii tmp = w2c_core_f60(instance, var_i0, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -12336,7 +12755,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l5;
           var_i2 = 44u;
           {
-            struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f33(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -12352,7 +12771,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l7;
         var_i3 = var_p0;
         {
-          struct wasm_multi_ii tmp = w2c_core_f31(instance, var_i0, var_i1, var_i2, var_i3);
+          struct wasm_multi_ii tmp = w2c_core_f32(instance, var_i0, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -12382,20 +12801,20 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i3 = 17044816u;
     var_i4 = 2u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f59(instance, var_i1, var_i2, var_i3, var_i4);
+      struct wasm_multi_ii tmp = w2c_core_f60(instance, var_i1, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
     }
     var_l2 = var_i2;
     var_l1 = var_i1;
-    var_i0 = w2c_core_f63(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f64(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 45u;
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l2;
-    var_i0 = w2c_core_f63(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f64(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l11;
     var_i1 = 2u;
@@ -12422,70 +12841,70 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
     var_i2 = 70u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 74u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 78u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 82u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 86u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 90u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 94u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l3;
     var_i2 = 98u;
     var_i1 += var_i2;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    var_i0 = w2c_core_f82(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f83(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 0u;
     var_i1 = var_l3;
     var_i2 = 54u;
     var_i1 += var_i2;
     var_d1 = f64_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    w2c_core_f81(instance, var_i0, var_d1);
+    w2c_core_f82(instance, var_i0, var_d1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 1u;
     var_i1 = var_l3;
     var_i2 = 62u;
     var_i1 += var_i2;
     var_d1 = f64_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    w2c_core_f81(instance, var_i0, var_d1);
+    w2c_core_f82(instance, var_i0, var_d1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 2u;
     var_i1 = var_l3;
     var_i2 = 46u;
     var_i1 += var_i2;
     var_d1 = f64_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-    w2c_core_f81(instance, var_i0, var_d1);
+    w2c_core_f82(instance, var_i0, var_d1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = instance->w2c_g4;
     var_p0 = var_i0;
@@ -12503,7 +12922,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
         var_i1 = 18582384u;
         var_i0 += var_i1;
         var_i1 = var_l16;
-        var_i1 = w2c_core_f77(instance, var_i1);
+        var_i1 = w2c_core_f78(instance, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
         var_i0 = var_l16;
@@ -12540,7 +12959,7 @@ u32 w2c_core_f93(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-void w2c_core_f94(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f95(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -12549,7 +12968,7 @@ void w2c_core_f94(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p1;
-  w2c_core_f80(instance, var_i0);
+  w2c_core_f81(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_L0: 
     var_i0 = var_p1;
@@ -12558,9 +12977,9 @@ void w2c_core_f94(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 4u);
       var_i1 = var_p0;
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-      w2c_core_f80(instance, var_i1);
+      w2c_core_f81(instance, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-      w2c_core_f80(instance, var_i0);
+      w2c_core_f81(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = 8u;
@@ -12575,7 +12994,7 @@ void w2c_core_f94(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f95(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f96(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -12586,7 +13005,7 @@ struct wasm_multi_ii w2c_core_f95(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = var_p1;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = var_p1;
@@ -12634,7 +13053,7 @@ struct wasm_multi_ii w2c_core_f95(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-u32 w2c_core_f96(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f97(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -12670,7 +13089,7 @@ u32 w2c_core_f96(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f97(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f98(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -12702,7 +13121,7 @@ struct wasm_multi_ii w2c_core_f97(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-u32 w2c_core_f98(w2c_core* instance) {
+u32 w2c_core_f99(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -12711,15 +13130,15 @@ u32 w2c_core_f98(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l0 = var_i0;
   var_i1 = 0u;
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = var_l0;
   var_i3 = 1u;
-  var_i3 = w2c_core_f40(instance, var_i3);
+  var_i3 = w2c_core_f41(instance, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 8u, var_i3);
   var_i2 = var_l0;
@@ -12731,7 +13150,7 @@ u32 w2c_core_f98(w2c_core* instance) {
   return var_i0;
 }
 
-u32 w2c_core_f99(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f100(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -12755,13 +13174,13 @@ u32 w2c_core_f99(w2c_core* instance, u32 var_p0) {
     UNREACHABLE;
   }
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = var_l1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_l1;
@@ -12784,7 +13203,7 @@ u32 w2c_core_f99(w2c_core* instance, u32 var_p0) {
   }
   var_i0 = var_l3;
   var_i1 = var_l1;
-  var_i1 = w2c_core_f40(instance, var_i1);
+  var_i1 = w2c_core_f41(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 8u, var_i1);
   var_i0 = var_l3;
@@ -12818,7 +13237,7 @@ u32 w2c_core_f99(w2c_core* instance, u32 var_p0) {
       var_i1 += var_i2;
       var_i2 = var_l1;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 8u);
-      w2c_core_f100(instance, var_i0, var_i1, var_i2);
+      w2c_core_f101(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l1;
       var_i1 = 12u;
@@ -12835,7 +13254,7 @@ u32 w2c_core_f99(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-void w2c_core_f100(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f101(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -12874,7 +13293,7 @@ void w2c_core_f100(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     var_i1 = var_p1;
-    w2c_core_f46(instance, var_i0, var_i1);
+    w2c_core_f47(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_i0 = var_p0;
@@ -12888,7 +13307,7 @@ void w2c_core_f100(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f101(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f102(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -12923,7 +13342,7 @@ u32 w2c_core_f101(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f102(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f103(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -12941,7 +13360,7 @@ u32 w2c_core_f102(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f103(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f104(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -13006,7 +13425,7 @@ u32 w2c_core_f103(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f104(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f105(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -13024,7 +13443,7 @@ u32 w2c_core_f104(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f105(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f106(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -13036,7 +13455,7 @@ u32 w2c_core_f105(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i0 = var_p2;
     var_i1 = var_p3;
     var_i2 = var_p1;
-    var_i0 = w2c_core_f144(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f145(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   } else {
     var_i0 = var_p1;
@@ -13049,7 +13468,7 @@ u32 w2c_core_f105(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f106(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+u32 w2c_core_f107(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10, u32 var_p11, u32 var_p12) {
   u32 var_l13 = 0;
   FUNC_PROLOGUE;
@@ -13059,7 +13478,7 @@ u32 w2c_core_f106(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = 41u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
   var_i1 = var_p0;
@@ -13108,7 +13527,7 @@ u32 w2c_core_f106(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f107(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+struct wasm_multi_ii w2c_core_f108(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -13121,7 +13540,7 @@ struct wasm_multi_ii w2c_core_f107(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 += var_i1;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i0;
   var_i0 = var_p1;
@@ -13182,7 +13601,7 @@ struct wasm_multi_ii w2c_core_f107(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_ii w2c_core_f108(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+struct wasm_multi_ii w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -13193,7 +13612,7 @@ struct wasm_multi_ii w2c_core_f108(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = var_p4;
   var_i1 = 12u;
   var_i0 *= var_i1;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_L0: 
@@ -13210,7 +13629,7 @@ struct wasm_multi_ii w2c_core_f108(w2c_core* instance, u32 var_p0, u32 var_p1, u
       var_i3 = var_p3;
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
       var_l10 = var_i3;
-      var_i0 = w2c_core_f105(instance, var_i0, var_i1, var_i2, var_i3);
+      var_i0 = w2c_core_f106(instance, var_i0, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = var_p0;
       var_i0 += var_i1;
@@ -13256,7 +13675,7 @@ struct wasm_multi_ii w2c_core_f108(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, 
       var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, 
       var_l21 = 0, var_l22 = 0, var_l23 = 0;
@@ -13266,14 +13685,14 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i0 = var_p0;
   var_i1 = var_p1;
   var_i2 = var_p2;
   {
-    struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -13291,7 +13710,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = !(var_i0);
   if (var_i0) {
     var_i0 = var_l7;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 4294967295u;
     goto var_Bfunc;
@@ -13304,7 +13723,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i1 = var_p2;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
   {
-    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -13331,7 +13750,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
       var_l10 = var_i3;
       {
-        struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+        struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -13347,7 +13766,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       if (var_i0) {
         var_i0 = 17961192u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -13356,7 +13775,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_l5 = var_i0;
         var_i1 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i0, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -13366,7 +13785,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i1 = var_l6;
         var_i2 = var_p3;
         var_i3 = var_p4;
-        var_i0 = w2c_core_f104(instance, var_i0, var_i1, var_i2, var_i3);
+        var_i0 = w2c_core_f105(instance, var_i0, var_i1, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_i0 = 0u;
@@ -13379,7 +13798,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i4 = var_l22;
         var_i5 = var_l10;
         {
-          struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i2, var_i3, var_i4, var_i5);
+          struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i2, var_i3, var_i4, var_i5);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -13390,7 +13809,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i2 = var_i2 == var_i3;
         var_i0 = var_i2 ? var_i0 : var_i1;
         var_i1 = var_l7;
-        w2c_core_f22(instance, var_i1);
+        w2c_core_f23(instance, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         goto var_Bfunc;
       }
@@ -13400,7 +13819,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i3 = var_l13;
       var_i4 = var_l14;
       {
-        struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+        struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -13419,7 +13838,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       if (var_i0) {goto var_L2;}
   }
   var_i0 = var_l7;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 4294967295u;
   var_Bfunc:;
@@ -13427,7 +13846,7 @@ u32 w2c_core_f109(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f111(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, 
       var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, 
       var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, var_l26 = 0, 
@@ -13449,7 +13868,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l27 = var_i0;
   if (var_i0) {
     var_L1: 
-      var_i0 = w2c_core_f21(instance);
+      var_i0 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l28 = var_i0;
       var_i0 = var_l14;
@@ -13500,7 +13919,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i12 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i12));
       var_i13 = var_l8;
       var_i13 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i13) + 4u);
-      var_i1 = w2c_core_f106(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+      var_i1 = w2c_core_f107(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l3 = var_i1;
       var_i2 = 25u;
@@ -13530,7 +13949,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i4 = var_l15;
       var_i5 = var_l20;
       {
-        struct wasm_multi_ii tmp = w2c_core_f107(instance, var_i2, var_i3, var_i4, var_i5);
+        struct wasm_multi_ii tmp = w2c_core_f108(instance, var_i2, var_i3, var_i4, var_i5);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -13565,7 +13984,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 33u);
       var_i11 = var_l3;
       var_i11 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i11) + 37u);
-      var_i1 = w2c_core_f237(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+      var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l25 = var_i1;
       var_i1 = var_l3;
@@ -13576,7 +13995,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i2 = var_l8;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
       {
-        struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -13608,7 +14027,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5));
           var_l22 = var_i5;
           {
-            struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i2, var_i3, var_i4, var_i5);
+            struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i2, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -13629,7 +14048,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           if (var_i1) {
             var_i1 = 17961192u;
             {
-              struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i1);
+              struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -13638,7 +14057,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_l6 = var_i1;
             var_i2 = var_l7;
             {
-              struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i1, var_i2);
+              struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -13648,7 +14067,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i2 = var_l7;
             var_i3 = var_l15;
             var_i4 = var_l20;
-            var_i1 = w2c_core_f104(instance, var_i1, var_i2, var_i3, var_i4);
+            var_i1 = w2c_core_f105(instance, var_i1, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           } else {
             var_i1 = 0u;
@@ -13660,11 +14079,11 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i2 = 2u;
             var_i1 <<= (var_i2 & 31);
             var_l4 = var_i1;
-            var_i1 = w2c_core_f24(instance, var_i1);
+            var_i1 = w2c_core_f25(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l11 = var_i1;
             var_i1 = var_l4;
-            var_i1 = w2c_core_f24(instance, var_i1);
+            var_i1 = w2c_core_f25(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l13 = var_i1;
             var_i1 = var_l12;
@@ -13747,7 +14166,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               var_l8 = var_i3;
               var_i4 = var_l15;
               var_i5 = var_l20;
-              var_i1 = w2c_core_f109(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+              var_i1 = w2c_core_f110(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = var_l10;
               var_i1 = var_i1 == var_i2;
@@ -13780,7 +14199,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i4 = var_l18;
             var_i5 = var_l19;
             {
-              struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+              struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -13817,7 +14236,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_l14 = var_i0;
       } else {
         var_i0 = var_l28;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l24;
@@ -13842,7 +14261,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l12 = var_i0;
   if (var_i0) {
     var_L15: 
-      var_i0 = w2c_core_f21(instance);
+      var_i0 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l3 = var_i0;
       var_i0 = var_l14;
@@ -13888,7 +14307,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i12 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i12));
       var_i13 = var_p2;
       var_i13 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i13) + 4u);
-      var_i1 = w2c_core_f106(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+      var_i1 = w2c_core_f107(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p2 = var_i1;
       var_i2 = 25u;
@@ -13918,7 +14337,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i4 = var_l5;
       var_i5 = var_l8;
       {
-        struct wasm_multi_ii tmp = w2c_core_f107(instance, var_i2, var_i3, var_i4, var_i5);
+        struct wasm_multi_ii tmp = w2c_core_f108(instance, var_i2, var_i3, var_i4, var_i5);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -13953,7 +14372,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 33u);
       var_i11 = var_p2;
       var_i11 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i11) + 37u);
-      var_i1 = w2c_core_f237(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+      var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l10 = var_i1;
       var_i2 = var_p2;
@@ -13964,7 +14383,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i3 = var_l9;
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
       {
-        struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i2, var_i3);
+        struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -13977,14 +14396,14 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
       var_d5 = (f64)(var_i5);
       var_d4 /= var_d5;
-      var_i4 = w2c_core_f65(instance, var_d4);
+      var_i4 = w2c_core_f66(instance, var_d4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i5 = var_l4;
       var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5));
       var_i6 = var_l4;
       var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
       {
-        struct wasm_multi_iiii tmp = w2c_core_f255(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+        struct wasm_multi_iiii tmp = w2c_core_f256(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -14007,7 +14426,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_i3 = var_l4;
         var_i4 = var_l5;
         var_i5 = var_l8;
-        var_i1 = w2c_core_f109(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+        var_i1 = w2c_core_f110(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = 0u;
         var_i1 = (u32)((s32)var_i1 >= (s32)var_i2);
@@ -14038,7 +14457,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_l14 = var_i0;
       } else {
         var_i0 = var_l3;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l26;
@@ -14055,7 +14474,7 @@ u32 w2c_core_f110(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f111(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+struct wasm_multi_ii w2c_core_f112(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -14066,7 +14485,7 @@ struct wasm_multi_ii w2c_core_f111(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = var_p1;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_L0: 
@@ -14079,13 +14498,13 @@ struct wasm_multi_ii w2c_core_f111(w2c_core* instance, u32 var_p0, u32 var_p1, u
       var_i2 = var_p0;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
       var_l10 = var_i2;
-      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       if (var_i0) {
         var_i0 = var_p3;
         var_i1 = var_l8;
         var_i2 = var_l10;
-        var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l9 = var_i0;
         var_i1 = var_p4;
@@ -14146,7 +14565,7 @@ struct wasm_multi_ii w2c_core_f111(w2c_core* instance, u32 var_p0, u32 var_p1, u
       var_i1 = var_p0;
       var_i2 = 1u;
       var_i1 += var_i2;
-      var_i0 = w2c_core_f55(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f56(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p3 = var_i0;
       var_i0 = var_l7;
@@ -14198,7 +14617,7 @@ struct wasm_multi_ii w2c_core_f111(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f113(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, 
       var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, 
@@ -14243,7 +14662,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
   var_d0 = f64_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_l125 = var_d0;
   var_i0 = 102u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l31 = var_i0;
   var_i0 = 0u;
@@ -14265,7 +14684,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
   var_i4 = 2166136261u;
   var_i5 = 17044782u;
   var_i6 = 7u;
-  var_i4 = w2c_core_f60(instance, var_i4, var_i5, var_i6);
+  var_i4 = w2c_core_f61(instance, var_i4, var_i5, var_i6);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i5 = var_p0;
   var_i6 = 19u;
@@ -14274,12 +14693,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
   var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5));
   var_i6 = var_l1;
   var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
-  var_i4 = w2c_core_f60(instance, var_i4, var_i5, var_i6);
+  var_i4 = w2c_core_f61(instance, var_i4, var_i5, var_i6);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i4 = w2c_core_f53(instance, var_i4);
+  var_i4 = w2c_core_f54(instance, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l70 = var_i4;
-  var_d4 = w2c_core_f54(instance, var_i4);
+  var_d4 = w2c_core_f55(instance, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l120 = var_d4;
   var_d5 = 0.72999999999999998;
@@ -14356,7 +14775,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
     var_d0 = (f64)(s32)(var_i0);
     var_d1 = 14.0;
     var_d0 /= var_d1;
-    var_i0 = w2c_core_f65(instance, var_d0);
+    var_i0 = w2c_core_f66(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l1 = var_i0;
     var_i1 = var_p0;
@@ -14371,7 +14790,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_d1 = var_l120;
       var_d2 = var_l120;
       var_d1 += var_d2;
-      var_i1 = w2c_core_f65(instance, var_d1);
+      var_i1 = w2c_core_f66(instance, var_d1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = var_l15;
       var_i3 = 2u;
@@ -14388,11 +14807,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
   }
   var_l89 = var_i0;
   var_d0 = var_l125;
-  var_d0 = w2c_core_f33(instance, var_d0);
+  var_d0 = w2c_core_f34(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l136 = var_d0;
   var_d0 = var_l125;
-  var_d0 = w2c_core_f34(instance, var_d0);
+  var_d0 = w2c_core_f35(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l137 = var_d0;
   var_d0 = -1.0000000000000001e+300;
@@ -14437,7 +14856,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
     var_d0 = var_i2 ? var_d0 : var_d1;
     var_l140 = var_d0;
     var_L5: 
-      var_i0 = w2c_core_f21(instance);
+      var_i0 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l108 = var_i0;
       var_i0 = var_l107;
@@ -14508,7 +14927,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = 0u;
       } else {
         var_i2 = 24u;
-        var_i2 = w2c_core_f36(instance, var_i2);
+        var_i2 = w2c_core_f37(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l13 = var_i2;
         var_i2 = 10u;
@@ -14556,7 +14975,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_d3 *= var_d4;
         var_d4 = 3.0;
         var_d3 += var_d4;
-        var_d3 = w2c_core_f64(instance, var_d3);
+        var_d3 = w2c_core_f65(instance, var_d3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i3 = I32_TRUNC_S_F64(var_d3);
         var_l2 = var_i3;
@@ -14582,7 +15001,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i2) {
               var_i2 = var_l70;
               var_i3 = 3u;
-              var_i2 = w2c_core_f55(instance, var_i2, var_i3);
+              var_i2 = w2c_core_f56(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             } else {
               var_i2 = 0u;
@@ -14592,7 +15011,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i2) {
               var_i2 = var_l70;
               var_i3 = 3u;
-              var_i2 = w2c_core_f55(instance, var_i2, var_i3);
+              var_i2 = w2c_core_f56(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = 2u;
               var_i2 += var_i3;
@@ -14604,7 +15023,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i2) {
               var_i2 = var_l70;
               var_i3 = 2u;
-              var_i2 = w2c_core_f55(instance, var_i2, var_i3);
+              var_i2 = w2c_core_f56(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = 1u;
               var_i2 += var_i3;
@@ -14613,11 +15032,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
             var_l4 = var_i2;
             var_i2 = 64u;
-            var_i2 = w2c_core_f35(instance, var_i2);
+            var_i2 = w2c_core_f36(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l2 = var_i2;
             var_i2 = 64u;
-            var_i2 = w2c_core_f35(instance, var_i2);
+            var_i2 = w2c_core_f36(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l3 = var_i2;
             var_i2 = 0u;
@@ -14633,7 +15052,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i5 = 1u;
                 var_i4 += var_i5;
                 var_l6 = var_i4;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = var_l14;
@@ -14656,7 +15075,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i2 = var_l2;
                 var_i3 = var_l6;
                 var_i4 = var_l14;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14702,13 +15121,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i4 = var_l9;
                   var_i5 = 1u;
                   var_i4 += var_i5;
-                  w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                  w2c_core_f42(instance, var_i2, var_i3, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 }
                 var_i2 = var_l2;
                 var_i3 = var_l6;
                 var_i4 = var_l9;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l9;
                 var_i3 = 1u;
@@ -14735,7 +15154,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = var_l6;
                 var_i3 += var_i4;
                 var_i4 = 0u;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14757,7 +15176,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = var_l14;
                 var_i3 -= var_i4;
                 var_i4 = 0u;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14779,7 +15198,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i2 = var_l3;
                 var_i3 = var_l6;
                 var_i4 = 4294967295u;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14801,7 +15220,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = var_l4;
                 var_i3 -= var_i4;
                 var_i4 = var_l6;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14825,7 +15244,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = 0u;
                 var_i5 = var_l5;
                 var_i4 -= var_i5;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14852,7 +15271,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 -= var_i5;
                 var_i5 = var_l6;
                 var_i4 += var_i5;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l6;
                 var_i3 = 1u;
@@ -14864,7 +15283,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
             var_i2 = var_l2;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -14874,7 +15293,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l1 = var_i2;
             var_i2 = var_l3;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -14922,7 +15341,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i6 = var_l10;
                       var_i7 = var_l20;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f262(instance, var_i3, var_i4, var_i5, var_i6, var_i7);
+                        struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i3, var_i4, var_i5, var_i6, var_i7);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i3 = tmp.i0;
                         var_i4 = tmp.i1;
@@ -14968,7 +15387,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i6 = var_l10;
                       var_i7 = var_l20;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f262(instance, var_i3, var_i4, var_i5, var_i6, var_i7);
+                        struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i3, var_i4, var_i5, var_i6, var_i7);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i3 = tmp.i0;
                         var_i4 = tmp.i1;
@@ -15013,7 +15432,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i3 -= var_i4;
                   var_i4 = 1u;
                   var_i3 += var_i4;
-                  var_i2 = w2c_core_f55(instance, var_i2, var_i3);
+                  var_i2 = w2c_core_f56(instance, var_i2, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l22 = var_i2;
                   var_i2 = 1000000u;
@@ -15035,7 +15454,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i5 = var_l10;
                       var_i6 = var_l20;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f262(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                        struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = tmp.i0;
                         var_i3 = tmp.i1;
@@ -15053,7 +15472,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i3 -= var_i4;
                         var_i4 = var_l22;
                         var_i3 += var_i4;
-                        var_i3 = w2c_core_f66(instance, var_i3);
+                        var_i3 = w2c_core_f67(instance, var_i3);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       } else {
                         var_i3 = 0u;
@@ -15098,7 +15517,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i5 = var_l10;
                       var_i6 = var_l20;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f262(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                        struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = tmp.i0;
                         var_i3 = tmp.i1;
@@ -15116,7 +15535,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i3 -= var_i4;
                         var_i4 = var_l22;
                         var_i3 += var_i4;
-                        var_i3 = w2c_core_f66(instance, var_i3);
+                        var_i3 = w2c_core_f67(instance, var_i3);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       } else {
                         var_i3 = 0u;
@@ -15167,7 +15586,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i9 -= var_i10;
                   var_i10 = 1u;
                   var_i9 += var_i10;
-                  var_i8 = w2c_core_f55(instance, var_i8, var_i9);
+                  var_i8 = w2c_core_f56(instance, var_i8, var_i9);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l2 = var_i8;
                   var_i9 = var_l12;
@@ -15177,7 +15596,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i9 -= var_i10;
                   var_l9 = var_i9;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
+                    struct wasm_multi_ii tmp = w2c_core_f264(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 = tmp.i0;
                     var_i4 = tmp.i1;
@@ -15195,7 +15614,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i10 -= var_i11;
                   var_i11 = var_l9;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+                    struct wasm_multi_ii tmp = w2c_core_f264(instance, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i5 = tmp.i0;
                     var_i6 = tmp.i1;
@@ -15203,7 +15622,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_l8 = var_i6;
                   var_l7 = var_i5;
                   var_i6 = var_l8;
-                  w2c_core_f42(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                  w2c_core_f43(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_B42:;
                   var_i2 = var_l23;
@@ -15250,7 +15669,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
         var_i3 = var_l70;
         var_i4 = var_l1;
-        var_i3 = w2c_core_f55(instance, var_i3, var_i4);
+        var_i3 = w2c_core_f56(instance, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i4 = 4u;
         var_i3 <<= (var_i4 & 31);
@@ -15268,7 +15687,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 12u);
         var_l1 = var_i2;
         var_i2 = 16u;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l4 = var_i2;
         var_i3 = var_l2;
@@ -15297,13 +15716,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i11 = 0u;
         var_i12 = 8u;
         var_i13 = 0u;
-        var_i3 = w2c_core_f237(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+        var_i3 = w2c_core_f238(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l10 = var_i3;
         var_i4 = var_l4;
         var_i5 = 2u;
         {
-          struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i4, var_i5);
+          struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i4, var_i5);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i4 = tmp.i0;
           var_i5 = tmp.i1;
@@ -15317,7 +15736,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i7 = 8u;
         var_i8 = 0u;
         {
-          struct wasm_multi_iiii tmp = w2c_core_f255(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+          struct wasm_multi_iiii tmp = w2c_core_f256(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i3 = tmp.i0;
           var_i4 = tmp.i1;
@@ -15335,20 +15754,20 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i3 = var_l33;
         var_i4 = var_l34;
         var_i5 = 20000u;
-        var_i2 = w2c_core_f256(instance, var_i2, var_i3, var_i4, var_i5);
+        var_i2 = w2c_core_f257(instance, var_i2, var_i3, var_i4, var_i5);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l3 = var_i2;
         if (var_i2) {
           var_i2 = 16u;
-          var_i2 = w2c_core_f24(instance, var_i2);
+          var_i2 = w2c_core_f25(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l13 = var_i2;
           var_i2 = 8u;
-          var_i2 = w2c_core_f24(instance, var_i2);
+          var_i2 = w2c_core_f25(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i2;
           var_i2 = 8u;
-          var_i2 = w2c_core_f24(instance, var_i2);
+          var_i2 = w2c_core_f25(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l5 = var_i2;
           var_i2 = 0u;
@@ -15367,7 +15786,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 += var_i3;
             var_i3 = var_l3;
             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-            var_i3 = w2c_core_f40(instance, var_i3);
+            var_i3 = w2c_core_f41(instance, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2), var_i3);
             var_i2 = var_l6;
@@ -15394,7 +15813,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6));
               var_l6 = var_i6;
               {
-                struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i3, var_i4, var_i5, var_i6);
+                struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i3, var_i4, var_i5, var_i6);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = tmp.i0;
                 var_i4 = tmp.i1;
@@ -15433,7 +15852,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = var_l14;
                 var_i3 += var_i4;
                 var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-                w2c_core_f46(instance, var_i2, var_i3);
+                w2c_core_f47(instance, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               }
               var_i2 = var_l9;
@@ -15442,7 +15861,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i5 = var_l34;
               var_i6 = var_l35;
               {
-                struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = tmp.i0;
                 var_i3 = tmp.i1;
@@ -15478,7 +15897,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i3 += var_i4;
             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = tmp.i0;
               var_i4 = tmp.i1;
@@ -15497,7 +15916,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = var_i2 < var_i3;
             if (var_i2) {goto var_L55;}
           var_i2 = 33u;
-          var_i2 = w2c_core_f24(instance, var_i2);
+          var_i2 = w2c_core_f25(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i2;
           var_i3 = var_l3;
@@ -15556,7 +15975,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i2 = (u32)((s32)var_i2 > (s32)var_i3);
       if (var_i2) {
         var_i2 = var_l11;
-        var_i2 = w2c_core_f26(instance, var_i2);
+        var_i2 = w2c_core_f27(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l5 = var_i2;
         var_i2 = var_l3;
@@ -15572,7 +15991,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i7 = var_l3;
             var_i7 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i7) + 4u);
             {
-              struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i6, var_i7);
+              struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i6, var_i7);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i6 = tmp.i0;
               var_i7 = tmp.i1;
@@ -15580,7 +15999,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l8 = var_i7;
             var_l7 = var_i6;
             var_i7 = var_l8;
-            var_i2 = w2c_core_f154(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+            var_i2 = w2c_core_f155(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l1 = var_i2;
             var_i3 = 4u;
@@ -15636,7 +16055,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i3 = var_l3;
             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
             {
-              struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i2, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -15646,10 +16065,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i3 = var_l8;
             var_i4 = var_l24;
             var_i5 = var_l29;
-            var_i6 = w2c_core_f98(instance);
+            var_i6 = w2c_core_f99(instance);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             {
-              struct wasm_multi_ii tmp = w2c_core_f123(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+              struct wasm_multi_ii tmp = w2c_core_f124(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -15713,16 +16132,16 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l89;
         var_i3 = 12u;
         var_i2 *= var_i3;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l1 = var_i2;
-        var_i2 = w2c_core_f21(instance);
+        var_i2 = w2c_core_f22(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i3 = var_l24;
         var_i4 = var_l29;
         var_i3 *= var_i4;
         var_l10 = var_i3;
-        var_i3 = w2c_core_f35(instance, var_i3);
+        var_i3 = w2c_core_f36(instance, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l4 = var_i3;
         var_i3 = var_l10;
@@ -15733,7 +16152,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 = var_l9;
               var_i4 = var_l24;
               {
-                struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i3, var_i4);
+                struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = tmp.i0;
                 var_i4 = tmp.i1;
@@ -15754,7 +16173,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i3 = var_l20;
             if (var_i3) {
               var_i3 = var_l6;
-              var_i3 = w2c_core_f66(instance, var_i3);
+              var_i3 = w2c_core_f67(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             } else {
               var_i3 = 0u;
@@ -15793,7 +16212,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 = var_l4;
               var_i4 = var_l15;
               var_i5 = var_l6;
-              w2c_core_f41(instance, var_i3, var_i4, var_i5);
+              w2c_core_f42(instance, var_i3, var_i4, var_i5);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             }
             var_i3 = var_l9;
@@ -15805,7 +16224,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i3) {goto var_L69;}
         }
         var_i3 = var_l10;
-        var_i3 = w2c_core_f26(instance, var_i3);
+        var_i3 = w2c_core_f27(instance, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l6 = var_i3;
         var_L74: 
@@ -15841,7 +16260,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i8 = 4u;
             var_i7 += var_i8;
             var_i7 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i7));
-            var_i6 = w2c_core_f55(instance, var_i6, var_i7);
+            var_i6 = w2c_core_f56(instance, var_i6, var_i7);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i7 = 3u;
             var_i6 <<= (var_i7 & 31);
@@ -15852,7 +16271,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i6 = var_l9;
             var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
             var_l10 = var_i6;
-            var_i3 = w2c_core_f105(instance, var_i3, var_i4, var_i5, var_i6);
+            var_i3 = w2c_core_f106(instance, var_i3, var_i4, var_i5, var_i6);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l15 = var_i3;
             var_i4 = var_l6;
@@ -15863,11 +16282,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i3) {
               var_i3 = var_l70;
               var_i4 = 3u;
-              var_i3 = w2c_core_f55(instance, var_i3, var_i4);
+              var_i3 = w2c_core_f56(instance, var_i3, var_i4);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             } else {
               var_i3 = var_l70;
-              var_d3 = w2c_core_f54(instance, var_i3);
+              var_d3 = w2c_core_f55(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_d4 = 0.5;
               var_i3 = var_d3 < var_d4;
@@ -15912,7 +16331,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 if (var_i5) {
                   var_i5 = var_l9;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i5);
+                    struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i5 = tmp.i0;
                     var_i6 = tmp.i1;
@@ -15937,7 +16356,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i6 = var_l8;
                 var_i7 = var_l10;
                 var_i6 += var_i7;
-                var_i3 = w2c_core_f105(instance, var_i3, var_i4, var_i5, var_i6);
+                var_i3 = w2c_core_f106(instance, var_i3, var_i4, var_i5, var_i6);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i4 = var_l6;
                 var_i3 += var_i4;
@@ -15953,7 +16372,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
             goto var_L74;
           }
-        w2c_core_f22(instance, var_i2);
+        w2c_core_f23(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = var_l1;
         var_l9 = var_i2;
@@ -16001,15 +16420,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i2 = var_l20;
       if (var_i2) {
         var_i2 = 41u;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l23 = var_i2;
         var_i2 = var_l11;
-        var_i2 = w2c_core_f26(instance, var_i2);
+        var_i2 = w2c_core_f27(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l57 = var_i2;
         var_d2 = var_l125;
-        var_i2 = w2c_core_f208(instance, var_d2);
+        var_i2 = w2c_core_f209(instance, var_d2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_d2 = (f64)(s32)(var_i2);
         var_l124 = var_d2;
@@ -16039,7 +16458,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_d3 *= var_d4;
         var_d4 = var_l120;
         var_d3 *= var_d4;
-        var_i3 = w2c_core_f65(instance, var_d3);
+        var_i3 = w2c_core_f66(instance, var_d3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l2 = var_i3;
         var_i4 = var_l1;
@@ -16056,7 +16475,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_d3 *= var_d4;
           var_d4 = 0.69999999999999996;
           var_d3 *= var_d4;
-          var_i3 = w2c_core_f65(instance, var_d3);
+          var_i3 = w2c_core_f66(instance, var_d3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_l2 = var_i3;
@@ -16072,18 +16491,18 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_d2 = var_l124;
           var_d3 = var_l130;
           var_d2 *= var_d3;
-          var_i2 = w2c_core_f65(instance, var_d2);
+          var_i2 = w2c_core_f66(instance, var_d2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_l2 = var_i2;
         var_i2 = 72u;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l4 = var_i2;
         var_d3 = var_l125;
         var_d4 = 0.58999999999999997;
         var_d3 *= var_d4;
-        var_i3 = w2c_core_f65(instance, var_d3);
+        var_i3 = w2c_core_f66(instance, var_d3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l3 = var_i3;
         var_i3 = var_l4;
@@ -16251,22 +16670,22 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 += var_i3;
         var_l3 = var_i2;
         var_i2 = 40u;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l18 = var_i2;
         var_i2 = var_l1;
         var_i3 = 3u;
         var_i2 <<= (var_i3 & 31);
         var_l10 = var_i2;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l28 = var_i2;
         var_i2 = var_l10;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l30 = var_i2;
         var_i2 = var_l3;
-        var_i2 = w2c_core_f40(instance, var_i2);
+        var_i2 = w2c_core_f41(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l65 = var_i2;
         var_i2 = var_l1;
@@ -16275,16 +16694,16 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_l69 = var_i2;
         var_i3 = 2u;
         var_i2 <<= (var_i3 & 31);
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l60 = var_i2;
         var_i2 = var_l12;
         var_i3 = var_l13;
         var_i2 += var_i3;
-        var_i2 = w2c_core_f35(instance, var_i2);
+        var_i2 = w2c_core_f36(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g33 = var_i2;
-        var_i2 = w2c_core_f21(instance);
+        var_i2 = w2c_core_f22(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l66 = var_i2;
         var_i2 = var_l70;
@@ -16298,7 +16717,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l13;
         instance->w2c_g19 = var_i2;
         var_i2 = var_l3;
-        var_i2 = w2c_core_f40(instance, var_i2);
+        var_i2 = w2c_core_f41(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g34 = var_i2;
         var_i2 = 0u;
@@ -16306,30 +16725,30 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l13;
         var_i3 = 2u;
         var_i2 += var_i3;
-        var_i2 = w2c_core_f40(instance, var_i2);
+        var_i2 = w2c_core_f41(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g36 = var_i2;
         var_i2 = var_l3;
-        var_i2 = w2c_core_f40(instance, var_i2);
+        var_i2 = w2c_core_f41(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g37 = var_i2;
         var_i2 = var_l1;
-        var_i2 = w2c_core_f35(instance, var_i2);
+        var_i2 = w2c_core_f36(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g28 = var_i2;
         var_i2 = var_l1;
-        var_i2 = w2c_core_f35(instance, var_i2);
+        var_i2 = w2c_core_f36(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g29 = var_i2;
         var_i2 = var_l1;
         var_i3 = 4294967295u;
-        var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f114(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g32 = var_i2;
         var_i2 = var_l13;
         var_i3 = 24u;
         var_i2 *= var_i3;
-        var_i2 = w2c_core_f24(instance, var_i2);
+        var_i2 = w2c_core_f25(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g20 = var_i2;
         var_i2 = var_l13;
@@ -16340,7 +16759,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = var_l2;
             var_i3 = var_l11;
             {
-              struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i2, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -16355,7 +16774,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_L94: 
               var_i2 = var_l1;
               {
-                struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i2);
+                struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = tmp.i0;
                 var_i3 = tmp.i1;
@@ -16381,13 +16800,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i7 = var_l10;
               var_i6 += var_i7;
               var_l12 = var_i6;
-              var_i3 = w2c_core_f143(instance, var_i3, var_i4, var_i5, var_i6);
+              var_i3 = w2c_core_f144(instance, var_i3, var_i4, var_i5, var_i6);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               if (var_i3) {
                 var_i3 = var_l3;
                 var_i4 = var_l12;
                 var_i5 = var_l11;
-                var_i3 = w2c_core_f144(instance, var_i3, var_i4, var_i5);
+                var_i3 = w2c_core_f145(instance, var_i3, var_i4, var_i5);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               } else {
                 var_i3 = 4294967295u;
@@ -16410,24 +16829,24 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         }
         var_i2 = var_l13;
         var_i3 = 4294967295u;
-        var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f114(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g21 = var_i2;
         var_i2 = var_l13;
         var_i3 = 0u;
-        var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f114(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g22 = var_i2;
         var_i2 = var_l13;
-        var_i2 = w2c_core_f26(instance, var_i2);
+        var_i2 = w2c_core_f27(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g23 = var_i2;
         var_i2 = var_l13;
-        var_i2 = w2c_core_f26(instance, var_i2);
+        var_i2 = w2c_core_f27(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g24 = var_i2;
         var_i2 = var_l13;
-        var_i2 = w2c_core_f26(instance, var_i2);
+        var_i2 = w2c_core_f27(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g25 = var_i2;
         var_i2 = 0u;
@@ -16441,7 +16860,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
         var_i5 = var_l1;
         var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
-        var_i2 = w2c_core_f150(instance, var_i2, var_i3, var_i4, var_i5);
+        var_i2 = w2c_core_f151(instance, var_i2, var_i3, var_i4, var_i5);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g27 = var_i2;
         var_i2 = instance->w2c_g27;
@@ -16449,7 +16868,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 += var_i3;
         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -16488,12 +16907,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         instance->w2c_g46 = var_i2;
         var_i2 = var_l13;
         var_i3 = 0u;
-        var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f114(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g41 = var_i2;
         var_i2 = var_l13;
         var_i3 = 4294967295u;
-        var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f114(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         instance->w2c_g42 = var_i2;
         var_i2 = 0u;
@@ -16508,7 +16927,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = 0u;
           var_l2 = var_i2;
           var_i2 = instance->w2c_g19;
-          var_i2 = w2c_core_f26(instance, var_i2);
+          var_i2 = w2c_core_f27(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l12 = var_i2;
           var_i2 = instance->w2c_g16;
@@ -16548,13 +16967,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i5 = var_l5;
                   var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
                   var_l22 = var_i5;
-                  var_i2 = w2c_core_f143(instance, var_i2, var_i3, var_i4, var_i5);
+                  var_i2 = w2c_core_f144(instance, var_i2, var_i3, var_i4, var_i5);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   if (var_i2) {
                     var_i2 = var_l16;
                     var_i3 = var_l22;
                     var_i4 = instance->w2c_g17;
-                    var_i2 = w2c_core_f144(instance, var_i2, var_i3, var_i4);
+                    var_i2 = w2c_core_f145(instance, var_i2, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 = var_l12;
                     var_i2 += var_i3;
@@ -16594,7 +17013,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i5 = var_l5;
                   var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
                   var_i6 = instance->w2c_g17;
-                  var_i4 = w2c_core_f144(instance, var_i4, var_i5, var_i6);
+                  var_i4 = w2c_core_f145(instance, var_i4, var_i5, var_i6);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l16 = var_i4;
                   var_i5 = var_l12;
@@ -16642,7 +17061,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
                     var_i4 = var_l1;
                     var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
-                    w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                    w2c_core_f42(instance, var_i2, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = var_l1;
                     var_i3 = 8u;
@@ -16667,7 +17086,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
                 var_i5 = var_l5;
                 var_i4 -= var_i5;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l10;
                 var_i3 = 8u;
@@ -16693,7 +17112,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
           var_i7 = instance->w2c_g28;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i7);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i7);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i7 = tmp.i0;
             var_i8 = tmp.i1;
@@ -16701,7 +17120,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l8 = var_i8;
           var_l7 = var_i7;
           var_i8 = var_l8;
-          var_i3 = w2c_core_f153(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+          var_i3 = w2c_core_f154(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l11 = var_i3;
           var_i3 = !(var_i3);
@@ -16737,7 +17156,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
               } else {
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f168(instance);
+                  struct wasm_multi_ii tmp = w2c_core_f169(instance);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i2 = tmp.i0;
                   var_i3 = tmp.i1;
@@ -16750,7 +17169,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l3 = var_i2;
               var_i3 = 2u;
               var_i2 <<= (var_i3 & 31);
-              var_i2 = w2c_core_f24(instance, var_i2);
+              var_i2 = w2c_core_f25(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l12 = var_i2;
               var_i2 = var_l11;
@@ -16824,7 +17243,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = instance->w2c_g29;
               var_i3 = var_l12;
               var_i4 = var_l3;
-              w2c_core_f41(instance, var_i2, var_i3, var_i4);
+              w2c_core_f42(instance, var_i2, var_i3, var_i4);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = var_l2;
               var_i3 = 1u;
@@ -16842,19 +17261,19 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
           var_i4 = var_l1;
           var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
-          var_i3 = w2c_core_f172(instance, var_i3, var_i4);
+          var_i3 = w2c_core_f173(instance, var_i3, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i3;
           var_i3 = !(var_i3);
           if (var_i3) {goto var_B99;}
           var_i2 = var_l1;
-          w2c_core_f178(instance, var_i2);
+          w2c_core_f179(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = 0u;
           var_l2 = var_i2;
           var_i2 = instance->w2c_g28;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -16883,7 +17302,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i4 = var_l10;
                     var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
                     var_i5 = instance->w2c_g17;
-                    var_i3 = w2c_core_f144(instance, var_i3, var_i4, var_i5);
+                    var_i3 = w2c_core_f145(instance, var_i3, var_i4, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i4 = 2u;
                     var_i3 <<= (var_i4 & 31);
@@ -16919,7 +17338,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           instance->w2c_g40 = var_i2;
           var_i2 = instance->w2c_g29;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -16957,7 +17376,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = !(var_i2);
           if (var_i2) {
             var_i2 = var_l66;
-            w2c_core_f22(instance, var_i2);
+            w2c_core_f23(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = 0u;
             goto var_B86;
@@ -16974,7 +17393,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         if (var_i2) {
           var_L127: 
             var_i2 = var_l3;
-            var_i2 = w2c_core_f170(instance, var_i2);
+            var_i2 = w2c_core_f171(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             if (var_i2) {
               var_i2 = instance->w2c_g41;
@@ -17012,7 +17431,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = var_i2 < var_i3;
             if (var_i2) {goto var_L127;}
         }
-        var_i2 = w2c_core_f21(instance);
+        var_i2 = w2c_core_f22(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l16 = var_i2;
         var_i2 = 1u;
@@ -17045,10 +17464,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 += var_i3;
             var_l19 = var_i2;
             var_i2 = var_l16;
-            var_i2 = w2c_core_f173(instance, var_i2);
+            var_i2 = w2c_core_f174(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l21 = var_i2;
-            var_i2 = w2c_core_f21(instance);
+            var_i2 = w2c_core_f22(instance);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = 0u;
             var_l12 = var_i3;
@@ -17071,7 +17490,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i6 = (u32)((s32)var_i6 > (s32)var_i7);
             var_i4 = var_i6 ? var_i4 : var_i5;
             var_l2 = var_i4;
-            var_i3 = w2c_core_f55(instance, var_i3, var_i4);
+            var_i3 = w2c_core_f56(instance, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i4 = var_l1;
             var_i5 = 14u;
@@ -17085,7 +17504,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i6 = 0u;
             var_i7 = 8u;
             var_i8 = 0u;
-            var_i3 = w2c_core_f181(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+            var_i3 = w2c_core_f182(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l1 = var_i3;
             if (var_i3) {
@@ -17121,7 +17540,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               instance->w2c_g44 = var_i3;
               var_i3 = instance->w2c_g15;
               var_i4 = var_l2;
-              var_i3 = w2c_core_f55(instance, var_i3, var_i4);
+              var_i3 = w2c_core_f56(instance, var_i3, var_i4);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i4 = var_l3;
               var_i3 += var_i4;
@@ -17132,7 +17551,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i7 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i7));
               var_i8 = var_l1;
               var_i8 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i8) + 4u);
-              var_i3 = w2c_core_f181(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+              var_i3 = w2c_core_f182(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l2 = var_i3;
               var_i3 = var_l1;
@@ -17177,7 +17596,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5));
                 var_i6 = var_l2;
                 var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
-                var_i3 = w2c_core_f182(instance, var_i3, var_i4, var_i5, var_i6);
+                var_i3 = w2c_core_f183(instance, var_i3, var_i4, var_i5, var_i6);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 if (var_i3) {
                   var_i3 = var_l2;
@@ -17191,7 +17610,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5));
                   var_i6 = var_l1;
                   var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
-                  var_i3 = w2c_core_f182(instance, var_i3, var_i4, var_i5, var_i6);
+                  var_i3 = w2c_core_f183(instance, var_i3, var_i4, var_i5, var_i6);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 } else {
                   var_i3 = 0u;
@@ -17205,7 +17624,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l11 = var_i3;
                 var_i3 = instance->w2c_g29;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f168(instance);
+                  struct wasm_multi_ii tmp = w2c_core_f169(instance);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i4 = tmp.i0;
                   var_i5 = tmp.i1;
@@ -17213,11 +17632,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i5;
                 var_l7 = var_i4;
                 var_i5 = var_l8;
-                w2c_core_f41(instance, var_i3, var_i4, var_i5);
+                w2c_core_f42(instance, var_i3, var_i4, var_i5);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = instance->w2c_g29;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f168(instance);
+                  struct wasm_multi_ii tmp = w2c_core_f169(instance);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i4 = tmp.i0;
                   var_i5 = tmp.i1;
@@ -17225,14 +17644,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i5;
                 var_l7 = var_i4;
                 var_i5 = var_l8;
-                w2c_core_f41(instance, var_i3, var_i4, var_i5);
+                w2c_core_f42(instance, var_i3, var_i4, var_i5);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = var_l21;
                 var_i4 = var_l1;
-                var_i3 = w2c_core_f175(instance, var_i3, var_i4);
+                var_i3 = w2c_core_f176(instance, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i4 = var_l2;
-                var_i3 = w2c_core_f175(instance, var_i3, var_i4);
+                var_i3 = w2c_core_f176(instance, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l5 = var_i3;
                 var_L140: 
@@ -17241,7 +17660,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i5 = var_l11;
                   var_i4 += var_i5;
                   var_l3 = var_i4;
-                  var_i3 = w2c_core_f155(instance, var_i3, var_i4);
+                  var_i3 = w2c_core_f156(instance, var_i3, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l27 = var_i3;
                   var_i4 = 0u;
@@ -17312,15 +17731,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u, var_i4);
                     var_i3 = var_l21;
                     var_i4 = var_l1;
-                    var_i3 = w2c_core_f175(instance, var_i3, var_i4);
+                    var_i3 = w2c_core_f176(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i4 = var_l2;
-                    var_i3 = w2c_core_f175(instance, var_i3, var_i4);
+                    var_i3 = w2c_core_f176(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i4 = instance->w2c_g19;
                     var_i5 = instance->w2c_g29;
                     {
-                      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i5);
+                      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i5);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i5 = tmp.i0;
                       var_i6 = tmp.i1;
@@ -17330,7 +17749,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i6 = var_l8;
                     var_i7 = 0u;
                     var_i8 = 0u;
-                    var_i3 = w2c_core_f166(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+                    var_i3 = w2c_core_f167(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l12 = var_i3;
                     if (var_i3) {goto var_B141;}
@@ -17342,7 +17761,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i3 += var_i4;
                     var_l3 = var_i3;
                     {
-                      struct wasm_multi_ii tmp = w2c_core_f168(instance);
+                      struct wasm_multi_ii tmp = w2c_core_f169(instance);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i4 = tmp.i0;
                       var_i5 = tmp.i1;
@@ -17365,7 +17784,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i3 = var_l12;
                 if (var_i3) {
                   var_i3 = var_l12;
-                  w2c_core_f178(instance, var_i3);
+                  w2c_core_f179(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = instance->w2c_g45;
                   var_i4 = 1u;
@@ -17376,7 +17795,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i4 = var_l1;
                   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f179(instance, var_i3, var_i4);
+                    struct wasm_multi_ii tmp = w2c_core_f180(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 = tmp.i0;
                     var_i4 = tmp.i1;
@@ -17386,29 +17805,29 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i4 = var_l2;
                   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f179(instance, var_i3, var_i4);
+                    struct wasm_multi_ii tmp = w2c_core_f180(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 = tmp.i0;
                     var_i4 = tmp.i1;
                   }
                 } else {
                   var_i3 = instance->w2c_g29;
-                  w2c_core_f47(instance, var_i3);
+                  w2c_core_f48(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = instance->w2c_g29;
-                  w2c_core_f47(instance, var_i3);
+                  w2c_core_f48(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 }
               }
               var_B133:;
             }
-            w2c_core_f22(instance, var_i2);
+            w2c_core_f23(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             goto var_L129;
           }
         var_i2 = instance->w2c_g28;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -17430,7 +17849,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i2) {
               var_i2 = var_l3;
               var_i3 = var_l2;
-              w2c_core_f183(instance, var_i2, var_i3);
+              w2c_core_f184(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             }
             var_i2 = var_l1;
@@ -17464,7 +17883,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 &= var_i3;
           if (var_i2) {
             var_i2 = var_l16;
-            var_i2 = w2c_core_f173(instance, var_i2);
+            var_i2 = w2c_core_f174(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l21 = var_i2;
             var_i2 = instance->w2c_g46;
@@ -17485,7 +17904,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
             if (var_i2) {
               var_i2 = instance->w2c_g15;
-              var_d2 = w2c_core_f54(instance, var_i2);
+              var_d2 = w2c_core_f55(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_d3 = 0.5;
               var_i2 = var_d2 < var_d3;
@@ -17497,24 +17916,24 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l10 = var_i2;
               var_i2 = 0u;
               var_l19 = var_i2;
-              var_i2 = w2c_core_f21(instance);
+              var_i2 = w2c_core_f22(instance);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l67 = var_i2;
               var_i2 = instance->w2c_g19;
               var_i3 = 6u;
               var_i2 *= var_i3;
               var_l1 = var_i2;
-              var_i2 = w2c_core_f36(instance, var_i2);
+              var_i2 = w2c_core_f37(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l63 = var_i2;
               var_i2 = var_l1;
-              var_i2 = w2c_core_f36(instance, var_i2);
+              var_i2 = w2c_core_f37(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l22 = var_i2;
               var_i2 = var_l1;
               var_i3 = 3u;
               var_i2 *= var_i3;
-              var_i2 = w2c_core_f40(instance, var_i2);
+              var_i2 = w2c_core_f41(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l27 = var_i2;
               var_i2 = instance->w2c_g19;
@@ -17522,7 +17941,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 <<= (var_i3 & 31);
               var_i3 = 2u;
               var_i2 += var_i3;
-              var_i2 = w2c_core_f40(instance, var_i2);
+              var_i2 = w2c_core_f41(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l26 = var_i2;
               var_i2 = instance->w2c_g19;
@@ -17532,7 +17951,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               if (var_i2) {
                 var_L155: 
                   var_i2 = var_l10;
-                  var_i2 = w2c_core_f170(instance, var_i2);
+                  var_i2 = w2c_core_f171(instance, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   if (var_i2) {
                     var_i2 = 0u;
@@ -17544,25 +17963,25 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i3 += var_i4;
                       var_i4 = 6u;
                       var_i3 = I32_REM_S(var_i3, var_i4);
-                      var_i2 = w2c_core_f169(instance, var_i2, var_i3);
+                      var_i2 = w2c_core_f170(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-                      var_i2 = w2c_core_f170(instance, var_i2);
+                      var_i2 = w2c_core_f171(instance, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = !(var_i2);
                       if (var_i2) {goto var_B158;}
                       var_i2 = var_l26;
-                      w2c_core_f51(instance, var_i2);
+                      w2c_core_f52(instance, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = var_l10;
                       var_i3 = var_l12;
                       var_i4 = var_l26;
-                      var_i2 = w2c_core_f171(instance, var_i2, var_i3, var_i4);
+                      var_i2 = w2c_core_f172(instance, var_i2, var_i3, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = !(var_i2);
                       if (var_i2) {goto var_B158;}
                       var_i2 = var_l26;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+                        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = tmp.i0;
                         var_i3 = tmp.i1;
@@ -17681,7 +18100,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                           var_i2 = var_l27;
                           var_i3 = var_l11;
                           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-                          w2c_core_f46(instance, var_i2, var_i3);
+                          w2c_core_f47(instance, var_i2, var_i3);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i2 = var_l11;
                           var_i3 = 4u;
@@ -17710,7 +18129,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i4 = var_l12;
                       var_i5 = var_l1;
                       var_i6 = var_l68;
-                      w2c_core_f42(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                      w2c_core_f43(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = var_l11;
                       var_i3 = var_l21;
@@ -17722,7 +18141,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i2 = var_l21;
                         var_i3 = var_l11;
                         var_i4 = var_l10;
-                        var_i2 = w2c_core_f184(instance, var_i2, var_i3, var_i4);
+                        var_i2 = w2c_core_f185(instance, var_i2, var_i3, var_i4);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_l2 = var_i2;
                         var_i2 = var_l1;
@@ -17740,7 +18159,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                               var_i2 = var_l21;
                               var_i3 = var_l11;
                               var_i4 = var_l64;
-                              var_i2 = w2c_core_f184(instance, var_i2, var_i3, var_i4);
+                              var_i2 = w2c_core_f185(instance, var_i2, var_i3, var_i4);
                               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                             }
                             var_l2 = var_i2;
@@ -17761,7 +18180,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                           var_i4 = var_l12;
                           var_i5 = var_l1;
                           var_i6 = var_l68;
-                          w2c_core_f42(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                          w2c_core_f43(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         }
                       }
@@ -17800,7 +18219,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_l1 = var_i2;
                   var_i2 = var_l5;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+                    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = tmp.i0;
                     var_i3 = tmp.i1;
@@ -17809,7 +18228,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_l7 = var_i2;
                   var_i3 = var_l1;
                   var_i4 = var_l8;
-                  var_i3 = w2c_core_f55(instance, var_i3, var_i4);
+                  var_i3 = w2c_core_f56(instance, var_i3, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i4 = 4u;
                   var_i3 <<= (var_i4 & 31);
@@ -17827,7 +18246,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 12u);
                   var_l3 = var_i2;
                   var_i2 = instance->w2c_g15;
-                  var_d2 = w2c_core_f54(instance, var_i2);
+                  var_d2 = w2c_core_f55(instance, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = instance->w2c_g16;
                   var_i4 = 20u;
@@ -17843,7 +18262,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i2 = I32_TRUNC_S_F64(var_d2);
                   var_i3 = 3u;
                   var_i2 += var_i3;
-                  var_i3 = w2c_core_f21(instance);
+                  var_i3 = w2c_core_f22(instance);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l11 = var_i3;
                   var_i3 = 1u;
@@ -17851,7 +18270,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i5 = var_l12;
                   var_i6 = 8u;
                   var_i7 = 0u;
-                  var_i2 = w2c_core_f181(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+                  var_i2 = w2c_core_f182(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l1 = var_i2;
                   if (var_i2) {
@@ -17862,7 +18281,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_l10 = var_i2;
                     var_i2 = instance->w2c_g29;
                     {
-                      struct wasm_multi_ii tmp = w2c_core_f168(instance);
+                      struct wasm_multi_ii tmp = w2c_core_f169(instance);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i3 = tmp.i0;
                       var_i4 = tmp.i1;
@@ -17870,21 +18289,21 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_l8 = var_i4;
                     var_l7 = var_i3;
                     var_i4 = var_l8;
-                    w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                    w2c_core_f42(instance, var_i2, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = var_l21;
                     var_i3 = var_l1;
-                    var_i2 = w2c_core_f176(instance, var_i2, var_i3);
+                    var_i2 = w2c_core_f177(instance, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l12 = var_i2;
                     if (var_i2) {
                       var_i2 = var_l21;
                       var_i3 = var_l1;
-                      var_i2 = w2c_core_f175(instance, var_i2, var_i3);
+                      var_i2 = w2c_core_f176(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_l22 = var_i2;
                       var_i3 = var_l10;
-                      var_i2 = w2c_core_f155(instance, var_i2, var_i3);
+                      var_i2 = w2c_core_f156(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i3 = var_l2;
                       var_i2 = var_i2 == var_i3;
@@ -17892,10 +18311,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i2 = var_l22;
                         var_i3 = var_l10;
                         var_i4 = var_l2;
-                        w2c_core_f156(instance, var_i2, var_i3, var_i4);
+                        w2c_core_f157(instance, var_i2, var_i3, var_i4);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = var_l22;
-                        var_i2 = w2c_core_f160(instance, var_i2);
+                        var_i2 = w2c_core_f161(instance, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       } else {
                         var_i2 = 0u;
@@ -17907,7 +18326,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i2 = var_l12;
                       if (var_i2) {
                         var_i2 = var_l12;
-                        w2c_core_f178(instance, var_i2);
+                        w2c_core_f179(instance, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       }
                       var_i2 = var_l1;
@@ -17915,7 +18334,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i3 = var_l1;
                       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f179(instance, var_i2, var_i3);
+                        struct wasm_multi_ii tmp = w2c_core_f180(instance, var_i2, var_i3);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = tmp.i0;
                         var_i3 = tmp.i1;
@@ -17923,7 +18342,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_l8 = var_i3;
                       var_l7 = var_i2;
                       var_i3 = var_l8;
-                      w2c_core_f183(instance, var_i2, var_i3);
+                      w2c_core_f184(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = var_l27;
                       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
@@ -17949,7 +18368,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                           var_i3 = 1u;
                           i32_store8_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2), var_i3);
                           var_i2 = var_l2;
-                          w2c_core_f180(instance, var_i2);
+                          w2c_core_f181(instance, var_i2);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i2 = instance->w2c_g23;
                           var_i3 = var_l2;
@@ -17971,20 +18390,20 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i2 += var_i3;
                       instance->w2c_g46 = var_i2;
                       var_i2 = var_l11;
-                      w2c_core_f22(instance, var_i2);
+                      w2c_core_f23(instance, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = var_l67;
-                      w2c_core_f22(instance, var_i2);
+                      w2c_core_f23(instance, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = 1u;
                       goto var_B153;
                     }
                     var_i2 = instance->w2c_g29;
-                    w2c_core_f47(instance, var_i2);
+                    w2c_core_f48(instance, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   }
                   var_i2 = var_l11;
-                  w2c_core_f22(instance, var_i2);
+                  w2c_core_f23(instance, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i2 = var_l19;
                   var_i3 = 1u;
@@ -17995,7 +18414,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   if (var_i2) {goto var_L172;}
                 }
               var_i2 = var_l67;
-              w2c_core_f22(instance, var_i2);
+              w2c_core_f23(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = 0u;
               var_B153:;
@@ -18008,7 +18427,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_d2 = 0.0;
             var_l120 = var_d2;
             var_i2 = instance->w2c_g27;
-            var_i2 = w2c_core_f102(instance, var_i2);
+            var_i2 = w2c_core_f103(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = instance->w2c_g26;
             var_i2 = (u32)((s32)var_i2 > (s32)var_i3);
@@ -18030,7 +18449,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = (u32)((s32)var_i2 >= (s32)var_i3);
               if (var_i2) {goto var_B182;}
               var_i2 = instance->w2c_g15;
-              var_d2 = w2c_core_f54(instance, var_i2);
+              var_d2 = w2c_core_f55(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_d3 = 0.55000000000000004;
               var_d2 *= var_d3;
@@ -18056,7 +18475,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l2 = var_i3;
                 var_i3 = 0u;
                 var_l11 = var_i3;
-                var_i3 = w2c_core_f21(instance);
+                var_i3 = w2c_core_f22(instance);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l19 = var_i3;
                 var_i3 = instance->w2c_g16;
@@ -18068,7 +18487,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i3 = var_l1;
                 var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                 var_l1 = var_i3;
-                var_i3 = w2c_core_f38(instance, var_i3);
+                var_i3 = w2c_core_f39(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l12 = var_i3;
                 var_L185: 
@@ -18085,7 +18504,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
                     var_l63 = var_i5;
                     var_i6 = instance->w2c_g17;
-                    var_i4 = w2c_core_f144(instance, var_i4, var_i5, var_i6);
+                    var_i4 = w2c_core_f145(instance, var_i4, var_i5, var_i6);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 += var_i4;
                     var_i3 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
@@ -18095,7 +18514,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i4 = var_l67;
                       var_i5 = var_l63;
                       var_i6 = var_l26;
-                      w2c_core_f44(instance, var_i3, var_i4, var_i5, var_i6);
+                      w2c_core_f45(instance, var_i3, var_i4, var_i5, var_i6);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     }
                     var_i3 = var_l3;
@@ -18117,7 +18536,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i3 = instance->w2c_g15;
                 var_i4 = var_l12;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i4);
+                  struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i4 = tmp.i0;
                   var_i5 = tmp.i1;
@@ -18126,7 +18545,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l7 = var_i4;
                 var_i5 = var_l8;
                 {
-                  struct wasm_multi_iii tmp = w2c_core_f56(instance, var_i3, var_i4, var_i5);
+                  struct wasm_multi_iii tmp = w2c_core_f57(instance, var_i3, var_i4, var_i5);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = tmp.i0;
                   var_i4 = tmp.i1;
@@ -18139,11 +18558,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l3 = var_i4;
                 var_i4 = var_l83;
                 var_i5 = instance->w2c_g17;
-                var_i3 = w2c_core_f144(instance, var_i3, var_i4, var_i5);
+                var_i3 = w2c_core_f145(instance, var_i3, var_i4, var_i5);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l1 = var_i3;
                 var_i3 = 17588201u;
-                w2c_core_f187(instance, var_i3);
+                w2c_core_f188(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_L189: 
                   var_i3 = var_l2;
@@ -18156,7 +18575,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   if (var_i3) {
                     var_i3 = 17588201u;
                     var_i4 = var_l2;
-                    w2c_core_f185(instance, var_i3, var_i4);
+                    w2c_core_f186(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   }
                   var_i3 = var_l2;
@@ -18169,7 +18588,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i3 = instance->w2c_g15;
                 var_i4 = 17588201u;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i4);
+                  struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i4 = tmp.i0;
                   var_i5 = tmp.i1;
@@ -18177,12 +18596,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i5;
                 var_l7 = var_i4;
                 var_i5 = var_l8;
-                var_i3 = w2c_core_f57(instance, var_i3, var_i4, var_i5);
+                var_i3 = w2c_core_f58(instance, var_i3, var_i4, var_i5);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l2 = var_i3;
                 var_i3 = instance->w2c_g15;
                 var_i4 = 3u;
-                var_i3 = w2c_core_f55(instance, var_i3, var_i4);
+                var_i3 = w2c_core_f56(instance, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i4 = 1u;
                 var_i3 += var_i4;
@@ -18202,7 +18621,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i4 += var_i5;
                     var_i5 = 6u;
                     var_i4 = I32_REM_S(var_i4, var_i5);
-                    var_i3 = w2c_core_f169(instance, var_i3, var_i4);
+                    var_i3 = w2c_core_f170(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l1 = var_i3;
                     var_i3 = var_l11;
@@ -18225,7 +18644,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i3 &= var_i4;
                   if (var_i3) {
                     var_i3 = var_l3;
-                    var_i3 = w2c_core_f170(instance, var_i3);
+                    var_i3 = w2c_core_f171(instance, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 = !(var_i3);
                     if (var_i3) {goto var_B188;}
@@ -18235,13 +18654,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_l11 = var_i3;
                     var_i3 = var_l3;
                     var_i4 = var_l2;
-                    var_i3 = w2c_core_f169(instance, var_i3, var_i4);
+                    var_i3 = w2c_core_f170(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l3 = var_i3;
                     goto var_L193;
                   }
                 var_i3 = var_l19;
-                w2c_core_f22(instance, var_i3);
+                w2c_core_f23(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = var_l1;
                 var_i4 = 0u;
@@ -18258,7 +18677,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 goto var_B184;
                 var_B188:;
                 var_i3 = var_l19;
-                w2c_core_f22(instance, var_i3);
+                w2c_core_f23(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = 0u;
                 var_i4 = 0u;
@@ -18276,20 +18695,20 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i5 = 1u;
               var_i4 += var_i5;
               var_l10 = var_i4;
-              var_i4 = w2c_core_f21(instance);
+              var_i4 = w2c_core_f22(instance);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l19 = var_i4;
               var_i4 = var_l83;
               var_i5 = var_l84;
               var_i6 = 8u;
               var_i7 = 0u;
-              var_i2 = w2c_core_f181(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+              var_i2 = w2c_core_f182(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l1 = var_i2;
               if (var_i2) {
                 var_i2 = instance->w2c_g29;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f168(instance);
+                  struct wasm_multi_ii tmp = w2c_core_f169(instance);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = tmp.i0;
                   var_i4 = tmp.i1;
@@ -18297,15 +18716,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i4;
                 var_l7 = var_i3;
                 var_i4 = var_l8;
-                w2c_core_f41(instance, var_i2, var_i3, var_i4);
+                w2c_core_f42(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l21;
                 var_i3 = var_l1;
-                var_i2 = w2c_core_f176(instance, var_i2, var_i3);
+                var_i2 = w2c_core_f177(instance, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l3 = var_i2;
                 var_i2 = instance->w2c_g29;
-                w2c_core_f47(instance, var_i2);
+                w2c_core_f48(instance, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l3;
                 if (var_i2) {
@@ -18383,14 +18802,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i3 = var_l1;
                     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                     var_i4 = instance->w2c_g36;
-                    w2c_core_f177(instance, var_i2, var_i3, var_i4);
+                    w2c_core_f178(instance, var_i2, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = var_l3;
                     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
                     var_i3 = var_l3;
                     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                     var_i4 = instance->w2c_g37;
-                    w2c_core_f177(instance, var_i2, var_i3, var_i4);
+                    w2c_core_f178(instance, var_i2, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = var_l3;
                     var_i3 = 8u;
@@ -18407,7 +18826,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l120 = var_d2;
               }
               var_i2 = var_l19;
-              w2c_core_f22(instance, var_i2);
+              w2c_core_f23(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               goto var_L181;
               var_B182:;
@@ -18416,7 +18835,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i2) {goto var_L148;}
             var_i2 = instance->w2c_g29;
             {
-              struct wasm_multi_ii tmp = w2c_core_f168(instance);
+              struct wasm_multi_ii tmp = w2c_core_f169(instance);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = tmp.i0;
               var_i4 = tmp.i1;
@@ -18424,11 +18843,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l8 = var_i4;
             var_l7 = var_i3;
             var_i4 = var_l8;
-            w2c_core_f41(instance, var_i2, var_i3, var_i4);
+            w2c_core_f42(instance, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = instance->w2c_g36;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -18437,7 +18856,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l7 = var_i2;
             var_i3 = var_l8;
             {
-              struct wasm_multi_ii tmp = w2c_core_f179(instance, var_i2, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f180(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -18446,7 +18865,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l7 = var_i2;
             var_i3 = instance->w2c_g37;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = tmp.i0;
               var_i4 = tmp.i1;
@@ -18455,21 +18874,21 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l58 = var_i3;
             var_i4 = var_l59;
             var_i5 = instance->w2c_g34;
-            w2c_core_f177(instance, var_i3, var_i4, var_i5);
+            w2c_core_f178(instance, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = instance->w2c_g38;
             instance->w2c_g35 = var_i3;
             var_i3 = var_l8;
-            w2c_core_f183(instance, var_i2, var_i3);
+            w2c_core_f184(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             goto var_L148;
           }
         var_i2 = var_l16;
-        w2c_core_f22(instance, var_i2);
+        w2c_core_f23(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = instance->w2c_g34;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -18477,7 +18896,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_l8 = var_i3;
         var_l7 = var_i2;
         var_i3 = var_l8;
-        var_i2 = w2c_core_f172(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f173(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l3 = var_i2;
         if (var_i2) {
@@ -18488,7 +18907,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l4 = var_i2;
           var_i2 = instance->w2c_g28;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -18619,7 +19038,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
           var_i2 = instance->w2c_g34;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -18628,11 +19047,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l7 = var_i2;
           var_i3 = var_l8;
           var_i4 = var_l65;
-          w2c_core_f177(instance, var_i2, var_i3, var_i4);
+          w2c_core_f178(instance, var_i2, var_i3, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l65;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -18680,7 +19099,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l1;
           i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 36u, var_i3);
           var_i2 = var_l66;
-          w2c_core_f22(instance, var_i2);
+          w2c_core_f23(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l18;
           goto var_B86;
@@ -18696,7 +19115,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i3 = var_l2;
             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
             {
-              struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i2, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -18707,20 +19126,20 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = var_l8;
             var_l3 = var_i2;
             var_i2 = var_l15;
-            var_i2 = w2c_core_f40(instance, var_i2);
+            var_i2 = w2c_core_f41(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l4 = var_i2;
-            var_i2 = w2c_core_f21(instance);
+            var_i2 = w2c_core_f22(instance);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = var_l24;
             var_i4 = var_l29;
             var_i5 = var_l9;
             var_i6 = var_l15;
-            var_i3 = w2c_core_f150(instance, var_i3, var_i4, var_i5, var_i6);
+            var_i3 = w2c_core_f151(instance, var_i3, var_i4, var_i5, var_i6);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l6 = var_i3;
             var_i3 = 16u;
-            var_i3 = w2c_core_f40(instance, var_i3);
+            var_i3 = w2c_core_f41(instance, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l5 = var_i3;
             var_L210: 
@@ -18734,14 +19153,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l10 = var_i3;
                 if (var_i3) {
                   var_i3 = var_l5;
-                  w2c_core_f51(instance, var_i3);
+                  w2c_core_f52(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = var_l24;
                   var_i4 = var_l29;
                   var_i5 = var_l10;
                   var_i6 = var_l11;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i5, var_i6);
+                    struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i5, var_i6);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i5 = tmp.i0;
                     var_i6 = tmp.i1;
@@ -18750,18 +19169,18 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_l7 = var_i5;
                   var_i6 = var_l8;
                   var_i7 = var_l24;
-                  var_i5 = w2c_core_f144(instance, var_i5, var_i6, var_i7);
+                  var_i5 = w2c_core_f145(instance, var_i5, var_i6, var_i7);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i6 = var_l24;
                   var_i7 = var_l10;
                   var_i8 = var_l11;
                   var_i9 = var_l6;
-                  var_i6 = w2c_core_f152(instance, var_i6, var_i7, var_i8, var_i9);
+                  var_i6 = w2c_core_f153(instance, var_i6, var_i7, var_i8, var_i9);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i7 = var_l6;
                   var_i8 = var_l5;
                   var_i9 = var_l4;
-                  var_i3 = w2c_core_f151(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
+                  var_i3 = w2c_core_f152(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 }
                 var_i3 = var_l1;
@@ -18776,14 +19195,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               }
             var_i3 = var_l4;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = tmp.i0;
               var_i4 = tmp.i1;
             }
             var_l8 = var_i4;
             var_l7 = var_i3;
-            w2c_core_f22(instance, var_i2);
+            w2c_core_f23(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = var_l7;
             var_l3 = var_i2;
@@ -18821,7 +19240,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i5 = var_l9;
           var_i6 = var_l15;
           {
-            struct wasm_multi_ii tmp = w2c_core_f108(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+            struct wasm_multi_ii tmp = w2c_core_f109(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -18900,11 +19319,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         goto var_B7;
       }
       var_i2 = 41u;
-      var_i2 = w2c_core_f24(instance, var_i2);
+      var_i2 = w2c_core_f25(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l28 = var_i2;
       var_i2 = var_l11;
-      var_i2 = w2c_core_f26(instance, var_i2);
+      var_i2 = w2c_core_f27(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l60 = var_i2;
       var_i2 = var_l62;
@@ -18915,11 +19334,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_d2 /= var_d3;
         var_d3 = var_l120;
         var_d2 *= var_d3;
-        var_i2 = w2c_core_f65(instance, var_d2);
+        var_i2 = w2c_core_f66(instance, var_d2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_d2 = var_l125;
-        var_i2 = w2c_core_f208(instance, var_d2);
+        var_i2 = w2c_core_f209(instance, var_d2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_l4 = var_i2;
@@ -18931,16 +19350,16 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_d2 /= var_d3;
         var_d3 = var_l120;
         var_d2 *= var_d3;
-        var_i2 = w2c_core_f65(instance, var_d2);
+        var_i2 = w2c_core_f66(instance, var_d2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_d2 = var_l125;
-        var_i2 = w2c_core_f208(instance, var_d2);
+        var_i2 = w2c_core_f209(instance, var_d2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_l6 = var_i2;
       var_i2 = 41u;
-      var_i2 = w2c_core_f24(instance, var_i2);
+      var_i2 = w2c_core_f25(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l1 = var_i2;
       var_i3 = 0u;
@@ -18976,7 +19395,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i3 = 0u;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 37u, var_i3);
       var_i2 = var_l1;
-      var_i2 = w2c_core_f99(instance, var_i2);
+      var_i2 = w2c_core_f100(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l57 = var_i2;
       var_i2 = var_l62;
@@ -19098,7 +19517,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           goto var_L224;
         }
       var_i3 = 24u;
-      var_i3 = w2c_core_f24(instance, var_i3);
+      var_i3 = w2c_core_f25(instance, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l22 = var_i3;
       var_i3 = var_l24;
@@ -19112,13 +19531,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i3 += var_i4;
       var_i4 = 3u;
       var_i3 <<= (var_i4 & 31);
-      var_i3 = w2c_core_f24(instance, var_i3);
+      var_i3 = w2c_core_f25(instance, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l66 = var_i3;
       var_i3 = var_l26;
       var_i4 = 3u;
       var_i3 <<= (var_i4 & 31);
-      var_i3 = w2c_core_f24(instance, var_i3);
+      var_i3 = w2c_core_f25(instance, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l61 = var_i3;
       var_i3 = var_l26;
@@ -19128,10 +19547,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i3 += var_i4;
       var_i4 = 2u;
       var_i3 <<= (var_i4 & 31);
-      var_i3 = w2c_core_f24(instance, var_i3);
+      var_i3 = w2c_core_f25(instance, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l67 = var_i3;
-      var_i3 = w2c_core_f21(instance);
+      var_i3 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l63 = var_i3;
       var_i3 = var_l70;
@@ -19175,16 +19594,16 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       instance->w2c_g82 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 4294967295u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g83 = var_i2;
       var_i2 = 8u;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g84 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g85 = var_i2;
       var_i2 = 0u;
@@ -19194,51 +19613,51 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i2 = 0u;
       instance->w2c_g88 = var_i2;
       var_i2 = instance->w2c_g82;
-      var_i2 = w2c_core_f216(instance, var_i2);
+      var_i2 = w2c_core_f217(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g89 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g90 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g91 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g92 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g93 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g94 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g95 = var_i2;
       var_i2 = instance->w2c_g82;
-      var_i2 = w2c_core_f216(instance, var_i2);
+      var_i2 = w2c_core_f217(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g96 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g97 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g98 = var_i2;
       var_i2 = var_l1;
@@ -19246,50 +19665,50 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i2 += var_i3;
       var_i3 = var_l14;
       var_i2 += var_i3;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g99 = var_i2;
       var_i2 = 0u;
       instance->w2c_g100 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g101 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g102 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g103 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g104 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 4294967295u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g57 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 4294967295u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g58 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g59 = var_i2;
       var_i2 = 0u;
       instance->w2c_g60 = var_i2;
       var_i2 = instance->w2c_g82;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g61 = var_i2;
       var_i2 = 0u;
@@ -19304,14 +19723,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       instance->w2c_g66 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g70 = var_i2;
       var_i2 = instance->w2c_g82;
       var_i3 = 1u;
       var_i2 += var_i3;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g71 = var_i2;
       var_i2 = 0u;
@@ -19326,7 +19745,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i9 = 0u;
       var_i10 = 8u;
       var_i11 = 0u;
-      var_i2 = w2c_core_f215(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+      var_i2 = w2c_core_f216(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g73 = var_i2;
       var_i2 = instance->w2c_g48;
@@ -19338,15 +19757,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i5 = var_l1;
       var_i4 = (u32)((s32)var_i4 > (s32)var_i5);
       var_i2 = var_i4 ? var_i2 : var_i3;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g74 = var_i2;
       var_i2 = instance->w2c_g52;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g75 = var_i2;
       var_i2 = instance->w2c_g52;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g76 = var_i2;
       var_i2 = var_l57;
@@ -19354,7 +19773,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i2 += var_i3;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -19387,7 +19806,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           if (var_i2) {
             var_i2 = instance->w2c_g84;
             var_i3 = var_l4;
-            w2c_core_f46(instance, var_i2, var_i3);
+            w2c_core_f47(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i2 = instance->w2c_g83;
@@ -19409,7 +19828,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         }
       var_i2 = instance->w2c_g84;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -19451,7 +19870,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i6 = var_l27;
           var_i7 = var_l19;
           var_i8 = 1u;
-          var_i2 = w2c_core_f207(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+          var_i2 = w2c_core_f208(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i2 = var_l13;
@@ -19461,13 +19880,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i6 = 8u;
           var_i7 = 0u;
           var_i8 = 0u;
-          var_i2 = w2c_core_f207(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+          var_i2 = w2c_core_f208(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_i2 = !(var_i2);
         if (var_i2) {goto var_B231;}
       }
-      var_i2 = w2c_core_f21(instance);
+      var_i2 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g77 = var_i2;
       var_i2 = 0u;
@@ -19504,7 +19923,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l4 = var_i2;
           var_i2 = 0u;
           var_l16 = var_i2;
-          var_i2 = w2c_core_f21(instance);
+          var_i2 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l65 = var_i2;
           var_d2 = instance->w2c_g56;
@@ -19517,17 +19936,17 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_d2 = FMAX(var_d2, var_d3);
           var_l120 = var_d2;
           var_i2 = instance->w2c_g87;
-          var_i2 = w2c_core_f216(instance, var_i2);
+          var_i2 = w2c_core_f217(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           instance->w2c_g67 = var_i2;
           var_i2 = instance->w2c_g87;
-          var_i2 = w2c_core_f216(instance, var_i2);
+          var_i2 = w2c_core_f217(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           instance->w2c_g68 = var_i2;
           var_i2 = instance->w2c_g82;
           var_i3 = 2u;
           var_i2 <<= (var_i3 & 31);
-          var_i2 = w2c_core_f24(instance, var_i2);
+          var_i2 = w2c_core_f25(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           instance->w2c_g69 = var_i2;
           var_i2 = instance->w2c_g82;
@@ -19542,7 +19961,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 <<= (var_i4 & 31);
               var_i2 += var_i3;
               var_i3 = 2u;
-              var_i3 = w2c_core_f40(instance, var_i3);
+              var_i3 = w2c_core_f41(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2), var_i3);
               var_i2 = var_l4;
@@ -19572,11 +19991,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 += var_i4;
               var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
               var_i2 -= var_i3;
-              var_i2 = w2c_core_f40(instance, var_i2);
+              var_i2 = w2c_core_f41(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l10 = var_i2;
               var_i2 = 4u;
-              var_i2 = w2c_core_f40(instance, var_i2);
+              var_i2 = w2c_core_f41(instance, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l4 = var_i2;
               var_i2 = instance->w2c_g89;
@@ -19598,7 +20017,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i4 += var_i5;
               var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
               {
-                struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i2, var_i3, var_i4);
+                struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = tmp.i0;
                 var_i3 = tmp.i1;
@@ -19625,7 +20044,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   if (var_i2) {
                     var_i2 = var_l10;
                     var_i3 = var_l13;
-                    w2c_core_f46(instance, var_i2, var_i3);
+                    w2c_core_f47(instance, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = instance->w2c_g69;
                     var_i3 = var_l13;
@@ -19634,7 +20053,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i2 += var_i3;
                     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
                     var_i3 = var_l2;
-                    w2c_core_f46(instance, var_i2, var_i3);
+                    w2c_core_f47(instance, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   } else {
                     var_i2 = var_l6;
@@ -19643,7 +20062,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     if (var_i2) {
                       var_i2 = var_l4;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+                        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = tmp.i0;
                         var_i3 = tmp.i1;
@@ -19652,7 +20071,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_l7 = var_i2;
                       var_i3 = var_l8;
                       var_i4 = var_l6;
-                      var_i2 = w2c_core_f219(instance, var_i2, var_i3, var_i4);
+                      var_i2 = w2c_core_f220(instance, var_i2, var_i3, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     } else {
                       var_i2 = 1u;
@@ -19661,7 +20080,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     if (var_i2) {
                       var_i2 = var_l4;
                       var_i3 = var_l6;
-                      w2c_core_f46(instance, var_i2, var_i3);
+                      w2c_core_f47(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     }
                   }
@@ -19684,7 +20103,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l11 = var_i2;
               var_i3 = var_l10;
               {
-                struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = tmp.i0;
                 var_i4 = tmp.i1;
@@ -19701,7 +20120,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l6 = var_i2;
               var_i3 = var_l4;
               {
-                struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = tmp.i0;
                 var_i4 = tmp.i1;
@@ -19730,12 +20149,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = 4u;
           var_i2 += var_i3;
           var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-          var_i2 = w2c_core_f40(instance, var_i2);
+          var_i2 = w2c_core_f41(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l19 = var_i2;
           var_i3 = instance->w2c_g61;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = tmp.i0;
             var_i4 = tmp.i1;
@@ -19743,11 +20162,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l8 = var_i4;
           var_l7 = var_i3;
           var_i4 = var_l8;
-          w2c_core_f220(instance, var_i2, var_i3, var_i4);
+          w2c_core_f221(instance, var_i2, var_i3, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l19;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -19810,7 +20229,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i4 <<= (var_i5 & 31);
                       var_i3 += var_i4;
                       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-                      var_i2 = w2c_core_f200(instance, var_i2, var_i3);
+                      var_i2 = w2c_core_f201(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     } else {
                       var_i2 = 0u;
@@ -19852,14 +20271,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = 16u;
           var_i2 = var_i2 <= var_i3;
           if (var_i2) {goto var_B247;}
-          var_i2 = w2c_core_f21(instance);
+          var_i2 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i3 = var_l18;
           var_l2 = var_i3;
           var_i3 = var_l12;
           var_i4 = 2u;
           var_i3 <<= (var_i4 & 31);
-          var_i3 = w2c_core_f24(instance, var_i3);
+          var_i3 = w2c_core_f25(instance, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l4 = var_i3;
           var_i3 = 16u;
@@ -19930,7 +20349,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                           var_i5 <<= (var_i6 & 31);
                           var_i4 += var_i5;
                           var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
-                          var_i3 = w2c_core_f200(instance, var_i3, var_i4);
+                          var_i3 = w2c_core_f201(instance, var_i3, var_i4);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         } else {
                           var_i3 = 1u;
@@ -20016,12 +20435,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 = var_i3 < var_i4;
               if (var_i3) {goto var_L265;}
           }
-          w2c_core_f22(instance, var_i2);
+          w2c_core_f23(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_B247:;
           var_i2 = var_l19;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -20126,20 +20545,20 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_d3 = (f64)(s32)(var_i3);
           var_d4 = var_l120;
           var_d3 /= var_d4;
-          var_i3 = w2c_core_f213(instance, var_d3);
+          var_i3 = w2c_core_f214(instance, var_d3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i3 = !(var_i3);
           if (var_i3) {goto var_B270;}
           var_i2 = 16u;
-          var_i2 = w2c_core_f37(instance, var_i2);
+          var_i2 = w2c_core_f38(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l68 = var_i2;
           var_i2 = 16u;
-          var_i2 = w2c_core_f37(instance, var_i2);
+          var_i2 = w2c_core_f38(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l69 = var_i2;
           var_i2 = 16u;
-          var_i2 = w2c_core_f37(instance, var_i2);
+          var_i2 = w2c_core_f38(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l71 = var_i2;
           var_i2 = instance->w2c_g82;
@@ -20187,7 +20606,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i4 = var_l13;
                   var_i3 += var_i4;
                   var_l4 = var_i3;
-                  var_i2 = w2c_core_f190(instance, var_i2, var_i3);
+                  var_i2 = w2c_core_f191(instance, var_i2, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i2 = !(var_i2);
                   if (var_i2) {goto var_B275;}
@@ -20236,7 +20655,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       if (var_i2) {
                         var_i2 = var_l4;
                         var_i3 = var_l16;
-                        var_i2 = w2c_core_f190(instance, var_i2, var_i3);
+                        var_i2 = w2c_core_f191(instance, var_i2, var_i3);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       } else {
                         var_i2 = 0u;
@@ -20286,7 +20705,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i5 = var_l10;
                         var_i6 = var_l81;
                         var_i7 = 0u;
-                        w2c_core_f43(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+                        w2c_core_f44(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       } else {
                         var_i2 = var_l69;
@@ -20295,7 +20714,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i5 = var_l10;
                         var_i6 = var_l81;
                         var_i7 = 0u;
-                        w2c_core_f43(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+                        w2c_core_f44(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       }
                     }
@@ -20308,23 +20727,23 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i2 += var_i3;
                   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
                   if (var_i2) {
-                    var_i2 = w2c_core_f21(instance);
+                    var_i2 = w2c_core_f22(instance);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l4 = var_i2;
                     var_i2 = 16u;
-                    var_i2 = w2c_core_f40(instance, var_i2);
+                    var_i2 = w2c_core_f41(instance, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l16 = var_i2;
                     var_i3 = var_l11;
                     var_i4 = var_l13;
                     var_i5 = var_l2;
                     var_i6 = var_l6;
-                    var_i2 = w2c_core_f224(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+                    var_i2 = w2c_core_f225(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = !(var_i2);
                     if (var_i2) {
                       var_i2 = var_l4;
-                      w2c_core_f22(instance, var_i2);
+                      w2c_core_f23(instance, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = 0u;
                       goto var_B284;
@@ -20416,13 +20835,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     }
                     if (var_i2) {
                       var_i2 = var_l4;
-                      w2c_core_f22(instance, var_i2);
+                      w2c_core_f23(instance, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = var_l10;
                       goto var_B284;
                     }
                     var_i2 = var_l4;
-                    w2c_core_f22(instance, var_i2);
+                    w2c_core_f23(instance, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = 0u;
                     goto var_B284;
@@ -20442,7 +20861,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     if (var_i2) {
                       var_i2 = var_l4;
                       var_i3 = var_l16;
-                      var_i2 = w2c_core_f190(instance, var_i2, var_i3);
+                      var_i2 = w2c_core_f191(instance, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     } else {
                       var_i2 = 0u;
@@ -20489,7 +20908,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   if (var_i3) {
                     var_i3 = var_l4;
                     var_i4 = var_l16;
-                    var_i3 = w2c_core_f190(instance, var_i3, var_i4);
+                    var_i3 = w2c_core_f191(instance, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   } else {
                     var_i3 = 0u;
@@ -20523,7 +20942,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i5 = 0u;
                     var_i6 = 4294967295u;
                     var_i7 = var_l2;
-                    w2c_core_f43(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+                    w2c_core_f44(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   }
                   var_B275:;
@@ -20545,7 +20964,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           }
           var_i2 = var_l68;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -20555,7 +20974,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l64 = var_i2;
           var_i2 = var_l69;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -20565,7 +20984,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l81 = var_i2;
           var_i2 = var_l71;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -20613,7 +21032,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = 0u;
               var_l17 = var_i2;
               var_L302: 
-                var_i2 = w2c_core_f21(instance);
+                var_i2 = w2c_core_f22(instance);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l69 = var_i2;
                 var_i2 = var_l19;
@@ -20623,7 +21042,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i2 = 0u;
                     var_i3 = var_l68;
                     var_d4 = 0.5;
-                    var_i4 = w2c_core_f213(instance, var_d4);
+                    var_i4 = w2c_core_f214(instance, var_d4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = var_i4 ? var_i2 : var_i3;
                   } else {
@@ -20648,7 +21067,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 if (var_i2) {
                   var_i2 = var_l2;
                   var_i3 = var_l4;
-                  var_i3 = w2c_core_f211(instance, var_i3);
+                  var_i3 = w2c_core_f212(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i4 = 20u;
                   var_i3 *= var_i4;
@@ -20677,12 +21096,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i4 = instance->w2c_g80;
                     var_i3 = I32_DIV_S(var_i3, var_i4);
                     var_i4 = var_l13;
-                    var_i4 = w2c_core_f188(instance, var_i4);
+                    var_i4 = w2c_core_f189(instance, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i5 = var_l13;
-                    var_i5 = w2c_core_f189(instance, var_i5);
+                    var_i5 = w2c_core_f190(instance, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-                    var_i2 = w2c_core_f193(instance, var_i2, var_i3, var_i4, var_i5);
+                    var_i2 = w2c_core_f194(instance, var_i2, var_i3, var_i4, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l2 = var_i2;
                     if (var_i2) {
@@ -20694,11 +21113,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i3 = var_l2;
                       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                       var_i4 = var_l4;
-                      w2c_core_f203(instance, var_i2, var_i3, var_i4);
+                      w2c_core_f204(instance, var_i2, var_i3, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = 0u;
                       var_i3 = var_l11;
-                      var_i3 = w2c_core_f204(instance, var_i3);
+                      var_i3 = w2c_core_f205(instance, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       if (var_i3) {goto var_B308;}
                       var_i2 = var_l11;
@@ -20712,12 +21131,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i7 = var_l2;
                       var_i6 = (u32)((s32)var_i6 < (s32)var_i7);
                       var_i4 = var_i6 ? var_i4 : var_i5;
-                      var_i4 = w2c_core_f211(instance, var_i4);
+                      var_i4 = w2c_core_f212(instance, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i5 = 1u;
                       var_i4 += var_i5;
                       var_l2 = var_i4;
-                      var_i2 = w2c_core_f205(instance, var_i2, var_i3, var_i4);
+                      var_i2 = w2c_core_f206(instance, var_i2, var_i3, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_l4 = var_i2;
                       if (var_i2) {
@@ -20725,7 +21144,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i3 = var_l4;
                         var_i4 = var_l2;
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f206(instance, var_i3, var_i4);
+                          struct wasm_multi_ii tmp = w2c_core_f207(instance, var_i3, var_i4);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i3 = tmp.i0;
                           var_i4 = tmp.i1;
@@ -20742,7 +21161,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i6 = 1u;
                         var_i7 = instance->w2c_g61;
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i7);
+                          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i7);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i7 = tmp.i0;
                           var_i8 = tmp.i1;
@@ -20750,7 +21169,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_l8 = var_i8;
                         var_l7 = var_i7;
                         var_i8 = var_l8;
-                        var_i3 = w2c_core_f236(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+                        var_i3 = w2c_core_f237(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_l10 = var_i3;
                         var_i4 = 0u;
@@ -20764,7 +21183,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i5 -= var_i6;
                         var_i6 = var_l6;
                         var_i7 = var_l11;
-                        var_i6 = w2c_core_f191(instance, var_i6, var_i7);
+                        var_i6 = w2c_core_f192(instance, var_i6, var_i7);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i7 = var_l2;
                         var_i8 = var_l4;
@@ -20772,7 +21191,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i9 = 0u;
                         var_i10 = var_l2;
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i8, var_i9, var_i10);
+                          struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i8, var_i9, var_i10);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i8 = tmp.i0;
                           var_i9 = tmp.i1;
@@ -20782,7 +21201,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i9 = var_l8;
                         var_i10 = 8u;
                         var_i11 = 0u;
-                        var_i2 = w2c_core_f215(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+                        var_i2 = w2c_core_f216(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         goto var_B308;
                       }
@@ -20797,12 +21216,12 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i4 = instance->w2c_g80;
                     var_i3 = I32_DIV_S(var_i3, var_i4);
                     var_i4 = var_l13;
-                    var_i4 = w2c_core_f188(instance, var_i4);
+                    var_i4 = w2c_core_f189(instance, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i5 = var_l13;
-                    var_i5 = w2c_core_f189(instance, var_i5);
+                    var_i5 = w2c_core_f190(instance, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-                    var_i2 = w2c_core_f193(instance, var_i2, var_i3, var_i4, var_i5);
+                    var_i2 = w2c_core_f194(instance, var_i2, var_i3, var_i4, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l4 = var_i2;
                     if (var_i2) {
@@ -20811,7 +21230,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i3 = 0u;
                       var_i4 = var_l71;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i2, var_i3, var_i4);
+                        struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i2, var_i3, var_i4);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = tmp.i0;
                         var_i3 = tmp.i1;
@@ -20829,11 +21248,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i3 = var_l4;
                       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                       var_i4 = 4294967295u;
-                      w2c_core_f203(instance, var_i2, var_i3, var_i4);
+                      w2c_core_f204(instance, var_i2, var_i3, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i2 = 0u;
                       var_i3 = var_l11;
-                      var_i3 = w2c_core_f204(instance, var_i3);
+                      var_i3 = w2c_core_f205(instance, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       if (var_i3) {
                         var_i3 = 0u;
@@ -20847,7 +21266,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                           if (var_i3) {
                             var_i3 = var_l10;
                             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-                            var_i3 = w2c_core_f204(instance, var_i3);
+                            var_i3 = w2c_core_f205(instance, var_i3);
                             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                             if (var_i3) {
                               var_i3 = 1u;
@@ -20873,7 +21292,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i2 = var_l11;
                       var_i3 = var_l13;
                       var_i4 = 0u;
-                      var_i2 = w2c_core_f205(instance, var_i2, var_i3, var_i4);
+                      var_i2 = w2c_core_f206(instance, var_i2, var_i3, var_i4);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_l4 = var_i2;
                       if (var_i2) {
@@ -20883,7 +21302,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i4 = var_l4;
                         var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f222(instance, var_i3, var_i4);
+                          struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i3, var_i4);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i3 = tmp.i0;
                           var_i4 = tmp.i1;
@@ -20897,7 +21316,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i6 = 0u;
                         var_i7 = instance->w2c_g61;
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i7);
+                          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i7);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i7 = tmp.i0;
                           var_i8 = tmp.i1;
@@ -20905,7 +21324,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_l8 = var_i8;
                         var_l7 = var_i7;
                         var_i8 = var_l8;
-                        var_i3 = w2c_core_f236(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+                        var_i3 = w2c_core_f237(instance, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_l10 = var_i3;
                         var_i4 = 0u;
@@ -20915,17 +21334,17 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i3 = var_l11;
                         var_i4 = 8u;
                         var_i5 = 0u;
-                        var_i2 = w2c_core_f226(instance, var_i2, var_i3, var_i4, var_i5);
+                        var_i2 = w2c_core_f227(instance, var_i2, var_i3, var_i4, var_i5);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-                        w2c_core_f230(instance);
+                        w2c_core_f231(instance);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i3 = var_l71;
-                        w2c_core_f229(instance, var_i2, var_i3);
+                        w2c_core_f230(instance, var_i2, var_i3);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-                        var_i2 = w2c_core_f232(instance);
+                        var_i2 = w2c_core_f233(instance);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_l13 = var_i2;
-                        w2c_core_f227(instance);
+                        w2c_core_f228(instance);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = 0u;
                         var_i3 = var_l13;
@@ -20939,14 +21358,14 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i5 -= var_i6;
                         var_i6 = var_l4;
                         var_i7 = var_l11;
-                        var_i6 = w2c_core_f191(instance, var_i6, var_i7);
+                        var_i6 = w2c_core_f192(instance, var_i6, var_i7);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i7 = 0u;
                         var_i8 = 8u;
                         var_i9 = 0u;
                         var_i10 = var_l2;
                         var_i11 = var_l6;
-                        var_i2 = w2c_core_f215(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+                        var_i2 = w2c_core_f216(instance, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         goto var_B311;
                       }
@@ -20955,21 +21374,21 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_B311:;
                   }
                   var_i3 = var_l18;
-                  var_i2 = w2c_core_f195(instance, var_i2, var_i3);
+                  var_i2 = w2c_core_f196(instance, var_i2, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l2 = var_i2;
                   if (var_i2) {
                     var_i2 = var_l2;
-                    var_i2 = w2c_core_f196(instance, var_i2);
+                    var_i2 = w2c_core_f197(instance, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i3 = var_l69;
-                    w2c_core_f22(instance, var_i3);
+                    w2c_core_f23(instance, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     goto var_B270;
                   }
                 }
                 var_i2 = var_l69;
-                w2c_core_f22(instance, var_i2);
+                w2c_core_f23(instance, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_l17;
                 var_i3 = 1u;
@@ -20991,7 +21410,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l2 = var_i2;
           if (var_i2) {
             var_i2 = var_l65;
-            w2c_core_f22(instance, var_i2);
+            w2c_core_f23(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = var_l2;
             goto var_B237;
@@ -21039,7 +21458,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = var_i4 ? var_i2 : var_i3;
           var_l12 = var_i2;
           var_L321: 
-            var_i2 = w2c_core_f21(instance);
+            var_i2 = w2c_core_f22(instance);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = var_l4;
             var_i4 = 1u;
@@ -21058,10 +21477,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 = 5u;
             }
             var_i4 = 4294967295u;
-            var_i3 = w2c_core_f202(instance, var_i3, var_i4);
+            var_i3 = w2c_core_f203(instance, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i4 = var_l18;
-            var_i3 = w2c_core_f195(instance, var_i3, var_i4);
+            var_i3 = w2c_core_f196(instance, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l2 = var_i3;
             if (var_i3) {
@@ -21186,7 +21605,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_d4 = var_l130;
                 var_d3 -= var_d4;
                 var_d3 = wasm_fabs(var_d3);
-                var_d4 = w2c_core_f210(instance);
+                var_d4 = w2c_core_f211(instance);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_d5 = 0.59999999999999998;
                 var_d4 *= var_d5;
@@ -21210,7 +21629,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_d3 = var_l124;
                   var_l120 = var_d3;
                   var_i3 = var_l2;
-                  var_i3 = w2c_core_f196(instance, var_i3);
+                  var_i3 = w2c_core_f197(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 } else {
                   var_i3 = var_l10;
@@ -21218,7 +21637,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l10 = var_i3;
               }
             }
-            w2c_core_f22(instance, var_i2);
+            w2c_core_f23(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = var_l4;
             var_i3 = 1u;
@@ -21228,7 +21647,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = var_i2 < var_i3;
             if (var_i2) {goto var_L321;}
           var_i2 = var_l65;
-          w2c_core_f22(instance, var_i2);
+          w2c_core_f23(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l10;
           var_B237:;
@@ -21237,7 +21656,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = 0u;
             var_l5 = var_i2;
             var_i2 = var_l2;
-            w2c_core_f199(instance, var_i2);
+            w2c_core_f200(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           } else {
             var_i2 = var_l5;
@@ -21260,15 +21679,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i2 = 0u;
       var_l5 = var_i2;
       var_i2 = instance->w2c_g82;
-      var_i2 = w2c_core_f40(instance, var_i2);
+      var_i2 = w2c_core_f41(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l4 = var_i2;
-      var_i2 = w2c_core_f21(instance);
+      var_i2 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       instance->w2c_g77 = var_i2;
       var_L336: 
         var_i2 = var_l4;
-        w2c_core_f51(instance, var_i2);
+        w2c_core_f52(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = 0u;
         var_l2 = var_i2;
@@ -21289,7 +21708,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             if (var_i2) {
               var_i2 = var_l4;
               var_i3 = var_l2;
-              w2c_core_f46(instance, var_i2, var_i3);
+              w2c_core_f47(instance, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             }
             var_i2 = var_l2;
@@ -21318,7 +21737,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i2 = var_l2;
             var_i3 = 1u;
             var_i2 += var_i3;
-            var_i2 = w2c_core_f211(instance, var_i2);
+            var_i2 = w2c_core_f212(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l6 = var_i2;
             var_i2 = var_l1;
@@ -21349,7 +21768,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           }
         var_i2 = var_l4;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -21382,7 +21801,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 -= var_i3;
               var_l6 = var_i2;
               var_L345: 
-                var_i2 = w2c_core_f21(instance);
+                var_i2 = w2c_core_f22(instance);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l10 = var_i2;
                 var_i2 = 4u;
@@ -21392,30 +21811,30 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = (u32)((s32)var_i4 <= (s32)var_i5);
                 var_i2 = var_i4 ? var_i2 : var_i3;
                 var_i3 = var_l13;
-                var_i2 = w2c_core_f202(instance, var_i2, var_i3);
+                var_i2 = w2c_core_f203(instance, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = var_l6;
-                var_i2 = w2c_core_f195(instance, var_i2, var_i3);
+                var_i2 = w2c_core_f196(instance, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l18 = var_i2;
                 if (var_i2) {
                   var_i2 = var_l18;
-                  var_i2 = w2c_core_f196(instance, var_i2);
+                  var_i2 = w2c_core_f197(instance, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = var_l10;
-                  w2c_core_f22(instance, var_i3);
+                  w2c_core_f23(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   goto var_B347;
                 }
                 var_i2 = var_l10;
-                w2c_core_f22(instance, var_i2);
+                w2c_core_f23(instance, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = 0u;
                 var_B347:;
                 var_l10 = var_i2;
                 if (var_i2) {
                   var_i2 = var_l10;
-                  w2c_core_f199(instance, var_i2);
+                  w2c_core_f200(instance, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   goto var_B346;
                 }
@@ -21453,7 +21872,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       } else {
         var_i2 = instance->w2c_g61;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -21462,7 +21881,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_l7 = var_i2;
         var_i3 = var_l8;
         var_i4 = 4294967295u;
-        var_i2 = w2c_core_f234(instance, var_i2, var_i3, var_i4);
+        var_i2 = w2c_core_f235(instance, var_i2, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i2 = !(var_i2);
@@ -21481,7 +21900,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_l18 = var_i2;
       var_i2 = 0u;
       var_l12 = var_i2;
-      var_i2 = w2c_core_f21(instance);
+      var_i2 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l68 = var_i2;
       var_i2 = instance->w2c_g87;
@@ -21548,7 +21967,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       if (var_i2) {goto var_B354;}
       var_i2 = instance->w2c_g99;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -21558,7 +21977,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_l2 = var_i2;
       var_i2 = var_l8;
       var_l4 = var_i2;
-      w2c_core_f230(instance);
+      w2c_core_f231(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_L355: 
         var_i2 = var_l4;
@@ -21576,9 +21995,9 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           if (var_i2) {
             var_i2 = var_l1;
             var_i3 = var_l1;
-            var_i3 = w2c_core_f231(instance, var_i3);
+            var_i3 = w2c_core_f232(instance, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-            w2c_core_f229(instance, var_i2, var_i3);
+            w2c_core_f230(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i2 = var_l2;
@@ -21593,11 +22012,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         }
       var_i2 = instance->w2c_g88;
       if (var_i2) {goto var_B354;}
-      w2c_core_f230(instance);
+      w2c_core_f231(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = instance->w2c_g87;
       var_i3 = 0u;
-      var_i2 = w2c_core_f217(instance, var_i2, var_i3);
+      var_i2 = w2c_core_f218(instance, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l69 = var_i2;
       var_i2 = 0u;
@@ -21606,10 +22025,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_l5 = var_i2;
       var_i2 = 0u;
       var_l1 = var_i2;
-      var_i2 = w2c_core_f21(instance);
+      var_i2 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i3 = instance->w2c_g87;
-      var_i3 = w2c_core_f216(instance, var_i3);
+      var_i3 = w2c_core_f217(instance, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l30 = var_i3;
       var_i3 = instance->w2c_g87;
@@ -21619,7 +22038,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       if (var_i3) {
         var_L359: 
           var_i3 = 4u;
-          var_i3 = w2c_core_f40(instance, var_i3);
+          var_i3 = w2c_core_f41(instance, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l6 = var_i3;
           var_i3 = instance->w2c_g89;
@@ -21638,7 +22057,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i5 = var_l4;
           var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i3, var_i4, var_i5);
+            struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = tmp.i0;
             var_i4 = tmp.i1;
@@ -21664,7 +22083,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               if (var_i3) {
                 var_i3 = var_l6;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+                  struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i3 = tmp.i0;
                   var_i4 = tmp.i1;
@@ -21673,7 +22092,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l7 = var_i3;
                 var_i4 = var_l8;
                 var_i5 = var_l11;
-                var_i3 = w2c_core_f219(instance, var_i3, var_i4, var_i5);
+                var_i3 = w2c_core_f220(instance, var_i3, var_i4, var_i5);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               } else {
                 var_i3 = 1u;
@@ -21682,7 +22101,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               if (var_i3) {
                 var_i3 = var_l6;
                 var_i4 = var_l11;
-                w2c_core_f46(instance, var_i3, var_i4);
+                w2c_core_f47(instance, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               }
               var_i3 = var_l4;
@@ -21703,7 +22122,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l4 = var_i3;
           var_i4 = var_l6;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i4);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i4 = tmp.i0;
             var_i5 = tmp.i1;
@@ -21724,32 +22143,32 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       }
       var_i3 = instance->w2c_g87;
       var_i4 = 4294967295u;
-      var_i3 = w2c_core_f217(instance, var_i3, var_i4);
+      var_i3 = w2c_core_f218(instance, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l23 = var_i3;
       var_i3 = instance->w2c_g87;
       var_i4 = 0u;
-      var_i3 = w2c_core_f217(instance, var_i3, var_i4);
+      var_i3 = w2c_core_f218(instance, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l6 = var_i3;
       var_i3 = instance->w2c_g87;
       var_i4 = 0u;
-      var_i3 = w2c_core_f217(instance, var_i3, var_i4);
+      var_i3 = w2c_core_f218(instance, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l16 = var_i3;
       var_i3 = instance->w2c_g87;
       var_i4 = 0u;
-      var_i3 = w2c_core_f217(instance, var_i3, var_i4);
+      var_i3 = w2c_core_f218(instance, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l17 = var_i3;
       var_i3 = instance->w2c_g87;
       var_i4 = 0u;
-      var_i3 = w2c_core_f217(instance, var_i3, var_i4);
+      var_i3 = w2c_core_f218(instance, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l27 = var_i3;
       var_i3 = instance->w2c_g87;
       var_i4 = 0u;
-      var_i3 = w2c_core_f217(instance, var_i3, var_i4);
+      var_i3 = w2c_core_f218(instance, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l65 = var_i3;
       var_i3 = instance->w2c_g87;
@@ -22037,7 +22456,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i4 = var_l2;
                       var_i5 = var_l4;
                       {
-                        struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i3, var_i4, var_i5);
+                        struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i3, var_i4, var_i5);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i3 = tmp.i0;
                         var_i4 = tmp.i1;
@@ -22082,7 +22501,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_i3 < var_i4;
           if (var_i3) {goto var_L365;}
       }
-      w2c_core_f22(instance, var_i2);
+      w2c_core_f23(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = instance->w2c_g87;
       var_l1 = var_i2;
@@ -22115,7 +22534,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = var_i4 ? var_i2 : var_i3;
           var_l18 = var_i2;
           var_i2 = var_l13;
-          var_i2 = w2c_core_f231(instance, var_i2);
+          var_i2 = w2c_core_f232(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l2 = var_i2;
           var_i3 = 0u;
@@ -22123,13 +22542,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           if (var_i2) {
             var_i2 = var_l13;
             var_i3 = var_l2;
-            w2c_core_f229(instance, var_i2, var_i3);
+            w2c_core_f230(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = var_l12;
             var_i3 = 1u;
             var_i2 += var_i3;
             var_i3 = var_l12;
-            var_i4 = w2c_core_f232(instance);
+            var_i4 = w2c_core_f233(instance);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i5 = 0u;
             var_i4 = (u32)((s32)var_i4 > (s32)var_i5);
@@ -22137,7 +22556,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l12 = var_i2;
             var_i2 = var_l13;
             var_i3 = 0u;
-            w2c_core_f229(instance, var_i2, var_i3);
+            w2c_core_f230(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i2 = var_l13;
@@ -22149,7 +22568,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           if (var_i2) {goto var_L380;}
       }
       var_i2 = var_l68;
-      w2c_core_f22(instance, var_i2);
+      w2c_core_f23(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = 1u;
       var_i3 = var_l18;
@@ -22157,7 +22576,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       goto var_B351;
       var_B354:;
       var_i2 = var_l68;
-      w2c_core_f22(instance, var_i2);
+      w2c_core_f23(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = 0u;
       var_i3 = 0u;
@@ -22201,7 +22620,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_L386: 
           var_i2 = var_l21;
           {
-            struct wasm_multi_ii tmp = w2c_core_f228(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f229(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -22296,7 +22715,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_l4 = var_i2;
       var_i2 = instance->w2c_g99;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i2 = tmp.i0;
         var_i3 = tmp.i1;
@@ -22355,13 +22774,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
       var_i3 = var_l2;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 20u, var_i3);
       var_i2 = var_l63;
-      w2c_core_f22(instance, var_i2);
+      w2c_core_f23(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = var_l22;
       goto var_B218;
       var_B231:;
       var_i2 = var_l63;
-      w2c_core_f22(instance, var_i2);
+      w2c_core_f23(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = 0u;
       var_B218:;
@@ -22374,7 +22793,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l1;
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i2, var_i3);
+            struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -22386,7 +22805,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i5 = var_l29;
           var_i6 = var_l57;
           {
-            struct wasm_multi_ii tmp = w2c_core_f123(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+            struct wasm_multi_ii tmp = w2c_core_f124(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -22452,7 +22871,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i5 = var_l9;
         var_i6 = var_l15;
         {
-          struct wasm_multi_ii tmp = w2c_core_f108(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+          struct wasm_multi_ii tmp = w2c_core_f109(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -22545,9 +22964,9 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i9 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i9) + 33u);
         var_i10 = var_l15;
         var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 37u);
-        var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+        var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-        var_i0 = w2c_core_f264(instance, var_i0);
+        var_i0 = w2c_core_f265(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         if (var_i0) {
           var_i0 = var_l15;
@@ -22579,7 +22998,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i9 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i9) + 33u);
               var_i10 = var_l3;
               var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 37u);
-              var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+              var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l2 = var_i0;
               var_i0 = var_l3;
@@ -22591,7 +23010,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i1 += var_i2;
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
               var_i0 *= var_i1;
-              var_i0 = w2c_core_f26(instance, var_i0);
+              var_i0 = w2c_core_f27(instance, var_i0);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l4 = var_i0;
               var_i0 = var_l3;
@@ -22620,7 +23039,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
                       var_i2 = var_l6;
                       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-                      var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i1 = var_l4;
                       var_i0 += var_i1;
@@ -22665,7 +23084,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
                   var_i2 = var_l9;
                   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-                  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                  var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = var_l4;
                   var_i0 += var_i1;
@@ -22698,7 +23117,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
                   var_i2 = var_l9;
                   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-                  var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                  var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = var_l4;
                   var_i0 += var_i1;
@@ -22735,7 +23154,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
                   var_l9 = var_i3;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f240(instance, var_i1, var_i2, var_i3);
+                    struct wasm_multi_ii tmp = w2c_core_f241(instance, var_i1, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i1 = tmp.i0;
                     var_i2 = tmp.i1;
@@ -22745,7 +23164,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i2 = var_l1;
                   var_i3 = var_l9;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i2, var_i3);
+                    struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i2 = tmp.i0;
                     var_i3 = tmp.i1;
@@ -22758,13 +23177,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i3 = var_l59;
                   var_i2 += var_i3;
                   var_l9 = var_i2;
-                  var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+                  var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   if (var_i0) {
                     var_i0 = var_l2;
                     var_i1 = var_l1;
                     var_i2 = var_l9;
-                    var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                    var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i1 = var_l4;
                     var_i0 += var_i1;
@@ -22790,7 +23209,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l1;
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
               {
-                struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i0, var_i1, var_i2);
+                struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i0, var_i1, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -22803,7 +23222,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i0 = var_l119;
               var_l10 = var_i0;
               var_i0 = 64u;
-              var_i0 = w2c_core_f35(instance, var_i0);
+              var_i0 = w2c_core_f36(instance, var_i0);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l13 = var_i0;
               var_i0 = var_l3;
@@ -22814,7 +23233,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i1 = var_l1;
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
               {
-                struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+                struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -22863,7 +23282,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i2 = var_l5;
                   var_i3 = var_l11;
                   {
-                    struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+                    struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i0 = tmp.i0;
                     var_i1 = tmp.i1;
@@ -22881,7 +23300,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   }
                   var_i0 = 17961192u;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+                    struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i0 = tmp.i0;
                     var_i1 = tmp.i1;
@@ -22925,7 +23344,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
                         var_i2 = var_l6;
                         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-                        w2c_core_f41(instance, var_i0, var_i1, var_i2);
+                        w2c_core_f42(instance, var_i0, var_i1, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i0 = var_l6;
                         var_i1 = 8u;
@@ -22944,7 +23363,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i3 = var_l34;
                   var_i4 = var_l35;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+                    struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i0 = tmp.i0;
                     var_i1 = tmp.i1;
@@ -22971,13 +23390,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i1 += var_i2;
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
               var_i0 *= var_i1;
-              var_i0 = w2c_core_f26(instance, var_i0);
+              var_i0 = w2c_core_f27(instance, var_i0);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l14 = var_i0;
               var_i0 = var_l3;
               var_i1 = var_l13;
               {
-                struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+                struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -22990,7 +23409,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i5 = var_l4;
               var_i6 = var_l14;
               {
-                struct wasm_multi_ii tmp = w2c_core_f111(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+                struct wasm_multi_ii tmp = w2c_core_f112(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -22998,7 +23417,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l8 = var_i2;
               var_l7 = var_i1;
               var_i2 = var_l8;
-              var_i0 = w2c_core_f110(instance, var_i0, var_i1, var_i2);
+              var_i0 = w2c_core_f111(instance, var_i0, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l1 = var_i0;
               var_i0 = !(var_i0);
@@ -23009,7 +23428,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i1 = 0u;
                 var_l1 = var_i1;
                 var_i1 = 64u;
-                var_i1 = w2c_core_f35(instance, var_i1);
+                var_i1 = w2c_core_f36(instance, var_i1);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l10 = var_i1;
                 var_i1 = var_l3;
@@ -23040,7 +23459,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i6 = var_l3;
                   var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6) + 4u);
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i5, var_i6);
+                    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i5, var_i6);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i5 = tmp.i0;
                     var_i6 = tmp.i1;
@@ -23048,7 +23467,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_l8 = var_i6;
                   var_l7 = var_i5;
                   var_i6 = var_l8;
-                  var_i1 = w2c_core_f154(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+                  var_i1 = w2c_core_f155(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l13 = var_i1;
                   var_i1 = var_l3;
@@ -23108,7 +23527,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                             var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
                             var_i3 = var_l11;
                             {
-                              struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i2, var_i3);
+                              struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i2, var_i3);
                               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                               var_i2 = tmp.i0;
                               var_i3 = tmp.i1;
@@ -23116,7 +23535,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                             var_l8 = var_i3;
                             var_l7 = var_i2;
                             var_i3 = var_l8;
-                            w2c_core_f41(instance, var_i1, var_i2, var_i3);
+                            w2c_core_f42(instance, var_i1, var_i2, var_i3);
                             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                             var_i1 = var_l9;
                             var_i2 = 4u;
@@ -23152,7 +23571,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i2 = var_l1;
                   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i1, var_i2);
+                    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i1 = tmp.i0;
                     var_i2 = tmp.i1;
@@ -23166,10 +23585,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i4 += var_i5;
                   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
                   var_i5 = var_l3;
-                  var_i5 = w2c_core_f99(instance, var_i5);
+                  var_i5 = w2c_core_f100(instance, var_i5);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   {
-                    struct wasm_multi_ii tmp = w2c_core_f123(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+                    struct wasm_multi_ii tmp = w2c_core_f124(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i1 = tmp.i0;
                     var_i2 = tmp.i1;
@@ -23243,7 +23662,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                                 var_i3 = var_l18;
                                 var_i4 = var_l11;
                                 var_i3 = I32_DIV_S(var_i3, var_i4);
-                                w2c_core_f41(instance, var_i1, var_i2, var_i3);
+                                w2c_core_f42(instance, var_i1, var_i2, var_i3);
                                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                                 var_i1 = var_l5;
                                 var_i2 = 4u;
@@ -23277,7 +23696,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 }
                 var_i1 = var_l10;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+                  struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = tmp.i0;
                   var_i2 = tmp.i1;
@@ -23290,7 +23709,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i5 = var_l4;
                 var_i6 = var_l14;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f111(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+                  struct wasm_multi_ii tmp = w2c_core_f112(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = tmp.i0;
                   var_i2 = tmp.i1;
@@ -23298,7 +23717,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i2;
                 var_l7 = var_i1;
                 var_i2 = var_l8;
-                var_i0 = w2c_core_f110(instance, var_i0, var_i1, var_i2);
+                var_i0 = w2c_core_f111(instance, var_i0, var_i1, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_l1 = var_i0;
               }
@@ -23347,7 +23766,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i9 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i9) + 33u);
         var_i10 = var_l15;
         var_i10 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i10) + 37u);
-        var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+        var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l16 = var_i0;
         var_i0 = var_l15;
@@ -23386,7 +23805,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i0 = 0u;
         } else {
           var_i0 = var_l16;
-          var_i0 = w2c_core_f264(instance, var_i0);
+          var_i0 = w2c_core_f265(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         if (var_i0) {
@@ -23399,7 +23818,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = var_l1;
           var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -23407,7 +23826,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l8 = var_i2;
           var_l7 = var_i1;
           var_i2 = var_l8;
-          var_i0 = w2c_core_f252(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f253(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i0 = 1u;
@@ -23547,15 +23966,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = (u32)((s32)var_i3 < (s32)var_i4);
           var_i2 |= var_i3;
           if (var_i2) {var_i0 = var_i1; goto var_B453;}
-          var_i1 = w2c_core_f21(instance);
+          var_i1 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l11 = var_i1;
           var_i1 = 16u;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l10 = var_i1;
           var_i1 = 16u;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l14 = var_i1;
           var_i1 = var_l3;
@@ -23575,7 +23994,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i5 = var_l1;
                 var_i6 = var_l3;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i5, var_i6);
+                  struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i5, var_i6);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i5 = tmp.i0;
                   var_i6 = tmp.i1;
@@ -23591,7 +24010,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l8 = var_i6;
               var_l7 = var_i5;
               var_i6 = var_l8;
-              var_i2 = w2c_core_f265(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+              var_i2 = w2c_core_f266(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = 2u;
               var_i2 <<= (var_i3 & 31);
@@ -23631,7 +24050,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
                   var_i5 = var_l9;
                   var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
-                  var_i1 = w2c_core_f265(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+                  var_i1 = w2c_core_f266(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i2 = 2u;
                   var_i1 <<= (var_i2 & 31);
@@ -23682,7 +24101,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i0 = !(var_i0);
             if (var_i0) {
               var_i0 = var_l11;
-              w2c_core_f22(instance, var_i0);
+              w2c_core_f23(instance, var_i0);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = 0u;
               goto var_B453;
@@ -23695,7 +24114,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i0 = var_i0 < var_i1;
             if (var_i0) {goto var_L461;}
           var_i0 = var_l11;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = 1u;
           var_B453:;
@@ -23711,7 +24130,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i2 = var_l1;
         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
         {
-          struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -23723,7 +24142,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         if (var_i0) {
           var_i0 = 0u;
           var_l5 = var_i0;
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l11 = var_i0;
           var_i0 = var_l16;
@@ -23735,7 +24154,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
           var_i0 *= var_i1;
-          var_i0 = w2c_core_f26(instance, var_i0);
+          var_i0 = w2c_core_f27(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l6 = var_i0;
           var_i0 = var_l16;
@@ -23755,7 +24174,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
               var_i2 = var_l1;
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-              var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+              var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l2 = var_i0;
               var_i1 = var_l6;
@@ -23802,7 +24221,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
               var_i2 = var_l1;
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-              var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+              var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l2 = var_i0;
               var_i1 = var_l6;
@@ -23838,7 +24257,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l1;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -23865,7 +24284,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l21;
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
               var_l10 = var_i2;
-              var_i0 = w2c_core_f266(instance, var_i0, var_i1, var_i2);
+              var_i0 = w2c_core_f267(instance, var_i0, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l23 = var_i0;
               var_i0 = var_l16;
@@ -23873,7 +24292,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l1;
               var_i3 = var_l10;
               {
-                struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+                struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -23888,7 +24307,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i0 = var_i0 == var_i1;
               if (var_i0) {
                 var_i0 = var_l11;
-                w2c_core_f22(instance, var_i0);
+                w2c_core_f23(instance, var_i0);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = 0u;
                 goto var_B464;
@@ -23901,7 +24320,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l2 = var_i0;
                 var_i0 = 17961192u;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+                  struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = tmp.i0;
                   var_i1 = tmp.i1;
@@ -23927,7 +24346,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i0 = var_l16;
                       var_i1 = var_l18;
                       var_i2 = var_l14;
-                      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+                      var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     } else {
                       var_i0 = 0u;
@@ -23936,7 +24355,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       var_i0 = var_l16;
                       var_i1 = var_l18;
                       var_i2 = var_l14;
-                      var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_l14 = var_i0;
                       var_i1 = var_l6;
@@ -23974,7 +24393,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i3 = var_l17;
                 var_i4 = var_l12;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+                  struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = tmp.i0;
                   var_i1 = tmp.i1;
@@ -23997,7 +24416,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               UNREACHABLE;
             }
           var_i0 = var_l11;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l5;
           var_i0 = !(var_i0);
@@ -24010,7 +24429,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i0 = var_l16;
         var_i1 = var_l62;
         {
-          struct wasm_multi_iiiii tmp = w2c_core_f268(instance, var_i0, var_i1);
+          struct wasm_multi_iiiii tmp = w2c_core_f269(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -24046,10 +24465,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i0 = 0u;
           var_l12 = var_i0;
           var_i0 = 16u;
-          var_i0 = w2c_core_f24(instance, var_i0);
+          var_i0 = w2c_core_f25(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l21 = var_i0;
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l23 = var_i0;
           var_i0 = var_l16;
@@ -24062,7 +24481,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
           var_i0 *= var_i1;
           var_l19 = var_i0;
-          var_i0 = w2c_core_f26(instance, var_i0);
+          var_i0 = w2c_core_f27(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l18 = var_i0;
           var_i0 = var_l16;
@@ -24073,7 +24492,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l1;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -24095,7 +24514,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l10;
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
               var_l20 = var_i2;
-              var_i0 = w2c_core_f266(instance, var_i0, var_i1, var_i2);
+              var_i0 = w2c_core_f267(instance, var_i0, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l30 = var_i0;
               var_i0 = var_l16;
@@ -24103,7 +24522,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l17;
               var_i3 = var_l20;
               {
-                struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+                struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -24119,7 +24538,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i0 = var_i0 == var_i1;
               if (var_i0) {
                 var_i0 = var_l23;
-                w2c_core_f22(instance, var_i0);
+                w2c_core_f23(instance, var_i0);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = 0u;
                 goto var_B481;
@@ -24133,7 +24552,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_l27 = var_i0;
               var_i0 = 17961192u;
               {
-                struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+                struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -24168,7 +24587,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i0 = var_l16;
                     var_i1 = var_l9;
                     var_i2 = var_l1;
-                    var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+                    var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   } else {
                     var_i0 = 0u;
@@ -24177,7 +24596,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i0 = var_l16;
                     var_i1 = var_l9;
                     var_i2 = var_l1;
-                    var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                    var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_l26 = var_i0;
                     var_i0 = var_l16;
@@ -24208,13 +24627,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                       if (var_i1) {
                         var_i1 = var_l6;
                         var_i2 = var_l3;
-                        var_i1 = w2c_core_f147(instance, var_i1, var_i2);
+                        var_i1 = w2c_core_f148(instance, var_i1, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         var_i2 = var_l57;
-                        var_i1 = w2c_core_f146(instance, var_i1, var_i2);
+                        var_i1 = w2c_core_f147(instance, var_i1, var_i2);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i1);
+                          struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i1);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i1 = tmp.i0;
                           var_i2 = tmp.i1;
@@ -24224,7 +24643,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i2 = var_l6;
                         var_i3 = var_l3;
                         {
-                          struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i1, var_i2, var_i3);
+                          struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i1, var_i2, var_i3);
                           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                           var_i1 = tmp.i0;
                           var_i2 = tmp.i1;
@@ -24282,7 +24701,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i1 = var_l5;
                 var_i2 = var_l66;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i1, var_i2);
+                  struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = tmp.i0;
                   var_i2 = tmp.i1;
@@ -24290,7 +24709,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i2;
                 var_l7 = var_i1;
                 var_i2 = var_l8;
-                var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+                var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = var_l18;
                 var_i0 += var_i1;
@@ -24313,7 +24732,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 = var_l34;
               var_i4 = var_l35;
               {
-                struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+                struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -24338,7 +24757,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               goto var_L482;
             }
           var_i0 = 16u;
-          var_i0 = w2c_core_f26(instance, var_i0);
+          var_i0 = w2c_core_f27(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i0;
           var_i0 = var_l19;
@@ -24414,7 +24833,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l2;
           i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
           var_i0 = var_l23;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l21;
           var_B481:;
@@ -24510,13 +24929,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_l4 = var_i0;
         var_i0 = 0u;
         var_l17 = var_i0;
-        var_i0 = w2c_core_f21(instance);
+        var_i0 = w2c_core_f22(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = var_l16;
         var_i2 = var_l11;
         var_i3 = var_l13;
         {
-          struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i1, var_i2, var_i3);
+          struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = tmp.i0;
           var_i2 = tmp.i1;
@@ -24537,7 +24956,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
         var_i2 = 2u;
         var_i1 <<= (var_i2 & 31);
-        var_i1 = w2c_core_f26(instance, var_i1);
+        var_i1 = w2c_core_f27(instance, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l5 = var_i1;
         var_i1 = var_l112;
@@ -24657,7 +25076,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i1 = var_i1 < var_i2;
             if (var_i1) {goto var_L510;}
         }
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l17;
         var_i1 = 1u;
@@ -24698,7 +25117,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = 3u;
           var_i1 = var_i1 <= var_i2;
           if (var_i1) {goto var_B512;}
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l5 = var_i0;
           var_i0 = var_l1;
@@ -24706,7 +25125,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l1;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -24719,7 +25138,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i0 = var_l8;
             var_l10 = var_i0;
             var_L514: 
-              var_i0 = w2c_core_f21(instance);
+              var_i0 = w2c_core_f22(instance);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l14 = var_i0;
               var_i0 = var_l16;
@@ -24727,7 +25146,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l10;
               var_i3 = var_l9;
               {
-                struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+                struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -24748,7 +25167,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i4 = var_l34;
                 var_i5 = var_l35;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+                  struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = tmp.i0;
                   var_i2 = tmp.i1;
@@ -24756,21 +25175,21 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_l8 = var_i2;
                 var_l7 = var_i1;
                 var_i2 = var_l8;
-                var_i0 = w2c_core_f252(instance, var_i0, var_i1, var_i2);
+                var_i0 = w2c_core_f253(instance, var_i0, var_i1, var_i2);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 if (var_i0) {
                   var_i0 = var_l14;
-                  w2c_core_f22(instance, var_i0);
+                  w2c_core_f23(instance, var_i0);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = var_l5;
-                  w2c_core_f22(instance, var_i0);
+                  w2c_core_f23(instance, var_i0);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = 1u;
                   goto var_B512;
                 }
               }
               var_i0 = var_l14;
-              w2c_core_f22(instance, var_i0);
+              w2c_core_f23(instance, var_i0);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_l9;
               var_i1 = 1u;
@@ -24781,7 +25200,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               if (var_i0) {goto var_L514;}
           }
           var_i0 = var_l5;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = 0u;
           var_B512:;
@@ -24803,7 +25222,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l27 = var_i0;
           var_i0 = 0u;
           var_l28 = var_i0;
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l16;
           var_i2 = 9u;
@@ -24821,43 +25240,43 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 *= var_i2;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l19 = var_i1;
           var_i1 = var_l5;
           var_i2 = 9u;
           var_i1 *= var_i2;
           var_l1 = var_i1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l9 = var_i1;
           var_i1 = var_l1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i1;
           var_i1 = var_l5;
           var_i2 = var_l5;
           var_i1 *= var_i2;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l30 = var_i1;
           var_i1 = var_l5;
-          var_i1 = w2c_core_f35(instance, var_i1);
+          var_i1 = w2c_core_f36(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l60 = var_i1;
           var_i1 = var_l5;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
           var_l2 = var_i1;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l66 = var_i1;
           var_i1 = var_l2;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l10 = var_i1;
           var_i1 = var_l2;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l14 = var_i1;
           var_i1 = var_l5;
@@ -24901,7 +25320,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               goto var_L520;
             }
           var_i1 = var_l5;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l61 = var_i1;
           var_i1 = var_l16;
@@ -24913,7 +25332,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l2;
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
           {
-            struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i2, var_i3);
+            struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -24925,7 +25344,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l57 = var_i3;
           var_i4 = var_l9;
           var_i5 = var_l19;
-          w2c_core_f271(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+          w2c_core_f272(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l11;
           var_l3 = var_i1;
@@ -24945,7 +25364,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i3 = var_l57;
             var_i4 = var_l2;
             {
-              struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i1, var_i2, var_i3, var_i4);
+              struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i1, var_i2, var_i3, var_i4);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -24966,7 +25385,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_i5 = var_l34;
             var_i6 = var_l35;
             {
-              struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
+              struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i2, var_i3, var_i4, var_i5, var_i6);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = tmp.i0;
               var_i3 = tmp.i1;
@@ -24978,7 +25397,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             var_l57 = var_i3;
             var_i4 = var_l1;
             var_i5 = var_l19;
-            w2c_core_f271(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+            w2c_core_f272(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = 0u;
             var_l20 = var_i1;
@@ -25116,7 +25535,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                         var_i1 = var_l60;
                         var_i2 = var_l2;
                         var_i3 = var_l20;
-                        w2c_core_f41(instance, var_i1, var_i2, var_i3);
+                        w2c_core_f42(instance, var_i1, var_i2, var_i3);
                         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       }
                       var_i1 = var_l14;
@@ -25242,7 +25661,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l61 = var_i1;
           var_i1 = var_l60;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -25255,7 +25674,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l5;
           var_i4 = 1u;
           {
-            struct wasm_multi_ii tmp = w2c_core_f272(instance, var_i1, var_i2, var_i3, var_i4);
+            struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -25270,7 +25689,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l5;
           var_i4 = 0u;
           {
-            struct wasm_multi_ii tmp = w2c_core_f272(instance, var_i1, var_i2, var_i3, var_i4);
+            struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -25282,7 +25701,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_l1 = var_i1;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l30 = var_i1;
           var_l2 = var_i1;
@@ -25306,23 +25725,23 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
           var_l1 = var_i1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l2 = var_i1;
           var_i1 = var_l5;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l60 = var_i1;
           var_i1 = var_l1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l63 = var_i1;
           var_i1 = var_l1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l10 = var_i1;
           var_i1 = var_l1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i1;
           var_i1 = var_l5;
@@ -25330,7 +25749,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 += var_i2;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l67 = var_i1;
           var_i1 = var_l5;
@@ -25360,7 +25779,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                 var_i13 = var_l3;
                 var_i14 = var_l67;
                 {
-                  struct wasm_multi_iiii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14);
+                  struct wasm_multi_iiii tmp = w2c_core_f275(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i1 = tmp.i0;
                   var_i2 = tmp.i1;
@@ -25398,15 +25817,15 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l14;
           var_i2 = var_l14;
           var_i1 *= var_i2;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l30 = var_i1;
           var_i1 = 8u;
-          var_i1 = w2c_core_f35(instance, var_i1);
+          var_i1 = w2c_core_f36(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l64 = var_i1;
           var_i1 = var_l1;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i1;
           var_i1 = 0u;
@@ -25418,7 +25837,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l71;
               var_i3 = var_l17;
               {
-                struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -25473,7 +25892,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i1 = var_l64;
                     var_i2 = var_l4;
                     var_i3 = var_l2;
-                    w2c_core_f41(instance, var_i1, var_i2, var_i3);
+                    w2c_core_f42(instance, var_i1, var_i2, var_i3);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i1 = var_l1;
                     var_i2 = var_l2;
@@ -25507,7 +25926,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           }
           var_i1 = var_l64;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -25518,7 +25937,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i3 = var_l14;
           var_i4 = 1u;
           {
-            struct wasm_multi_ii tmp = w2c_core_f272(instance, var_i1, var_i2, var_i3, var_i4);
+            struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -25529,7 +25948,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l14;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l60 = var_i1;
           var_i1 = var_l14;
@@ -25579,7 +25998,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 += var_i4;
               var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
               {
-                struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -25647,7 +26066,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l14;
           var_i2 = var_l14;
           var_i1 *= var_i2;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l25 = var_i1;
           var_i1 = var_l22;
@@ -25669,7 +26088,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
               var_l1 = var_i3;
               {
-                struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -25747,13 +26166,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = 4u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l95 = var_i1;
           var_i1 = var_l14;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l96 = var_i1;
           var_i1 = var_l14;
@@ -25763,7 +26182,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l63;
               var_i3 = var_l61;
               {
-                struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -25879,7 +26298,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = var_l14;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l9 = var_i1;
           var_i1 = 0u;
@@ -25893,7 +26312,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l61;
               var_i3 = var_l17;
               {
-                struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -25969,11 +26388,11 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
           var_l1 = var_i1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l3 = var_i1;
           var_i1 = var_l1;
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i1;
           var_i1 = 0u;
@@ -26049,7 +26468,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l63;
               var_i3 = var_l9;
               {
-                struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = tmp.i0;
                 var_i2 = tmp.i1;
@@ -26173,13 +26592,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               if (var_i1) {goto var_L589;}
           }
           var_i1 = var_l5;
-          var_i1 = w2c_core_f26(instance, var_i1);
+          var_i1 = w2c_core_f27(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i1;
           var_i1 = var_l5;
           var_i2 = 2u;
           var_i1 <<= (var_i2 & 31);
-          var_i1 = w2c_core_f24(instance, var_i1);
+          var_i1 = w2c_core_f25(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l9 = var_i1;
           var_i1 = 0u;
@@ -26219,7 +26638,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
                     var_l10 = var_i3;
                     {
-                      struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                      struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i1 = tmp.i0;
                       var_i2 = tmp.i1;
@@ -26271,7 +26690,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                     var_i2 = var_l71;
                     var_i3 = var_l10;
                     {
-                      struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i1, var_i2, var_i3);
+                      struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i1, var_i2, var_i3);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i1 = tmp.i0;
                       var_i2 = tmp.i1;
@@ -26396,10 +26815,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_d2 += var_d3;
           var_d1 *= var_d2;
           var_i2 = 4u;
-          var_d1 = w2c_core_f76(instance, var_d1, var_i2);
+          var_d1 = w2c_core_f77(instance, var_d1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l120 = var_d1;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_d0 = var_l120;
         }
@@ -26413,7 +26832,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i1 = 2166136261u;
           var_i2 = 18582349u;
           var_i3 = 7u;
-          var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+          var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_p0;
           var_i3 = 19u;
@@ -26422,16 +26841,16 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
           var_i3 = var_l1;
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-          var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+          var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = 17041510u;
           var_i3 = 1u;
-          var_i1 = w2c_core_f60(instance, var_i1, var_i2, var_i3);
+          var_i1 = w2c_core_f61(instance, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l99;
-          var_i1 = w2c_core_f62(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f63(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-          var_i1 = w2c_core_f53(instance, var_i1);
+          var_i1 = w2c_core_f54(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = 10u;
           var_i3 = 32u;
@@ -26439,7 +26858,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i5 = 0u;
           var_i4 = (u32)((s32)var_i4 > (s32)var_i5);
           var_i2 = var_i4 ? var_i2 : var_i3;
-          var_d0 = w2c_core_f269(instance, var_i0, var_i1, var_i2);
+          var_d0 = w2c_core_f270(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l120 = var_d0;
         }
@@ -26487,7 +26906,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_d0 = var_l135;
           var_l131 = var_d0;
           var_i0 = 102u;
-          var_i0 = w2c_core_f24(instance, var_i0);
+          var_i0 = w2c_core_f25(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l1 = var_i0;
           var_i1 = var_l15;
@@ -26514,7 +26933,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i11 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i11) + 37u);
           var_i12 = var_l11;
           var_i13 = var_l13;
-          var_i1 = w2c_core_f106(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+          var_i1 = w2c_core_f107(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l2 = var_i1;
           var_i1 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
@@ -26652,7 +27071,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
           }
           var_i0 = 12u;
-          var_i0 = w2c_core_f24(instance, var_i0);
+          var_i0 = w2c_core_f25(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l21 = var_i0;
           var_i1 = var_l86;
@@ -26698,19 +27117,19 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
           var_i2 = !(var_i2);
           var_i2 = !(var_i2);
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l3;
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l13;
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l9;
           var_i3 = 41u;
           var_i2 += var_i3;
           var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l9;
           var_i3 = 45u;
@@ -26718,10 +27137,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
           var_i2 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
           var_i2 = !(var_i2);
           var_i2 = !(var_i2);
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = var_l1;
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l13 = var_i1;
           var_L605: 
@@ -26734,7 +27153,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i2 = var_l2;
               var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
               var_l3 = var_i2;
-              var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+              var_i1 = w2c_core_f92(instance, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l13 = var_i1;
               var_L607: 
@@ -26746,10 +27165,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
                   var_i1 = var_l13;
                   var_i2 = var_l14;
                   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-                  var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+                  var_i1 = w2c_core_f92(instance, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i2 = var_l18;
-                  var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+                  var_i1 = w2c_core_f92(instance, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_l13 = var_i1;
                   var_i1 = var_l14;
@@ -26774,7 +27193,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
           var_i1 = var_l13;
           var_i2 = var_l15;
-          var_i1 = w2c_core_f91(instance, var_i1, var_i2);
+          var_i1 = w2c_core_f92(instance, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l13 = var_i1;
           var_l1 = var_i0;
@@ -26790,13 +27209,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i0 = var_l13;
               var_i1 = var_l1;
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-              var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f92(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = var_l3;
-              var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f92(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = var_l2;
-              var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f92(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l13 = var_i0;
               var_i0 = var_l1;
@@ -26811,7 +27230,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
           var_i0 = var_l13;
           var_i1 = var_l4;
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l13 = var_i0;
           var_i0 = var_l5;
@@ -26825,10 +27244,10 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i0 = var_l13;
               var_i1 = var_l3;
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-              var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f92(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = var_l1;
-              var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f92(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l13 = var_i0;
               var_i0 = var_l3;
@@ -26843,7 +27262,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
           var_i0 = var_l13;
           var_i1 = var_l10;
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l13 = var_i0;
           var_i0 = var_l11;
@@ -26854,7 +27273,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
               var_i0 = var_l13;
               var_i1 = var_l3;
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-              var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f92(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l13 = var_i0;
               var_i0 = var_l3;
@@ -26869,55 +27288,55 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
             }
           var_i0 = var_l13;
           var_i1 = 0u;
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 70u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 74u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 78u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 82u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 86u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 90u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 94u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l9;
           var_i2 = 98u;
           var_i1 += var_i2;
           var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-          var_i0 = w2c_core_f91(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f92(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_d0 = var_l120;
           var_l132 = var_d0;
@@ -27033,13 +27452,13 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
         var_l131 = var_d1;
         if (var_i0) {
           var_i0 = var_l108;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           goto var_B6;
         }
       }
       var_i0 = var_l108;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l99;
       var_i1 = 1u;
@@ -27060,7 +27479,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
   var_i1 = var_l85;
   var_i2 = var_l88;
   {
-    struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii tmp = w2c_core_f90(instance, var_i1, var_i2);
+    struct wasm_multi_iiiiiiiiiiiiidddiiiiiiii tmp = w2c_core_f91(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -27202,7 +27621,7 @@ u32 w2c_core_f112(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f113(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f114(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -27224,7 +27643,7 @@ u32 w2c_core_f113(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = var_p0;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_l2 = var_i0;
@@ -27249,7 +27668,7 @@ u32 w2c_core_f113(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f114(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f115(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -27277,7 +27696,7 @@ struct wasm_multi_ii w2c_core_f114(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_ii w2c_core_f115(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -27324,7 +27743,7 @@ struct wasm_multi_ii w2c_core_f115(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+u32 w2c_core_f117(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, 
       var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, 
       var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, var_l26 = 0, var_l27 = 0, var_l28 = 0, 
@@ -27340,32 +27759,32 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 *= var_i1;
   var_l5 = var_i0;
   var_i1 = 4294967295u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l21 = var_i0;
   var_i0 = var_l5;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l22 = var_i0;
   var_i0 = var_p1;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l17 = var_i0;
   var_i0 = var_p1;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l23 = var_i0;
   var_i0 = var_p1;
   var_i1 = 4294967295u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l24 = var_i0;
   var_i0 = var_p4;
-  var_i0 = w2c_core_f102(instance, var_i0);
+  var_i0 = w2c_core_f103(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -27399,7 +27818,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i0 = var_l6;
         var_i1 = var_p0;
         {
-          struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i0, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -27410,7 +27829,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i0 = var_l6;
         var_i1 = var_p0;
         {
-          struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f116(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -27425,7 +27844,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i0 = var_l6;
           var_i1 = var_p0;
           {
-            struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i0, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -27436,7 +27855,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i0 = var_l6;
           var_i1 = var_p0;
           {
-            struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f116(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -27452,7 +27871,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i3 *= var_i4;
           var_i4 = var_l5;
           var_i3 += var_i4;
-          var_i2 = w2c_core_f101(instance, var_i2, var_i3);
+          var_i2 = w2c_core_f102(instance, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l5 = var_i2;
           var_i3 = 0u;
@@ -27462,7 +27881,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i1 = var_l12;
           var_i2 = var_l10;
           {
-            struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -27479,7 +27898,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i0 = var_p0;
         var_i1 = 8u;
         var_i0 += var_i1;
-        var_i0 = w2c_core_f40(instance, var_i0);
+        var_i0 = w2c_core_f41(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l9 = var_i0;
         var_i0 = var_p0;
@@ -27506,7 +27925,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             if (var_i0) {
               var_i0 = var_l9;
               var_i1 = var_l12;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_l6;
               var_i1 = 8u;
@@ -27562,12 +27981,12 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
               var_i2 = var_l15;
               var_i1 += var_i2;
               var_l10 = var_i1;
-              var_i0 = w2c_core_f101(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f102(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_l12 = var_i0;
               var_i0 = var_l9;
               var_i1 = var_l10;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_l12;
               var_i1 = 0u;
@@ -27577,7 +27996,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
                 var_i1 = var_l14;
                 var_i2 = var_l11;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+                  struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = tmp.i0;
                   var_i1 = tmp.i1;
@@ -27620,7 +28039,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
             var_i2 = var_l19;
             var_i1 -= var_i2;
-            var_i0 = w2c_core_f103(instance, var_i0, var_i1);
+            var_i0 = w2c_core_f104(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           } else {
             var_i0 = 0u;
@@ -27662,7 +28081,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
               var_i1 *= var_i2;
               var_i2 = var_l6;
               var_i1 += var_i2;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_l6;
               var_i1 = var_l14;
@@ -27683,7 +28102,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_l5 = var_i0;
         var_i1 = var_l9;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = tmp.i0;
           var_i2 = tmp.i1;
@@ -27766,18 +28185,18 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       goto var_L0;
     }
   var_i0 = 36u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p2 = var_i0;
   var_i1 = var_p1;
   var_i2 = 0u;
-  var_i1 = w2c_core_f113(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f114(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i1;
   var_i1 = var_p2;
   var_i2 = var_p1;
   var_i3 = 0u;
-  var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+  var_i2 = w2c_core_f114(instance, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 32u, var_i2);
   var_i1 = var_p2;
@@ -27809,7 +28228,7 @@ u32 w2c_core_f116(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f117(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+u32 w2c_core_f118(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -27821,7 +28240,7 @@ u32 w2c_core_f117(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i2 = var_p2;
   var_i3 = var_p3;
   var_i4 = var_p4;
-  var_i0 = w2c_core_f116(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   if (var_i0) {
@@ -27834,7 +28253,7 @@ u32 w2c_core_f117(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f118(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f119(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -27924,7 +28343,7 @@ u32 w2c_core_f118(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-void w2c_core_f119(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f120(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -27941,12 +28360,12 @@ void w2c_core_f119(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i6 = 8u;
   var_i7 = 20u;
   var_i8 = 16u;
-  w2c_core_f276(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+  w2c_core_f278(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f120(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f121(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0;
   FUNC_PROLOGUE;
@@ -28219,7 +28638,7 @@ u32 w2c_core_f120(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f121(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f122(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -28248,7 +28667,7 @@ u32 w2c_core_f121(w2c_core* instance, u32 var_p0) {
       if (var_i0) {
         var_i0 = var_p0;
         var_i1 = var_l1;
-        var_i0 = w2c_core_f118(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f119(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = 0u;
         var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
@@ -28273,7 +28692,7 @@ u32 w2c_core_f121(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f122(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f123(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -28286,7 +28705,7 @@ struct wasm_multi_ii w2c_core_f122(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i0;
   var_i0 = var_p0;
@@ -28333,7 +28752,7 @@ struct wasm_multi_ii w2c_core_f122(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_l7 = var_i0;
         var_i1 = 3u;
         var_i0 <<= (var_i1 & 31);
-        var_i0 = w2c_core_f24(instance, var_i0);
+        var_i0 = w2c_core_f25(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l8 = var_i0;
         var_i0 = 0u;
@@ -28424,7 +28843,7 @@ struct wasm_multi_ii w2c_core_f122(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-struct wasm_multi_ii w2c_core_f123(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+struct wasm_multi_ii w2c_core_f124(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -28436,7 +28855,7 @@ struct wasm_multi_ii w2c_core_f123(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i2 = var_p2;
   var_i3 = var_p3;
   var_i4 = var_p4;
-  var_i0 = w2c_core_f116(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   if (var_i0) {
@@ -28460,7 +28879,7 @@ struct wasm_multi_ii w2c_core_f123(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f124(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f125(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -28482,7 +28901,7 @@ u32 w2c_core_f124(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-void w2c_core_f125(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+void w2c_core_f126(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -28542,7 +28961,7 @@ void w2c_core_f125(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f126(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -28591,7 +29010,7 @@ struct wasm_multi_ii w2c_core_f126(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7) {
+struct wasm_multi_iii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7) {
   u32 var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, 
       var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0;
   FUNC_PROLOGUE;
@@ -28632,11 +29051,11 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i2 = var_p2;
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
   var_l17 = var_i2;
-  var_i0 = w2c_core_f139(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f140(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {goto var_B2;}
   var_i0 = var_p2;
-  var_i0 = w2c_core_f120(instance, var_i0);
+  var_i0 = w2c_core_f121(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -28644,16 +29063,16 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i0 = var_p5;
     var_i1 = var_l16;
     var_i2 = var_l17;
-    var_i0 = w2c_core_f137(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f138(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_B2;
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
   var_i0 = var_p2;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-  var_i0 = w2c_core_f38(instance, var_i0);
+  var_i0 = w2c_core_f39(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l9 = var_i0;
   var_i0 = var_p2;
@@ -28679,7 +29098,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
       if (var_i0) {
         var_i0 = var_p2;
         var_i1 = var_l8;
-        var_i0 = w2c_core_f118(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f119(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l12 = var_i0;
         var_i1 = var_l11;
@@ -28703,7 +29122,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
           var_i5 = 0u;
           var_i4 = (u32)((s32)var_i4 >= (s32)var_i5);
           var_i3 += var_i4;
-          w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3);
+          w2c_core_f45(instance, var_i0, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
       }
@@ -28717,7 +29136,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
   var_i0 = var_l9;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -28725,11 +29144,11 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_l15 = var_i1;
   var_l14 = var_i0;
   var_i1 = var_l15;
-  w2c_core_f131(instance, var_i0, var_i1);
+  w2c_core_f132(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l9;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -28760,7 +29179,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_i1 = var_l10;
       var_i2 = var_l8;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      w2c_core_f119(instance, var_i0, var_i1, var_i2);
+      w2c_core_f120(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p1;
       var_i1 = 4u;
@@ -28776,7 +29195,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
       }
       var_i0 = var_p1;
       var_i1 = var_l10;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = var_p1;
@@ -28787,7 +29206,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_i6 = var_p6;
       var_i7 = var_p7;
       {
-        struct wasm_multi_iii tmp = w2c_core_f127(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+        struct wasm_multi_iii tmp = w2c_core_f128(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -28802,7 +29221,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_p6 = var_i1;
       if (var_i0) {
         var_i0 = var_l13;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_p6;
@@ -28810,17 +29229,17 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
         goto var_Bfunc;
       }
       var_i0 = var_p1;
-      var_i0 = w2c_core_f48(instance, var_i0);
+      var_i0 = w2c_core_f49(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p2;
       var_i1 = var_l10;
       var_i2 = var_l11;
-      w2c_core_f119(instance, var_i0, var_i1, var_i2);
+      w2c_core_f120(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p7;
       if (var_i0) {
         var_i0 = var_l13;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         goto var_B2;
       } else {
@@ -28839,10 +29258,10 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i0 = var_p5;
   var_i1 = var_l16;
   var_i2 = var_l17;
-  var_i0 = w2c_core_f137(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f138(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l13;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_i1 = var_p6;
@@ -28863,7 +29282,7 @@ struct wasm_multi_iii w2c_core_f127(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
 }
 
-struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
+struct wasm_multi_ii w2c_core_f129(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
   u32 var_l7 = 0, var_l8 = 0, var_l9 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -28871,7 +29290,7 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l9 = var_i0;
   var_i0 = var_p0;
@@ -28879,7 +29298,7 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i2 = var_p2;
   var_i3 = var_p3;
   var_i4 = var_p6;
-  var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  var_i0 = w2c_core_f118(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i0 = var_p4;
@@ -28918,7 +29337,7 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
       if (var_i0) {
         var_i0 = var_p0;
         var_i1 = var_p1;
-        var_i0 = w2c_core_f118(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f119(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_p3 = var_i0;
         var_i0 = var_p3;
@@ -28943,7 +29362,7 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
         var_i0 = var_p0;
         var_i1 = var_p1;
         var_i2 = var_p3;
-        w2c_core_f119(instance, var_i0, var_i1, var_i2);
+        w2c_core_f120(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_l7;
@@ -28952,7 +29371,7 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
           var_i2 = 0u;
         } else {
           var_i2 = var_p0;
-          var_i2 = w2c_core_f121(instance, var_i2);
+          var_i2 = w2c_core_f122(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_i0 = var_i2 ? var_i0 : var_i1;
@@ -28976,14 +29395,14 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
   if (var_i0) {goto var_B0;}
   var_i0 = var_l9;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 1u;
   var_i1 = var_l8;
   goto var_Bfunc;
   var_B0:;
   var_i0 = var_l9;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_i1 = 0u;
@@ -28997,7 +29416,7 @@ struct wasm_multi_ii w2c_core_f128(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f129(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -29122,7 +29541,7 @@ u32 w2c_core_f129(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+struct wasm_multi_iii w2c_core_f131(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9) {
   u32 var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, 
       var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0;
@@ -29134,7 +29553,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9;
   var_i0 = var_p2;
-  var_i0 = w2c_core_f121(instance, var_i0);
+  var_i0 = w2c_core_f122(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = 1u;
@@ -29146,7 +29565,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   if (var_i0) {
     var_i0 = var_p2;
     var_i1 = var_p7;
-    var_i0 = w2c_core_f129(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f130(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_p0;
     var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -29175,13 +29594,13 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i2 = var_p2;
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
   var_l18 = var_i2;
-  var_i0 = w2c_core_f142(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f143(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
   if (var_i0) {goto var_B2;}
   var_i0 = var_p2;
-  var_i0 = w2c_core_f120(instance, var_i0);
+  var_i0 = w2c_core_f121(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -29190,16 +29609,16 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i1 = var_l17;
     var_i2 = var_l18;
     var_i3 = 1000000u;
-    w2c_core_f141(instance, var_i0, var_i1, var_i2, var_i3);
+    w2c_core_f142(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_B2;
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l19 = var_i0;
   var_i0 = var_p2;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-  var_i0 = w2c_core_f38(instance, var_i0);
+  var_i0 = w2c_core_f39(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_i0;
   var_i0 = var_p2;
@@ -29225,7 +29644,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
       if (var_i0) {
         var_i0 = var_p2;
         var_i1 = var_l10;
-        var_i0 = w2c_core_f118(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f119(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l23 = var_i0;
         var_i1 = var_l13;
@@ -29243,7 +29662,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
           var_i5 = var_l13;
           var_i3 = var_i5 ? var_i3 : var_i4;
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-          w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3);
+          w2c_core_f45(instance, var_i0, var_i1, var_i2, var_i3);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
       }
@@ -29257,7 +29676,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
   var_i0 = var_l11;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -29265,11 +29684,11 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_l16 = var_i1;
   var_l15 = var_i0;
   var_i1 = var_l16;
-  w2c_core_f131(instance, var_i0, var_i1);
+  w2c_core_f132(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l11;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -29300,7 +29719,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_i1 = var_l12;
       var_i2 = var_l10;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      w2c_core_f119(instance, var_i0, var_i1, var_i2);
+      w2c_core_f120(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p1;
       var_i1 = 4u;
@@ -29316,7 +29735,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
       }
       var_i0 = var_p1;
       var_i1 = var_l12;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = 1u;
@@ -29331,7 +29750,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_i8 = var_p8;
       var_i9 = var_p9;
       {
-        struct wasm_multi_iii tmp = w2c_core_f130(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
+        struct wasm_multi_iii tmp = w2c_core_f131(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -29346,7 +29765,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_p8 = var_i1;
       if (var_i0) {
         var_i0 = var_l19;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_p8;
@@ -29354,12 +29773,12 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
         goto var_Bfunc;
       }
       var_i0 = var_p1;
-      var_i0 = w2c_core_f48(instance, var_i0);
+      var_i0 = w2c_core_f49(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p2;
       var_i1 = var_l12;
       var_i2 = var_l13;
-      w2c_core_f119(instance, var_i0, var_i1, var_i2);
+      w2c_core_f120(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p9;
       if (var_i0) {goto var_B1;}
@@ -29377,7 +29796,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i1 = var_l17;
   var_i2 = var_l18;
   var_i3 = var_p0;
-  w2c_core_f141(instance, var_i0, var_i1, var_i2, var_i3);
+  w2c_core_f142(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   goto var_B1;
   var_B2:;
@@ -29387,7 +29806,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   goto var_Bfunc;
   var_B1:;
   var_i0 = var_l19;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_i1 = var_p8;
@@ -29403,7 +29822,7 @@ struct wasm_multi_iii w2c_core_f130(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
 }
 
-void w2c_core_f131(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f132(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0;
   FUNC_PROLOGUE;
@@ -29484,7 +29903,7 @@ void w2c_core_f131(w2c_core* instance, u32 var_p0, u32 var_p1) {
               var_i2 = var_l7;
               var_i3 = var_l11;
               var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 8u);
-              var_i0 = w2c_core_f124(instance, var_i0, var_i1, var_i2, var_i3);
+              var_i0 = w2c_core_f125(instance, var_i0, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             } else {
               var_i0 = 0u;
@@ -29547,14 +29966,14 @@ void w2c_core_f131(w2c_core* instance, u32 var_p0, u32 var_p1) {
   if (var_i0) {
     goto var_Bfunc;
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l9;
   var_p0 = var_i1;
   var_i1 = var_l3;
   var_i2 = 12u;
   var_i1 *= var_i2;
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i1;
   var_i1 = 16u;
@@ -29637,7 +30056,7 @@ void w2c_core_f131(w2c_core* instance, u32 var_p0, u32 var_p1) {
                   var_i3 = var_l13;
                   var_i4 = var_l8;
                   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 8u);
-                  var_i1 = w2c_core_f124(instance, var_i1, var_i2, var_i3, var_i4);
+                  var_i1 = w2c_core_f125(instance, var_i1, var_i2, var_i3, var_i4);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 } else {
                   var_i1 = 1u;
@@ -29759,13 +30178,13 @@ void w2c_core_f131(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i1 = var_i1 < var_i2;
       if (var_i1) {goto var_L19;}
   }
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_Bfunc:;
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f132(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f133(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -29811,7 +30230,7 @@ u32 w2c_core_f132(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f133(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f134(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -29857,7 +30276,7 @@ u32 w2c_core_f133(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f134(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f135(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -29892,18 +30311,18 @@ u32 w2c_core_f134(w2c_core* instance, u32 var_p0, u32 var_p1) {
       goto var_L1;
     }
   var_i0 = 28u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i1 = var_l3;
   var_i2 = 12u;
   var_i1 *= var_i2;
-  var_i1 = w2c_core_f26(instance, var_i1);
+  var_i1 = w2c_core_f27(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = var_p1;
   var_i3 = 2u;
   var_i2 <<= (var_i3 & 31);
-  var_i2 = w2c_core_f24(instance, var_i2);
+  var_i2 = w2c_core_f25(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i2;
   var_i2 = var_l2;
@@ -29932,7 +30351,7 @@ u32 w2c_core_f134(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f135(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f136(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30050,7 +30469,7 @@ u32 w2c_core_f135(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f136(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f137(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30168,7 +30587,7 @@ u32 w2c_core_f136(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f137(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f138(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30179,12 +30598,12 @@ u32 w2c_core_f137(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i0 = var_p0;
   var_i1 = var_p1;
   var_i2 = var_p2;
-  var_i1 = w2c_core_f132(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f133(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i1;
   var_i2 = var_p1;
   var_i3 = var_p2;
-  var_i0 = w2c_core_f135(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f136(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = var_p0;
@@ -30205,7 +30624,7 @@ u32 w2c_core_f137(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i2 = var_l4;
   var_i3 = var_p1;
   var_i4 = var_p2;
-  w2c_core_f138(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  w2c_core_f139(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 1u;
   var_Bfunc:;
@@ -30213,7 +30632,7 @@ u32 w2c_core_f137(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-void w2c_core_f138(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+void w2c_core_f139(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30327,7 +30746,7 @@ void w2c_core_f138(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f139(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f140(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30339,11 +30758,11 @@ u32 w2c_core_f139(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i1 = var_p0;
   var_i2 = var_p1;
   var_i3 = var_p2;
-  var_i2 = w2c_core_f132(instance, var_i2, var_i3);
+  var_i2 = w2c_core_f133(instance, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i3 = var_p1;
   var_i4 = var_p2;
-  var_i1 = w2c_core_f135(instance, var_i1, var_i2, var_i3, var_i4);
+  var_i1 = w2c_core_f136(instance, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = 12u;
   var_i1 *= var_i2;
@@ -30357,7 +30776,7 @@ u32 w2c_core_f139(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f140(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f141(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30366,7 +30785,7 @@ u32 w2c_core_f140(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i0 = w2c_core_f134(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f135(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i1 = 4u;
@@ -30378,7 +30797,7 @@ u32 w2c_core_f140(w2c_core* instance, u32 var_p0, u32 var_p1) {
     UNREACHABLE;
   }
   var_i0 = 8u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i1 = var_p1;
@@ -30390,7 +30809,7 @@ u32 w2c_core_f140(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i2 += var_i3;
   var_i3 = 2u;
   var_i2 <<= (var_i3 & 31);
-  var_i2 = w2c_core_f24(instance, var_i2);
+  var_i2 = w2c_core_f25(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u, var_i2);
   var_i1 = var_p0;
@@ -30400,7 +30819,7 @@ u32 w2c_core_f140(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-void w2c_core_f141(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+void w2c_core_f142(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30413,12 +30832,12 @@ void w2c_core_f141(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   var_l5 = var_i0;
   var_i1 = var_p1;
   var_i2 = var_p2;
-  var_i1 = w2c_core_f132(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f133(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i1;
   var_i2 = var_p1;
   var_i3 = var_p2;
-  var_i0 = w2c_core_f135(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f136(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i0;
   var_i0 = var_l5;
@@ -30437,7 +30856,7 @@ void w2c_core_f141(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
     var_i2 = var_l6;
     var_i3 = var_p1;
     var_i4 = var_p2;
-    w2c_core_f138(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    w2c_core_f139(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_i0 = var_p0;
@@ -30453,7 +30872,7 @@ void w2c_core_f141(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f142(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f143(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30466,11 +30885,11 @@ u32 w2c_core_f142(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l3 = var_i0;
   var_i1 = var_p1;
   var_i2 = var_p2;
-  var_i1 = w2c_core_f132(instance, var_i1, var_i2);
+  var_i1 = w2c_core_f133(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = var_p1;
   var_i3 = var_p2;
-  var_i0 = w2c_core_f135(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f136(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i0 = var_l3;
@@ -30501,7 +30920,7 @@ u32 w2c_core_f142(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f143(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f144(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30536,7 +30955,7 @@ u32 w2c_core_f143(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f144(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f145(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30556,7 +30975,7 @@ u32 w2c_core_f144(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f145(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f146(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30583,7 +31002,7 @@ struct wasm_multi_ii w2c_core_f145(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-u32 w2c_core_f146(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f147(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30605,7 +31024,7 @@ u32 w2c_core_f146(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f147(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f148(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30647,7 +31066,7 @@ u32 w2c_core_f147(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f148(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f149(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30665,7 +31084,7 @@ u32 w2c_core_f148(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f149(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f150(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -30673,7 +31092,7 @@ struct wasm_multi_ii w2c_core_f149(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f148(instance, var_i0);
+  var_i0 = w2c_core_f149(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
@@ -30692,7 +31111,7 @@ struct wasm_multi_ii w2c_core_f149(w2c_core* instance, u32 var_p0) {
   }
 }
 
-u32 w2c_core_f150(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30719,7 +31138,7 @@ u32 w2c_core_f150(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_l5 = var_i0;
@@ -30740,12 +31159,12 @@ u32 w2c_core_f150(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       goto var_L1;
     }
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l4 = var_i0;
   var_i1 = var_l4;
   var_i2 = var_p3;
-  var_i2 = w2c_core_f40(instance, var_i2);
+  var_i2 = w2c_core_f41(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 8u, var_i2);
   var_i1 = var_l4;
@@ -30767,10 +31186,10 @@ u32 w2c_core_f150(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i2 = var_p1;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
       var_i3 = var_p0;
-      var_i1 = w2c_core_f144(instance, var_i1, var_i2, var_i3);
+      var_i1 = w2c_core_f145(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = var_p2;
-      w2c_core_f100(instance, var_i0, var_i1, var_i2);
+      w2c_core_f101(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p1;
       var_i1 = 12u;
@@ -30787,7 +31206,7 @@ u32 w2c_core_f150(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
+u32 w2c_core_f152(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
   u32 var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30803,7 +31222,7 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p2;
   var_i1 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -30814,7 +31233,7 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_l9;
   var_l11 = var_i0;
   var_i0 = var_p3;
-  var_i0 = w2c_core_f148(instance, var_i0);
+  var_i0 = w2c_core_f149(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p2 = var_i0;
   var_L0: 
@@ -30835,22 +31254,22 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i4 = var_l11;
     var_i3 += var_i4;
     var_l11 = var_i3;
-    var_i0 = w2c_core_f143(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f144(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     if (var_i0) {
       var_i0 = var_p4;
       var_i1 = var_l10;
       var_i2 = var_l11;
       var_i3 = var_p0;
-      var_i1 = w2c_core_f144(instance, var_i1, var_i2, var_i3);
+      var_i1 = w2c_core_f145(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p3 = var_i1;
-      var_i0 = w2c_core_f101(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f102(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l12 = var_i0;
       var_i0 = var_p5;
       var_i1 = var_p3;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l12;
       var_i1 = 0u;
@@ -30877,7 +31296,7 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           if (var_i0) {
             var_i0 = var_p6;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = tmp.i0;
               var_i1 = tmp.i1;
@@ -30886,13 +31305,13 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             var_l8 = var_i0;
             var_i1 = var_l9;
             var_i2 = var_p3;
-            var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2);
+            var_i0 = w2c_core_f69(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = !(var_i0);
             if (var_i0) {
               var_i0 = var_p6;
               var_i1 = var_p3;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             }
           }
@@ -30930,7 +31349,7 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i2 = var_l7;
     var_i1 -= var_i2;
-    var_i0 = w2c_core_f103(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f104(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   } else {
     var_i0 = 0u;
@@ -30941,7 +31360,7 @@ u32 w2c_core_f151(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f152(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -30952,7 +31371,7 @@ u32 w2c_core_f152(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p1;
   var_i1 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f116(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -30960,14 +31379,14 @@ u32 w2c_core_f152(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l5 = var_i1;
   var_l4 = var_i0;
   var_i1 = var_l5;
-  var_i0 = w2c_core_f147(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f148(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_i0 = var_p3;
   var_i1 = var_p1;
   var_i2 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -30976,9 +31395,9 @@ u32 w2c_core_f152(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l4 = var_i1;
   var_i2 = var_l5;
   var_i3 = var_p0;
-  var_i1 = w2c_core_f144(instance, var_i1, var_i2, var_i3);
+  var_i1 = w2c_core_f145(instance, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f101(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f102(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i1 = 0u;
@@ -30989,14 +31408,14 @@ u32 w2c_core_f152(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   }
   var_i0 = var_l6;
   var_i1 = var_p0;
-  var_i0 = w2c_core_f146(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f147(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_Bfunc:;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+u32 w2c_core_f154(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, 
       var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, 
       var_l22 = 0, var_l23 = 0, var_l24 = 0;
@@ -31009,17 +31428,17 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p5;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l14 = var_i0;
   var_i0 = var_p5;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l17 = var_i0;
   var_i0 = var_p5;
   var_i1 = 4294967295u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l18 = var_i0;
   var_i0 = var_p0;
@@ -31027,19 +31446,19 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 *= var_i1;
   var_l19 = var_i0;
   var_i1 = 4294967295u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l20 = var_i0;
   var_i0 = var_l19;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l21 = var_i0;
   var_i0 = var_p0;
   var_i1 = var_p1;
   var_i2 = var_p2;
   var_i3 = var_p3;
-  var_i0 = w2c_core_f150(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f151(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l15 = var_i0;
   var_i0 = var_p5;
@@ -31071,7 +31490,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i0 = var_l7;
         var_i1 = 8u;
         var_i0 += var_i1;
-        var_i0 = w2c_core_f40(instance, var_i0);
+        var_i0 = w2c_core_f41(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l9 = var_i0;
         var_i0 = var_l7;
@@ -31086,7 +31505,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             var_i1 = var_p2;
             var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
             var_i2 = var_p0;
-            var_i0 = w2c_core_f144(instance, var_i0, var_i1, var_i2);
+            var_i0 = w2c_core_f145(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l6 = var_i0;
             var_i1 = var_l19;
@@ -31098,7 +31517,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             if (var_i0) {
               var_i0 = var_l9;
               var_i1 = var_l6;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_p2;
               var_i1 = 8u;
@@ -31118,7 +31537,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_p4 = var_i0;
         var_i0 = var_l9;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -31162,7 +31581,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             goto var_L6;
           }
         var_i0 = var_l15;
-        var_i0 = w2c_core_f102(instance, var_i0);
+        var_i0 = w2c_core_f103(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = 0u;
         var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -31182,12 +31601,12 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i4 = var_l8;
           var_i5 = var_l7;
           var_i6 = var_l15;
-          var_i3 = w2c_core_f152(instance, var_i3, var_i4, var_i5, var_i6);
+          var_i3 = w2c_core_f153(instance, var_i3, var_i4, var_i5, var_i6);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i4 = var_l15;
           var_i5 = var_l9;
           var_i6 = 0u;
-          var_i0 = w2c_core_f151(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+          var_i0 = w2c_core_f152(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = !(var_i0);
           if (var_i0) {
@@ -31198,7 +31617,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i0 = var_l8;
           var_i1 = var_l7;
           {
-            struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f116(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -31209,7 +31628,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i1 = var_l8;
           var_i2 = var_l7;
           {
-            struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -31228,16 +31647,16 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             var_i1 = var_p1;
             var_i2 = var_p4;
             var_i3 = var_p2;
-            var_i0 = w2c_core_f143(instance, var_i0, var_i1, var_i2, var_i3);
+            var_i0 = w2c_core_f144(instance, var_i0, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             if (var_i0) {
               var_i0 = var_l9;
               var_i1 = var_p4;
               var_i2 = var_p2;
               var_i3 = var_p0;
-              var_i1 = w2c_core_f144(instance, var_i1, var_i2, var_i3);
+              var_i1 = w2c_core_f145(instance, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_p4;
               var_i1 = var_l6;
@@ -31258,7 +31677,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_p2 = var_i0;
         var_i1 = var_l9;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = tmp.i0;
           var_i2 = tmp.i1;
@@ -31302,13 +31721,13 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       goto var_L0;
     }
   var_i0 = 36u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i1 = var_p1;
   var_i2 = var_p5;
   var_i3 = 0u;
-  var_i2 = w2c_core_f113(instance, var_i2, var_i3);
+  var_i2 = w2c_core_f114(instance, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 32u, var_i2);
   var_i1 = var_p1;
@@ -31340,7 +31759,7 @@ u32 w2c_core_f153(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f154(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+u32 w2c_core_f155(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -31353,7 +31772,7 @@ u32 w2c_core_f154(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i3 = var_p3;
   var_i4 = var_p4;
   var_i5 = var_p5;
-  var_i0 = w2c_core_f153(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+  var_i0 = w2c_core_f154(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   if (var_i0) {
@@ -31366,7 +31785,7 @@ u32 w2c_core_f154(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f155(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f156(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -31482,7 +31901,7 @@ u32 w2c_core_f155(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-void w2c_core_f156(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f157(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -31499,12 +31918,12 @@ void w2c_core_f156(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i6 = 24u;
   var_i7 = 16u;
   var_i8 = 12u;
-  w2c_core_f276(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+  w2c_core_f278(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f157(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f158(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -31535,7 +31954,7 @@ u32 w2c_core_f157(w2c_core* instance, u32 var_p0) {
       if (var_i0) {
         var_i0 = var_p0;
         var_i1 = var_l1;
-        var_i0 = w2c_core_f155(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f156(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = 4294967295u;
         var_i0 = var_i0 != var_i1;
@@ -31560,7 +31979,7 @@ u32 w2c_core_f157(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f158(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f159(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -31575,7 +31994,7 @@ struct wasm_multi_ii w2c_core_f158(w2c_core* instance, u32 var_p0) {
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = var_p0;
@@ -31624,7 +32043,7 @@ struct wasm_multi_ii w2c_core_f158(w2c_core* instance, u32 var_p0) {
         var_l6 = var_i0;
         var_i1 = 3u;
         var_i0 <<= (var_i1 & 31);
-        var_i0 = w2c_core_f24(instance, var_i0);
+        var_i0 = w2c_core_f25(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l7 = var_i0;
         var_i0 = 0u;
@@ -31663,7 +32082,7 @@ struct wasm_multi_ii w2c_core_f158(w2c_core* instance, u32 var_p0) {
             var_i2 = var_p0;
             var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
             {
-              struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i1, var_i2);
+              struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -31722,7 +32141,7 @@ struct wasm_multi_ii w2c_core_f158(w2c_core* instance, u32 var_p0) {
   }
 }
 
-u32 w2c_core_f159(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f160(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0;
   FUNC_PROLOGUE;
@@ -31928,7 +32347,7 @@ u32 w2c_core_f159(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f160(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f161(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -31937,7 +32356,7 @@ u32 w2c_core_f160(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f159(instance, var_i0);
+  var_i0 = w2c_core_f160(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_p0;
@@ -31975,7 +32394,7 @@ u32 w2c_core_f160(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7) {
+struct wasm_multi_iiiiii w2c_core_f162(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7) {
   u32 var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -31989,11 +32408,11 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
   var_i3 = var_p3;
   var_i4 = var_p6;
   var_i5 = var_p7;
-  var_i0 = w2c_core_f154(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+  var_i0 = w2c_core_f155(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i0 = var_p5;
-  var_i0 = w2c_core_f39(instance, var_i0);
+  var_i0 = w2c_core_f40(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i0 = var_p4;
@@ -32005,7 +32424,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
       var_i1 = var_p2;
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
       var_p4 = var_i1;
-      var_i0 = w2c_core_f155(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f156(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p3 = var_i0;
       var_i1 = 4294967294u;
@@ -32030,7 +32449,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
         var_i1 = var_l10;
         var_i2 = var_p1;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -32040,7 +32459,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
         var_i3 = var_l9;
         var_i4 = var_p0;
         {
-          struct wasm_multi_ii tmp = w2c_core_f158(instance, var_i4);
+          struct wasm_multi_ii tmp = w2c_core_f159(instance, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i4 = tmp.i0;
           var_i5 = tmp.i1;
@@ -32060,7 +32479,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
         var_i0 = var_p0;
         var_i1 = var_p4;
         var_i2 = var_p3;
-        w2c_core_f156(instance, var_i0, var_i1, var_i2);
+        w2c_core_f157(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_p1;
         var_i1 = 2u;
@@ -32069,12 +32488,12 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
         var_i4 = 0u;
         var_i3 = (u32)((s32)var_i3 >= (s32)var_i4);
         var_i1 = var_i3 ? var_i1 : var_i2;
-        w2c_core_f45(instance, var_i0, var_i1);
+        w2c_core_f46(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_l11;
         var_i2 = var_p0;
-        var_i2 = w2c_core_f157(instance, var_i2);
+        var_i2 = w2c_core_f158(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_i2 ? var_i0 : var_i1;
         var_l11 = var_i0;
@@ -32098,7 +32517,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
   var_i1 = var_l10;
   var_i2 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = tmp.i0;
     var_i3 = tmp.i1;
@@ -32108,7 +32527,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
   var_i3 = var_l9;
   var_i4 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f158(instance, var_i4);
+    struct wasm_multi_ii tmp = w2c_core_f159(instance, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i4 = tmp.i0;
     var_i5 = tmp.i1;
@@ -32130,7 +32549,7 @@ struct wasm_multi_iiiiii w2c_core_f161(w2c_core* instance, u32 var_p0, u32 var_p
   }
 }
 
-struct wasm_multi_ii w2c_core_f162(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7) {
+struct wasm_multi_ii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7) {
   u32 var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -32139,7 +32558,7 @@ struct wasm_multi_ii w2c_core_f162(w2c_core* instance, u32 var_p0, u32 var_p1, u
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i2 = var_p1;
@@ -32150,7 +32569,7 @@ struct wasm_multi_ii w2c_core_f162(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i7 = var_p6;
   var_i8 = var_p7;
   {
-    struct wasm_multi_iiiiii tmp = w2c_core_f161(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+    struct wasm_multi_iiiiii tmp = w2c_core_f162(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -32166,7 +32585,7 @@ struct wasm_multi_ii w2c_core_f162(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_l10 = var_i2;
   var_l9 = var_i1;
   var_p0 = var_i1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p0;
   if (var_i0) {
@@ -32185,7 +32604,7 @@ struct wasm_multi_ii w2c_core_f162(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+struct wasm_multi_iii w2c_core_f164(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8) {
   u32 var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, 
       var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0;
@@ -32218,7 +32637,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i2 += var_i3;
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
   var_l11 = var_i2;
-  var_i0 = w2c_core_f139(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f140(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = 0u;
@@ -32241,10 +32660,10 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i0 = var_p6;
   var_i1 = var_l10;
   var_i2 = var_l11;
-  var_i0 = w2c_core_f137(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f138(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p5;
-  var_i0 = w2c_core_f160(instance, var_i0);
+  var_i0 = w2c_core_f161(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = 0u;
@@ -32266,14 +32685,14 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i0 = 4294967295u;
   }
   var_l15 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l16 = var_i0;
   var_i0 = var_p5;
   var_i1 = 4u;
   var_i0 += var_i1;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-  var_i0 = w2c_core_f38(instance, var_i0);
+  var_i0 = w2c_core_f39(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   var_i0 = var_p5;
@@ -32287,7 +32706,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_L6: 
       var_i0 = var_p5;
       var_i1 = var_l9;
-      var_i0 = w2c_core_f155(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f156(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l11 = var_i0;
       var_i1 = 4294967294u;
@@ -32319,7 +32738,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
         var_i6 = var_l15;
         var_i5 = var_i5 == var_i6;
         var_i3 = var_i5 ? var_i3 : var_i4;
-        w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3);
+        w2c_core_f45(instance, var_i0, var_i1, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l9;
@@ -32332,7 +32751,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
   var_i0 = var_l10;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -32340,11 +32759,11 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_l14 = var_i1;
   var_l13 = var_i0;
   var_i1 = var_l14;
-  w2c_core_f131(instance, var_i0, var_i1);
+  w2c_core_f132(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l10;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -32376,7 +32795,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i1 = var_l10;
     var_i2 = var_l9;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-    w2c_core_f156(instance, var_i0, var_i1, var_i2);
+    w2c_core_f157(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_p4;
     var_i1 = 4u;
@@ -32392,7 +32811,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     }
     var_i0 = var_p4;
     var_i1 = var_l10;
-    w2c_core_f46(instance, var_i0, var_i1);
+    w2c_core_f47(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_p0;
     var_i1 = 1u;
@@ -32411,7 +32830,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i7 = var_p7;
     var_i8 = var_p8;
     {
-      struct wasm_multi_iii tmp = w2c_core_f163(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+      struct wasm_multi_iii tmp = w2c_core_f164(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -32426,7 +32845,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_p7 = var_i1;
     if (var_i0) {
       var_i0 = var_l16;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = 1u;
       var_i1 = var_p7;
@@ -32436,10 +32855,10 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i0 = var_p5;
     var_i1 = var_l10;
     var_i2 = var_l12;
-    w2c_core_f156(instance, var_i0, var_i1, var_i2);
+    w2c_core_f157(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_p4;
-    var_i0 = w2c_core_f48(instance, var_i0);
+    var_i0 = w2c_core_f49(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_p8;
     if (var_i0) {goto var_B10;}
@@ -32454,7 +32873,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
     goto var_L9;
     var_B10:;
   var_i0 = var_l16;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_i1 = var_p7;
@@ -32470,7 +32889,7 @@ struct wasm_multi_iii w2c_core_f163(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
 }
 
-u32 w2c_core_f164(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -32592,7 +33011,7 @@ u32 w2c_core_f164(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+struct wasm_multi_iii w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10) {
   u32 var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, 
       var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0;
@@ -32604,7 +33023,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10;
   var_i0 = var_p3;
-  var_i0 = w2c_core_f157(instance, var_i0);
+  var_i0 = w2c_core_f158(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = 1u;
@@ -32617,7 +33036,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_i0 = var_p3;
     var_i1 = var_p4;
     var_i2 = var_p8;
-    var_i0 = w2c_core_f164(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f165(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_p0;
     var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -32644,28 +33063,28 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
   var_l18 = var_i1;
   var_i2 = var_p4;
-  var_i0 = w2c_core_f142(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f143(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
   if (var_i0) {goto var_B2;}
   var_i0 = var_p3;
-  var_i0 = w2c_core_f160(instance, var_i0);
+  var_i0 = w2c_core_f161(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = var_p7;
     var_i1 = var_l18;
     var_i2 = var_p4;
     var_i3 = 1000000u;
-    w2c_core_f141(instance, var_i0, var_i1, var_i2, var_i3);
+    w2c_core_f142(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_B2;
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l19 = var_i0;
   var_i0 = var_p4;
-  var_i0 = w2c_core_f38(instance, var_i0);
+  var_i0 = w2c_core_f39(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l12 = var_i0;
   var_i0 = var_p4;
@@ -32675,7 +33094,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
     var_L7: 
       var_i0 = var_p3;
       var_i1 = var_l11;
-      var_i0 = w2c_core_f155(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f156(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l13 = var_i0;
       var_i1 = var_l11;
@@ -32707,7 +33126,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
         var_i5 = var_l15;
         var_i3 = var_i5 ? var_i3 : var_i4;
         var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-        w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3);
+        w2c_core_f45(instance, var_i0, var_i1, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l11;
@@ -32720,7 +33139,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
   var_i0 = var_l12;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -32728,11 +33147,11 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_l17 = var_i1;
   var_l16 = var_i0;
   var_i1 = var_l17;
-  w2c_core_f131(instance, var_i0, var_i1);
+  w2c_core_f132(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l12;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -32763,7 +33182,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_i1 = var_l13;
       var_i2 = var_l11;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      w2c_core_f156(instance, var_i0, var_i1, var_i2);
+      w2c_core_f157(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p2;
       var_i1 = 4u;
@@ -32779,7 +33198,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
       }
       var_i0 = var_p2;
       var_i1 = var_l13;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = 1u;
@@ -32795,7 +33214,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_i9 = var_p9;
       var_i10 = var_p10;
       {
-        struct wasm_multi_iii tmp = w2c_core_f165(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+        struct wasm_multi_iii tmp = w2c_core_f166(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -32810,7 +33229,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
       var_p9 = var_i1;
       if (var_i0) {
         var_i0 = var_l19;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_p9;
@@ -32818,12 +33237,12 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
         goto var_Bfunc;
       }
       var_i0 = var_p2;
-      var_i0 = w2c_core_f48(instance, var_i0);
+      var_i0 = w2c_core_f49(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p3;
       var_i1 = var_l13;
       var_i2 = var_l14;
-      w2c_core_f156(instance, var_i0, var_i1, var_i2);
+      w2c_core_f157(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p10;
       if (var_i0) {goto var_B1;}
@@ -32841,7 +33260,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   var_i1 = var_l18;
   var_i2 = var_p4;
   var_i3 = var_p0;
-  w2c_core_f141(instance, var_i0, var_i1, var_i2, var_i3);
+  w2c_core_f142(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   goto var_B1;
   var_B2:;
@@ -32851,7 +33270,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   goto var_Bfunc;
   var_B1:;
   var_i0 = var_l19;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_i1 = var_p9;
@@ -32867,7 +33286,7 @@ struct wasm_multi_iii w2c_core_f165(w2c_core* instance, u32 var_p0, u32 var_p1, 
   }
 }
 
-u32 w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+u32 w2c_core_f167(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, 
       var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0;
   FUNC_PROLOGUE;
@@ -32909,21 +33328,21 @@ u32 w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     }
   var_i0 = var_l6;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l8 = var_i0;
   var_i0 = var_p1;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
   var_i0 = var_l6;
   var_i1 = 0u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l17 = var_i0;
   var_i0 = var_l7;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i0 = var_p4;
@@ -32945,7 +33364,7 @@ u32 w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i10 = var_l15;
         var_i11 = var_l16;
         {
-          struct wasm_multi_iiii tmp = w2c_core_f167(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+          struct wasm_multi_iiii tmp = w2c_core_f168(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -33020,7 +33439,7 @@ u32 w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             var_i10 = var_l15;
             var_i11 = var_l16;
             {
-              struct wasm_multi_iiii tmp = w2c_core_f167(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+              struct wasm_multi_iiii tmp = w2c_core_f168(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = tmp.i0;
               var_i1 = tmp.i1;
@@ -33065,12 +33484,12 @@ u32 w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     goto var_Bfunc;
   }
   var_i0 = 20u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i1 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -33096,7 +33515,7 @@ u32 w2c_core_f166(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-struct wasm_multi_iiii w2c_core_f167(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+struct wasm_multi_iiii w2c_core_f168(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10, u32 var_p11) {
   u32 var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, 
       var_l20 = 0, var_l21 = 0;
@@ -33421,7 +33840,7 @@ struct wasm_multi_iiii w2c_core_f167(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i0 = var_p1;
   var_i1 = var_p0;
   var_i2 = var_p4;
-  w2c_core_f156(instance, var_i0, var_i1, var_i2);
+  w2c_core_f157(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p5;
   var_i1 = var_p0;
@@ -33446,7 +33865,7 @@ struct wasm_multi_iiii w2c_core_f167(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
   var_i0 = var_p8;
   var_i1 = var_p0;
-  w2c_core_f46(instance, var_i0, var_i1);
+  w2c_core_f47(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 1u;
   var_i1 = var_p2;
@@ -33482,7 +33901,7 @@ struct wasm_multi_iiii w2c_core_f167(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
 }
 
-struct wasm_multi_ii w2c_core_f168(w2c_core* instance) {
+struct wasm_multi_ii w2c_core_f169(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -33500,7 +33919,7 @@ struct wasm_multi_ii w2c_core_f168(w2c_core* instance) {
   }
 }
 
-u32 w2c_core_f169(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f170(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -33521,7 +33940,7 @@ u32 w2c_core_f169(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f170(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f171(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -33556,7 +33975,7 @@ u32 w2c_core_f170(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f171(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f172(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -33564,7 +33983,7 @@ u32 w2c_core_f171(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6;
   var_i0 = instance->w2c_g27;
-  var_i0 = w2c_core_f102(instance, var_i0);
+  var_i0 = w2c_core_f103(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -33576,13 +33995,13 @@ u32 w2c_core_f171(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i4 = instance->w2c_g27;
     var_i5 = var_p2;
     var_i6 = 0u;
-    var_i0 = w2c_core_f151(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+    var_i0 = w2c_core_f152(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_Bfunc;
   }
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i0 = w2c_core_f169(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f170(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_L1: 
@@ -33592,11 +34011,11 @@ u32 w2c_core_f171(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     if (var_i0) {
       var_i0 = var_p2;
       var_i1 = var_p0;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = var_p1;
-      var_i0 = w2c_core_f169(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f170(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i0;
       goto var_L1;
@@ -33607,7 +34026,7 @@ u32 w2c_core_f171(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f172(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f173(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -33631,7 +34050,7 @@ u32 w2c_core_f172(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_l2 = var_i0;
   var_i0 = instance->w2c_g28;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -33641,7 +34060,7 @@ u32 w2c_core_f172(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_l8 = var_i0;
   var_i0 = instance->w2c_g29;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -33655,7 +34074,7 @@ u32 w2c_core_f172(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i3 = var_l2;
   var_i4 = var_l8;
   var_i5 = var_l7;
-  var_i0 = w2c_core_f154(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+  var_i0 = w2c_core_f155(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l3;
   var_i2 = var_l4;
@@ -33664,13 +34083,13 @@ u32 w2c_core_f172(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i3 = var_l10;
   var_i4 = var_p0;
   var_i5 = var_p1;
-  var_i0 = w2c_core_f166(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+  var_i0 = w2c_core_f167(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-u32 w2c_core_f173(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f174(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -33681,7 +34100,7 @@ u32 w2c_core_f173(w2c_core* instance, u32 var_p0) {
   var_i0 = instance->w2c_g31;
   if (var_i0) {
     var_i0 = var_p0;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = instance->w2c_g17;
     var_i1 = instance->w2c_g18;
@@ -33694,7 +34113,7 @@ u32 w2c_core_f173(w2c_core* instance, u32 var_p0) {
     var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
     var_i4 = instance->w2c_g28;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i4);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i4 = tmp.i0;
       var_i5 = tmp.i1;
@@ -33702,7 +34121,7 @@ u32 w2c_core_f173(w2c_core* instance, u32 var_p0) {
     var_l2 = var_i5;
     var_l1 = var_i4;
     var_i5 = var_l2;
-    var_i0 = w2c_core_f154(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+    var_i0 = w2c_core_f155(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     instance->w2c_g30 = var_i0;
     var_i0 = 0u;
@@ -33713,7 +34132,7 @@ u32 w2c_core_f173(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f174(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -33725,7 +34144,7 @@ u32 w2c_core_f174(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
   var_p1 = var_i0;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i1 = var_p0;
@@ -33736,7 +34155,7 @@ u32 w2c_core_f174(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f176(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0;
   FUNC_PROLOGUE;
@@ -33756,7 +34175,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 += var_i1;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l9 = var_i0;
   var_i1 = var_p0;
@@ -33773,7 +34192,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
   var_l3 = var_i0;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   var_i1 = var_p0;
@@ -33786,7 +34205,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_l6 = var_i2;
   memory_copy(&instance->w2c_memory, &instance->w2c_memory, var_i0, var_i1, var_i2);
   var_i0 = var_l3;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_i0;
   var_i1 = var_p0;
@@ -33800,7 +34219,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 += var_i1;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i1 = var_l2;
-  var_i0 = w2c_core_f174(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f175(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l12 = var_i0;
   var_i0 = var_p0;
@@ -33808,7 +34227,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 += var_i1;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i1 = var_l2;
-  var_i0 = w2c_core_f174(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f175(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
   var_i0 = var_p1;
@@ -33821,7 +34240,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 += var_i1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i0 = var_p1;
@@ -33939,7 +34358,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = 0u;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   var_i0 = 36u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i1 = var_p0;
@@ -33957,7 +34376,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i3 += var_i4;
   var_l4 = var_i3;
   var_i4 = 0u;
-  var_i3 = w2c_core_f113(instance, var_i3, var_i4);
+  var_i3 = w2c_core_f114(instance, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 32u, var_i3);
   var_i2 = var_p1;
@@ -33987,7 +34406,7 @@ u32 w2c_core_f175(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f176(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f177(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -33997,12 +34416,12 @@ u32 w2c_core_f176(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5;
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i0 = w2c_core_f175(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f176(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = instance->w2c_g19;
   var_i2 = instance->w2c_g29;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = tmp.i0;
     var_i3 = tmp.i1;
@@ -34012,13 +34431,13 @@ u32 w2c_core_f176(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i3 = var_l3;
   var_i4 = 0u;
   var_i5 = 0u;
-  var_i0 = w2c_core_f166(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+  var_i0 = w2c_core_f167(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-void w2c_core_f177(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f178(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -34026,7 +34445,7 @@ void w2c_core_f177(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = var_p2;
-  w2c_core_f51(instance, var_i0);
+  w2c_core_f52(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p2;
   var_i1 = 8u;
@@ -34043,7 +34462,7 @@ void w2c_core_f177(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i0 = var_p2;
       var_i1 = var_p0;
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = 4u;
@@ -34058,7 +34477,7 @@ void w2c_core_f177(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f178(w2c_core* instance, u32 var_p0) {
+void w2c_core_f179(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -34070,7 +34489,7 @@ void w2c_core_f178(w2c_core* instance, u32 var_p0) {
   var_i1 = var_p0;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
   var_i2 = instance->w2c_g34;
-  w2c_core_f177(instance, var_i0, var_i1, var_i2);
+  w2c_core_f178(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p0;
   var_i1 = 8u;
@@ -34080,7 +34499,7 @@ void w2c_core_f178(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f179(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f180(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -34119,7 +34538,7 @@ struct wasm_multi_ii w2c_core_f179(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_l4 = var_i1;
       var_i2 = instance->w2c_g17;
       {
-        struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -34127,7 +34546,7 @@ struct wasm_multi_ii w2c_core_f179(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_l7 = var_i2;
       var_l6 = var_i1;
       var_i2 = var_l7;
-      w2c_core_f41(instance, var_i0, var_i1, var_i2);
+      w2c_core_f42(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = instance->w2c_g21;
       var_i1 = var_l4;
@@ -34137,7 +34556,7 @@ struct wasm_multi_ii w2c_core_f179(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i1 = var_l5;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
       var_i0 = var_l4;
-      w2c_core_f180(instance, var_i0);
+      w2c_core_f181(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p0;
       var_i1 = 4u;
@@ -34178,7 +34597,7 @@ struct wasm_multi_ii w2c_core_f179(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = instance->w2c_g28;
   var_i1 = var_l2;
   var_i2 = var_p0;
-  w2c_core_f41(instance, var_i0, var_i1, var_i2);
+  w2c_core_f42(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g40;
   var_i1 = var_p1;
@@ -34197,7 +34616,7 @@ struct wasm_multi_ii w2c_core_f179(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-void w2c_core_f180(w2c_core* instance, u32 var_p0) {
+void w2c_core_f181(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -34252,7 +34671,7 @@ void w2c_core_f180(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+u32 w2c_core_f182(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, 
       var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0;
   f64 var_l20 = 0;
@@ -34295,7 +34714,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_l20 = var_d0;
     var_i0 = 4294967295u;
     var_i1 = instance->w2c_g15;
-    var_d1 = w2c_core_f54(instance, var_i1);
+    var_d1 = w2c_core_f55(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_d2 = var_l20;
     var_d3 = var_l20;
@@ -34308,7 +34727,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = instance->w2c_g41;
       var_i1 = instance->w2c_g15;
       var_i2 = instance->w2c_g43;
-      var_i1 = w2c_core_f55(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f56(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = 2u;
       var_i1 <<= (var_i2 & 31);
@@ -34341,7 +34760,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   if (var_i0) {
     var_i0 = instance->w2c_g15;
     var_i1 = 6u;
-    var_i0 = w2c_core_f55(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f56(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p3 = var_i0;
   }
@@ -34352,10 +34771,10 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i2 = 6u;
   var_i1 = I32_REM_S(var_i1, var_i2);
   var_l8 = var_i1;
-  var_i0 = w2c_core_f169(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f170(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
-  var_i0 = w2c_core_f170(instance, var_i0);
+  var_i0 = w2c_core_f171(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
@@ -34363,17 +34782,17 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     goto var_Bfunc;
   }
   var_i0 = instance->w2c_g27;
-  var_i0 = w2c_core_f102(instance, var_i0);
+  var_i0 = w2c_core_f103(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l14 = var_i0;
   var_i0 = 16u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   var_i0 = instance->w2c_g27;
-  var_i0 = w2c_core_f102(instance, var_i0);
+  var_i0 = w2c_core_f103(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = 0u;
   var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
@@ -34385,7 +34804,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i4 = instance->w2c_g27;
     var_i5 = var_l10;
     var_i6 = var_l14;
-    var_i0 = w2c_core_f151(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+    var_i0 = w2c_core_f152(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = !(var_i0);
     if (var_i0) {
@@ -34396,14 +34815,14 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i0 = var_p2;
     var_i1 = var_p3;
     var_i2 = var_l10;
-    var_i0 = w2c_core_f171(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f172(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_i0 = var_p5;
   if (var_i0) {
     var_i0 = var_l10;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -34413,7 +34832,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i1 = var_l7;
     var_i2 = var_p4;
     var_i3 = var_p5;
-    var_i0 = w2c_core_f182(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f183(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   } else {
     var_i0 = 1u;
@@ -34433,7 +34852,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_p5 = var_i0;
   var_i0 = var_l10;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -34498,7 +34917,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_i2 ? var_i0 : var_i1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l9 = var_i0;
   var_i1 = var_p2;
@@ -34524,7 +34943,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i0 = (u32)((s32)var_i0 <= (s32)var_i1);
     if (var_i0) {goto var_B14;}
     var_i0 = 17588169u;
-    w2c_core_f187(instance, var_i0);
+    w2c_core_f188(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 0u;
     var_l12 = var_i0;
@@ -34579,7 +34998,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       if (var_i0) {
         var_i0 = 17588169u;
         var_i1 = var_l8;
-        w2c_core_f185(instance, var_i0, var_i1);
+        w2c_core_f186(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_l12;
@@ -34598,7 +35017,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       if (var_i0) {goto var_L15;}
     var_i0 = 17588169u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -34613,7 +35032,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i0 = var_l12;
     if (var_i0) {
       var_i0 = instance->w2c_g15;
-      var_d0 = w2c_core_f54(instance, var_i0);
+      var_d0 = w2c_core_f55(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_d1 = 0.38;
       var_i0 = var_d0 < var_d1;
@@ -34625,7 +35044,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = instance->w2c_g15;
       var_i1 = var_l8;
       var_i2 = var_l11;
-      var_i0 = w2c_core_f57(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f58(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p2 = var_i0;
     }
@@ -34662,13 +35081,13 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p3;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i0 = var_p3;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p2 = var_i0;
   var_i0 = var_p3;
@@ -34700,7 +35119,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i1 = var_p0;
       var_i2 = instance->w2c_g17;
       {
-        struct wasm_multi_ii tmp = w2c_core_f145(instance, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f146(instance, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -34720,12 +35139,12 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       if (var_i0) {goto var_L23;}
   }
   var_i0 = 32u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i1 = var_l10;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -34734,7 +35153,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l6 = var_i1;
   var_i1 = var_l14;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -34771,7 +35190,7 @@ u32 w2c_core_f181(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f182(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f183(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -34785,7 +35204,7 @@ u32 w2c_core_f182(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i1 = var_p3;
       var_i2 = var_p0;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-      var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f69(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       if (var_i0) {
         var_i0 = 1u;
@@ -34809,7 +35228,7 @@ u32 w2c_core_f182(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-void w2c_core_f183(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f184(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -34818,22 +35237,22 @@ void w2c_core_f183(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7;
   var_i0 = instance->w2c_g27;
-  var_i0 = w2c_core_f102(instance, var_i0);
+  var_i0 = w2c_core_f103(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
     goto var_Bfunc;
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = instance->w2c_g27;
-  var_i1 = w2c_core_f102(instance, var_i1);
+  var_i1 = w2c_core_f103(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i1 = w2c_core_f40(instance, var_i1);
+  var_i1 = w2c_core_f41(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i1;
   var_i1 = 16u;
-  var_i1 = w2c_core_f40(instance, var_i1);
+  var_i1 = w2c_core_f41(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i1;
   var_i1 = instance->w2c_g17;
@@ -34841,7 +35260,7 @@ void w2c_core_f183(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i3 = var_p0;
   var_i4 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i3, var_i4);
+    struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = tmp.i0;
     var_i4 = tmp.i1;
@@ -34850,22 +35269,22 @@ void w2c_core_f183(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_l3 = var_i3;
   var_i4 = var_l4;
   var_i5 = instance->w2c_g17;
-  var_i3 = w2c_core_f144(instance, var_i3, var_i4, var_i5);
+  var_i3 = w2c_core_f145(instance, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i4 = instance->w2c_g17;
   var_i5 = var_p0;
   var_i6 = var_p1;
   var_i7 = instance->w2c_g27;
-  var_i4 = w2c_core_f152(instance, var_i4, var_i5, var_i6, var_i7);
+  var_i4 = w2c_core_f153(instance, var_i4, var_i5, var_i6, var_i7);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i5 = instance->w2c_g27;
   var_i6 = var_l6;
   var_i7 = var_l2;
-  var_i1 = w2c_core_f151(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+  var_i1 = w2c_core_f152(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -34906,13 +35325,13 @@ void w2c_core_f183(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_p0 = var_i1;
       goto var_L1;
     }
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_Bfunc:;
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f184(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f185(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -34978,7 +35397,7 @@ u32 w2c_core_f184(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-void w2c_core_f185(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f186(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35013,7 +35432,7 @@ void w2c_core_f185(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f186(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f187(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -35035,7 +35454,7 @@ struct wasm_multi_ii w2c_core_f186(w2c_core* instance, u32 var_p0) {
   }
 }
 
-void w2c_core_f187(w2c_core* instance, u32 var_p0) {
+void w2c_core_f188(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -35048,7 +35467,7 @@ void w2c_core_f187(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f188(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f189(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -35065,7 +35484,7 @@ u32 w2c_core_f188(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f189(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f190(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -35082,7 +35501,7 @@ u32 w2c_core_f189(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f190(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f191(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -35106,7 +35525,7 @@ u32 w2c_core_f190(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f191(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35202,7 +35621,7 @@ u32 w2c_core_f191(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f64 var_p2) {
+struct wasm_multi_ii w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, f64 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, 
       var_l11 = 0, var_l12 = 0;
   FUNC_PROLOGUE;
@@ -35219,7 +35638,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
   var_i2 -= var_i3;
   var_i3 = 1u;
   var_i2 += var_i3;
-  var_i2 = w2c_core_f211(instance, var_i2);
+  var_i2 = w2c_core_f212(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 += var_i2;
   var_l9 = var_i1;
@@ -35227,16 +35646,16 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
   var_i3 = 1u;
   var_i2 = (u32)((s32)var_i2 <= (s32)var_i3);
   var_i0 = var_i2 ? var_i0 : var_i1;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = 4u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_i0 = var_l3;
   var_i1 = var_p0;
-  w2c_core_f46(instance, var_i0, var_i1);
+  w2c_core_f47(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 4294967295u;
   var_l7 = var_i0;
@@ -35256,7 +35675,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
     var_i0 = (u32)((s32)var_i0 <= (s32)var_i1);
     if (var_i0) {goto var_B1;}
     var_i0 = var_l3;
-    var_i0 = w2c_core_f49(instance, var_i0);
+    var_i0 = w2c_core_f50(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     var_i1 = instance->w2c_g80;
@@ -35267,7 +35686,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
     var_i0 = I32_DIV_S(var_i0, var_i1);
     var_l11 = var_i0;
     var_i0 = var_l6;
-    w2c_core_f51(instance, var_i0);
+    w2c_core_f52(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 0u;
     var_p0 = var_i0;
@@ -35289,7 +35708,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       var_i1 += var_i2;
       var_l8 = var_i1;
-      var_i0 = w2c_core_f190(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f191(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       if (var_i0) {
         var_i0 = instance->w2c_g57;
@@ -35310,7 +35729,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
       if (var_i0) {
         var_i0 = var_l6;
         var_i1 = var_p0;
-        w2c_core_f46(instance, var_i0, var_i1);
+        w2c_core_f47(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_p0;
@@ -35344,7 +35763,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
       if (var_i0) {
         var_i0 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -35353,14 +35772,14 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
         var_l4 = var_i0;
         var_i1 = var_l5;
         var_i2 = var_l7;
-        var_i0 = w2c_core_f219(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f220(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_i0 = 0u;
       }
       if (var_i0) {
         var_d0 = var_p2;
-        var_i0 = w2c_core_f213(instance, var_d0);
+        var_i0 = w2c_core_f214(instance, var_d0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_i0 = 0u;
@@ -35370,7 +35789,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
       } else {
         var_i0 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -35378,14 +35797,14 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
         var_l5 = var_i1;
         var_l4 = var_i0;
         var_i1 = var_l5;
-        var_i0 = w2c_core_f212(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f213(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_p0 = var_i0;
     } else {
       var_i0 = var_l6;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -35394,7 +35813,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
       var_l4 = var_i0;
       var_i1 = var_l5;
       var_i2 = var_p1;
-      var_i0 = w2c_core_f219(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f220(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = !(var_i0);
       if (var_i0) {goto var_B1;}
@@ -35402,7 +35821,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
     var_i0 = var_l3;
     var_i1 = var_p0;
     var_l7 = var_i1;
-    var_i1 = w2c_core_f189(instance, var_i1);
+    var_i1 = w2c_core_f190(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l11;
     var_i1 += var_i2;
@@ -35411,11 +35830,11 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
     var_i2 = var_l10;
     var_i1 += var_i2;
     var_i2 = var_p0;
-    var_i2 = w2c_core_f188(instance, var_i2);
+    var_i2 = w2c_core_f189(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 += var_i2;
     var_p0 = var_i1;
-    w2c_core_f46(instance, var_i0, var_i1);
+    w2c_core_f47(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = instance->w2c_g57;
     var_i1 = var_p0;
@@ -35428,7 +35847,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
     var_B1:;
   var_i0 = var_l3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35461,7 +35880,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
     }
   var_i0 = var_l3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35475,7 +35894,7 @@ struct wasm_multi_ii w2c_core_f192(w2c_core* instance, u32 var_p0, u32 var_p1, f
   }
 }
 
-u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f194(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35484,14 +35903,14 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4;
   var_i0 = 16u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_i1 = var_p0;
   var_i2 = var_p1;
   var_i3 = var_p2;
   var_i4 = var_p3;
-  var_i0 = w2c_core_f224(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  var_i0 = w2c_core_f225(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
@@ -35499,12 +35918,12 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     goto var_Bfunc;
   }
   var_i0 = 4u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i0 = var_l6;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35539,7 +35958,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         if (var_i0) {
           var_i0 = var_p0;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -35548,7 +35967,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_l4 = var_i0;
           var_i1 = var_l5;
           var_i2 = var_p3;
-          var_i0 = w2c_core_f219(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f220(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i0 = 1u;
@@ -35557,7 +35976,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         if (var_i0) {
           var_i0 = var_p0;
           var_i1 = var_p3;
-          w2c_core_f46(instance, var_i0, var_i1);
+          w2c_core_f47(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
       }
@@ -35573,7 +35992,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     }
   var_i0 = var_l6;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35583,7 +36002,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_p1 = var_i0;
   var_i0 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35592,7 +36011,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l8 = var_i0;
   var_p2 = var_i0;
   var_i0 = 20u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i1 = var_p1;
@@ -35615,7 +36034,7 @@ u32 w2c_core_f193(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f194(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f195(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35625,7 +36044,7 @@ u32 w2c_core_f194(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i0 = w2c_core_f225(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f226(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = 0u;
@@ -35643,7 +36062,7 @@ u32 w2c_core_f194(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = var_p0;
   var_i1 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f224(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35659,7 +36078,7 @@ u32 w2c_core_f194(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = I32_DIV_S(var_i1, var_i2);
   var_i2 = var_p0;
   var_i3 = var_l4;
-  var_i0 = w2c_core_f193(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f194(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i0 = !(var_i0);
@@ -35672,7 +36091,7 @@ u32 w2c_core_f194(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f195(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f196(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35714,7 +36133,7 @@ u32 w2c_core_f195(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f196(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f197(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -35731,7 +36150,7 @@ u32 w2c_core_f196(w2c_core* instance, u32 var_p0) {
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
   var_i3 = instance->w2c_g74;
   {
-    struct wasm_multi_ii tmp = w2c_core_f197(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_ii tmp = w2c_core_f198(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -35762,7 +36181,7 @@ u32 w2c_core_f196(w2c_core* instance, u32 var_p0) {
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
   var_i3 = instance->w2c_g75;
   {
-    struct wasm_multi_ii tmp = w2c_core_f197(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_ii tmp = w2c_core_f198(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -35778,7 +36197,7 @@ u32 w2c_core_f196(w2c_core* instance, u32 var_p0) {
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
   var_i3 = instance->w2c_g76;
   {
-    struct wasm_multi_ii tmp = w2c_core_f197(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_ii tmp = w2c_core_f198(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -35820,7 +36239,7 @@ u32 w2c_core_f196(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f197(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f198(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -35837,16 +36256,16 @@ struct wasm_multi_ii w2c_core_f197(w2c_core* instance, u32 var_p0, u32 var_p1, u
     UNREACHABLE;
   }
   var_i0 = var_p2;
-  w2c_core_f51(instance, var_i0);
+  w2c_core_f52(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p2;
   var_i1 = var_p0;
   var_i2 = var_p1;
-  w2c_core_f220(instance, var_i0, var_i1, var_i2);
+  w2c_core_f221(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35860,7 +36279,7 @@ struct wasm_multi_ii w2c_core_f197(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-void w2c_core_f198(w2c_core* instance) {
+void w2c_core_f199(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35869,11 +36288,11 @@ void w2c_core_f198(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   var_i0 = instance->w2c_g61;
-  w2c_core_f51(instance, var_i0);
+  w2c_core_f52(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g99;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -35891,7 +36310,7 @@ void w2c_core_f198(w2c_core* instance) {
       var_l4 = var_i0;
       var_i0 = instance->w2c_g61;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -35900,13 +36319,13 @@ void w2c_core_f198(w2c_core* instance) {
       var_l0 = var_i0;
       var_i1 = var_l1;
       var_i2 = var_l4;
-      var_i0 = w2c_core_f219(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f220(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = !(var_i0);
       if (var_i0) {
         var_i0 = instance->w2c_g61;
         var_i1 = var_l4;
-        w2c_core_f46(instance, var_i0, var_i1);
+        w2c_core_f47(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l2;
@@ -35922,7 +36341,7 @@ void w2c_core_f198(w2c_core* instance) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f199(w2c_core* instance, u32 var_p0) {
+void w2c_core_f200(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -35930,7 +36349,7 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = instance->w2c_g77;
   var_i0 = var_i0 != var_i1;
@@ -35938,7 +36357,7 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
     UNREACHABLE;
   }
   var_i0 = 1u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_p0;
@@ -35951,7 +36370,7 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
   if (var_i0) {
     var_i0 = var_l2;
     var_i1 = var_l1;
-    w2c_core_f46(instance, var_i0, var_i1);
+    w2c_core_f47(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_i0 = var_p0;
@@ -35960,7 +36379,7 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
   var_i2 = var_l2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = tmp.i0;
     var_i3 = tmp.i1;
@@ -35968,7 +36387,7 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
   var_l5 = var_i3;
   var_l4 = var_i2;
   var_i3 = var_l5;
-  var_i0 = w2c_core_f226(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f227(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = instance->w2c_g84;
@@ -36038,7 +36457,7 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
   var_i0 = var_l3;
   var_i1 = instance->w2c_g61;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -36046,15 +36465,15 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
   var_l5 = var_i2;
   var_l4 = var_i1;
   var_i2 = var_l5;
-  var_i0 = w2c_core_f235(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f236(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g100;
   instance->w2c_g62 = var_i0;
-  w2c_core_f198(instance);
+  w2c_core_f199(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f228(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f229(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -36190,13 +36609,13 @@ void w2c_core_f199(w2c_core* instance, u32 var_p0) {
         goto var_L13;
       }
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   instance->w2c_g77 = var_i0;
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f200(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f201(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -36220,7 +36639,7 @@ u32 w2c_core_f200(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f201(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -36291,7 +36710,7 @@ u32 w2c_core_f201(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0;
   f64 var_l11 = 0, var_l12 = 0;
@@ -36309,19 +36728,19 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = 5u;
   var_i0 = var_i0 == var_i1;
   if (var_i0) {
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l5 = var_i0;
     var_i0 = instance->w2c_g84;
     var_i1 = 4u;
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-    var_i0 = w2c_core_f40(instance, var_i0);
+    var_i0 = w2c_core_f41(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p1 = var_i0;
     var_i0 = instance->w2c_g84;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -36346,7 +36765,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         if (var_i0) {
           var_i0 = var_p1;
           var_i1 = var_l9;
-          w2c_core_f46(instance, var_i0, var_i1);
+          w2c_core_f47(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_i0 = var_l2;
@@ -36366,7 +36785,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 = !(var_i0);
     if (var_i0) {
       var_i0 = var_l5;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = 4294967295u;
       var_i1 = 0u;
@@ -36374,7 +36793,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     }
     var_i0 = var_p1;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -36382,15 +36801,15 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_l7 = var_i1;
     var_l6 = var_i0;
     var_i1 = var_l7;
-    var_i0 = w2c_core_f212(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f213(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l4 = var_i0;
     var_i0 = 4u;
-    var_i0 = w2c_core_f211(instance, var_i0);
+    var_i0 = w2c_core_f212(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p1 = var_i0;
     var_i0 = 3u;
-    var_i0 = w2c_core_f211(instance, var_i0);
+    var_i0 = w2c_core_f212(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = 1u;
     var_i0 += var_i1;
@@ -36399,7 +36818,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i1 = instance->w2c_g80;
     var_i0 = I32_REM_S(var_i0, var_i1);
     var_i1 = var_p1;
-    var_i1 = w2c_core_f188(instance, var_i1);
+    var_i1 = w2c_core_f189(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l2;
     var_i1 *= var_i2;
@@ -36409,13 +36828,13 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i2 = instance->w2c_g80;
     var_i1 = I32_DIV_S(var_i1, var_i2);
     var_i2 = var_p1;
-    var_i2 = w2c_core_f189(instance, var_i2);
+    var_i2 = w2c_core_f190(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = var_l2;
     var_i2 *= var_i3;
     var_i1 -= var_i2;
     var_l4 = var_i1;
-    var_i0 = w2c_core_f190(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f191(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = !(var_i0);
     if (var_i0) {goto var_B6;}
@@ -36427,7 +36846,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_i0 = instance->w2c_g57;
         var_i1 = var_l4;
         var_i2 = var_p1;
-        var_i2 = w2c_core_f189(instance, var_i2);
+        var_i2 = w2c_core_f190(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i3 = var_l3;
         var_i2 *= var_i3;
@@ -36437,7 +36856,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_i2 = var_l9;
         var_i1 += var_i2;
         var_i2 = var_p1;
-        var_i2 = w2c_core_f188(instance, var_i2);
+        var_i2 = w2c_core_f189(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i3 = var_l3;
         var_i2 *= var_i3;
@@ -36463,13 +36882,13 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i1 = var_l9;
     var_i0 += var_i1;
     var_i1 = var_l5;
-    w2c_core_f22(instance, var_i1);
+    w2c_core_f23(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_p1;
     goto var_B1;
     var_B6:;
     var_i0 = var_l5;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 4294967295u;
     var_i1 = var_p1;
@@ -36513,7 +36932,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_L13: 
         var_i0 = var_p0;
         var_i1 = var_l3;
-        var_i0 = w2c_core_f201(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f202(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = var_l2;
         var_i0 += var_i1;
@@ -36530,7 +36949,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i1 = var_l2;
     var_i1 = !(var_i1);
     if (var_i1) {goto var_B11;}
-    var_d0 = w2c_core_f210(instance);
+    var_d0 = w2c_core_f211(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l2;
     var_d1 = (f64)(s32)(var_i1);
@@ -36548,7 +36967,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_d1 = var_l11;
         var_i2 = var_p0;
         var_i3 = var_l3;
-        var_i2 = w2c_core_f201(instance, var_i2, var_i3);
+        var_i2 = w2c_core_f202(instance, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_d2 = (f64)(s32)(var_i2);
         var_d1 -= var_d2;
@@ -36583,7 +37002,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     var_i1 = var_p1;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
-    var_i0 = w2c_core_f212(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f213(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p1 = var_i0;
   }
@@ -36597,7 +37016,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 &= var_i1;
     if (var_i0) {
       var_i0 = instance->w2c_g82;
-      var_i0 = w2c_core_f211(instance, var_i0);
+      var_i0 = w2c_core_f212(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l3 = var_i0;
       var_i1 = var_p1;
@@ -36651,12 +37070,12 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 = 1u;
   } else {
     var_d0 = 0.75;
-    var_i0 = w2c_core_f213(instance, var_d0);
+    var_i0 = w2c_core_f214(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   if (var_i0) {
     var_i0 = 4u;
-    var_i0 = w2c_core_f35(instance, var_i0);
+    var_i0 = w2c_core_f36(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p1 = var_i0;
     var_L23: 
@@ -36685,7 +37104,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       var_i1 -= var_i2;
       var_l8 = var_i1;
-      var_i0 = w2c_core_f190(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f191(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       if (var_i0) {
         var_i0 = instance->w2c_g57;
@@ -36717,14 +37136,14 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i4 = 17850377u;
       var_i3 += var_i4;
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-      var_i0 = w2c_core_f193(instance, var_i0, var_i1, var_i2, var_i3);
+      var_i0 = w2c_core_f194(instance, var_i0, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l8 = var_i0;
       if (var_i0) {
         var_i0 = var_p1;
         var_i1 = var_p0;
         var_i2 = var_l8;
-        w2c_core_f41(instance, var_i0, var_i1, var_i2);
+        w2c_core_f42(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l2;
         var_i1 = var_l8;
@@ -36747,7 +37166,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     if (var_i0) {
-      var_d0 = w2c_core_f210(instance);
+      var_d0 = w2c_core_f211(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = var_l2;
       var_d1 = (f64)(s32)(var_i1);
@@ -36780,7 +37199,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_p0 = var_i0;
       var_i0 = var_p1;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -36833,7 +37252,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i1 = I32_REM_S(var_i1, var_i2);
       var_d2 = var_l11;
       {
-        struct wasm_multi_ii tmp = w2c_core_f192(instance, var_i0, var_i1, var_d2);
+        struct wasm_multi_ii tmp = w2c_core_f193(instance, var_i0, var_i1, var_d2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -36843,7 +37262,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i1 = var_l7;
       var_l5 = var_i1;
       {
-        struct wasm_multi_ii tmp = w2c_core_f222(instance, var_i0, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -36859,7 +37278,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
       if (var_i0) {
         var_i0 = var_p1;
         var_i1 = var_l2;
-        var_i0 = w2c_core_f225(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f226(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_i0 = 1u;
@@ -36869,7 +37288,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_i0 = var_p1;
         var_i1 = var_l2;
         var_i2 = var_p0;
-        var_i0 = w2c_core_f214(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f215(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         goto var_B20;
       }
@@ -36884,7 +37303,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = 4294967295u;
   var_d2 = var_l11;
   {
-    struct wasm_multi_ii tmp = w2c_core_f192(instance, var_i0, var_i1, var_d2);
+    struct wasm_multi_ii tmp = w2c_core_f193(instance, var_i0, var_i1, var_d2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -36901,7 +37320,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = var_l3;
   var_i1 = var_l2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f222(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -36911,13 +37330,13 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_l4 = var_i0;
   var_i0 = var_l3;
   var_i1 = var_l2;
-  var_i0 = w2c_core_f194(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f195(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i0 = var_l4;
   var_i1 = var_l7;
   var_l5 = var_i1;
-  var_i0 = w2c_core_f194(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f195(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i0 = var_p1;
@@ -36939,7 +37358,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_i0 = var_i0 == var_i1;
         if (var_i0) {
           var_d0 = 0.5;
-          var_i0 = w2c_core_f213(instance, var_d0);
+          var_i0 = w2c_core_f214(instance, var_d0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i0 = 0u;
@@ -36949,7 +37368,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_i0 = var_l4;
         var_i1 = var_l5;
         var_i2 = var_p0;
-        var_i0 = w2c_core_f214(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f215(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         goto var_B20;
       }
@@ -36957,7 +37376,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 = var_l3;
     var_i1 = var_l2;
     var_i2 = var_p1;
-    var_i0 = w2c_core_f214(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f215(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_B20;
   }
@@ -36966,7 +37385,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i0 = var_l4;
     var_i1 = var_l5;
     var_i2 = var_p0;
-    var_i0 = w2c_core_f214(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f215(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_B20;
   }
@@ -36982,7 +37401,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i3 = 0u;
     var_i4 = instance->w2c_g61;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i4);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i4 = tmp.i0;
       var_i5 = tmp.i1;
@@ -36990,7 +37409,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_l7 = var_i5;
     var_l6 = var_i4;
     var_i5 = var_l7;
-    var_i0 = w2c_core_f236(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+    var_i0 = w2c_core_f237(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p1 = var_i0;
     var_i1 = 0u;
@@ -37014,14 +37433,14 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
     var_i5 = var_p0;
     var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
-    var_i4 = w2c_core_f191(instance, var_i4, var_i5);
+    var_i4 = w2c_core_f192(instance, var_i4, var_i5);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i5 = 0u;
     var_i6 = 8u;
     var_i7 = 0u;
     var_i8 = 8u;
     var_i9 = 0u;
-    var_i0 = w2c_core_f215(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
+    var_i0 = w2c_core_f216(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_Bfunc;
   }
@@ -37031,7 +37450,7 @@ u32 w2c_core_f202(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f204(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -37039,7 +37458,7 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = instance->w2c_g72;
   var_i2 = 1u;
@@ -37048,7 +37467,7 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i1 = var_p1;
   var_i2 = 1u;
   var_i1 += var_i2;
-  var_i1 = w2c_core_f40(instance, var_i1);
+  var_i1 = w2c_core_f41(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i1;
   var_L0: 
@@ -37058,7 +37477,7 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i2 = var_p0;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       var_l5 = var_i2;
-      w2c_core_f46(instance, var_i1, var_i2);
+      w2c_core_f47(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = instance->w2c_g71;
       var_i2 = var_l5;
@@ -37083,7 +37502,7 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   if (var_i1) {
     var_i1 = var_l3;
     var_i2 = var_p2;
-    w2c_core_f46(instance, var_i1, var_i2);
+    w2c_core_f47(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = instance->w2c_g71;
     var_i2 = var_p2;
@@ -37101,7 +37520,7 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     if (var_i1) {
       var_i1 = instance->w2c_g68;
       var_i2 = var_l3;
-      var_i2 = w2c_core_f48(instance, var_i2);
+      var_i2 = w2c_core_f49(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i3 = 3u;
       var_i2 <<= (var_i3 & 31);
@@ -37135,7 +37554,7 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1), var_i2);
             var_i1 = var_l3;
             var_i2 = var_p2;
-            w2c_core_f46(instance, var_i1, var_i2);
+            w2c_core_f47(instance, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_i1 = var_p1;
@@ -37150,12 +37569,12 @@ void w2c_core_f203(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         }
       goto var_L3;
     }
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f204(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f205(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -37170,7 +37589,7 @@ u32 w2c_core_f204(w2c_core* instance, u32 var_p0) {
   var_i0 += var_i1;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -37214,7 +37633,7 @@ u32 w2c_core_f204(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f206(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, 
       var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0;
   FUNC_PROLOGUE;
@@ -37234,7 +37653,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i2 -= var_i3;
   var_i3 = 1u;
   var_i2 += var_i3;
-  var_i2 = w2c_core_f211(instance, var_i2);
+  var_i2 = w2c_core_f212(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 += var_i2;
   var_l6 = var_i1;
@@ -37243,24 +37662,24 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i2 = (u32)((s32)var_i2 > (s32)var_i3);
   var_i0 = var_i2 ? var_i0 : var_i1;
   var_l16 = var_i0;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i0 = var_p2;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l8 = var_i0;
   var_i0 = 4u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_i0 = 4u;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   var_i0 = var_l7;
   var_i1 = var_p0;
-  w2c_core_f46(instance, var_i0, var_i1);
+  w2c_core_f47(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p1;
   var_i1 = 2u;
@@ -37307,7 +37726,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
     }
     var_i0 = var_i2 ? var_i0 : var_i1;
-    var_i0 = w2c_core_f49(instance, var_i0);
+    var_i0 = w2c_core_f50(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     var_i1 = instance->w2c_g80;
@@ -37318,7 +37737,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i0 = I32_DIV_S(var_i0, var_i1);
     var_l14 = var_i0;
     var_i0 = var_l6;
-    w2c_core_f51(instance, var_i0);
+    w2c_core_f52(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 0u;
     var_p0 = var_i0;
@@ -37340,7 +37759,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
       var_i1 += var_i2;
       var_l11 = var_i1;
-      var_i0 = w2c_core_f190(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f191(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       if (var_i0) {
         var_i0 = instance->w2c_g57;
@@ -37366,7 +37785,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i0 *= var_i1;
           var_i1 = var_l9;
           var_i0 += var_i1;
-          var_i0 = w2c_core_f204(instance, var_i0);
+          var_i0 = w2c_core_f205(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i0 = 0u;
@@ -37378,7 +37797,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       if (var_i0) {
         var_i0 = var_l6;
         var_i1 = var_p0;
-        w2c_core_f46(instance, var_i0, var_i1);
+        w2c_core_f47(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_p0;
@@ -37409,7 +37828,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       if (var_i0) {
         var_i0 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -37418,14 +37837,14 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_l3 = var_i0;
         var_i1 = var_l4;
         var_i2 = var_p0;
-        var_i0 = w2c_core_f219(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f220(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = !(var_i0);
         if (var_i0) {goto var_B1;}
       } else {
         var_i0 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -37434,11 +37853,11 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_l3 = var_i0;
         var_i1 = var_l4;
         var_i2 = var_p1;
-        var_i0 = w2c_core_f219(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f220(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         if (var_i0) {
           var_d0 = instance->w2c_g53;
-          var_i0 = w2c_core_f213(instance, var_d0);
+          var_i0 = w2c_core_f214(instance, var_d0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         } else {
           var_i0 = 0u;
@@ -37448,7 +37867,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         } else {
           var_i0 = var_l6;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -37456,21 +37875,21 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_l4 = var_i1;
           var_l3 = var_i0;
           var_i1 = var_l4;
-          var_i0 = w2c_core_f212(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f213(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_p0 = var_i0;
       }
     } else {
       var_i0 = var_l10;
-      w2c_core_f51(instance, var_i0);
+      w2c_core_f52(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l15;
       var_i0 = !(var_i0);
       if (var_i0) {
         var_i0 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -37486,7 +37905,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i0 = var_p1;
             var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
             var_l9 = var_i0;
-            var_i0 = w2c_core_f189(instance, var_i0);
+            var_i0 = w2c_core_f190(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = var_l14;
             var_i0 += var_i1;
@@ -37495,15 +37914,15 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i1 = var_l13;
             var_i0 += var_i1;
             var_i1 = var_l9;
-            var_i1 = w2c_core_f188(instance, var_i1);
+            var_i1 = w2c_core_f189(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 += var_i1;
-            var_i0 = w2c_core_f204(instance, var_i0);
+            var_i0 = w2c_core_f205(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             if (var_i0) {
               var_i0 = var_l10;
               var_i1 = var_l9;
-              w2c_core_f46(instance, var_i0, var_i1);
+              w2c_core_f47(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             }
             var_i0 = var_p1;
@@ -37524,7 +37943,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       if (var_i0) {
         var_i0 = var_l10;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -37532,12 +37951,12 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_l4 = var_i1;
         var_l3 = var_i0;
         var_i1 = var_l4;
-        var_i0 = w2c_core_f212(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f213(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_i0 = var_l6;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -37545,14 +37964,14 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_l4 = var_i1;
         var_l3 = var_i0;
         var_i1 = var_l4;
-        var_i0 = w2c_core_f212(instance, var_i0, var_i1);
+        var_i0 = w2c_core_f213(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_p0 = var_i0;
     }
     var_i0 = var_p0;
     var_p1 = var_i0;
-    var_i0 = w2c_core_f189(instance, var_i0);
+    var_i0 = w2c_core_f190(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l14;
     var_i0 += var_i1;
@@ -37561,7 +37980,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i1 = var_l13;
     var_i0 += var_i1;
     var_i1 = var_p0;
-    var_i1 = w2c_core_f188(instance, var_i1);
+    var_i1 = w2c_core_f189(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 += var_i1;
     var_p0 = var_i0;
@@ -37576,17 +37995,17 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     if (var_i0) {
       var_i0 = var_l7;
       var_i1 = var_p0;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     } else {
       var_i0 = var_l8;
       var_i1 = var_p0;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = 1u;
       var_i1 = var_l15;
       var_i2 = var_p0;
-      var_i2 = w2c_core_f204(instance, var_i2);
+      var_i2 = w2c_core_f205(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_i2 ? var_i0 : var_i1;
       var_l15 = var_i0;
@@ -37595,7 +38014,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_B1:;
   var_i0 = var_l7;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -37605,7 +38024,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_p0 = var_i0;
   var_i0 = var_l8;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -37614,7 +38033,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l17 = var_i0;
   var_p1 = var_i0;
   var_i0 = 16u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i0;
   var_i1 = var_p0;
@@ -37707,7 +38126,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i1 = var_l5;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
     {
-      struct wasm_multi_ii tmp = w2c_core_f222(instance, var_i0, var_i1);
+      struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -37715,7 +38134,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_l4 = var_i1;
     var_l3 = var_i0;
     var_i1 = var_l4;
-    var_i0 = w2c_core_f225(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f226(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   if (var_i0) {
@@ -37741,7 +38160,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i0 = var_l5;
       var_i1 = var_p2;
       {
-        struct wasm_multi_ii tmp = w2c_core_f206(instance, var_i0, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f207(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -37749,7 +38168,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_l4 = var_i1;
       var_l3 = var_i0;
       var_i1 = var_l4;
-      var_i0 = w2c_core_f225(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f226(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     }
     if (var_i0) {
@@ -37763,7 +38182,7 @@ u32 w2c_core_f205(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f206(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -37779,14 +38198,14 @@ struct wasm_multi_ii w2c_core_f206(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = var_p0;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
   var_i0 += var_i1;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i1 = var_l2;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
   var_i2 = var_l2;
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-  w2c_core_f221(instance, var_i0, var_i1, var_i2);
+  w2c_core_f222(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l3;
   var_i1 = var_p0;
@@ -37795,7 +38214,7 @@ struct wasm_multi_ii w2c_core_f206(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i3 = var_p0;
   var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
   {
-    struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -37803,11 +38222,11 @@ struct wasm_multi_ii w2c_core_f206(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_l5 = var_i2;
   var_l4 = var_i1;
   var_i2 = var_l5;
-  w2c_core_f221(instance, var_i0, var_i1, var_i2);
+  w2c_core_f222(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -37821,7 +38240,7 @@ struct wasm_multi_ii w2c_core_f206(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
+u32 w2c_core_f208(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
   u32 var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, 
       var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0;
   FUNC_PROLOGUE;
@@ -37832,12 +38251,12 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   u32 var_i0, var_i1, var_i2, var_i3, var_i4;
   var_i0 = var_p1;
   var_l12 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l16 = var_i0;
   var_i0 = instance->w2c_g82;
   var_i1 = 0u;
-  var_i0 = w2c_core_f217(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f218(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l17 = var_i0;
   var_i0 = var_p0;
@@ -37917,13 +38336,13 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       goto var_L2;
     }
   var_i0 = var_l16;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 1u;
   goto var_B0;
   var_B1:;
   var_i0 = var_l16;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_B0:;
@@ -37943,7 +38362,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = var_p0;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 4u);
       var_l12 = var_i0;
-      var_i0 = w2c_core_f40(instance, var_i0);
+      var_i0 = w2c_core_f41(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l13 = var_i0;
       var_i0 = var_l12;
@@ -37959,7 +38378,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
           var_i2 *= var_i3;
           var_i1 += var_i2;
-          w2c_core_f46(instance, var_i0, var_i1);
+          w2c_core_f47(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l9;
           var_i1 = 8u;
@@ -37973,7 +38392,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         }
       var_i0 = var_l13;
       {
-        struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+        struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -38001,7 +38420,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_l8 = var_i3;
       var_l7 = var_i2;
       var_i3 = var_l8;
-      var_i0 = w2c_core_f226(instance, var_i0, var_i1, var_i2, var_i3);
+      var_i0 = w2c_core_f227(instance, var_i0, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = instance->w2c_g64;
       var_i1 = var_l12;
@@ -38026,7 +38445,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i0 = instance->w2c_g61;
     var_i1 = var_p4;
     var_i2 = var_p5;
-    w2c_core_f220(instance, var_i0, var_i1, var_i2);
+    w2c_core_f221(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   } else {
     var_i0 = instance->w2c_g87;
@@ -38037,7 +38456,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_L14: 
         var_i0 = instance->w2c_g61;
         var_i1 = var_l19;
-        w2c_core_f46(instance, var_i0, var_i1);
+        w2c_core_f47(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l19;
         var_i1 = 1u;
@@ -38050,7 +38469,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   }
   var_i0 = instance->w2c_g61;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -38059,7 +38478,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l7 = var_i0;
   var_i1 = var_l8;
   var_i2 = 4294967295u;
-  var_i0 = w2c_core_f234(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f235(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
@@ -38077,7 +38496,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = instance->w2c_g63;
       var_i1 = var_l10;
       {
-        struct wasm_multi_ii tmp = w2c_core_f228(instance, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f229(instance, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -38085,7 +38504,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_l8 = var_i2;
       var_l7 = var_i1;
       var_i2 = var_l8;
-      var_i1 = w2c_core_f191(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f192(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 += var_i1;
       instance->w2c_g63 = var_i0;
@@ -38103,7 +38522,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       }
       var_i0 = var_l10;
       {
-        struct wasm_multi_ii tmp = w2c_core_f228(instance, var_i0);
+        struct wasm_multi_ii tmp = w2c_core_f229(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -38166,7 +38585,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
           var_i2 += var_i3;
           {
-            struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i0, var_i1, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -38226,7 +38645,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = var_i0 < var_i1;
       if (var_i0) {goto var_L17;}
   }
-  w2c_core_f198(instance);
+  w2c_core_f199(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 1u;
   var_Bfunc:;
@@ -38234,7 +38653,7 @@ u32 w2c_core_f207(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f208(w2c_core* instance, f64 var_p0) {
+u32 w2c_core_f209(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38247,7 +38666,7 @@ u32 w2c_core_f208(w2c_core* instance, f64 var_p0) {
   var_d0 = FMAX(var_d0, var_d1);
   var_d1 = 100.0;
   var_d0 /= var_d1;
-  var_d0 = w2c_core_f75(instance, var_d0);
+  var_d0 = w2c_core_f76(instance, var_d0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_d1 = 300.0;
   var_d0 *= var_d1;
@@ -38261,14 +38680,14 @@ u32 w2c_core_f208(w2c_core* instance, f64 var_p0) {
     var_d0 = wasm_sqrt(var_d0);
     var_d1 = 0.59999999999999998;
     var_d0 *= var_d1;
-    var_i0 = w2c_core_f65(instance, var_d0);
+    var_i0 = w2c_core_f66(instance, var_d0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-void w2c_core_f209(w2c_core* instance) {
+void w2c_core_f210(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38282,7 +38701,7 @@ void w2c_core_f209(w2c_core* instance) {
   FUNC_EPILOGUE;
 }
 
-f64 w2c_core_f210(w2c_core* instance) {
+f64 w2c_core_f211(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38290,33 +38709,33 @@ f64 w2c_core_f210(w2c_core* instance) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0;
   f64 var_d0;
-  w2c_core_f209(instance);
+  w2c_core_f210(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g78;
-  var_d0 = w2c_core_f54(instance, var_i0);
+  var_d0 = w2c_core_f55(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_d0;
 }
 
-u32 w2c_core_f211(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f212(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
-  w2c_core_f209(instance);
+  w2c_core_f210(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g78;
   var_i1 = var_p0;
-  var_i0 = w2c_core_f55(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f56(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-u32 w2c_core_f212(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f213(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38325,7 +38744,7 @@ u32 w2c_core_f212(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_i0, var_i1, var_i2;
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i1 = w2c_core_f211(instance, var_i1);
+  var_i1 = w2c_core_f212(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = 2u;
   var_i1 <<= (var_i2 & 31);
@@ -38335,7 +38754,7 @@ u32 w2c_core_f212(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f213(w2c_core* instance, f64 var_p0) {
+u32 w2c_core_f214(w2c_core* instance, f64 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38343,7 +38762,7 @@ u32 w2c_core_f213(w2c_core* instance, f64 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0;
   f64 var_d0, var_d1;
-  var_d0 = w2c_core_f210(instance);
+  var_d0 = w2c_core_f211(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_d1 = var_p0;
   var_i0 = var_d0 < var_d1;
@@ -38351,7 +38770,7 @@ u32 w2c_core_f213(w2c_core* instance, f64 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f214(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f215(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38360,7 +38779,7 @@ u32 w2c_core_f214(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i1 = var_p0;
@@ -38376,7 +38795,7 @@ u32 w2c_core_f214(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f215(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+u32 w2c_core_f216(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9) {
   u32 var_l10 = 0;
   FUNC_PROLOGUE;
@@ -38386,7 +38805,7 @@ u32 w2c_core_f215(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1;
   var_i0 = 40u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   var_i1 = var_p0;
@@ -38423,7 +38842,7 @@ u32 w2c_core_f215(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f216(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f217(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38434,7 +38853,7 @@ u32 w2c_core_f216(w2c_core* instance, u32 var_p0) {
   var_i0 = var_p0;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i0 = var_p0;
@@ -38466,7 +38885,7 @@ u32 w2c_core_f216(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f217(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f218(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38477,7 +38896,7 @@ u32 w2c_core_f217(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = var_p0;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i0 = var_p0;
@@ -38505,7 +38924,7 @@ u32 w2c_core_f217(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f218(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f219(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38529,7 +38948,7 @@ struct wasm_multi_ii w2c_core_f218(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f219(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f220(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38565,7 +38984,7 @@ u32 w2c_core_f219(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-void w2c_core_f220(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f221(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38578,7 +38997,7 @@ void w2c_core_f220(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i0 = var_p0;
       var_i1 = var_p1;
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p1;
       var_i1 = 4u;
@@ -38593,7 +39012,7 @@ void w2c_core_f220(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f221(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+void w2c_core_f222(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -38613,14 +39032,14 @@ void w2c_core_f221(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i2 <<= (var_i3 & 31);
       var_i1 += var_i2;
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       goto var_L0;
     }
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f222(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f223(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38629,16 +39048,16 @@ struct wasm_multi_ii w2c_core_f222(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   var_i0 = var_p1;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i1 = var_p0;
   var_i2 = var_p1;
-  w2c_core_f221(instance, var_i0, var_i1, var_i2);
+  w2c_core_f222(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -38652,7 +39071,7 @@ struct wasm_multi_ii w2c_core_f222(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-struct wasm_multi_ii w2c_core_f223(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_ii w2c_core_f224(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38699,7 +39118,7 @@ struct wasm_multi_ii w2c_core_f223(w2c_core* instance, u32 var_p0, u32 var_p1) {
   }
 }
 
-u32 w2c_core_f224(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38741,7 +39160,7 @@ u32 w2c_core_f224(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i2 = var_p1;
       var_i1 += var_i2;
       var_l6 = var_i1;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = instance->w2c_g83;
       var_i1 = var_l6;
@@ -38757,7 +39176,7 @@ u32 w2c_core_f224(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i1 = var_p3;
         var_i2 = var_p4;
         {
-          struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -38852,7 +39271,7 @@ u32 w2c_core_f224(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -38879,7 +39298,7 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i0 = var_p0;
   var_i1 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f224(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -38908,7 +39327,7 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i1 = var_l6;
       var_i2 = var_l7;
       {
-        struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -38919,23 +39338,23 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
       var_i0 = var_l5;
       var_l7 = var_i0;
     }
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l2 = var_i0;
     var_i0 = 16u;
-    var_i0 = w2c_core_f40(instance, var_i0);
+    var_i0 = w2c_core_f41(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l3 = var_i0;
     var_i1 = var_l8;
     var_i2 = var_l9;
     var_i3 = var_l6;
     var_i4 = var_l7;
-    var_i0 = w2c_core_f224(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    var_i0 = w2c_core_f225(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = !(var_i0);
     if (var_i0) {
       var_i0 = var_l2;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = 1u;
       goto var_Bfunc;
@@ -38967,7 +39386,7 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
       }
     var_i0 = var_l3;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -38991,7 +39410,7 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
         var_i0 = var_i0 == var_i1;
         if (var_i0) {
           var_i0 = var_l2;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = 1u;
           goto var_Bfunc;
@@ -39009,7 +39428,7 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
         UNREACHABLE;
       }
     var_i0 = var_l2;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 0u;
     goto var_Bfunc;
@@ -39077,7 +39496,7 @@ u32 w2c_core_f225(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f227(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -39103,7 +39522,7 @@ u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p0;
   var_i1 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f223(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f224(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -39114,12 +39533,12 @@ u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_p1;
   var_i1 = 1u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i1 = var_p0;
   var_i2 = var_p1;
-  w2c_core_f220(instance, var_i0, var_i1, var_i2);
+  w2c_core_f221(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l7;
   var_i1 = var_l6;
@@ -39130,7 +39549,7 @@ u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i2 = I32_DIV_S(var_i2, var_i3);
   var_i3 = var_l8;
   var_i4 = var_l5;
-  var_i0 = w2c_core_f224(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  var_i0 = w2c_core_f225(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
@@ -39144,7 +39563,7 @@ u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_p0 = var_i0;
   var_i1 = var_l7;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -39184,7 +39603,7 @@ u32 w2c_core_f226(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-void w2c_core_f227(w2c_core* instance) {
+void w2c_core_f228(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -39198,7 +39617,7 @@ void w2c_core_f227(w2c_core* instance) {
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f228(w2c_core* instance, u32 var_p0) {
+struct wasm_multi_ii w2c_core_f229(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -39219,7 +39638,7 @@ struct wasm_multi_ii w2c_core_f228(w2c_core* instance, u32 var_p0) {
   var_i2 += var_i3;
   var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
   {
-    struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -39233,7 +39652,7 @@ struct wasm_multi_ii w2c_core_f228(w2c_core* instance, u32 var_p0) {
   }
 }
 
-void w2c_core_f229(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f230(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -39270,7 +39689,7 @@ void w2c_core_f229(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i3 = var_l5;
     var_i2 += var_i3;
     {
-      struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i0, var_i1, var_i2);
+      struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -39317,7 +39736,7 @@ void w2c_core_f229(w2c_core* instance, u32 var_p0, u32 var_p1) {
     var_i3 = var_l5;
     var_i2 += var_i3;
     {
-      struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i0, var_i1, var_i2);
+      struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -39375,7 +39794,7 @@ void w2c_core_f229(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f230(w2c_core* instance) {
+void w2c_core_f231(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -39420,7 +39839,7 @@ void w2c_core_f230(w2c_core* instance) {
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
       var_i0 = var_l2;
       var_i1 = 0u;
-      w2c_core_f229(instance, var_i0, var_i1);
+      w2c_core_f230(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l2;
       var_i1 = 1u;
@@ -39433,7 +39852,7 @@ void w2c_core_f230(w2c_core* instance) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f231(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f232(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -39513,7 +39932,7 @@ u32 w2c_core_f231(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f232(w2c_core* instance) {
+u32 w2c_core_f233(w2c_core* instance) {
   u32 var_l0 = 0, var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, 
       var_l8 = 0, var_l9 = 0;
   FUNC_PROLOGUE;
@@ -39754,7 +40173,7 @@ u32 w2c_core_f232(w2c_core* instance) {
   return var_i0;
 }
 
-u32 w2c_core_f233(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f234(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -39953,7 +40372,7 @@ u32 w2c_core_f233(w2c_core* instance, u32 var_p0) {
     var_i2 += var_i3;
   }
   {
-    struct wasm_multi_ii tmp = w2c_core_f218(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f219(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -39994,7 +40413,7 @@ u32 w2c_core_f233(w2c_core* instance, u32 var_p0) {
     }
   var_i0 = var_p0;
   var_i1 = var_l4;
-  w2c_core_f229(instance, var_i0, var_i1);
+  w2c_core_f230(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g103;
   var_i1 = var_p0;
@@ -40017,7 +40436,7 @@ u32 w2c_core_f233(w2c_core* instance, u32 var_p0) {
   }
   var_i0 = instance->w2c_g99;
   var_i1 = var_p0;
-  w2c_core_f46(instance, var_i0, var_i1);
+  w2c_core_f47(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l4;
   var_i1 = 0u;
@@ -40059,7 +40478,7 @@ u32 w2c_core_f233(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f234(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f235(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40067,7 +40486,7 @@ u32 w2c_core_f234(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
-  w2c_core_f230(instance);
+  w2c_core_f231(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = instance->w2c_g101;
   var_l3 = var_i0;
@@ -40116,7 +40535,7 @@ u32 w2c_core_f234(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i2 <<= (var_i3 & 31);
   memory_fill(&instance->w2c_memory, var_i0, var_i1, var_i2);
   var_i0 = instance->w2c_g99;
-  w2c_core_f51(instance, var_i0);
+  w2c_core_f52(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   instance->w2c_g100 = var_i0;
@@ -40150,7 +40569,7 @@ u32 w2c_core_f234(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
           if (var_i0) {
             var_i0 = var_l6;
-            var_i0 = w2c_core_f233(instance, var_i0);
+            var_i0 = w2c_core_f234(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           } else {
             var_i0 = 0u;
@@ -40176,7 +40595,7 @@ u32 w2c_core_f234(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               }
               if (var_i0) {
                 var_i0 = var_p2;
-                var_i0 = w2c_core_f233(instance, var_i0);
+                var_i0 = w2c_core_f234(instance, var_i0);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               } else {
                 var_i0 = 0u;
@@ -40201,7 +40620,7 @@ u32 w2c_core_f234(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f235(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f236(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40209,25 +40628,25 @@ u32 w2c_core_f235(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p2;
   var_i2 = 1u;
   var_i1 += var_i2;
-  var_i1 = w2c_core_f40(instance, var_i1);
+  var_i1 = w2c_core_f41(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i1;
   var_i2 = var_p0;
-  w2c_core_f46(instance, var_i1, var_i2);
+  w2c_core_f47(instance, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l3;
   var_i2 = var_p1;
   var_i3 = var_p2;
-  w2c_core_f220(instance, var_i1, var_i2, var_i3);
+  w2c_core_f221(instance, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -40236,17 +40655,17 @@ u32 w2c_core_f235(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l5 = var_i1;
   var_i2 = var_l6;
   var_i3 = var_p0;
-  var_i1 = w2c_core_f234(instance, var_i1, var_i2, var_i3);
+  var_i1 = w2c_core_f235(instance, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p0;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-u32 w2c_core_f236(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40254,33 +40673,33 @@ u32 w2c_core_f236(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l6 = var_i0;
   var_i0 = var_p0;
   var_i1 = var_p1;
   var_i2 = var_p2;
   var_i3 = var_p3;
-  var_i0 = w2c_core_f226(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f227(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p4;
   var_i2 = var_p5;
-  var_i0 = w2c_core_f235(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f236(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = instance->w2c_g100;
   var_p1 = var_i1;
-  w2c_core_f227(instance);
+  w2c_core_f228(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
     var_i0 = var_l6;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 4294967295u;
     goto var_Bfunc;
   }
   var_i0 = var_l6;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p1;
   var_Bfunc:;
@@ -40288,7 +40707,7 @@ u32 w2c_core_f236(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+u32 w2c_core_f238(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10) {
   u32 var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0;
   FUNC_PROLOGUE;
@@ -40315,7 +40734,7 @@ u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l13 = var_i0;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l14 = var_i0;
   var_l12 = var_i0;
@@ -40336,21 +40755,21 @@ u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       goto var_L1;
     }
   var_i0 = 71u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_i0;
   var_i1 = var_l13;
-  var_i1 = w2c_core_f26(instance, var_i1);
+  var_i1 = w2c_core_f27(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l12 = var_i1;
   var_i1 = var_l13;
   var_i2 = 2u;
   var_i1 <<= (var_i2 & 31);
-  var_i1 = w2c_core_f26(instance, var_i1);
+  var_i1 = w2c_core_f27(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l15 = var_i1;
   var_i1 = var_l11;
-  var_i2 = w2c_core_f98(instance);
+  var_i2 = w2c_core_f99(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 67u, var_i2);
   var_i1 = var_l11;
@@ -40416,7 +40835,7 @@ u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
     var_i1 = 67u;
     var_i0 += var_i1;
     var_i1 = var_l11;
-    var_i1 = w2c_core_f99(instance, var_i1);
+    var_i1 = w2c_core_f100(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   }
@@ -40433,7 +40852,7 @@ u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
       var_i2 = var_p0;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p1 = var_i0;
       var_i1 = var_l13;
@@ -40474,7 +40893,7 @@ u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
       var_i2 = var_p0;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p1 = var_i0;
       var_i1 = var_l13;
@@ -40511,7 +40930,7 @@ u32 w2c_core_f237(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f238(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f239(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -40529,7 +40948,7 @@ u32 w2c_core_f238(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i3 = 42u;
     var_i2 += var_i3;
     var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
-    var_i0 = w2c_core_f144(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f145(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   } else {
     var_i0 = var_p2;
@@ -40545,7 +40964,7 @@ u32 w2c_core_f238(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f239(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -40567,7 +40986,7 @@ u32 w2c_core_f239(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_i2 = var_p1;
     var_i3 = var_p2;
-    var_i0 = w2c_core_f143(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f144(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     goto var_Bfunc;
   }
@@ -40601,7 +41020,7 @@ u32 w2c_core_f239(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f241(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40612,7 +41031,7 @@ struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = var_p1;
   var_i1 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f116(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -40630,7 +41049,7 @@ struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i2 = var_p1;
   var_i3 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i2, var_i3);
+    struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = tmp.i0;
     var_i3 = tmp.i1;
@@ -40638,7 +41057,7 @@ struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_l4 = var_i3;
   var_l3 = var_i2;
   var_i3 = var_l4;
-  var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3);
+  var_i1 = w2c_core_f239(instance, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = 2u;
   var_i1 <<= (var_i2 & 31);
@@ -40659,13 +41078,13 @@ struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u
   if (var_i0) {
     var_i0 = var_l5;
     var_i1 = var_l6;
-    var_i0 = w2c_core_f147(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f148(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_p1;
-    var_i0 = w2c_core_f146(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f147(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     {
-      struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -40676,7 +41095,7 @@ struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i1 = var_l5;
   var_i2 = var_l6;
   {
-    struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -40694,7 +41113,7 @@ struct wasm_multi_ii w2c_core_f240(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f241(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f242(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40738,7 +41157,7 @@ u32 w2c_core_f241(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
             var_i3 = var_l4;
             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-            var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3);
+            var_i1 = w2c_core_f239(instance, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = 2u;
             var_i1 <<= (var_i2 & 31);
@@ -40771,7 +41190,7 @@ u32 w2c_core_f241(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f242(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+struct wasm_multi_ii w2c_core_f243(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40782,7 +41201,7 @@ struct wasm_multi_ii w2c_core_f242(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = var_p0;
   var_i1 = var_p1;
   {
-    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -40824,7 +41243,7 @@ struct wasm_multi_ii w2c_core_f242(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-void w2c_core_f243(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f244(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -40866,7 +41285,7 @@ void w2c_core_f243(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f244(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f245(w2c_core* instance, u32 var_p0) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -40905,7 +41324,7 @@ u32 w2c_core_f244(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-void w2c_core_f245(w2c_core* instance) {
+void w2c_core_f246(w2c_core* instance) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -40930,7 +41349,7 @@ void w2c_core_f245(w2c_core* instance) {
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_iiii w2c_core_f246(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -40944,10 +41363,10 @@ struct wasm_multi_iiii w2c_core_f246(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i4 = var_p0;
   var_i5 = var_p1;
   var_i6 = var_p2;
-  var_i4 = w2c_core_f241(instance, var_i4, var_i5, var_i6);
+  var_i4 = w2c_core_f242(instance, var_i4, var_i5, var_i6);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   {
-    struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    struct wasm_multi_iiii tmp = w2c_core_f248(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -40965,7 +41384,7 @@ struct wasm_multi_iiii w2c_core_f246(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
 }
 
-struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+struct wasm_multi_iiii w2c_core_f248(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, 
       var_l13 = 0, var_l14 = 0;
   FUNC_PROLOGUE;
@@ -40996,9 +41415,9 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_p2 = var_i0;
   if (var_i0) {
     var_i0 = 17961192u;
-    w2c_core_f187(instance, var_i0);
+    w2c_core_f188(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-    w2c_core_f245(instance);
+    w2c_core_f246(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l6;
     var_l10 = var_i0;
@@ -41012,7 +41431,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
         var_i1 = var_p3;
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
-        w2c_core_f243(instance, var_i0, var_i1);
+        w2c_core_f244(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_p3;
         var_i1 = 8u;
@@ -41033,7 +41452,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i1 = var_p2;
       var_i2 = var_l10;
       {
-        struct wasm_multi_ii tmp = w2c_core_f240(instance, var_i0, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f241(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -41041,13 +41460,13 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_l6 = var_i1;
       var_l5 = var_i0;
       var_i1 = var_l6;
-      var_i0 = w2c_core_f147(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f148(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l9 = var_i0;
       var_i0 = var_p2;
       var_i1 = var_l10;
       {
-        struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i0, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -41061,7 +41480,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i0 = var_p0;
         var_i1 = var_l9;
         {
-          struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = tmp.i0;
           var_i2 = tmp.i1;
@@ -41077,7 +41496,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i3 = var_p3;
         var_i2 += var_i3;
         var_l11 = var_i2;
-        var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = !(var_i0);
         if (var_i0) {
@@ -41095,7 +41514,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
               var_i2 = var_l12;
               var_i1 += var_i2;
               var_p3 = var_i1;
-              w2c_core_f243(instance, var_i0, var_i1);
+              w2c_core_f244(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_l7;
               var_i1 = 1u;
@@ -41116,7 +41535,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i0 = var_p0;
         var_i1 = var_p1;
         var_i2 = var_l11;
-        var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_l8 = var_i0;
         var_i0 = 2u;
@@ -41143,7 +41562,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         if (var_i0) {
           var_i0 = var_p1;
           var_i1 = var_l11;
-          w2c_core_f243(instance, var_i0, var_i1);
+          w2c_core_f244(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = 1u;
           var_i1 = var_l7;
@@ -41152,7 +41571,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
           goto var_B5;
         }
         var_i0 = var_l8;
-        var_i0 = w2c_core_f244(instance, var_i0);
+        var_i0 = w2c_core_f245(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         if (var_i0) {
           var_i0 = 3u;
@@ -41162,7 +41581,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
           var_p2 = var_i0;
           var_i1 = var_l11;
           var_p3 = var_i1;
-          w2c_core_f243(instance, var_i0, var_i1);
+          w2c_core_f244(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l7;
           var_i1 = 1u;
@@ -41183,7 +41602,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
           if (var_i0) {
             var_i0 = var_l9;
             var_i1 = var_p1;
-            var_i0 = w2c_core_f146(instance, var_i0, var_i1);
+            var_i0 = w2c_core_f147(instance, var_i0, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l9 = var_i0;
           }
@@ -41197,7 +41616,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i1 = var_p2;
       var_i2 = var_l10;
       {
-        struct wasm_multi_ii tmp = w2c_core_f240(instance, var_i0, var_i1, var_i2);
+        struct wasm_multi_ii tmp = w2c_core_f241(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -41210,7 +41629,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i0 = var_p2;
       var_i1 = var_l10;
       {
-        struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i0, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -41241,7 +41660,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i2 += var_i3;
         var_i3 = 4u;
         var_i2 += var_i3;
-        var_i2 = w2c_core_f244(instance, var_i2);
+        var_i2 = w2c_core_f245(instance, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         if (var_i2) {goto var_B13;}
         var_i0 = var_p4;
@@ -41290,7 +41709,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
               var_i2 = var_l9;
               var_i1 += var_i2;
               var_p4 = var_i1;
-              w2c_core_f243(instance, var_i0, var_i1);
+              w2c_core_f244(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = var_l7;
               var_i1 = 1u;
@@ -41334,7 +41753,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_p2 = var_i0;
         var_i1 = var_p1;
         var_p4 = var_i1;
-        w2c_core_f243(instance, var_i0, var_i1);
+        w2c_core_f244(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l7;
         var_i1 = 1u;
@@ -41368,7 +41787,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
             var_i1 = var_p3;
             var_i2 = var_l9;
             {
-              struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+              struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i0 = tmp.i0;
               var_i1 = tmp.i1;
@@ -41415,7 +41834,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
     }
     var_i0 = 17961192u;
     {
-      struct wasm_multi_ii tmp = w2c_core_f186(instance, var_i0);
+      struct wasm_multi_ii tmp = w2c_core_f187(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -41426,7 +41845,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i0 = var_l10;
     var_i1 = 3u;
     var_i0 <<= (var_i1 & 31);
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p1 = var_i0;
     var_i0 = var_l6;
@@ -41506,7 +41925,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
     if (var_i0) {
       var_i0 = var_p1;
       var_i1 = var_l10;
-      w2c_core_f69(instance, var_i0, var_i1);
+      w2c_core_f70(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     }
     var_i0 = var_p0;
@@ -41531,7 +41950,7 @@ struct wasm_multi_iiii w2c_core_f247(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
 }
 
-void w2c_core_f248(w2c_core* instance, u32 var_p0) {
+void w2c_core_f249(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -41578,7 +41997,7 @@ void w2c_core_f248(w2c_core* instance, u32 var_p0) {
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f249(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+struct wasm_multi_ii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -41591,7 +42010,7 @@ struct wasm_multi_ii w2c_core_f249(w2c_core* instance, u32 var_p0, u32 var_p1, u
     var_i0 = 0u;
     instance->w2c_g106 = var_i0;
     var_i0 = var_p0;
-    w2c_core_f248(instance, var_i0);
+    w2c_core_f249(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_p1;
     var_p0 = var_i0;
@@ -41603,9 +42022,9 @@ struct wasm_multi_ii w2c_core_f249(w2c_core* instance, u32 var_p0, u32 var_p1, u
         var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
         var_i2 = var_p0;
         var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-        var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+        var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-        w2c_core_f248(instance, var_i0);
+        w2c_core_f249(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_p0;
         var_i1 = 8u;
@@ -41649,11 +42068,11 @@ struct wasm_multi_ii w2c_core_f249(w2c_core* instance, u32 var_p0, u32 var_p1, u
     var_p1 = var_i1;
     var_i2 = var_l7;
     var_p0 = var_i2;
-    var_i1 = w2c_core_f133(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f134(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_p1;
     var_i3 = var_p0;
-    var_i0 = w2c_core_f136(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f137(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p2 = var_i0;
     var_i0 = 0u;
@@ -41695,12 +42114,12 @@ struct wasm_multi_ii w2c_core_f249(w2c_core* instance, u32 var_p0, u32 var_p1, u
     var_p3 = var_i0;
     var_i1 = var_p1;
     var_i2 = var_p0;
-    var_i1 = w2c_core_f133(instance, var_i1, var_i2);
+    var_i1 = w2c_core_f134(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l10 = var_i1;
     var_i2 = var_p1;
     var_i3 = var_p0;
-    var_i0 = w2c_core_f136(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f137(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l9 = var_i0;
     var_i0 = var_p3;
@@ -41844,7 +42263,7 @@ struct wasm_multi_ii w2c_core_f249(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+struct wasm_multi_iiii w2c_core_f251(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10, u32 var_p11, u32 var_p12, u32 var_p13, u32 var_p14, u32 var_p15, 
     u32 var_p16, u32 var_p17) {
   u32 var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, 
@@ -41861,7 +42280,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i16, var_i17;
   var_i0 = var_p0;
   var_i1 = var_p1;
-  var_i0 = w2c_core_f96(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f97(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {goto var_B1;}
   var_i0 = var_p4;
@@ -41871,7 +42290,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i0 = var_p10;
     var_i1 = var_p12;
     var_i2 = var_p1;
-    var_i0 = w2c_core_f137(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f138(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = !(var_i0);
     if (var_i0) {goto var_B2;}
@@ -41882,7 +42301,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i0 = var_p10;
     var_i1 = var_p12;
     var_i2 = var_p1;
-    var_i0 = w2c_core_f139(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f140(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     if (var_i0) {goto var_B2;}
     var_i0 = 0u;
@@ -41894,7 +42313,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
     goto var_Bfunc;
   }
   var_p16 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l41 = var_i0;
   var_i0 = var_p2;
@@ -41912,13 +42331,13 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
   var_l42 = var_i0;
   var_i0 = var_p1;
-  var_i0 = w2c_core_f36(instance, var_i0);
+  var_i0 = w2c_core_f37(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l40 = var_i0;
   var_i0 = var_p3;
   var_i1 = var_p0;
   var_i2 = var_p1;
-  var_i0 = w2c_core_f241(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f242(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l23 = var_i0;
   var_i0 = var_p1;
@@ -41930,7 +42349,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i3 = var_l20;
       var_i4 = var_l23;
       {
-        struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+        struct wasm_multi_iiii tmp = w2c_core_f248(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -42004,7 +42423,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
         }
         var_i3 = var_l18;
         var_i4 = var_l21;
-        w2c_core_f42(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+        w2c_core_f43(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
       var_i0 = var_l20;
@@ -42017,7 +42436,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
   var_i0 = var_l40;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -42166,14 +42585,14 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i1 = 16u;
   var_i0 = var_i0 <= var_i1;
   if (var_i0) {goto var_B9;}
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l24;
   var_l20 = var_i1;
   var_i1 = var_l25;
   var_i2 = 4u;
   var_i1 <<= (var_i2 & 31);
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l19 = var_i1;
   var_i1 = 16u;
@@ -42397,12 +42816,12 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i1 = var_i1 < var_i2;
       if (var_i1) {goto var_L27;}
   }
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_B9:;
   var_i0 = var_l40;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i0);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -42426,12 +42845,12 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i0 = var_l20;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
       var_l24 = var_i0;
-      var_i0 = w2c_core_f21(instance);
+      var_i0 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l28 = var_i0;
       var_i0 = var_p7;
       var_i1 = var_l24;
-      w2c_core_f46(instance, var_i0, var_i1);
+      w2c_core_f47(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p14;
       var_i1 = var_l24;
@@ -42459,7 +42878,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i5 = var_p11;
       var_i6 = var_p13;
       {
-        struct wasm_multi_ii tmp = w2c_core_f249(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+        struct wasm_multi_ii tmp = w2c_core_f250(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -42473,7 +42892,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i3 = var_l23;
       var_i4 = var_l22;
       {
-        struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+        struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -42505,7 +42924,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i16 = var_p16;
       var_i17 = var_p17;
       {
-        struct wasm_multi_iiii tmp = w2c_core_f250(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14, var_i15, var_i16, var_i17);
+        struct wasm_multi_iiii tmp = w2c_core_f251(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14, var_i15, var_i16, var_i17);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -42524,10 +42943,10 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_p13 = var_i1;
       if (var_i0) {
         var_i0 = var_l28;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l41;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         goto var_B1;
       }
@@ -42549,17 +42968,17 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i1 -= var_i2;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
       var_i0 = var_p7;
-      var_i0 = w2c_core_f48(instance, var_i0);
+      var_i0 = w2c_core_f49(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_p17;
       if (var_i0) {
         var_i0 = var_l28;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         goto var_B0;
       } else {
         var_i0 = var_l28;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l20;
         var_i1 = 16u;
@@ -42588,7 +43007,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
   goto var_Bfunc;
   var_B0:;
   var_i0 = var_l41;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_i1 = var_p13;
@@ -42606,7 +43025,7 @@ struct wasm_multi_iiii w2c_core_f250(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
 }
 
-u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f252(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -42622,7 +43041,7 @@ u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
   var_i0 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i0 = !(var_i0);
   if (var_i0) {
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l1;
     var_i2 = 2u;
@@ -42662,7 +43081,7 @@ u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
         var_i9 = var_l1;
         var_i9 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i9) + 4u);
         {
-          struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i8, var_i9);
+          struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i8, var_i9);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i8 = tmp.i0;
           var_i9 = tmp.i1;
@@ -42670,7 +43089,7 @@ u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
         var_l3 = var_i9;
         var_l2 = var_i8;
         var_i9 = var_l3;
-        var_i4 = w2c_core_f153(instance, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
+        var_i4 = w2c_core_f154(instance, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       } else {
         var_i4 = var_p0;
@@ -42681,7 +43100,7 @@ u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
         var_i5 = var_l1;
         var_i5 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5) + 4u);
         {
-          struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i4, var_i5);
+          struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i4, var_i5);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i4 = tmp.i0;
           var_i5 = tmp.i1;
@@ -42701,13 +43120,13 @@ u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
         var_i9 = 67u;
         var_i8 += var_i9;
         var_i8 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i8));
-        var_i4 = w2c_core_f116(instance, var_i4, var_i5, var_i6, var_i7, var_i8);
+        var_i4 = w2c_core_f117(instance, var_i4, var_i5, var_i6, var_i7, var_i8);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       }
     }
     var_i2 = var_i4 ? var_i2 : var_i3;
     i32_store8_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1), var_i2);
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   var_i0 = var_p0;
@@ -42720,7 +43139,7 @@ u32 w2c_core_f251(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -42729,17 +43148,17 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f251(instance, var_i0);
+  var_i0 = w2c_core_f252(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l5 = var_i0;
     var_i0 = var_p0;
     var_i1 = var_p1;
     var_i2 = var_p2;
-    var_i0 = w2c_core_f241(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f242(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l7 = var_i0;
     var_i0 = var_p2;
@@ -42760,7 +43179,7 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i3 = var_l6;
           var_i4 = var_l7;
           {
-            struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+            struct wasm_multi_iiii tmp = w2c_core_f248(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -42769,7 +43188,7 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           }
           if (var_i0) {
             var_i0 = var_l5;
-            w2c_core_f22(instance, var_i0);
+            w2c_core_f23(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = 0u;
             goto var_B1;
@@ -42790,7 +43209,7 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         goto var_L2;
       }
     var_i0 = var_l5;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = 1u;
     var_B1:;
@@ -42817,24 +43236,24 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     var_p0 = var_i0;
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_p1;
     var_i2 = var_p2;
     var_i3 = var_l3;
     var_i4 = var_l4;
     var_i5 = var_p0;
-    var_i1 = w2c_core_f117(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+    var_i1 = w2c_core_f118(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-    var_i1 = w2c_core_f121(instance, var_i1);
+    var_i1 = w2c_core_f122(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i1;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_p0;
     goto var_Bfunc;
   }
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i2 = 42u;
@@ -42853,12 +43272,12 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
   var_i5 = var_p1;
   var_i6 = var_p2;
-  var_i1 = w2c_core_f154(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+  var_i1 = w2c_core_f155(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i1 = w2c_core_f157(instance, var_i1);
+  var_i1 = w2c_core_f158(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p0;
   var_Bfunc:;
@@ -42866,7 +43285,7 @@ u32 w2c_core_f252(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+struct wasm_multi_iiiiii w2c_core_f254(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, 
       var_l13 = 0, var_l14 = 0, var_l15 = 0;
   FUNC_PROLOGUE;
@@ -42876,7 +43295,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f251(instance, var_i0);
+  var_i0 = w2c_core_f252(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   if (var_i0) {
     var_i0 = var_p0;
@@ -42904,7 +43323,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
       var_i6 = var_p3;
       var_i7 = var_p4;
       {
-        struct wasm_multi_iiiiii tmp = w2c_core_f161(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+        struct wasm_multi_iiiiii tmp = w2c_core_f162(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -42930,11 +43349,11 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
     var_i5 = 67u;
     var_i4 += var_i5;
     var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4));
-    var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    var_i0 = w2c_core_f118(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p4 = var_i0;
     var_i0 = var_p2;
-    var_i0 = w2c_core_f39(instance, var_i0);
+    var_i0 = w2c_core_f40(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l9 = var_i0;
     var_L3: 
@@ -42974,7 +43393,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
         } else {
           var_i0 = var_p4;
           var_i1 = var_l8;
-          var_i0 = w2c_core_f118(instance, var_i0, var_i1);
+          var_i0 = w2c_core_f119(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         }
         var_p0 = var_i0;
@@ -42986,7 +43405,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
           var_i1 = var_l7;
           var_i2 = var_l9;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = tmp.i0;
             var_i3 = tmp.i1;
@@ -42997,7 +43416,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
           var_i4 = var_p4;
           var_i5 = var_l11;
           {
-            struct wasm_multi_ii tmp = w2c_core_f122(instance, var_i4, var_i5);
+            struct wasm_multi_ii tmp = w2c_core_f123(instance, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i4 = tmp.i0;
             var_i5 = tmp.i1;
@@ -43017,7 +43436,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
           var_i0 = var_p4;
           var_i1 = var_l8;
           var_i2 = var_p0;
-          w2c_core_f119(instance, var_i0, var_i1, var_i2);
+          w2c_core_f120(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l9;
           var_i1 = 2u;
@@ -43026,12 +43445,12 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
           var_i4 = 0u;
           var_i3 = (u32)((s32)var_i3 >= (s32)var_i4);
           var_i1 = var_i3 ? var_i1 : var_i2;
-          w2c_core_f45(instance, var_i0, var_i1);
+          w2c_core_f46(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = 1u;
           var_i1 = var_l10;
           var_i2 = var_p4;
-          var_i2 = w2c_core_f121(instance, var_i2);
+          var_i2 = w2c_core_f122(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_i2 ? var_i0 : var_i1;
           var_l10 = var_i0;
@@ -43055,7 +43474,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
     var_i1 = var_l7;
     var_i2 = var_l9;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i2 = tmp.i0;
       var_i3 = tmp.i1;
@@ -43066,7 +43485,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
     var_i4 = var_p4;
     var_i5 = var_l11;
     {
-      struct wasm_multi_ii tmp = w2c_core_f122(instance, var_i4, var_i5);
+      struct wasm_multi_ii tmp = w2c_core_f123(instance, var_i4, var_i5);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i4 = tmp.i0;
       var_i5 = tmp.i1;
@@ -43078,7 +43497,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
     goto var_Bfunc;
   }
   var_i0 = var_p2;
-  var_i0 = w2c_core_f39(instance, var_i0);
+  var_i0 = w2c_core_f40(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l8 = var_i0;
   var_L9: 
@@ -43091,7 +43510,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
       var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
       var_l9 = var_i3;
       {
-        struct wasm_multi_iiii tmp = w2c_core_f246(instance, var_i0, var_i1, var_i2, var_i3);
+        struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -43110,7 +43529,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
         var_i1 = var_l7;
         var_i2 = var_l8;
         {
-          struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = tmp.i0;
           var_i3 = tmp.i1;
@@ -43135,7 +43554,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
         var_i3 = var_l14;
         var_i4 = var_l15;
         {
-          struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+          struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -43145,7 +43564,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
         var_p3 = var_i0;
         var_i0 = var_l8;
         var_i1 = var_l11;
-        w2c_core_f45(instance, var_i0, var_i1);
+        w2c_core_f46(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = 1u;
         var_i1 = var_l10;
@@ -43153,7 +43572,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
         var_i3 = var_p3;
         var_i4 = var_l6;
         var_p4 = var_i4;
-        var_i2 = w2c_core_f252(instance, var_i2, var_i3, var_i4);
+        var_i2 = w2c_core_f253(instance, var_i2, var_i3, var_i4);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_i2 ? var_i0 : var_i1;
         var_l10 = var_i0;
@@ -43171,12 +43590,12 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
     }
   var_i0 = var_p3;
   var_i1 = var_p4;
-  var_i0 = w2c_core_f96(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f97(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_l7;
   var_i2 = var_l8;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = tmp.i0;
     var_i3 = tmp.i1;
@@ -43200,7 +43619,7 @@ struct wasm_multi_iiiiii w2c_core_f253(w2c_core* instance, u32 var_p0, u32 var_p
   }
 }
 
-struct wasm_multi_iiiiii w2c_core_f254(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_iiiiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -43219,7 +43638,7 @@ struct wasm_multi_iiiiii w2c_core_f254(w2c_core* instance, u32 var_p0, u32 var_p
   var_i4 = var_p0;
   var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
   {
-    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i3, var_i4);
+    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = tmp.i0;
     var_i4 = tmp.i1;
@@ -43228,7 +43647,7 @@ struct wasm_multi_iiiiii w2c_core_f254(w2c_core* instance, u32 var_p0, u32 var_p
   var_l3 = var_i3;
   var_i4 = var_l4;
   {
-    struct wasm_multi_iiiiii tmp = w2c_core_f253(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+    struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -43250,7 +43669,7 @@ struct wasm_multi_iiiiii w2c_core_f254(w2c_core* instance, u32 var_p0, u32 var_p
   }
 }
 
-struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
+struct wasm_multi_iiii w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5) {
   u32 var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, 
       var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, 
       var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, var_l26 = 0, var_l27 = 0, var_l28 = 0;
@@ -43263,7 +43682,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
       var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14, var_i15, 
       var_i16, var_i17;
   var_i0 = var_p0;
-  var_i0 = w2c_core_f251(instance, var_i0);
+  var_i0 = w2c_core_f252(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = !(var_i0);
   if (var_i0) {
@@ -43281,21 +43700,21 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_l7 = var_i0;
     var_i1 = 1u;
     var_i0 += var_i1;
-    var_i0 = w2c_core_f40(instance, var_i0);
+    var_i0 = w2c_core_f41(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l20 = var_i0;
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l27 = var_i0;
     var_i0 = var_p2;
     var_i1 = 2u;
     var_i0 <<= (var_i1 & 31);
     var_p0 = var_i0;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l12 = var_i0;
     var_i0 = var_p0;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l13 = var_i0;
     var_i0 = var_p2;
@@ -43430,7 +43849,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i1 = var_p2;
     var_i2 = var_l7;
     var_i1 *= var_i2;
-    var_i0 = w2c_core_f134(instance, var_i0, var_i1);
+    var_i0 = w2c_core_f135(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l21 = var_i0;
     var_i0 = var_p2;
@@ -43476,18 +43895,18 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
         goto var_L13;
       }
     var_i0 = 28u;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     var_i1 = var_p3;
     var_i2 = 12u;
     var_i1 *= var_i2;
-    var_i1 = w2c_core_f26(instance, var_i1);
+    var_i1 = w2c_core_f27(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i2 = var_l7;
     var_i3 = 1u;
     var_i2 <<= (var_i3 & 31);
-    var_i2 = w2c_core_f24(instance, var_i2);
+    var_i2 = w2c_core_f25(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l10 = var_i2;
     var_i2 = var_p0;
@@ -43521,7 +43940,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
       UNREACHABLE;
     }
     var_i0 = 8u;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l7 = var_i0;
     var_i1 = var_l7;
@@ -43533,7 +43952,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i2 += var_i3;
     var_i3 = 2u;
     var_i2 <<= (var_i3 & 31);
-    var_i2 = w2c_core_f24(instance, var_i2);
+    var_i2 = w2c_core_f25(instance, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u, var_i2);
     var_i1 = var_p0;
@@ -43542,11 +43961,11 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i1 = 2u;
     var_i0 <<= (var_i1 & 31);
     var_l11 = var_i0;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l10 = var_i0;
     var_i0 = var_l11;
-    var_i0 = w2c_core_f26(instance, var_i0);
+    var_i0 = w2c_core_f27(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l19 = var_i0;
     var_i0 = 0u;
@@ -43567,7 +43986,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i4 = var_l7;
         var_i5 = var_l22;
         {
-          struct wasm_multi_ii tmp = w2c_core_f249(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+          struct wasm_multi_ii tmp = w2c_core_f250(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -43617,7 +44036,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i16 = 0u;
     var_i17 = 0u;
     {
-      struct wasm_multi_iiii tmp = w2c_core_f250(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14, var_i15, var_i16, var_i17);
+      struct wasm_multi_iiii tmp = w2c_core_f251(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13, var_i14, var_i15, var_i16, var_i17);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -43644,7 +44063,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i0 = var_i2 ? var_i0 : var_i1;
     var_i1 = var_l20;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -43653,7 +44072,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_l8 = var_i1;
     var_i2 = var_l9;
     var_i3 = var_l27;
-    w2c_core_f22(instance, var_i3);
+    w2c_core_f23(instance, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = var_l25;
     goto var_Bfunc;
@@ -43685,7 +44104,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i0 = var_p3;
     var_i1 = var_p2;
     {
-      struct wasm_multi_ii tmp = w2c_core_f126(instance, var_i0, var_i1);
+      struct wasm_multi_ii tmp = w2c_core_f127(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -43693,10 +44112,10 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_l9 = var_i1;
     var_l8 = var_i0;
     var_l15 = var_i0;
-    var_i0 = w2c_core_f40(instance, var_i0);
+    var_i0 = w2c_core_f41(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l7 = var_i0;
     var_i0 = 0u;
@@ -43710,16 +44129,16 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i8 = var_l14;
     var_i9 = var_p1;
     var_i10 = var_p2;
-    var_i5 = w2c_core_f154(instance, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+    var_i5 = w2c_core_f155(instance, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i6 = var_l15;
     var_i7 = var_l9;
-    var_i6 = w2c_core_f134(instance, var_i6, var_i7);
+    var_i6 = w2c_core_f135(instance, var_i6, var_i7);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i7 = 0u;
     var_i8 = 0u;
     {
-      struct wasm_multi_iii tmp = w2c_core_f163(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+      struct wasm_multi_iii tmp = w2c_core_f164(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -43736,7 +44155,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_i0 = var_i2 ? var_i0 : var_i1;
     var_i1 = var_p0;
     {
-      struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = tmp.i0;
       var_i2 = tmp.i1;
@@ -43745,7 +44164,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
     var_l8 = var_i1;
     var_i2 = var_l9;
     var_i3 = var_l7;
-    w2c_core_f22(instance, var_i3);
+    w2c_core_f23(instance, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = var_l17;
     goto var_Bfunc;
@@ -43772,7 +44191,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_l13 = var_i0;
   var_i1 = var_p2;
   {
-    struct wasm_multi_ii tmp = w2c_core_f126(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f127(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -43780,10 +44199,10 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_l9 = var_i1;
   var_l8 = var_i0;
   var_l14 = var_i0;
-  var_i0 = w2c_core_f40(instance, var_i0);
+  var_i0 = w2c_core_f41(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p3 = var_i0;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l15 = var_i0;
   var_i0 = var_p1;
@@ -43791,18 +44210,18 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i2 = var_l6;
   var_i3 = var_l12;
   var_i4 = var_p0;
-  var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  var_i0 = w2c_core_f118(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p0 = var_i0;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i1 = 1000000u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p1 = var_i0;
   var_i0 = var_p0;
   var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
   var_i1 = 1000000u;
-  var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+  var_i0 = w2c_core_f114(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_p2 = var_i0;
   var_i0 = var_p0;
@@ -43811,7 +44230,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i2 = var_p5;
   var_i3 = var_p1;
   var_i4 = var_p2;
-  w2c_core_f125(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+  w2c_core_f126(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l13;
   var_i1 = var_p3;
@@ -43820,12 +44239,12 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i4 = var_p2;
   var_i5 = var_l14;
   var_i6 = var_l9;
-  var_i5 = w2c_core_f134(instance, var_i5, var_i6);
+  var_i5 = w2c_core_f135(instance, var_i5, var_i6);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i6 = 0u;
   var_i7 = 0u;
   {
-    struct wasm_multi_iii tmp = w2c_core_f127(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+    struct wasm_multi_iii tmp = w2c_core_f128(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -43842,7 +44261,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i0 = var_i2 ? var_i0 : var_i1;
   var_i1 = var_p3;
   {
-    struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -43851,7 +44270,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_l8 = var_i1;
   var_i2 = var_l9;
   var_i3 = var_l15;
-  w2c_core_f22(instance, var_i3);
+  w2c_core_f23(instance, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i3 = var_l17;
   var_Bfunc:;
@@ -43866,7 +44285,7 @@ struct wasm_multi_iiii w2c_core_f255(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
 }
 
-u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f257(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, 
       var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, 
       var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, var_l26 = 0, var_l27 = 0, 
@@ -43877,13 +44296,13 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i2 = var_p1;
   var_i3 = var_p2;
   {
-    struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -43901,7 +44320,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l5 = var_i1;
   var_i1 = var_l22;
   var_l8 = var_i1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l5;
   if (var_i0) {
@@ -43938,11 +44357,11 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_i2 ? var_i0 : var_i1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l8 = var_i0;
   var_i0 = 17u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i0;
   var_i0 = var_p2;
@@ -43987,7 +44406,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i0 = var_l5;
   var_i1 = 0u;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 13u, var_i1);
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l13 = var_i0;
   var_i0 = var_p0;
@@ -43998,7 +44417,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i1 = var_p1;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
   {
-    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -44007,7 +44426,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_l9 = var_i0;
   var_p1 = var_i0;
   var_i0 = 64u;
-  var_i0 = w2c_core_f37(instance, var_i0);
+  var_i0 = w2c_core_f38(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_i0;
   var_i1 = var_p1;
@@ -44016,15 +44435,15 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i3 = 4294967295u;
   var_i4 = 4294967295u;
   var_i5 = 0u;
-  w2c_core_f43(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+  w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 10u;
-  var_i0 = w2c_core_f258(instance, var_i0);
+  var_i0 = w2c_core_f259(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l27 = var_i0;
   var_i1 = var_p1;
   var_i2 = var_p2;
-  var_i0 = w2c_core_f261(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f262(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_L4: 
     var_i0 = var_l6;
@@ -44044,7 +44463,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i1 = var_l6;
         i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
         var_i0 = var_l13;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l5;
         goto var_Bfunc;
@@ -44080,7 +44499,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = var_p0;
       var_i1 = var_l7;
       var_i2 = var_p2;
-      var_i0 = w2c_core_f252(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f253(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       if (var_i0) {
         var_i0 = var_l6;
@@ -44190,7 +44609,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
         var_i1 += var_i2;
         i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 13u, var_i1);
         var_i0 = var_l13;
-        w2c_core_f22(instance, var_i0);
+        w2c_core_f23(instance, var_i0);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_l5;
         goto var_Bfunc;
@@ -44198,7 +44617,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = var_p0;
       var_i1 = var_l7;
       var_i2 = var_p2;
-      var_i0 = w2c_core_f241(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f242(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l29 = var_i0;
       var_i0 = 0u;
@@ -44206,7 +44625,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
       var_i0 = var_p2;
       if (var_i0) {
         var_L15: 
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l16 = var_i0;
           var_i0 = var_p0;
@@ -44215,7 +44634,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i3 = var_l4;
           var_i4 = var_l29;
           {
-            struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+            struct wasm_multi_iiii tmp = w2c_core_f248(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -44236,7 +44655,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i0 = var_i0 == var_i1;
           if (var_i0) {
             var_i0 = var_l16;
-            w2c_core_f22(instance, var_i0);
+            w2c_core_f23(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             goto var_B16;
           }
@@ -44247,7 +44666,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_i4 = var_l30;
           var_i5 = var_l15;
           {
-            struct wasm_multi_ii tmp = w2c_core_f242(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+            struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -44257,7 +44676,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
           var_l14 = var_i1;
           var_i2 = var_l10;
           var_l15 = var_i2;
-          var_i0 = w2c_core_f261(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f262(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           if (var_i0) {
             var_i0 = var_l11;
@@ -44268,11 +44687,11 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
             var_i5 = var_p1;
             var_i6 = 1u;
             var_i5 += var_i6;
-            w2c_core_f43(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+            w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           } else {
             var_i0 = var_l16;
-            w2c_core_f22(instance, var_i0);
+            w2c_core_f23(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           }
           var_B16:;
@@ -44304,7 +44723,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   var_i0 = var_l13;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l5;
   var_Bfunc:;
@@ -44312,7 +44731,7 @@ u32 w2c_core_f256(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-void w2c_core_f257(w2c_core* instance, u32 var_p0, u32 var_p1) {
+void w2c_core_f258(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -44323,7 +44742,7 @@ void w2c_core_f257(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_i1 = var_p1;
   var_i2 = 13u;
   var_i1 *= var_i2;
-  var_i1 = w2c_core_f26(instance, var_i1);
+  var_i1 = w2c_core_f27(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   var_i0 = var_p0;
@@ -44341,7 +44760,7 @@ void w2c_core_f257(w2c_core* instance, u32 var_p0, u32 var_p1) {
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f258(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f259(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -44350,20 +44769,20 @@ u32 w2c_core_f258(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l1 = var_i0;
   var_i1 = 1u;
   var_i2 = var_p0;
   var_i1 <<= (var_i2 & 31);
-  w2c_core_f257(instance, var_i0, var_i1);
+  w2c_core_f258(instance, var_i0, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l1;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-u32 w2c_core_f259(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f260(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, 
       var_l12 = 0, var_l13 = 0;
   FUNC_PROLOGUE;
@@ -44544,7 +44963,7 @@ u32 w2c_core_f259(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f260(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -44649,7 +45068,7 @@ u32 w2c_core_f260(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f262(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, 
       var_l11 = 0;
   FUNC_PROLOGUE;
@@ -44739,7 +45158,7 @@ u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l6 = var_i1;
   var_i2 = var_p1;
   var_i3 = var_p2;
-  var_i0 = w2c_core_f259(instance, var_i0, var_i1, var_i2, var_i3);
+  var_i0 = w2c_core_f260(instance, var_i0, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l3 = var_i0;
   var_i0 = var_p0;
@@ -44777,7 +45196,7 @@ u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i1 = var_l5;
     var_i2 = 1u;
     var_i1 <<= (var_i2 & 31);
-    w2c_core_f257(instance, var_i0, var_i1);
+    w2c_core_f258(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l5;
     if (var_i0) {
@@ -44804,7 +45223,7 @@ u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
           var_i4 = var_l4;
           var_i4 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i4) + 4u);
-          var_i1 = w2c_core_f259(instance, var_i1, var_i2, var_i3, var_i4);
+          var_i1 = w2c_core_f260(instance, var_i1, var_i2, var_i3, var_i4);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i2 = 13u;
           var_i1 *= var_i2;
@@ -44851,7 +45270,7 @@ u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i1 = var_l6;
     var_i2 = var_p1;
     var_i3 = var_p2;
-    var_i0 = w2c_core_f259(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f260(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l3 = var_i0;
   }
@@ -44888,7 +45307,7 @@ u32 w2c_core_f261(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-struct wasm_multi_ii w2c_core_f262(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+struct wasm_multi_ii w2c_core_f263(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -44946,7 +45365,7 @@ struct wasm_multi_ii w2c_core_f262(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_ii w2c_core_f263(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
+struct wasm_multi_ii w2c_core_f264(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6) {
   u32 var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -44957,7 +45376,7 @@ struct wasm_multi_ii w2c_core_f263(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 = var_p1;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l8 = var_i0;
   var_i0 = var_p1;
@@ -44979,7 +45398,7 @@ struct wasm_multi_ii w2c_core_f263(w2c_core* instance, u32 var_p0, u32 var_p1, u
       var_i4 = var_p3;
       var_i5 = var_p4;
       {
-        struct wasm_multi_ii tmp = w2c_core_f262(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+        struct wasm_multi_ii tmp = w2c_core_f263(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -45019,7 +45438,7 @@ struct wasm_multi_ii w2c_core_f263(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
+u32 w2c_core_f265(w2c_core* instance, u32 var_p0) {
   u32 var_l1 = 0, var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, 
       var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -45028,7 +45447,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_i0;
   var_i0 = var_p0;
@@ -45040,7 +45459,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
   var_i1 += var_i2;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
   var_i0 *= var_i1;
-  var_i0 = w2c_core_f26(instance, var_i0);
+  var_i0 = w2c_core_f27(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l5 = var_i0;
   var_i0 = var_p0;
@@ -45060,7 +45479,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
       var_i2 = var_l1;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = var_l5;
       var_i0 += var_i1;
@@ -45095,7 +45514,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
       var_i2 = var_l1;
       var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
-      var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+      var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i1 = var_l5;
       var_i0 += var_i1;
@@ -45144,13 +45563,13 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
           var_i2 = var_l7;
           var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
           var_l2 = var_i2;
-          var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f240(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           if (var_i0) {
             var_i0 = var_p0;
             var_i1 = var_l1;
             var_i2 = var_l2;
-            var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+            var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = var_l5;
             var_i0 += var_i1;
@@ -45176,7 +45595,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
             if (var_i0) {
               var_i0 = var_l3;
               var_i1 = var_l4;
-              var_i0 = w2c_core_f147(instance, var_i0, var_i1);
+              var_i0 = w2c_core_f148(instance, var_i0, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = 0u;
               var_i0 = (u32)((s32)var_i0 >= (s32)var_i1);
@@ -45212,7 +45631,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
           var_i0 = var_p0;
           var_i1 = var_l1;
           var_i2 = var_l2;
-          var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l5;
           var_i0 += var_i1;
@@ -45247,13 +45666,13 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
       goto var_L5;
     }
   var_i0 = var_l11;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 1u;
   goto var_Bfunc;
   var_B4:;
   var_i0 = var_l11;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = 0u;
   var_Bfunc:;
@@ -45261,7 +45680,7 @@ u32 w2c_core_f264(w2c_core* instance, u32 var_p0) {
   return var_i0;
 }
 
-u32 w2c_core_f265(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+u32 w2c_core_f266(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -45295,7 +45714,7 @@ u32 w2c_core_f265(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   return var_i0;
 }
 
-u32 w2c_core_f266(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f267(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -45331,7 +45750,7 @@ u32 w2c_core_f266(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_i0;
 }
 
-u32 w2c_core_f267(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+u32 w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -45339,13 +45758,13 @@ u32 w2c_core_f267(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   (void)wasm_rt_local_memory_base;
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i2 = var_p1;
   var_i3 = var_p2;
   {
-    struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i1, var_i2, var_i3);
+    struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -45357,14 +45776,14 @@ u32 w2c_core_f267(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_l4 = var_i2;
   var_i1 = var_l4;
   var_p0 = var_i1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_p0;
   FUNC_EPILOGUE;
   return var_i0;
 }
 
-struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1) {
+struct wasm_multi_iiiii w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0, var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, 
       var_l10 = 0, var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, 
       var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, 
@@ -45415,7 +45834,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
     var_i2 = var_p0;
     var_i3 = var_l9;
     var_i4 = var_l4;
-    var_i2 = w2c_core_f267(instance, var_i2, var_i3, var_i4);
+    var_i2 = w2c_core_f268(instance, var_i2, var_i3, var_i4);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i3 = 0u;
     var_i4 = 0u;
@@ -45429,11 +45848,11 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
     var_i1 = 2u;
     var_i0 <<= (var_i1 & 31);
     var_p1 = var_i0;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     var_i0 = var_p1;
-    var_i0 = w2c_core_f24(instance, var_i0);
+    var_i0 = w2c_core_f25(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l5 = var_i0;
     var_i0 = var_l4;
@@ -45468,7 +45887,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
     var_i0 = var_l10;
     var_i1 = var_l9;
     var_i2 = var_l4;
-    var_i0 = w2c_core_f267(instance, var_i0, var_i1, var_i2);
+    var_i0 = w2c_core_f268(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l6 = var_i0;
     var_i1 = var_l4;
@@ -45496,7 +45915,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
         var_i3 = var_l2;
         var_i4 = 1u;
         var_i3 += var_i4;
-        var_i0 = w2c_core_f67(instance, var_i0, var_i1, var_i2, var_i3);
+        var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2, var_i3);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = 0u;
         var_i0 = (u32)((s32)var_i0 < (s32)var_i1);
@@ -45583,13 +46002,13 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
           var_i0 += var_i1;
           var_i1 = var_l12;
           i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l10;
           var_i2 = var_l5;
           var_i3 = var_l4;
           {
-            struct wasm_multi_iiiiii tmp = w2c_core_f254(instance, var_i1, var_i2, var_i3);
+            struct wasm_multi_iiiiii tmp = w2c_core_f255(instance, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -45605,7 +46024,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
           var_l28 = var_i2;
           var_l27 = var_i1;
           var_p1 = var_i1;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l28;
           var_l9 = var_i0;
@@ -45640,7 +46059,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i2 = var_l10;
       var_i3 = var_p0;
       var_i4 = var_l4;
-      var_i2 = w2c_core_f267(instance, var_i2, var_i3, var_i4);
+      var_i2 = w2c_core_f268(instance, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i3 = 0u;
       var_i4 = 0u;
@@ -45650,7 +46069,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
     var_i1 = var_p0;
     var_i2 = var_l4;
     var_i3 = 1200u;
-    var_i0 = w2c_core_f256(instance, var_i0, var_i1, var_i2, var_i3);
+    var_i0 = w2c_core_f257(instance, var_i0, var_i1, var_i2, var_i3);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_p0 = var_i0;
     if (var_i0) {goto var_B1;}
@@ -45658,7 +46077,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
     var_i0 = var_l5;
     var_i1 = var_l15;
     {
-      struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i0, var_i1);
+      struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = tmp.i0;
       var_i1 = tmp.i1;
@@ -45680,7 +46099,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i6 = var_l15;
       var_i7 = var_l18;
       {
-        struct wasm_multi_ii tmp = w2c_core_f162(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+        struct wasm_multi_ii tmp = w2c_core_f163(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -45700,11 +46119,11 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i1 = 2u;
       var_i0 <<= (var_i1 & 31);
       var_l6 = var_i0;
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i0;
       var_i0 = var_l6;
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l6 = var_i0;
       var_i0 = var_l4;
@@ -45758,7 +46177,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
             var_i3 = var_l2;
             var_i4 = 1u;
             var_i3 += var_i4;
-            var_i0 = w2c_core_f67(instance, var_i0, var_i1, var_i2, var_i3);
+            var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = 0u;
             var_i0 = (u32)((s32)var_i0 < (s32)var_i1);
@@ -45854,7 +46273,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
               var_i6 = var_l15;
               var_i7 = var_l18;
               {
-                struct wasm_multi_ii tmp = w2c_core_f162(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+                struct wasm_multi_ii tmp = w2c_core_f163(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -45927,7 +46346,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i7 = var_l15;
       var_i8 = var_l18;
       {
-        struct wasm_multi_ii tmp = w2c_core_f162(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
+        struct wasm_multi_ii tmp = w2c_core_f163(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -45940,16 +46359,16 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i0 = var_l8;
       var_l10 = var_i0;
       var_i0 = 17u;
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l13 = var_i0;
       var_i0 = var_l6;
       var_i1 = var_l18;
       var_i0 += var_i1;
-      var_i0 = w2c_core_f40(instance, var_i0);
+      var_i0 = w2c_core_f41(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l17 = var_i0;
-      var_i0 = w2c_core_f21(instance);
+      var_i0 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l2 = var_i0;
       var_i0 = var_l12;
@@ -45958,7 +46377,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i3 = var_l16;
       var_i4 = var_l15;
       var_i5 = var_l18;
-      var_i0 = w2c_core_f154(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+      var_i0 = w2c_core_f155(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l15 = var_i0;
       var_i1 = 4u;
@@ -45966,12 +46385,12 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
       var_l11 = var_i0;
       var_i1 = 1000000u;
-      var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f114(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l12 = var_i0;
       var_i0 = var_l11;
       var_i1 = 1000000u;
-      var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f114(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l4 = var_i0;
       var_i0 = var_l6;
@@ -46024,7 +46443,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i0 = 2500u;
       var_i1 = var_l11;
       {
-        struct wasm_multi_ii tmp = w2c_core_f126(instance, var_i0, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f127(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -46032,17 +46451,17 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_l8 = var_i1;
       var_l7 = var_i0;
       var_i1 = var_l8;
-      var_i0 = w2c_core_f140(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f141(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l3 = var_i0;
       var_i0 = 1u;
       var_i1 = var_l15;
       var_i2 = var_l11;
       var_i3 = var_l11;
-      var_i3 = w2c_core_f24(instance, var_i3);
+      var_i3 = w2c_core_f25(instance, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l5 = var_i3;
-      var_i1 = w2c_core_f164(instance, var_i1, var_i2, var_i3);
+      var_i1 = w2c_core_f165(instance, var_i1, var_i2, var_i3);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i1;
       var_i2 = var_p0;
@@ -46070,7 +46489,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
           var_i9 = var_l23;
           var_i10 = var_l21;
           {
-            struct wasm_multi_iii tmp = w2c_core_f165(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
+            struct wasm_multi_iii tmp = w2c_core_f166(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -46108,7 +46527,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
                 if (var_i0) {
                   var_i0 = var_l17;
                   var_i1 = var_l22;
-                  w2c_core_f46(instance, var_i0, var_i1);
+                  w2c_core_f47(instance, var_i0, var_i1);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 }
                 var_i0 = var_l22;
@@ -46122,7 +46541,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
             var_i0 = var_l13;
             var_i1 = var_l17;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -46143,7 +46562,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
             var_i1 = var_l23;
             i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 13u, var_i1);
             var_i0 = var_l2;
-            w2c_core_f22(instance, var_i0);
+            w2c_core_f23(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = var_l13;
             goto var_B15;
@@ -46173,7 +46592,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i1 = var_l23;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 13u, var_i1);
       var_i0 = var_l2;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l13;
       var_B15:;
@@ -46191,7 +46610,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i6 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i6));
       var_l16 = var_i6;
       {
-        struct wasm_multi_ii tmp = w2c_core_f128(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+        struct wasm_multi_ii tmp = w2c_core_f129(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -46211,11 +46630,11 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i1 = 2u;
       var_i0 <<= (var_i1 & 31);
       var_l3 = var_i0;
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p1 = var_i0;
       var_i0 = var_l3;
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l10 = var_i0;
       var_i0 = var_l4;
@@ -46269,7 +46688,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
             var_i3 = var_l11;
             var_i4 = 1u;
             var_i3 += var_i4;
-            var_i0 = w2c_core_f67(instance, var_i0, var_i1, var_i2, var_i3);
+            var_i0 = w2c_core_f68(instance, var_i0, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = 0u;
             var_i0 = (u32)((s32)var_i0 < (s32)var_i1);
@@ -46364,7 +46783,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
               var_i5 = var_l4;
               var_i6 = var_l16;
               {
-                struct wasm_multi_ii tmp = w2c_core_f128(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+                struct wasm_multi_ii tmp = w2c_core_f129(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -46440,7 +46859,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i7 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i7));
       var_p0 = var_i7;
       {
-        struct wasm_multi_ii tmp = w2c_core_f128(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
+        struct wasm_multi_ii tmp = w2c_core_f129(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i1 = tmp.i0;
         var_i2 = tmp.i1;
@@ -46453,16 +46872,16 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i0 = var_l8;
       var_l10 = var_i0;
       var_i0 = 17u;
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l14 = var_i0;
       var_i0 = var_l13;
       var_i1 = var_l18;
       var_i0 += var_i1;
-      var_i0 = w2c_core_f40(instance, var_i0);
+      var_i0 = w2c_core_f41(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l16 = var_i0;
-      var_i0 = w2c_core_f21(instance);
+      var_i0 = w2c_core_f22(instance);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l2 = var_i0;
       var_i0 = var_l15;
@@ -46470,18 +46889,18 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i2 = var_l12;
       var_i3 = var_l19;
       var_i4 = var_p0;
-      var_i0 = w2c_core_f117(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+      var_i0 = w2c_core_f118(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l12 = var_i0;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
       var_i1 = 1000000u;
-      var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f114(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l4 = var_i0;
       var_i0 = var_l12;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
       var_i1 = 1000000u;
-      var_i0 = w2c_core_f113(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f114(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l3 = var_i0;
       var_i0 = var_l12;
@@ -46490,13 +46909,13 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i2 = var_l13;
       var_i3 = var_l4;
       var_i4 = var_l3;
-      w2c_core_f125(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+      w2c_core_f126(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = 2500u;
       var_i1 = var_l12;
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
       {
-        struct wasm_multi_ii tmp = w2c_core_f126(instance, var_i0, var_i1);
+        struct wasm_multi_ii tmp = w2c_core_f127(instance, var_i0, var_i1);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = tmp.i0;
         var_i1 = tmp.i1;
@@ -46504,12 +46923,12 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_l8 = var_i1;
       var_l7 = var_i0;
       var_i1 = var_l8;
-      var_i0 = w2c_core_f140(instance, var_i0, var_i1);
+      var_i0 = w2c_core_f141(instance, var_i0, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l9 = var_i0;
       var_i0 = var_l12;
       var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
-      var_i0 = w2c_core_f24(instance, var_i0);
+      var_i0 = w2c_core_f25(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l6 = var_i0;
       var_i0 = var_l12;
@@ -46521,7 +46940,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_p1 = var_i0;
       var_i1 = var_l12;
       var_i2 = var_l6;
-      var_i1 = w2c_core_f129(instance, var_i1, var_i2);
+      var_i1 = w2c_core_f130(instance, var_i1, var_i2);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i1;
       var_i2 = var_p0;
@@ -46548,7 +46967,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
           var_i8 = var_l20;
           var_i9 = var_l17;
           {
-            struct wasm_multi_iii tmp = w2c_core_f130(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
+            struct wasm_multi_iii tmp = w2c_core_f131(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -46588,7 +47007,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
                 if (var_i0) {
                   var_i0 = var_l16;
                   var_i1 = var_l21;
-                  w2c_core_f46(instance, var_i0, var_i1);
+                  w2c_core_f47(instance, var_i0, var_i1);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 }
                 var_i0 = var_l21;
@@ -46602,7 +47021,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
             var_i0 = var_l14;
             var_i1 = var_l16;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i1 = tmp.i0;
               var_i2 = tmp.i1;
@@ -46623,7 +47042,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
             var_i1 = var_l20;
             i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 13u, var_i1);
             var_i0 = var_l2;
-            w2c_core_f22(instance, var_i0);
+            w2c_core_f23(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = var_l14;
             goto var_B39;
@@ -46653,7 +47072,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
       var_i1 = var_l20;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0) + 13u, var_i1);
       var_i0 = var_l2;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l14;
       var_B39:;
@@ -46686,7 +47105,7 @@ struct wasm_multi_iiiii w2c_core_f268(w2c_core* instance, u32 var_p0, u32 var_p1
   }
 }
 
-f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+f64 w2c_core_f270(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0, var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, 
       var_l11 = 0, var_l12 = 0, var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, 
       var_l19 = 0, var_l20 = 0, var_l21 = 0, var_l22 = 0, var_l23 = 0, var_l24 = 0, var_l25 = 0, var_l26 = 0, 
@@ -46727,13 +47146,13 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 33u);
   var_i1 = var_p0;
   var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 37u);
-  var_i1 = w2c_core_f21(instance);
+  var_i1 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l22 = var_i1;
   var_i1 = var_l3;
   var_i2 = var_l5;
   {
-    struct wasm_multi_ii tmp = w2c_core_f95(instance, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f96(instance, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = tmp.i0;
     var_i2 = tmp.i1;
@@ -46750,13 +47169,13 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i0 = 0u;
       var_l7 = var_i0;
       var_i0 = var_l8;
-      var_i0 = w2c_core_f40(instance, var_i0);
+      var_i0 = w2c_core_f41(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_l5 = var_i0;
       var_i0 = var_l8;
       var_i1 = 1u;
       var_i0 <<= (var_i1 & 31);
-      var_i0 = w2c_core_f40(instance, var_i0);
+      var_i0 = w2c_core_f41(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_p0 = var_i0;
       var_i0 = var_p2;
@@ -46764,7 +47183,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i0 = (u32)((s32)var_i0 > (s32)var_i1);
       if (var_i0) {
         var_L3: 
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l10;
           var_i2 = var_l12;
@@ -46772,15 +47191,15 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i4 = var_l18;
           var_i5 = var_l13;
           var_i6 = var_l8;
-          var_i1 = w2c_core_f154(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
+          var_i1 = w2c_core_f155(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l6 = var_i1;
           var_L4: 
             var_i1 = var_l5;
-            w2c_core_f51(instance, var_i1);
+            w2c_core_f52(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = var_p0;
-            w2c_core_f51(instance, var_i1);
+            w2c_core_f52(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = var_l6;
             var_i2 = 20u;
@@ -46879,7 +47298,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                   if (var_i1) {
                     var_i1 = var_l5;
                     var_i2 = var_l3;
-                    w2c_core_f46(instance, var_i1, var_i2);
+                    w2c_core_f47(instance, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   } else {
                     var_i1 = var_l4;
@@ -46888,11 +47307,11 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                     if (var_i1) {
                       var_i1 = var_p0;
                       var_i2 = var_l3;
-                      w2c_core_f46(instance, var_i1, var_i2);
+                      w2c_core_f47(instance, var_i1, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                       var_i1 = var_p0;
                       var_i2 = var_l4;
-                      w2c_core_f46(instance, var_i1, var_i2);
+                      w2c_core_f47(instance, var_i1, var_i2);
                       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     }
                   }
@@ -46914,7 +47333,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               var_i2 = var_p1;
               var_i3 = var_l5;
               {
-                struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+                struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i3 = tmp.i0;
                 var_i4 = tmp.i1;
@@ -46922,10 +47341,10 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               var_l16 = var_i4;
               var_l15 = var_i3;
               var_i4 = var_l16;
-              var_i2 = w2c_core_f57(instance, var_i2, var_i3, var_i4);
+              var_i2 = w2c_core_f58(instance, var_i2, var_i3, var_i4);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = 4294967295u;
-              w2c_core_f156(instance, var_i1, var_i2, var_i3);
+              w2c_core_f157(instance, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             } else {
               var_i1 = var_p0;
@@ -46934,7 +47353,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
               if (var_i1) {
                 var_i1 = var_p1;
-                var_d1 = w2c_core_f54(instance, var_i1);
+                var_d1 = w2c_core_f55(instance, var_i1);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i2 = var_p0;
                 var_i3 = 4u;
@@ -46966,7 +47385,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                 var_i4 <<= (var_i5 & 31);
                 var_i3 += var_i4;
                 var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-                w2c_core_f156(instance, var_i1, var_i2, var_i3);
+                w2c_core_f157(instance, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               } else {
                 goto var_B5;
@@ -46982,7 +47401,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i1 += var_i2;
             var_l7 = var_i1;
             var_B5:;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l20;
           var_i1 = 1u;
@@ -46993,7 +47412,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           if (var_i0) {goto var_L3;}
       }
       var_i0 = var_l22;
-      w2c_core_f22(instance, var_i0);
+      w2c_core_f23(instance, var_i0);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       var_i0 = var_l7;
       var_d0 = (f64)(s32)(var_i0);
@@ -47012,25 +47431,25 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     var_i0 += var_i1;
     var_i0 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0));
     var_p0 = var_i0;
-    var_i0 = w2c_core_f21(instance);
+    var_i0 = w2c_core_f22(instance);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i1 = var_l13;
     var_i2 = var_l8;
     var_i3 = var_l10;
     var_i4 = var_l12;
     var_i5 = var_p0;
-    var_i1 = w2c_core_f117(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+    var_i1 = w2c_core_f118(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l5 = var_i1;
     var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
     var_l13 = var_i1;
-    var_i1 = w2c_core_f40(instance, var_i1);
+    var_i1 = w2c_core_f41(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l7 = var_i1;
     var_i1 = var_l13;
     var_i2 = 1u;
     var_i1 <<= (var_i2 & 31);
-    var_i1 = w2c_core_f40(instance, var_i1);
+    var_i1 = w2c_core_f41(instance, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_l8 = var_i1;
     var_i1 = var_p2;
@@ -47090,7 +47509,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i1 = var_l5;
             var_i2 = var_p0;
             var_i3 = 0u;
-            w2c_core_f119(instance, var_i1, var_i2, var_i3);
+            w2c_core_f120(instance, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = var_p0;
             var_i2 = 1u;
@@ -47102,10 +47521,10 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         }
         var_L22: 
           var_i1 = var_l7;
-          w2c_core_f51(instance, var_i1);
+          w2c_core_f52(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l8;
-          w2c_core_f51(instance, var_i1);
+          w2c_core_f52(instance, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i1 = var_l5;
           var_i2 = 24u;
@@ -47212,7 +47631,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                 if (var_i1) {
                   var_i1 = var_l7;
                   var_i2 = var_p0;
-                  w2c_core_f46(instance, var_i1, var_i2);
+                  w2c_core_f47(instance, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 } else {
                   var_i1 = var_l3;
@@ -47221,11 +47640,11 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                   if (var_i1) {
                     var_i1 = var_l8;
                     var_i2 = var_p0;
-                    w2c_core_f46(instance, var_i1, var_i2);
+                    w2c_core_f47(instance, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                     var_i1 = var_l8;
                     var_i2 = var_l3;
-                    w2c_core_f46(instance, var_i1, var_i2);
+                    w2c_core_f47(instance, var_i1, var_i2);
                     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   }
                 }
@@ -47247,7 +47666,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i2 = var_p1;
             var_i3 = var_l7;
             {
-              struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i3);
+              struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i3 = tmp.i0;
               var_i4 = tmp.i1;
@@ -47255,10 +47674,10 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_l16 = var_i4;
             var_l15 = var_i3;
             var_i4 = var_l16;
-            var_i2 = w2c_core_f57(instance, var_i2, var_i3, var_i4);
+            var_i2 = w2c_core_f58(instance, var_i2, var_i3, var_i4);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = 4294967295u;
-            w2c_core_f119(instance, var_i1, var_i2, var_i3);
+            w2c_core_f120(instance, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           } else {
             var_i1 = var_l8;
@@ -47267,7 +47686,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
             if (var_i1) {
               var_i1 = var_p1;
-              var_d1 = w2c_core_f54(instance, var_i1);
+              var_d1 = w2c_core_f55(instance, var_i1);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
               var_i2 = var_l8;
               var_i3 = 4u;
@@ -47299,7 +47718,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               var_i4 <<= (var_i5 & 31);
               var_i3 += var_i4;
               var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
-              w2c_core_f119(instance, var_i1, var_i2, var_i3);
+              w2c_core_f120(instance, var_i1, var_i2, var_i3);
               wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             } else {
               goto var_B23;
@@ -47323,10 +47742,10 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
         var_i1 = var_i1 < var_i2;
         if (var_i1) {goto var_L17;}
     }
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l22;
-    w2c_core_f22(instance, var_i0);
+    w2c_core_f23(instance, var_i0);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = var_l20;
     var_d0 = (f64)(s32)(var_i0);
@@ -47343,13 +47762,13 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   var_i0 = var_l5;
   var_i1 = 3u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l10 = var_i0;
   var_i0 = var_l5;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l17 = var_i0;
   var_i0 = var_l5;
@@ -47368,7 +47787,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1) + 4u);
       var_i2 = 3u;
       var_i1 <<= (var_i2 & 31);
-      var_i1 = w2c_core_f24(instance, var_i1);
+      var_i1 = w2c_core_f25(instance, var_i1);
       wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
       i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
       var_i0 = var_l3;
@@ -47386,11 +47805,11 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       goto var_L35;
     }
   var_i0 = var_l5;
-  var_i0 = w2c_core_f38(instance, var_i0);
+  var_i0 = w2c_core_f39(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l12 = var_i0;
   var_i0 = var_l5;
-  var_i0 = w2c_core_f38(instance, var_i0);
+  var_i0 = w2c_core_f39(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l11 = var_i0;
   var_i0 = var_p2;
@@ -47448,19 +47867,19 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       var_l23 = var_i0;
       if (var_i0) {
         var_L42: 
-          var_i0 = w2c_core_f21(instance);
+          var_i0 = w2c_core_f22(instance);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l19 = var_i0;
           var_i0 = var_l12;
-          w2c_core_f51(instance, var_i0);
+          w2c_core_f52(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l11;
-          w2c_core_f51(instance, var_i0);
+          w2c_core_f52(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_p0;
           var_i1 = var_l10;
           var_i2 = var_l5;
-          var_i0 = w2c_core_f241(instance, var_i0, var_i1, var_i2);
+          var_i0 = w2c_core_f242(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_l3 = var_i0;
           var_i0 = 0u;
@@ -47474,7 +47893,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
               var_i3 = var_l4;
               var_i4 = var_l3;
               {
-                struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
+                struct wasm_multi_iiii tmp = w2c_core_f248(instance, var_i0, var_i1, var_i2, var_i3, var_i4);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = tmp.i0;
                 var_i1 = tmp.i1;
@@ -47495,7 +47914,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                 var_l9 = var_i2;
                 var_i3 = var_l30;
                 var_l14 = var_i3;
-                w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3);
+                w2c_core_f45(instance, var_i0, var_i1, var_i2, var_i3);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i0 = var_l7;
                 var_i0 = !(var_i0);
@@ -47504,7 +47923,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
                   var_i1 = var_l4;
                   var_i2 = var_l9;
                   var_i3 = var_l14;
-                  w2c_core_f44(instance, var_i0, var_i1, var_i2, var_i3);
+                  w2c_core_f45(instance, var_i0, var_i1, var_i2, var_i3);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 }
               }
@@ -47523,7 +47942,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i0 = !(var_i0);
           if (var_i0) {
             var_i0 = var_l19;
-            w2c_core_f22(instance, var_i0);
+            w2c_core_f23(instance, var_i0);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             goto var_B43;
           }
@@ -47536,7 +47955,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3));
           var_i1 = var_i3 ? var_i1 : var_i2;
           {
-            struct wasm_multi_ii tmp = w2c_core_f50(instance, var_i1);
+            struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i1 = tmp.i0;
             var_i2 = tmp.i1;
@@ -47545,7 +47964,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
           var_l15 = var_i1;
           var_i2 = var_l16;
           {
-            struct wasm_multi_iii tmp = w2c_core_f56(instance, var_i0, var_i1, var_i2);
+            struct wasm_multi_iii tmp = w2c_core_f57(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i0 = tmp.i0;
             var_i1 = tmp.i1;
@@ -47631,7 +48050,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
             var_l6 = var_i0;
           }
           var_i0 = var_l19;
-          w2c_core_f22(instance, var_i0);
+          w2c_core_f23(instance, var_i0);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = var_l6;
           var_i0 = !(var_i0);
@@ -47660,7 +48079,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
       if (var_i0) {goto var_L38;}
   }
   var_i0 = var_l22;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i0 = var_l21;
   var_d0 = (f64)(s32)(var_i0);
@@ -47677,7 +48096,7 @@ f64 w2c_core_f269(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   return var_d0;
 }
 
-f64 w2c_core_f270(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+f64 w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10, u32 var_p11, u32 var_p12, u32 var_p13) {
   u32 var_l14 = 0;
   f64 var_l15 = 0;
@@ -47689,7 +48108,7 @@ f64 w2c_core_f270(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, 
       var_i8, var_i9, var_i10, var_i11;
   f64 var_d0, var_d1;
-  var_i0 = w2c_core_f21(instance);
+  var_i0 = w2c_core_f22(instance);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i1 = var_p0;
   var_i2 = var_p1;
@@ -47702,27 +48121,27 @@ f64 w2c_core_f270(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 va
   var_i9 = var_p8;
   var_i10 = var_p9;
   var_i11 = var_p10;
-  var_i1 = w2c_core_f237(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
+  var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i2 = 2166136261u;
   var_i3 = var_p11;
   var_i4 = var_p12;
-  var_i2 = w2c_core_f60(instance, var_i2, var_i3, var_i4);
+  var_i2 = w2c_core_f61(instance, var_i2, var_i3, var_i4);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
-  var_i2 = w2c_core_f53(instance, var_i2);
+  var_i2 = w2c_core_f54(instance, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_i3 = var_p13;
-  var_d1 = w2c_core_f269(instance, var_i1, var_i2, var_i3);
+  var_d1 = w2c_core_f270(instance, var_i1, var_i2, var_i3);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l15 = var_d1;
-  w2c_core_f22(instance, var_i0);
+  w2c_core_f23(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_d0 = var_l15;
   FUNC_EPILOGUE;
   return var_d0;
 }
 
-void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+void w2c_core_f272(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
   u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, 
       var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0;
   FUNC_PROLOGUE;
@@ -47734,7 +48153,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   var_i0 = var_p0;
   var_i1 = var_p1;
   var_i2 = var_p2;
-  var_i0 = w2c_core_f241(instance, var_i0, var_i1, var_i2);
+  var_i0 = w2c_core_f242(instance, var_i0, var_i1, var_i2);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l18 = var_i0;
   var_i0 = var_p2;
@@ -47760,7 +48179,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
             var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2));
             var_i3 = var_l5;
             var_i3 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i3) + 4u);
-            var_i1 = w2c_core_f238(instance, var_i1, var_i2, var_i3);
+            var_i1 = w2c_core_f239(instance, var_i1, var_i2, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i2 = 2u;
             var_i1 <<= (var_i2 & 31);
@@ -47812,7 +48231,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
         var_i1 = var_l10;
         var_i2 = var_l5;
         {
-          struct wasm_multi_ii tmp = w2c_core_f240(instance, var_i0, var_i1, var_i2);
+          struct wasm_multi_ii tmp = w2c_core_f241(instance, var_i0, var_i1, var_i2);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -47825,7 +48244,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
         var_i0 = var_l10;
         var_i1 = var_l5;
         {
-          struct wasm_multi_ii tmp = w2c_core_f97(instance, var_i0, var_i1);
+          struct wasm_multi_ii tmp = w2c_core_f98(instance, var_i0, var_i1);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -47835,7 +48254,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
         var_l10 = var_i0;
         var_i0 = var_l12;
         var_l13 = var_i0;
-        w2c_core_f245(instance);
+        w2c_core_f246(instance);
         wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
         var_i0 = var_p0;
         var_i1 = 42u;
@@ -47867,14 +48286,14 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
             var_i6 = var_l13;
             var_i5 += var_i6;
             var_l13 = var_i5;
-            var_i3 = w2c_core_f239(instance, var_i3, var_i4, var_i5);
+            var_i3 = w2c_core_f240(instance, var_i3, var_i4, var_i5);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_i3 = !(var_i3);
             if (var_i3) {goto var_B8;}
             var_i0 = var_p0;
             var_i1 = var_l10;
             var_i2 = var_l13;
-            var_i0 = w2c_core_f238(instance, var_i0, var_i1, var_i2);
+            var_i0 = w2c_core_f239(instance, var_i0, var_i1, var_i2);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             var_l5 = var_i0;
             var_i1 = 2u;
@@ -47917,7 +48336,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
             var_i5 += var_i6;
             var_i5 = i32_load8_u_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i5));
             var_i3 = var_i5 ? var_i3 : var_i4;
-            var_i3 = w2c_core_f244(instance, var_i3);
+            var_i3 = w2c_core_f245(instance, var_i3);
             wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
             if (var_i3) {goto var_B8;}
             var_i0 = 4u;
@@ -47954,13 +48373,13 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
               if (var_i0) {
                 var_i0 = var_l7;
                 var_i1 = var_l6;
-                var_i0 = w2c_core_f147(instance, var_i0, var_i1);
+                var_i0 = w2c_core_f148(instance, var_i0, var_i1);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 var_i1 = var_l5;
-                var_i0 = w2c_core_f146(instance, var_i0, var_i1);
+                var_i0 = w2c_core_f147(instance, var_i0, var_i1);
                 wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f149(instance, var_i0);
+                  struct wasm_multi_ii tmp = w2c_core_f150(instance, var_i0);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = tmp.i0;
                   var_i1 = tmp.i1;
@@ -47970,7 +48389,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
                 var_i1 = var_l7;
                 var_i2 = var_l6;
                 {
-                  struct wasm_multi_ii tmp = w2c_core_f114(instance, var_i0, var_i1, var_i2);
+                  struct wasm_multi_ii tmp = w2c_core_f115(instance, var_i0, var_i1, var_i2);
                   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
                   var_i0 = tmp.i0;
                   var_i1 = tmp.i1;
@@ -48050,7 +48469,7 @@ void w2c_core_f271(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   FUNC_EPILOGUE;
 }
 
-struct wasm_multi_ii w2c_core_f272(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
+struct wasm_multi_ii w2c_core_f273(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3) {
   u32 var_l4 = 0, var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -48063,13 +48482,13 @@ struct wasm_multi_ii w2c_core_f272(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_i0 += var_i1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f26(instance, var_i0);
+  var_i0 = w2c_core_f27(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l7 = var_i0;
   var_i0 = var_p1;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l9 = var_i0;
   var_i0 = var_p1;
@@ -48141,7 +48560,7 @@ struct wasm_multi_ii w2c_core_f272(w2c_core* instance, u32 var_p0, u32 var_p1, u
   var_l4 = var_i0;
   var_i1 = 2u;
   var_i0 <<= (var_i1 & 31);
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l8 = var_i0;
   var_i0 = 0u;
@@ -48226,7 +48645,7 @@ struct wasm_multi_ii w2c_core_f272(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_ii w2c_core_f273(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_ii w2c_core_f274(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   u32 var_l3 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -48264,7 +48683,7 @@ struct wasm_multi_ii w2c_core_f273(w2c_core* instance, u32 var_p0, u32 var_p1, u
   }
 }
 
-struct wasm_multi_iiii w2c_core_f274(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+struct wasm_multi_iiii w2c_core_f275(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8, u32 var_p9, u32 var_p10, u32 var_p11, u32 var_p12, u32 var_p13) {
   u32 var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0, var_l19 = 0, var_l20 = 0, var_l21 = 0, 
       var_l22 = 0, var_l23 = 0;
@@ -48312,7 +48731,7 @@ struct wasm_multi_iiii w2c_core_f274(w2c_core* instance, u32 var_p0, u32 var_p1,
   var_i1 = var_p2;
   var_i2 = var_p0;
   {
-    struct wasm_multi_ii tmp = w2c_core_f273(instance, var_i0, var_i1, var_i2);
+    struct wasm_multi_ii tmp = w2c_core_f274(instance, var_i0, var_i1, var_i2);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
     var_i0 = tmp.i0;
     var_i1 = tmp.i1;
@@ -48351,7 +48770,7 @@ struct wasm_multi_iiii w2c_core_f274(w2c_core* instance, u32 var_p0, u32 var_p1,
         var_i12 = var_p12;
         var_i13 = var_p13;
         {
-          struct wasm_multi_iiii tmp = w2c_core_f274(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
+          struct wasm_multi_iiii tmp = w2c_core_f275(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5, var_i6, var_i7, var_i8, var_i9, var_i10, var_i11, var_i12, var_i13);
           wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
           var_i0 = tmp.i0;
           var_i1 = tmp.i1;
@@ -48510,7 +48929,153 @@ struct wasm_multi_iiii w2c_core_f274(w2c_core* instance, u32 var_p0, u32 var_p1,
   }
 }
 
-void w2c_core_f275(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
+struct wasm_multi_iiii w2c_core_f276(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4) {
+  u32 var_l5 = 0, var_l6 = 0, var_l7 = 0, var_l8 = 0, var_l9 = 0, var_l10 = 0, var_l11 = 0, var_l12 = 0, 
+      var_l13 = 0, var_l14 = 0, var_l15 = 0, var_l16 = 0, var_l17 = 0, var_l18 = 0;
+  FUNC_PROLOGUE;
+  uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
+  uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  (void)wasm_rt_local_memory_base;
+  (void)wasm_rt_local_memory_size;
+  u32 var_i0, var_i1, var_i2, var_i3, var_i4, var_i5;
+  var_i0 = var_p4;
+  var_i0 = w2c_core_f41(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l12 = var_i0;
+  var_i0 = w2c_core_f22(instance);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_i1 = var_p1;
+  var_l5 = var_i1;
+  var_i1 = var_p2;
+  var_l6 = var_i1;
+  var_i1 = var_p4;
+  var_l8 = var_i1;
+  var_i1 = var_p3;
+  var_l9 = var_i1;
+  var_L0: 
+    var_i1 = var_l8;
+    var_i1 = !(var_i1);
+    if (var_i1) {goto var_B1;}
+    var_i1 = var_l9;
+    var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
+    var_l7 = var_i1;
+    var_i2 = var_l6;
+    var_i1 = var_i1 < var_i2;
+    if (var_i1) {
+      var_i1 = var_l5;
+      var_i2 = var_l7;
+      var_i3 = 3u;
+      var_i2 <<= (var_i3 & 31);
+      var_i1 += var_i2;
+      var_l18 = var_i1;
+      var_i1 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i1));
+      var_i2 = var_l18;
+      var_i2 = i32_load_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i2) + 4u);
+    } else {
+      var_i1 = 0u;
+      var_i2 = 0u;
+    }
+    if (var_i1) {
+      var_i1 = var_p0;
+      var_i2 = var_l5;
+      var_i3 = var_l6;
+      var_i4 = var_l7;
+      {
+        struct wasm_multi_iiii tmp = w2c_core_f247(instance, var_i1, var_i2, var_i3, var_i4);
+        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+        var_i1 = tmp.i0;
+        var_i2 = tmp.i1;
+        var_i3 = tmp.i2;
+        var_i4 = tmp.i3;
+      }
+      var_l16 = var_i4;
+      var_l15 = var_i3;
+      var_l14 = var_i2;
+      var_l13 = var_i1;
+      var_i2 = 3u;
+      var_i1 = var_i1 == var_i2;
+      if (var_i1) {goto var_B1;}
+      var_i1 = var_l12;
+      var_i2 = var_l7;
+      w2c_core_f47(instance, var_i1, var_i2);
+      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+      var_i1 = var_l5;
+      var_i2 = var_l6;
+      var_i3 = var_l7;
+      var_i4 = var_l15;
+      var_i5 = var_l16;
+      {
+        struct wasm_multi_ii tmp = w2c_core_f243(instance, var_i1, var_i2, var_i3, var_i4, var_i5);
+        wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+        var_i1 = tmp.i0;
+        var_i2 = tmp.i1;
+      }
+      var_l11 = var_i2;
+      var_l10 = var_i1;
+      var_l5 = var_i1;
+      var_i1 = var_l11;
+      var_l6 = var_i1;
+    }
+    var_i1 = var_l9;
+    var_i2 = 4u;
+    var_i1 += var_i2;
+    var_l9 = var_i1;
+    var_i1 = var_l8;
+    var_i2 = 1u;
+    var_i1 -= var_i2;
+    var_l8 = var_i1;
+    goto var_L0;
+    var_B1:;
+  var_i1 = var_l5;
+  var_i2 = var_l6;
+  var_i1 = w2c_core_f97(instance, var_i1, var_i2);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_l5 = var_i1;
+  w2c_core_f23(instance, var_i0);
+  wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+  var_i0 = var_l5;
+  if (var_i0) {
+    var_i0 = 2u;
+    var_i1 = var_l12;
+    {
+      struct wasm_multi_ii tmp = w2c_core_f51(instance, var_i1);
+      wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+      var_i1 = tmp.i0;
+      var_i2 = tmp.i1;
+    }
+    var_l11 = var_i2;
+    var_l10 = var_i1;
+    var_i2 = var_l11;
+    var_i3 = 0u;
+    goto var_Bfunc;
+  }
+  var_i0 = var_p0;
+  var_i1 = var_p1;
+  var_i2 = var_p2;
+  var_i3 = 5000u;
+  var_i4 = var_p3;
+  var_i5 = var_p4;
+  {
+    struct wasm_multi_iiii tmp = w2c_core_f256(instance, var_i0, var_i1, var_i2, var_i3, var_i4, var_i5);
+    wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
+    var_i0 = tmp.i0;
+    var_i1 = tmp.i1;
+    var_i2 = tmp.i2;
+    var_i3 = tmp.i3;
+  }
+  var_Bfunc:;
+  FUNC_EPILOGUE;
+  {
+    struct wasm_multi_iiii tmp;
+    tmp.i0 = var_i0;
+    tmp.i1 = var_i1;
+    tmp.i2 = var_i2;
+    tmp.i3 = var_i3;
+    return tmp;
+  }
+}
+
+void w2c_core_f277(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
   uint64_t wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
@@ -48529,13 +49094,13 @@ void w2c_core_f275(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2) {
     i32_store8_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
     var_i0 = var_p1;
     var_i1 = var_p0;
-    w2c_core_f46(instance, var_i0, var_i1);
+    w2c_core_f47(instance, var_i0, var_i1);
     wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   }
   FUNC_EPILOGUE;
 }
 
-void w2c_core_f276(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
+void w2c_core_f278(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 var_p3, u32 var_p4, u32 var_p5, u32 var_p6, u32 var_p7, 
     u32 var_p8) {
   u32 var_l9 = 0, var_l10 = 0, var_l11 = 0;
   FUNC_PROLOGUE;
@@ -48702,7 +49267,7 @@ void w2c_core_f276(w2c_core* instance, u32 var_p0, u32 var_p1, u32 var_p2, u32 v
   FUNC_EPILOGUE;
 }
 
-u32 w2c_core_f277(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f279(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -48711,7 +49276,7 @@ u32 w2c_core_f277(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i1 = var_p0;
@@ -48721,7 +49286,7 @@ u32 w2c_core_f277(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_p0 = var_i1;
   var_i2 = var_p1;
   var_i1 <<= (var_i2 & 31);
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   var_i0 = var_l2;
@@ -48735,7 +49300,7 @@ u32 w2c_core_f277(w2c_core* instance, u32 var_p0, u32 var_p1) {
   return var_i0;
 }
 
-u32 w2c_core_f278(w2c_core* instance, u32 var_p0, u32 var_p1) {
+u32 w2c_core_f280(w2c_core* instance, u32 var_p0, u32 var_p1) {
   u32 var_l2 = 0;
   FUNC_PROLOGUE;
   uint8_t* const wasm_rt_local_memory_base = (&instance->w2c_memory)->data;
@@ -48744,7 +49309,7 @@ u32 w2c_core_f278(w2c_core* instance, u32 var_p0, u32 var_p1) {
   (void)wasm_rt_local_memory_size;
   u32 var_i0, var_i1, var_i2, var_i3;
   var_i0 = 12u;
-  var_i0 = w2c_core_f24(instance, var_i0);
+  var_i0 = w2c_core_f25(instance, var_i0);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   var_l2 = var_i0;
   var_i1 = var_p0;
@@ -48754,7 +49319,7 @@ u32 w2c_core_f278(w2c_core* instance, u32 var_p0, u32 var_p1) {
   var_p0 = var_i1;
   var_i2 = var_p1;
   var_i1 *= var_i2;
-  var_i1 = w2c_core_f24(instance, var_i1);
+  var_i1 = w2c_core_f25(instance, var_i1);
   wasm_rt_local_memory_size = (&instance->w2c_memory)->size;
   i32_store_default32(wasm_rt_local_memory_base, wasm_rt_local_memory_size, &instance->w2c_memory, (u64)(var_i0), var_i1);
   var_i0 = var_l2;

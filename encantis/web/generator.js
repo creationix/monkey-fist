@@ -26,7 +26,7 @@
       ...(usedMirrors >= 0 ? { mechanicStats: { usedMirrors, usedSprings, manualMirrors, manualSprings } } : {}) };
   };
   const EVENTS = ['exit', 'bounce', 'slide'];
-  // The rules of play, as MFGame gives them (tap, allFree, replay, frozenRopes, guide,
+  // The rules of play, as MFGame gives them (tap, allFree, replay, frozenRopes, guide, wander,
   // reachableFeatures), plus knotted. Each call writes a position to the input, as
   // read_position in src/abi.ents reads it: the board (its size, ropes, mirrors and springs), the
   // ropes' paths now (null for one that has left), and a list of moves (a preferred order, or
@@ -64,6 +64,12 @@
       // a hint and an auto-solve.
       guide(b, paths, prefer = []) {
         position(b, paths, prefer); x.guide(); const out = read();
+        return { solved: out[0] === 1 ? true : out[0] === 0 ? false : null, nodes: out[1], moves: out.slice(2) };
+      },
+      // A random route from paths, for an auto-solve that doesn't give away the best one: as
+      // guide's answer. The seed picks the route; prefer (the route the game knows) makes it quick.
+      wander(b, paths, prefer = [], seed = 1) {
+        position(b, paths, prefer); x.wander(seed | 0); const out = read();
         return { solved: out[0] === 1 ? true : out[0] === 0 ? false : null, nodes: out[1], moves: out.slice(2) };
       },
       knotted(b, paths) { position(b, paths); return x.knotted() === 1; },

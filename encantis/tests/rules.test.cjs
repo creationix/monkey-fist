@@ -79,3 +79,17 @@ test('along every level\'s solution: the guide finds a route that solves, and on
     assert.equal(R.guide(b, paths).solved, true);
   }
 });
+
+test('wander: a random route that clears the board, and not always the level\'s own plan', () => {
+  for (const b of boards) {
+    const routes = new Set();
+    for (let seed = 1; seed <= 4; seed++) {
+      const w = R.wander(b, b.ropes, b.plan, seed);
+      assert.equal(w.solved, true, `level ${b.index}`);
+      assert.ok(R.replay(b, w.moves).solved, `level ${b.index}, seed ${seed}`);
+      routes.add(w.moves.join());
+    }
+    // Boards with more than a few ropes have other ways out, and the seeds find them.
+    if (b.ropes.length >= 6) assert.ok([...routes].some(r => r !== b.plan.join()), `level ${b.index}`);
+  }
+});
