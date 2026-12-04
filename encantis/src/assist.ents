@@ -85,9 +85,11 @@ export func guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> So
 
 // --- wander ---
 
-// A random route from paths, for an auto-solve that shows a way out without giving away the best
-// one (issue #22 of Monkey Fist). Each move is a rope picked at random, among those whose tap is
-// allowed, that leaves a position guide still clears; the route guide found last is its
+// A random route from paths, for hints and an auto-solve that show a way out without giving away
+// the best one (issue #22 of Monkey Fist): a hint is its first move, and an auto-solve
+// plays it all. Each move is a rope picked at random, among those whose tap is allowed and leaves
+// a position guide still clears: one whose tap takes it off the board if any is, so the route
+// stays near par, and otherwise one that bounces or slides. The route guide found last is its
 // preferred order for the next check, so most checks replay it and search nothing. After twice
 // as many moves as ropes, or when no tap keeps a route, guide's own route finishes. When paths
 // has no route, guide's answer. The moves are in the caller's scope.
@@ -126,22 +128,25 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
       ropes[j] = t
     }
     let taken = -1
-    for k in live {
-      let i = ropes[k]
-      let check = mark()
-      let st = g.walk(current, i)
-      if st.event != Refused {
-        let s = g.guide(replace(current, i, st.path), budget, route[0..len])
-        if s.solved == Yes {
-          len = 0
-          for m in s.moves {
-            route[len] = m
-            len += 1
+    for tier in 2 {  // the ropes that leave first, then the rest
+      for k in live {
+        let i = ropes[k]
+        let check = mark()
+        let st = g.walk(current, i)
+        if st.event != Refused && (st.event == Exit) == (tier == 0) {
+          let s = g.guide(replace(current, i, st.path), budget, route[0..len])
+          if s.solved == Yes {
+            len = 0
+            for m in s.moves {
+              route[len] = m
+              len += 1
+            }
+            taken = i
           }
-          taken = i
         }
+        reset(check)
+        break when taken >= 0
       }
-      reset(check)
       break when taken >= 0
     }
     break when taken < 0

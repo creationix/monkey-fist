@@ -80,13 +80,15 @@ test('along every level\'s solution: the guide finds a route that solves, and on
   }
 });
 
-test('wander: a random route that clears the board, and not always the level\'s own plan', () => {
+test('wander: a random route that clears the board near par, and not always the level\'s own plan', () => {
   for (const b of boards) {
     const routes = new Set();
     for (let seed = 1; seed <= 4; seed++) {
       const w = R.wander(b, b.ropes, b.plan, seed);
       assert.equal(w.solved, true, `level ${b.index}`);
       assert.ok(R.replay(b, w.moves).solved, `level ${b.index}, seed ${seed}`);
+      // Ropes that leave go first, so the route stays near par.
+      assert.ok(w.moves.length <= b.plan.length * 1.5 + 2, `level ${b.index}, seed ${seed}: ${w.moves.length} taps, par ${b.plan.length}`);
       routes.add(w.moves.join());
     }
     // Boards with more than a few ropes have other ways out, and the seeds find them.

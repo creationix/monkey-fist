@@ -560,12 +560,14 @@ class GameState {
       }
     }
     if (moves.containsKey(plan[0])) return;
-    if (hint == plan[0] && hintTime > 0) {
+    if (hint >= 0 && hintTime > 0) {
       hintTime = 3;
       _focus(hint);
       return;
     }
-    hint = plan[0];
+    // The first move of a random way out, as auto-solve plays, not the level's best (#22).
+    final w = rules.wander(paths, plan, math.Random().nextInt(1 << 31));
+    hint = w.solved == true && w.moves.isNotEmpty ? w.moves[0] : plan[0];
     hintTime = 3;
     _focus(hint);
     taps += 2;
