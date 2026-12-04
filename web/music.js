@@ -256,9 +256,9 @@
         if (!enabled || !bus || context.state !== 'running') return this.setEnabled(false);
         enabled = false; fadeEnd = time + seconds;
         const gain = bus.gain.gain;
-        if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(time);
-        else { gain.cancelScheduledValues(time); gain.setValueAtTime(gain.value, time); }
-        gain.exponentialRampToValueAtTime(.001, fadeEnd);
+        // Eased at both ends (cos², half volume halfway through), so it never seems to drop all at once.
+        const from = gain.value, curve = new Float32Array(64).map((_, i) => from * Math.cos(Math.PI / 2 * i / 63) ** 2);
+        gain.cancelScheduledValues(time); gain.setValueCurveAtTime(curve, time, seconds);
       },
       tick(now = context.currentTime) {
         if (fadeEnd && now >= fadeEnd) { retire(now, .02); fadeEnd = 0; }

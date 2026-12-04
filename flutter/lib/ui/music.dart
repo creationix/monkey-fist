@@ -106,9 +106,9 @@ class MusicPlayer with WidgetsBindingObserver {
     for (var i = 1; i <= steps; i++) {
       await Future<void>.delayed(over ~/ steps);
       if (!_running || id != _epoch) return;
-      // Squared, so it falls like a slow turn of the volume knob, not a ramp
-      // that seems to hold and then drop.
-      final left = 1 - i / steps;
+      // Eased at both ends (cos², half volume halfway through), so it never
+      // seems to drop all at once.
+      final left = math.cos(math.pi / 2 * i / steps);
       try {
         await _channel.invokeMethod<void>('volume', {
           'id': id,

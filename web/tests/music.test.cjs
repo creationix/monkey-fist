@@ -5,7 +5,7 @@ const { SONGS, ARRANGEMENTS, THINKING, melodyNote, createMusicPlayer } = require
 
 function audioClock() {
   const oscillators = [], gains = [], sources = [], nodes = [], buffers = [];
-  const param = value => ({ value, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime(v) { this.value = v; }, exponentialRampToValueAtTime(v) { this.value = v; }, cancelScheduledValues() {} });
+  const param = value => ({ value, setValueAtTime(v) { this.value = v; }, setValueCurveAtTime(c) { this.value = c.at(-1); }, linearRampToValueAtTime(v) { this.value = v; }, exponentialRampToValueAtTime(v) { this.value = v; }, cancelScheduledValues() {} });
   const node = () => { const n = { connect() {}, disconnect() { n.disconnected = true; } }; nodes.push(n); return n; };
   const source = () => { const n = Object.assign(node(), { start(t) { n.started = t; }, stop(t) { n.stopped = t; } }); sources.push(n); return n; };
   const context = {
@@ -142,10 +142,13 @@ test('a won level fades the song out as it plays on, then stops it (issue #21)',
   player.setLevel(2); player.setEnabled(true);
   for (let t = 0; t <= 2; t += .08) { advance(t); player.tick(t); }
   const bus = gains[0], ramps = [];
-  bus.gain.exponentialRampToValueAtTime = (v, at) => ramps.push([v, at]);
+  bus.gain.setValueCurveAtTime = (curve, at, seconds) => ramps.push({ curve, at, seconds });
   player.fadeOut(1.6);
   assert.equal(player.state.enabled, false);
-  assert.deepEqual(ramps, [[.001, context.currentTime + 1.6]]);
+  const [{ curve, at, seconds }] = ramps, from = bus.gain.value;
+  assert.deepEqual([at, seconds, curve[0]], [context.currentTime, 1.6, Math.fround(from)]);
+  assert.ok(curve.at(-1) < 1e-6, 'it ends silent');
+  assert.ok(Math.abs(curve[31] / from - .5) < .05, 'about half volume halfway');
   // Halfway through the fade, new notes are still being scheduled.
   const before = oscillators.length;
   for (let t = 2.08; t <= 2.8; t += .08) { advance(t); player.tick(t); }
