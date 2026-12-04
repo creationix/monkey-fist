@@ -1,5 +1,6 @@
 // The game's assistance, as the JS's game-engine.js gave it.
-// guide is a hint or an auto-solve: the preferred order replayed first, then the search.
+// guide is a hint: the preferred order replayed first, then the search. wander is an
+// auto-solve: a random route out, not the best one.
 // reachable_features is which mirrors and springs (spinners) some rope could still reach.
 //
 // Both take the board's tables (mech.ents's Geo). What they return is on the stack in the
@@ -20,6 +21,8 @@ import "./lib/vec" (
 import "./random" (
   "contains" func contains(comptime T: type, xs: []T, x: T) -> bool
   "reverse" func reverse(comptime T: type, xs: []mut T)
+  "rng" func rng(seed: u32) -> *mut Rng
+  "below" func below(r: *mut Rng, n: i32) -> i32
 )
 import "./board" (
   "all_gone" func all_gone(paths: []?[]Pt) -> bool
@@ -53,6 +56,7 @@ enum Event { Exit, Bounce, Slide, Refused }
 type Step = (event: Event, distance: i32, path: ?[]Pt)
 enum Answer { Unknown, No, Yes }
 type Solved = (solved: Answer, moves: []i32, nodes: i32)
+type Rng = (a: u32)
 
 
 // --- guide ---
@@ -77,6 +81,81 @@ export func guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> So
   reset(scope)
   return Solved(Yes, moves.items(), 0) when done
   return g.solve(paths, budget, prefer)
+}
+
+// --- wander ---
+
+// A random route from paths, for an auto-solve that shows a way out without giving away the best
+// one (issue #22 of Monkey Fist). Each move is a rope picked at random, among those whose tap is
+// allowed, that leaves a position guide still clears; the route guide found last is its
+// preferred order for the next check, so most checks replay it and search nothing. After twice
+// as many moves as ropes, or when no tap keeps a route, guide's own route finishes. When paths
+// has no route, guide's answer. The moves are in the caller's scope.
+export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed: u32) -> Solved {
+  let n = paths.len
+  let room = if budget < 0 { 1 } else { budget as u32 + 1 }
+  let first = g.guide(paths, budget, prefer)
+  return first when first.solved != Yes
+  let limit = 2 * n
+  let moves = vec(i32, limit + room + 1)  // reserve: the random moves, then guide's route
+  let scope = mark()
+  defer reset(scope)
+  let r = rng(seed)
+  let route = alloc((room + 1) * 4) as [*]mut i32  // the route guide found last
+  let len: u32 = 0
+  for m in first.moves {
+    route[len] = m
+    len += 1
+  }
+  let ropes = alloc(n * 4) as [*]mut i32
+  let current = paths
+  for step in limit {
+    break when all_gone(current)
+    // The ropes left, shuffled.
+    let live: u32 = 0
+    for i in n {
+      if current[i] != 0 {
+        ropes[live] = i as i32
+        live += 1
+      }
+    }
+    for k in live {
+      let j = k + r.below((live - k) as i32) as u32
+      let t = ropes[k]
+      ropes[k] = ropes[j]
+      ropes[j] = t
+    }
+    let taken = -1
+    for k in live {
+      let i = ropes[k]
+      let check = mark()
+      let st = g.walk(current, i)
+      if st.event != Refused {
+        let s = g.guide(replace(current, i, st.path), budget, route[0..len])
+        if s.solved == Yes {
+          len = 0
+          for m in s.moves {
+            route[len] = m
+            len += 1
+          }
+          taken = i
+        }
+      }
+      reset(check)
+      break when taken >= 0
+    }
+    break when taken < 0
+    moves.push(taken)
+    current = replace(current, taken, g.walk(current, taken).path)
+  }
+  if !all_gone(current) {
+    // guide's route from here: the last check found it, and replaying it finds it again.
+    let rest = g.guide(current, budget, route[0..len])
+    for m in rest.moves {
+      moves.push(m)
+    }
+  }
+  return Solved(Yes, moves.items(), 0)
 }
 
 // Whether paths is a knot: ropes are left, and a tap of each is refused. A game asks after every
@@ -259,3 +338,22 @@ test "a knot is ropes left and none that can move" {
   assert !h.knotted(gone[0..2])
 }
 
+
+test "a wandered route clears the board, whatever the seed" {
+  let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  rs[0] = rope_a
+  rs[1] = rope_b
+  let g = geo(Board(false, 4, 3, rs[0..2], one_mirror, [], order[0..0]))
+  for seed in 8 {
+    let w = g.wander(some_paths(rs[0..2]), 900, order, seed as u32)
+    assert w.solved == Yes && w.moves.len >= 2
+    // Replayed as a preferred order, it clears the board with no search.
+    let again = g.guide(some_paths(rs[0..2]), 900, w.moves)
+    assert again.solved == Yes && again.nodes == 0
+  }
+  let k = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  k[0] = facing_a
+  k[1] = facing_b
+  let knot = geo(Board(false, 4, 1, k[0..2], [], [], order[0..0]))
+  assert knot.wander(some_paths(k[0..2]), 900, order, 1).solved == No
+}

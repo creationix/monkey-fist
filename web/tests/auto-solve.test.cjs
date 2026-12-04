@@ -14,8 +14,10 @@ test('auto-solve queues a full plan immediately, finishes with zero stars, and p
       assert.equal(await page.locator('.actions').isVisible(), false);
       assert.equal(await page.locator('#notice').isVisible(), false);
       assert.equal(await page.locator('#result').isVisible(), false);
-      assert.deepEqual(await page.evaluate(() => ({ left: G.paths.filter(Boolean).length, taps: G.taps, motions: allMotions().length, advanced: allMotions().some(m => m.progress > 0) })),
-        { left: 0, taps: 0, motions: planned, advanced: false });
+      // A random route out (#22): every tap queued at once, and never shorter than the level's plan.
+      const queued = await page.evaluate(() => ({ left: G.paths.filter(Boolean).length, taps: G.taps, motions: allMotions().length, advanced: allMotions().some(m => m.progress > 0) }));
+      assert.ok(queued.motions >= planned, `${queued.motions} motions for a plan of ${planned}`);
+      assert.deepEqual({ ...queued, motions: 0 }, { left: 0, taps: 0, motions: 0, advanced: false });
       const settle = () => page.evaluate(() => { for (let n = 0; n < 6000 && !G.ended; n++) { update(1 / 60); draw(n / 60); } return G.ended; });
       assert.equal(await settle(), true, 'all queued motions drain without deadlock');
       assert.equal(await page.locator('.hud').isVisible(), true);

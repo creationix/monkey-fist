@@ -342,6 +342,9 @@ void w2c_core_frozen(w2c_core*);
 /* export: 'guide' */
 void w2c_core_guide(w2c_core*);
 
+/* export: 'wander' */
+void w2c_core_wander(w2c_core*, u32);
+
 /* export: 'knotted' */
 u32 w2c_core_knotted(w2c_core*);
 
