@@ -1,6 +1,7 @@
 # Monkey Fist privacy policy
 
-Monkey Fist doesn't collect, store or share any information about you.
+Monkey Fist doesn't collect, store or share any information about you, except
+an email address you choose to send to join the beta.
 
 - **No accounts, no tracking, no ads.** The game has no sign-in, no analytics, no
   advertising and no third-party services.
@@ -12,6 +13,11 @@ Monkey Fist doesn't collect, store or share any information about you.
   web game is downloaded from monkey-fist.creationix.com like any web page, and
   then works offline; the server sees the requests any website sees, and keeps
   nothing about you.
+- **Joining the beta.** If you ask to test the iPhone, iPad or Android app before
+  it's in the stores, the form on the home page sends your email address to the
+  site's server. Only the developer can read it, and it's used only to add you to
+  the test in TestFlight or Google Play and to write to you about it. It's never
+  shared or sold. To have it removed, email tim@creationix.com.
 - **Sharing is up to you.** "Copy set link" copies a link to a custom level set to
   your clipboard. Nothing is sent unless you paste it somewhere.
 
@@ -19,4 +25,4 @@ Monkey Fist is suitable for all ages and collects nothing from children.
 
 Questions: tim@creationix.com.
 
-Last updated 2 December 2026.
+Last updated 3 December 2026.
