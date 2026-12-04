@@ -156,7 +156,7 @@ void main() {
     final game = await open(12);
     final tools = <String, Object?>{'par': game.par};
     // A rope the rules won't move: tapping it costs a tap and bounces it back.
-    final blocked = List.generate(game.paths.length, (i) => i).where((i) => game.paths[i] != null && game.geo.tap(game.paths, i) == null);
+    final blocked = List.generate(game.paths.length, (i) => i).where((i) => game.paths[i] != null && game.rules.tap(game.paths, i) == null);
     if (blocked.isNotEmpty) {
       await tapRope(game, blocked.first);
       tools['afterBlockedTap'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft};
