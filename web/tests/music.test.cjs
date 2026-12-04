@@ -5,7 +5,7 @@ const { SONGS, ARRANGEMENTS, THINKING, melodyNote, createMusicPlayer } = require
 
 function audioClock() {
   const oscillators = [], gains = [], sources = [], nodes = [], buffers = [];
-  const param = value => ({ value, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime(v) { this.value = v; }, exponentialRampToValueAtTime(v) { this.value = v; }, cancelScheduledValues() {} });
+  const param = value => ({ value, setValueAtTime(v) { this.value = v; }, setValueCurveAtTime(c) { this.value = c.at(-1); }, linearRampToValueAtTime(v) { this.value = v; }, exponentialRampToValueAtTime(v) { this.value = v; }, cancelScheduledValues() {} });
   const node = () => { const n = { connect() {}, disconnect() { n.disconnected = true; } }; nodes.push(n); return n; };
   const source = () => { const n = Object.assign(node(), { start(t) { n.started = t; }, stop(t) { n.stopped = t; } }); sources.push(n); return n; };
   const context = {
@@ -135,4 +135,32 @@ test('a drift pass is lighter, and the music eases back while the player thinks'
   player.activity(); run(48 * bar + THINKING + 5 * bar, 48 * bar + THINKING + 8 * bar, false);
   assert.equal(player.state.calm, 0, 'a tap brings the music back within two bars');
   player.dispose();
+});
+
+test('a won level fades the song out as it plays on, then stops it (issue #21)', () => {
+  const { context, destination, oscillators, gains, advance } = audioClock(), player = createMusicPlayer(context, destination);
+  player.setLevel(2); player.setEnabled(true);
+  for (let t = 0; t <= 2; t += .08) { advance(t); player.tick(t); }
+  const bus = gains[0], ramps = [];
+  bus.gain.setValueCurveAtTime = (curve, at, seconds) => ramps.push({ curve, at, seconds });
+  player.fadeOut(1.6);
+  assert.equal(player.state.enabled, false);
+  const [{ curve, at, seconds }] = ramps, from = bus.gain.value;
+  assert.deepEqual([at, seconds, curve[0]], [context.currentTime, 1.6, Math.fround(from)]);
+  assert.ok(curve.at(-1) < 1e-6, 'it ends silent');
+  assert.ok(Math.abs(curve[31] / from - .5) < .05, 'about half volume halfway');
+  // Halfway through the fade, new notes are still being scheduled.
+  const before = oscillators.length;
+  for (let t = 2.08; t <= 2.8; t += .08) { advance(t); player.tick(t); }
+  assert.ok(oscillators.length > before, 'the song should keep playing while it fades');
+  // Muting during the fade changes nothing; once it ends, nothing new starts.
+  player.setEnabled(false);
+  for (let t = 2.88; t <= 4; t += .08) { advance(t); player.tick(t); }
+  const after = oscillators.length;
+  for (let t = 4.08; t <= 5; t += .08) { advance(t); player.tick(t); }
+  assert.equal(oscillators.length, after);
+  assert.ok(bus.disconnected || player.state.voices === 0);
+  // The next level starts its song as usual.
+  player.setLevel(3); player.setEnabled(true); player.tick(5.1);
+  assert.ok(oscillators.length > after);
 });

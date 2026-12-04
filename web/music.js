@@ -96,7 +96,7 @@
   }
 
   function createMusicPlayer(context, destination) {
-    let enabled = false, selected = SONGS[0], level = 1, step = 0, nextTime = 0, bus = null, lastActive = 0, calm = 0;
+    let enabled = false, selected = SONGS[0], level = 1, step = 0, nextTime = 0, bus = null, lastActive = 0, calm = 0, fadeEnd = 0;
     let audibleChord = selected.chords[0], chordQueue = [], noiseBuffer = null;
     const MAX_VOICES = 96;
 
@@ -238,7 +238,7 @@
     }
     function select(n, time) {
       level = Math.max(1, n | 0); selected = SONGS[(level - 1) % SONGS.length];
-      retire(time); step = 0; nextTime = time; chordQueue = []; audibleChord = selected.chords[0]; lastActive = time; calm = 0;
+      retire(time); fadeEnd = 0; step = 0; nextTime = time; chordQueue = []; audibleChord = selected.chords[0]; lastActive = time; calm = 0;
       if (enabled) bus = makeBus(time);
     }
 
@@ -248,10 +248,21 @@
         value = !!value; if (enabled === value) return;
         enabled = value;
         if (!enabled) retire(context.currentTime, .08);
-        else { step = 0; nextTime = context.currentTime + .05; chordQueue = []; audibleChord = selected.chords[0]; bus = makeBus(nextTime); }
+        else { retire(context.currentTime, .08); fadeEnd = 0; step = 0; nextTime = context.currentTime + .05; chordQueue = []; audibleChord = selected.chords[0]; bus = makeBus(nextTime); }
+      },
+      // A level won: the song plays on as it fades out, instead of stopping (issue #21).
+      fadeOut(seconds = 1.6) {
+        const time = context.currentTime;
+        if (!enabled || !bus || context.state !== 'running') return this.setEnabled(false);
+        enabled = false; fadeEnd = time + seconds;
+        const gain = bus.gain.gain;
+        // Eased at both ends (cos², half volume halfway through), so it never seems to drop all at once.
+        const from = gain.value, curve = new Float32Array(64).map((_, i) => from * Math.cos(Math.PI / 2 * i / 63) ** 2);
+        gain.cancelScheduledValues(time); gain.setValueCurveAtTime(curve, time, seconds);
       },
       tick(now = context.currentTime) {
-        if (!enabled || context.state !== 'running') return;
+        if (fadeEnd && now >= fadeEnd) { retire(now, .02); fadeEnd = 0; }
+        if (!(enabled || fadeEnd) || context.state !== 'running') return;
         if (!bus) bus = makeBus(now + .05);
         if (nextTime < now) nextTime = now + .05;
         while (nextTime < now + .25) { nextTime += schedule(nextTime); step++; }

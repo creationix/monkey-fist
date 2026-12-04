@@ -166,7 +166,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _finished(int stars) {
-    widget.audio.music.pause();
+    widget.audio.music.fadeOut();
     final g = game!;
     final opened = widget.progress.record(index, g.taps, stars, code: code);
     WidgetsBinding.instance.addPostFrameCallback(
