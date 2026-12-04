@@ -29,7 +29,7 @@ Every level is a tangle of braided ropes on a square or hexagonal grid. Tap a
 rope and it slides out along its path, unless another rope is in the way. Find
 the right order, and clear the board in as few taps as you can.
 
-- 120 Journey levels in 12 chapters, from three ropes to boards of nearly forty.
+- 120 Journey levels in 12 chapters, from three ropes to boards of more than forty.
 - Mirrors that turn a sliding rope, and springs that send it back.
 - Earn up to three stars on each level by matching its par.
 - Custom sets: choose the grid, the size and the difficulty, and play a new set
