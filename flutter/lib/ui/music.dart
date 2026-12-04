@@ -25,7 +25,10 @@ class MusicPlayer with WidgetsBindingObserver {
   void Function()? onChord;
 
   static List<int> _songChord(int level, int bar) =>
-      ((musicSongs[(level - 1) % musicSongs.length] as Map<String, dynamic>)['chords'][bar % 4] as List).cast<int>();
+      ((musicSongs[(level - 1) % musicSongs.length]
+                  as Map<String, dynamic>)['chords'][bar % 4]
+              as List)
+          .cast<int>();
 
   void _setChord(int level, int bar) {
     final next = SfxChord.notes(_songChord(level, bar));
@@ -88,14 +91,40 @@ class MusicPlayer with WidgetsBindingObserver {
     _stop();
   }
 
+  /// A level won: the song plays on as its volume falls to silence over
+  /// [over], then stops, instead of cutting off (issue #21). Starting a level,
+  /// pausing or leaving the app during the fade ends it at once.
+  void fadeOut({Duration over = const Duration(milliseconds: 1600)}) {
+    _playing = false;
+    if (!_running) return;
+    unawaited(_fade(_epoch, over));
+  }
+
+  Future<void> _fade(int id, Duration over) async {
+    const steps = 32;
+    final start = _volume;
+    for (var i = 1; i <= steps; i++) {
+      await Future<void>.delayed(over ~/ steps);
+      if (!_running || id != _epoch) return;
+      // Squared, so it falls like a slow turn of the volume knob, not a ramp
+      // that seems to hold and then drop.
+      final left = 1 - i / steps;
+      try {
+        await _channel.invokeMethod<void>('volume', {
+          'id': id,
+          'volume': start * left * left,
+        });
+      } catch (_) {
+        /* Audio remains optional. */
+      }
+    }
+    if (id == _epoch) _stop();
+  }
+
   void activity() => _activity.reset();
 
   void _sync() {
-    if (_playing &&
-        _foreground &&
-        setting != 'off' &&
-        !_running &&
-        supported) {
+    if (_playing && _foreground && setting != 'off' && !_running && supported) {
       _running = true;
       unawaited(_run(++_epoch, _level));
     }

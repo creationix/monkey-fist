@@ -136,3 +136,28 @@ test('a drift pass is lighter, and the music eases back while the player thinks'
   assert.equal(player.state.calm, 0, 'a tap brings the music back within two bars');
   player.dispose();
 });
+
+test('a won level fades the song out as it plays on, then stops it (issue #21)', () => {
+  const { context, destination, oscillators, gains, advance } = audioClock(), player = createMusicPlayer(context, destination);
+  player.setLevel(2); player.setEnabled(true);
+  for (let t = 0; t <= 2; t += .08) { advance(t); player.tick(t); }
+  const bus = gains[0], ramps = [];
+  bus.gain.exponentialRampToValueAtTime = (v, at) => ramps.push([v, at]);
+  player.fadeOut(1.6);
+  assert.equal(player.state.enabled, false);
+  assert.deepEqual(ramps, [[.001, context.currentTime + 1.6]]);
+  // Halfway through the fade, new notes are still being scheduled.
+  const before = oscillators.length;
+  for (let t = 2.08; t <= 2.8; t += .08) { advance(t); player.tick(t); }
+  assert.ok(oscillators.length > before, 'the song should keep playing while it fades');
+  // Muting during the fade changes nothing; once it ends, nothing new starts.
+  player.setEnabled(false);
+  for (let t = 2.88; t <= 4; t += .08) { advance(t); player.tick(t); }
+  const after = oscillators.length;
+  for (let t = 4.08; t <= 5; t += .08) { advance(t); player.tick(t); }
+  assert.equal(oscillators.length, after);
+  assert.ok(bus.disconnected || player.state.voices === 0);
+  // The next level starts its song as usual.
+  player.setLevel(3); player.setEnabled(true); player.tick(5.1);
+  assert.ok(oscillators.length > after);
+});
