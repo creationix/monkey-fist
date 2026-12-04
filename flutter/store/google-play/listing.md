@@ -13,7 +13,7 @@ version's GitHub release has `monkey-fist-X.Y.Z.aab`).
   makes the account a trader under the EU's Digital Services Act: its address,
   phone and email show on EU listings.
 - **Category:** Puzzle. **Tags:** Puzzle, Logic, Casual.
-- **Website:** https://monkey-fist.creationix.com/web/
+- **Website:** https://monkey-fist.creationix.com/
 - **Email** (shown on the listing): tim@creationix.com
 - **Privacy policy:** https://monkey-fist.creationix.com/privacy.md
 
@@ -46,7 +46,8 @@ same for everyone, and Custom sets have no end.
 - **App icon:** `icon-512.png` (512 x 512).
 - **Feature graphic:** `feature-graphic.png` (1024 x 500).
 - **Phone screenshots:** `phone-1.png` to `phone-5.png`: the levels screen,
-  levels 15, 80 and 120, and a result.
+  levels 15 (square), 50 (hex) and 120, and a result: from
+  `flutter/integration_test/play_test.dart` on a Pixel 8 Pro.
 
 ## App content (Policy → App content)
 
