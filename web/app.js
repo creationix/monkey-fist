@@ -180,15 +180,18 @@ function seekPlan(prefer = [], wantHint = false) {
     guideWorker?.terminate(); guideWorker = null; G.solving = false;
     G.plan = answer.moves; G.lost = answer.solved === false;
     if (answer.solved === true) G.frozen = new Set();
-    if (G.lost) { sfx.bump(); notice('Knotted. Undo or restart.'); } hud();
+    if (G.lost) { sfx.bump(); notice('Knotted. Undo or restart.'); }
+    // The search ran out before it found a way out or proved there's none (#23). A hint or an auto-solve waiting on it says its own.
+    else if (answer.solved !== true) notice('Possibly knotted. Undo if you’re stuck.');
+    hud();
     if (G.autoSolveRequested) {
       G.autoSolveRequested = false; hud();
-      if (G.plan.length) autoSolve(); else notice(G.lost ? 'Knotted. Undo or restart.' : 'No route found yet. Try again.');
+      if (G.plan.length) autoSolve(); else notice(G.lost ? 'Knotted. Undo or restart.' : 'Possibly knotted. Undo or restart.');
       return;
     }
     if (G.hintRequested) {
       G.hintRequested = false;
-      if (G.plan.length) hint(); else notice(G.lost ? 'Knotted. Try undo.' : 'No route found yet. Try undo.');
+      if (G.plan.length) hint(); else notice(G.lost ? 'Knotted. Try undo.' : 'Possibly knotted. Try undo.');
     }
   };
   guideWorker = startWorker({ type: 'guide', level, paths, prefer }, data => done(data.solution || { solved: null, moves: [] }),

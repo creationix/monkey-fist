@@ -507,23 +507,30 @@ class GameState {
     // Knotted only while no rope can move, after any move, the game's own too:
     // one set while ropes were in flight must not outlast them.
     lost = rules.knotted(paths);
+    bool? found = true;
     if (!m.automatic && !auto && !lost && plan.isEmpty) {
-      _seekPlan(previousPlan.where((k) => paths[k] != null).toList());
+      found = _seekPlan(previousPlan.where((k) => paths[k] != null).toList());
+      lost = found == false; // proven: no way out, as on the web
     }
     _refreshFrozen();
     _featuresDirty = true;
     if (lost && !wasLost) {
       sfx(Sfx.bump, 0);
       _say('Knotted. Undo or restart.');
+    } else if (found == null) {
+      // The search ran out before it found a way out or proved there's none (#23).
+      _say('Possibly knotted. Undo if you’re stuck.');
     }
   }
 
   /// A route from here, the preferred order first, by the core's guide: the
   /// same search for a hint, an auto-solve and after a move. Fast enough to run
-  /// synchronously on a tap.
-  void _seekPlan([List<int> prefer = const []]) {
+  /// synchronously on a tap. Whether it found one: false when there's provably
+  /// none, null when the search ran out first.
+  bool? _seekPlan([List<int> prefer = const []]) {
     final g = rules.guide(paths, prefer);
     if (g.solved == true) plan = g.moves;
+    return g.solved;
   }
 
   void _refreshFrozen() {
@@ -557,9 +564,9 @@ class GameState {
   void showHint() {
     if (!canHint) return;
     if (plan.isEmpty) {
-      _seekPlan();
+      if (_seekPlan() == false) lost = true;
       if (plan.isEmpty) {
-        _say('No route found.');
+        _say(lost ? 'Knotted. Try undo.' : 'Possibly knotted. Try undo.');
         return;
       }
     }
@@ -587,10 +594,10 @@ class GameState {
     final w = rules.wander(paths, plan, math.Random().nextInt(1 << 31));
     var p = w.solved == true ? w.moves : <int>[];
     if (p.isEmpty || !rules.replay(p, paths)) {
-      _seekPlan();
+      if (_seekPlan() == false) lost = true;
       p = List<int>.of(plan);
       if (p.isEmpty) {
-        _say('No route found.');
+        _say(lost ? 'Knotted. Undo or restart.' : 'Possibly knotted. Undo or restart.');
         return;
       }
     }
