@@ -1,4 +1,4 @@
-<!-- From https://revision.studio/usage.md, version 186fe1ae. -->
+<!-- From https://revision.studio/usage.md, version 9d81aec8. -->
 ## Live preview
 
 This repository is served by revision, https://revision.studio: each save is live at a URL within a second, and each push is a deploy that stays up.
@@ -55,10 +55,45 @@ any pushed commit at `<project>--<first 7 characters of its id>.revision.site`. 
 `v1.0` is `--v1-0`. Deploys stay up without the agent. Main can also be served at a domain of the user's own: they add it on the project's page in the dashboard,
 https://revision.studio/dashboard, which says what DNS records to set.
 
+A project whose code is on GitHub can deploy from there, with no second push: the user links it to the repository on its page in the
+dashboard and adds the webhook it shows to the repository's settings. A private repository also needs a read-only token, which the user
+makes at https://github.com/settings/personal-access-tokens/new ("Only select repositories", the one repository, Contents: Read-only) and pastes into the page, not into
+chat. Deploys stop when it expires, until a new one is saved there. Then every push to GitHub, of any branch or tag, is fetched and
+served as a push to `revision` would be, and a branch deleted there is deleted here. Pushing to `revision` still works too: GitHub's
+pushes then only move a branch forward from it. Where the two have gone different ways, revision keeps its own, and the project's page
+says so, until GitHub has what was pushed here too. Check `x-revision-commit` as above to see it's live: a delivery takes a few seconds.
+
+- The webhook's secret is the user's to handle. Never ask for it in chat, and don't run a command that prints it: whatever's in your
+  context or a `!` command's output is kept in the transcript. The project's page shows a `gh` command the user runs themselves,
+  which reads the secret from the clipboard. To change only the secret of a webhook that exists, it's
+  `gh api -X PATCH repos/<owner>/<repo>/hooks/<id>/config -f "secret=$(pbpaste)"`: a PATCH of `hooks/<id>` itself replaces the
+  whole config, and fails with "url cannot be blank".
+- Only the push event is needed: a branch deleted on GitHub comes as a push, with `"deleted": true`.
+- To see it work: `gh api repos/<owner>/<repo>/hooks/<id>/deliveries` shows each delivery, a ping answered 200 and a push 202.
+  Then `curl -sI <address> | grep x-revision-commit` matches the branch's head on GitHub.
+- Once it's linked, the agent says "deploys from GitHub" when it starts. Push to GitHub alone, and change any "push to `revision`"
+  step in `AGENTS.md` to say so.
+
 ### What's served
 
 Every file git doesn't ignore, to anyone with the address: `AGENTS.md`, `.gitignore`, the SQL, all of it. Keep logs, secrets and build output out of the
-repository, or ignored. A symbolic link is served as what it leads to, if that's inside the repository.
+repository, or ignored. A symbolic link is served as what it leads to, if that's inside what's served.
+
+### revision-config.json
+
+Optional, at the repository's root, and read from each commit, so each branch has its own:
+
+```json
+{ "root": "site", "sql": "db", "migrations": ["CREATE TABLE notes (text TEXT NOT NULL)"] }
+```
+
+- `root`: the folder that's served, as the address's root: `site/index.html` is `/`. Nothing outside it is served. Without it, the whole repository is.
+- Revision's own files are in that folder: `_head.html`, `_layout.html`, and `_sql/`. `sql` puts `actions/` and `migrations/` in another folder of the
+  repository, such as `db`, which then isn't served.
+- `migrations`: the migrations themselves, as a list of SQL statements, in place of `migrations/*.sql`. Each runs once, in order. As with files,
+  add to the end; never change or remove one that's been pushed.
+- An option revision doesn't know, a folder that isn't there, or JSON that doesn't parse stops every page with a 500 that says what's wrong,
+  so a misspelt one is never silently ignored.
 
 ## What always holds
 
@@ -107,6 +142,10 @@ output tracked in `encantis/dist/` and `encantis/c/`; `encantis/build.sh` builds
   shows README.md. The web app's manifest scope is `web/`, so the installed
   app opens straight to the game.
 - `web/encantis` is a symlink to `../encantis`, which revision follows.
+- Deploys come from GitHub: the revision project is linked to the repository, so
+  `git push origin <branch>` deploys it (main is the published game), and a
+  branch deleted on GitHub is deleted on revision, preview and all. Don't push
+  to `revision`.
 - The game is published only on revision (no GitHub Pages). Offline support is
   revision's worker, registered at the end of `web/app.js` with a skip list for
   tests and docs. Asset URLs carry no `?v=` numbers: revision's caching works by
@@ -116,6 +155,6 @@ output tracked in `encantis/dist/` and `encantis/c/`; `encantis/build.sh` builds
   keeping the level's progress.
 - Releases: `tools/release.sh X.Y.Z` sets one version for the web game and the
   native apps (`flutter/pubspec.yaml`), commits, tags `vX.Y.Z` and pushes both
-  remotes. The web settings show revision's `<meta name="release">` (`v1.0.0`,
+  to GitHub, which deploys them. The web settings show revision's `<meta name="release">` (`v1.0.0`,
   `v1.0.0+3` past it, `dev` otherwise). Build numbers are the commit count, in
   CI and locally. Don't edit the version by hand.

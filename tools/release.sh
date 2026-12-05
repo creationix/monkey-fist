@@ -4,7 +4,7 @@
 #   tools/release.sh 1.1.0
 #
 # Sets the version in flutter/pubspec.yaml, commits "Release 1.1.0", tags v1.1.0,
-# and pushes main and the tag together to revision and GitHub. revision tells
+# and pushes main and the tag to GitHub, which revision deploys from. revision tells
 # every page of a deploy its release from the tags (<meta name="release">:
 # v1.1.0, or v1.1.0+3 three commits later), which the web settings show, and
 # serves the tag at https://monkey-fist--v1-1-0.revision.site/web/ for good.
@@ -31,5 +31,5 @@ git commit -qa -m "Release $version" -m "Web and native: Monkey Fist $version, b
 
 $RELEASE_TRAILER}"
 git tag -a "v$version" -m "Monkey Fist $version"
-for remote in revision origin; do git push "$remote" main "v$version"; done
+git push origin main "v$version"
 echo "Released $version (build $build): https://monkey-fist--v$(echo "$version" | tr . -).revision.site/web/"

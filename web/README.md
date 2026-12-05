@@ -271,8 +271,8 @@ install action. Installed play supports both portrait and landscape.
 The game is this folder (`web/` in the repository), and it runs on revision, not a
 local server: revision's live session serves the working tree at
 `https://monkey-fist---<id>.revision.site/web/` as you save, a pushed branch is at
-`https://monkey-fist--<branch>.revision.site/web/`, and `git push revision main`
-publishes https://monkey-fist.creationix.com/web/ (also at
+`https://monkey-fist--<branch>.revision.site/web/`, and main, pushed to GitHub,
+is published at https://monkey-fist.creationix.com/web/ (also at
 `monkey-fist.revision.site`). `encantis` here links to the
 repository's `encantis/` folder, which holds the generator the game loads
 (`dist/core.wasm`). Revision also serves the service worker (at `/_revision/`) that

@@ -50,8 +50,8 @@ branches. The generator was in MoonBit before Encantis; it is in the history, an
 Encantis port's working branch, with its checks against the JS, is
 `claude/moonbit-port`.
 
-The web game is published on [revision](https://revision.studio): `git push revision main`
-serves it at https://monkey-fist.creationix.com/web/, its own domain (also
+The web game is published on [revision](https://revision.studio), which deploys each push
+to GitHub: main is served at https://monkey-fist.creationix.com/web/, its own domain (also
 https://monkey-fist.revision.site/web/; see AGENTS.md). Releases are
 tagged with `tools/release.sh`, one version for the web game and the native apps
 (see [flutter/README.md](flutter/README.md#versions)). Workflows in
