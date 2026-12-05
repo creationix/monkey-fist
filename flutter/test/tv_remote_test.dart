@@ -13,6 +13,15 @@ import 'package:monkey_fist/ui/game_screen.dart';
 import 'package:monkey_fist/ui/theme.dart';
 
 void main() {
+  test('a held arrow steps faster and faster, to a floor', () {
+    final steps = [for (var k = 0; k < 30; k++) holdStep(k).inMilliseconds];
+    expect(steps.first, 350);
+    for (var k = 1; k < steps.length; k++) {
+      expect(steps[k], lessThanOrEqualTo(steps[k - 1]));
+    }
+    expect(steps.last, 70);
+  });
+
   testWidgets('a remote plays the board and reaches the controls', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -47,6 +56,15 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
     expect(game.taps, 1);
     expect(ring(), findsNothing, reason: 'the board shows its focus as the chosen rope');
+
+    // Held, an arrow never carries off the board.
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
+    for (var k = 0; k < 60; k++) {
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowLeft);
+    expect(FocusManager.instance.primaryFocus, board);
 
     // Left past the last rope that way, focus moves to the controls left of the board.
     final (px, _, _, _) = game.panel() as (double, double, double, double);

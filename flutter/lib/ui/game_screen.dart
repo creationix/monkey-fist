@@ -20,6 +20,11 @@ import 'board_painter.dart';
 import 'theme.dart';
 import 'settings_screen.dart';
 
+/// The wait before a held arrow's next step on the board: 350 ms for the first,
+/// then each a little shorter, down to 70 ms.
+Duration holdStep(int steps) =>
+    Duration(milliseconds: steps == 0 ? 350 : math.max(70, (250 * math.pow(.85, steps - 1)).round()));
+
 const Map<String, double> moveSpeeds = {'slow': .5, 'normal': 1, 'fast': 2};
 
 /// The puzzle in progress. Levels keeps it while the player looks at the list,
@@ -100,6 +105,17 @@ class _GameScreenState extends State<GameScreen>
     }[k];
     if (dir != null) {
       if (g.ended || g.auto) return KeyEventResult.ignored;
+      // Held, it steps after a pause and then faster and faster (holdStep).
+      // It never carries off the board: only a fresh press leaves it.
+      if (e is KeyRepeatEvent) {
+        if (e.timeStamp - _lastStep < holdStep(_steps)) return KeyEventResult.handled;
+        if (g.select(dir.$1, dir.$2)) setState(() {});
+        _lastStep = e.timeStamp;
+        _steps++;
+        return KeyEventResult.handled;
+      }
+      _lastStep = e.timeStamp;
+      _steps = 0;
       final moved = g.selected < 0 ? g.select(0, 0) : g.select(dir.$1, dir.$2);
       if (moved) setState(() {});
       return moved ? KeyEventResult.handled : KeyEventResult.ignored;
@@ -111,6 +127,9 @@ class _GameScreenState extends State<GameScreen>
     }
     return KeyEventResult.ignored;
   }
+
+  Duration _lastStep = Duration.zero;
+  int _steps = 0; // steps taken by this hold
 
   static final _taps = {
     LogicalKeyboardKey.select,
