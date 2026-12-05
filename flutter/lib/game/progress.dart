@@ -14,7 +14,10 @@ import '../core/engine.dart';
 class Best {
   final int taps;
   final int stars;
-  const Best(this.taps, this.stars);
+
+  /// Cleared under par: par is the best route the generator found, not always the least.
+  final bool crown;
+  const Best(this.taps, this.stars, {this.crown = false});
 }
 
 class Progress extends ChangeNotifier {
@@ -97,7 +100,11 @@ class Progress extends ChangeNotifier {
     if (j['version'] != gridVersion) return;
     Map<int, Best> readScores(Map s) => {
       for (final e in s.entries)
-        int.parse(e.key as String): Best(e.value['taps'] as int, e.value['stars'] as int),
+        int.parse(e.key as String): Best(
+          e.value['taps'] as int,
+          e.value['stars'] as int,
+          crown: e.value['crown'] == true,
+        ),
     };
     final all = j['sets'];
     if (all is Map) {
@@ -111,11 +118,11 @@ class Progress extends ChangeNotifier {
   }
 
   /// Record a finished level. Returns the number of chapters newly opened.
-  int record(int index, int taps, int stars, {String code = journeyCode}) {
+  int record(int index, int taps, int stars, {String code = journeyCode, bool crown = false}) {
     final scores = scoresFor(code);
     final old = scores[index];
     if (old == null || stars > old.stars || (stars == old.stars && taps < old.taps)) {
-      scores[index] = Best(taps, stars);
+      scores[index] = Best(taps, stars, crown: crown);
     }
     final previous = chaptersFor(code);
     if (code == journeyCode) chapterSets[code] = journeyUnlock(previous, index);
@@ -145,7 +152,11 @@ class Progress extends ChangeNotifier {
           for (final s in sets.entries)
             if (s.value.isNotEmpty)
               s.key: {
-                for (final e in s.value.entries) '${e.key}': {'taps': e.value.taps, 'stars': e.value.stars},
+                for (final e in s.value.entries) '${e.key}': {
+                  'taps': e.value.taps,
+                  'stars': e.value.stars,
+                  if (e.value.crown) 'crown': true,
+                },
               },
         },
       }),

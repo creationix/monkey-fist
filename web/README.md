@@ -163,8 +163,9 @@ Scoring counts player taps. Blocked taps and each of the three undos cost one;
 a hint costs one. Once everything can leave, remaining releases are automatic
 and free. Par is a replay-verified target; where the bounded search does not
 finish, it is the best known solution rather than a proven optimum. Three stars means par
-or better, two means within two taps, and one means completion. There is no hard
-tap budget.
+or better, two means within two taps, and one means completion. Fewer taps than
+par also earns a crown, with its own fanfare, kept with the level's best score.
+There is no hard tap budget.
 
 Small boards stay centered with zoom and panning disabled. On larger boards,
 scroll or pinch to zoom, drag to explore the overflowing area, and press **Fit**

@@ -182,6 +182,7 @@ void _win(int stars, void Function(double, double, int, double, {double delay, d
     [(0.0, 1.0), (0.12, 1.125), (0.24, 1.25), (0.42, 1.5), (0.74, 2.0)],
     [(0.0, 1.0), (0.09, 1.25), (0.18, 1.5), (0.32, 2.0), (0.46, 1.5), (0.61, 2.0)],
   ];
+  // 4 is a crown, under par: the three-star fanfare, then a rising sparkle and a bright chord.
   final phrase = phrases[stars.clamp(1, 3)];
   final root = bass * 4;
   final end = phrase.last.$1;
@@ -207,6 +208,16 @@ void _win(int stars, void Function(double, double, int, double, {double delay, d
       tone(root, .95, 0, .045, delay: end, attack: .025);
       tone(root * 2.5, .95, 1, .065, delay: end, attack: .025);
       tone(root * 3, .95, 0, .05, delay: end, attack: .03);
+  }
+  if (stars == 4) {
+    final at = end + .3;
+    for (final (i, ratio) in [1.25, 1.5, 2.0, 2.5, 3.0].indexed) {
+      tone(root * ratio, .22, 1, .06, delay: at + i * .065, attack: .006);
+    }
+    for (final (ratio, gain) in [(1.0, .06), (1.5, .05), (2.0, .045), (2.5, .035), (3.0, .025)]) {
+      tone(root * ratio, 1.2, 0, gain, delay: at + .34, attack: .02);
+    }
+    tone(bass * 2, 1.1, 0, .08, delay: at + .34, attack: .03);
   }
 }
 
