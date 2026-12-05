@@ -89,15 +89,19 @@ export func guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> So
 // the best one (issue #22 of Monkey Fist): a hint is its first move, and an auto-solve
 // plays it all. Each move is a rope picked at random, among all those whose tap is allowed (it
 // moves something) and leaves a position guide still clears. The route guide found last is its
-// preferred order for the next check, so most checks replay it and search nothing. After twice
-// as many moves as ropes, or when no tap keeps a route, guide's own route finishes. When paths
-// has no route, guide's answer. The moves are in the caller's scope.
-export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed: u32) -> Solved {
+// preferred order for the next check, so most checks replay it and search nothing, and a check
+// that must search gets a few nodes a rope: a way out is found in about one, and on a large board
+// a full budget for each move that has none took most of a second. After steps
+// random moves (twice as many as ropes when steps is negative; a hint needs only one), or when no
+// tap keeps a route, guide's own route finishes. When paths has no route, guide's answer. The
+// moves are in the caller's scope.
+export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed: u32, steps: i32) -> Solved {
   let n = paths.len
   let room = if budget < 0 { 1 } else { budget as u32 + 1 }
   let first = g.guide(paths, budget, prefer)
   return first when first.solved != Yes
-  let limit = 2 * n
+  let limit = if steps < 0 { 2 * n } else { (steps as u32).min(2 * n) }
+  let check_budget = if budget < 0 { (8 * n + 200) as i32 } else { budget.min((8 * n + 200) as i32) }
   let moves = vec(i32, limit + room + 1)  // reserve: the random moves, then guide's route
   let scope = mark()
   defer reset(scope)
@@ -132,7 +136,7 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
       let check = mark()
       let st = g.walk(current, i)
       if st.event != Refused {
-        let s = g.guide(replace(current, i, st.path), budget, route[0..len])
+        let s = g.guide(replace(current, i, st.path), check_budget, route[0..len])
         if s.solved == Yes {
           len = 0
           for m in s.moves {
@@ -346,7 +350,7 @@ test "a wandered route clears the board, whatever the seed" {
   rs[1] = rope_b
   let g = geo(Board(false, 4, 3, rs[0..2], one_mirror, [], order[0..0]))
   for seed in 8 {
-    let w = g.wander(some_paths(rs[0..2]), 900, order, seed as u32)
+    let w = g.wander(some_paths(rs[0..2]), 900, order, seed as u32, -1)
     assert w.solved == Yes && w.moves.len >= 2
     // Replayed as a preferred order, it clears the board with no search.
     let again = g.guide(some_paths(rs[0..2]), 900, w.moves)
@@ -356,5 +360,5 @@ test "a wandered route clears the board, whatever the seed" {
   k[0] = facing_a
   k[1] = facing_b
   let knot = geo(Board(false, 4, 1, k[0..2], [], [], order[0..0]))
-  assert knot.wander(some_paths(k[0..2]), 900, order, 1).solved == No
+  assert knot.wander(some_paths(k[0..2]), 900, order, 1, -1).solved == No
 }

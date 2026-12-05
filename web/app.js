@@ -321,7 +321,7 @@ function hint() {
   }
   if (G.hint >= 0 && G.hintTime > 0) { G.hintTime = 3; focusRope(G.hint); return; }
   // The first move of a random way out, as auto-solve plays, not the level's best (#22).
-  const route = rules.wander(G.level, G.paths, G.plan, Math.random() * 2 ** 31);
+  const route = rules.wander(G.level, G.paths, G.plan, Math.random() * 2 ** 31, 1);
   G.hint = route.solved && route.moves.length ? route.moves[0] : G.plan[0]; G.hintTime = 3; G.taps += 1; G.combo = 0; G.assisted.add(G.hint); focusRope(G.hint); sfx.hint(); notice('Hint · +1 tap'); hud();
 }
 function autoSolve() {

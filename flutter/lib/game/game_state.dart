@@ -566,7 +566,7 @@ class GameState {
       return;
     }
     // The first move of a random way out, as auto-solve plays, not the level's best (#22).
-    final w = rules.wander(paths, plan, math.Random().nextInt(1 << 31));
+    final w = rules.wander(paths, plan, math.Random().nextInt(1 << 31), steps: 1);
     hint = w.solved == true && w.moves.isNotEmpty ? w.moves[0] : plan[0];
     hintTime = 3;
     _focus(hint);

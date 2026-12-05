@@ -59,7 +59,7 @@ CORE_FFI_API uint32_t core_all_free(core_ffi* p);
 CORE_FFI_API uint32_t core_replay(core_ffi* p);
 CORE_FFI_API void core_frozen(core_ffi* p);
 CORE_FFI_API void core_guide(core_ffi* p);
-CORE_FFI_API void core_wander(core_ffi* p, uint32_t a0);
+CORE_FFI_API void core_wander(core_ffi* p, uint32_t a0, uint32_t a1);
 CORE_FFI_API uint32_t core_knotted(core_ffi* p);
 CORE_FFI_API void core_features(core_ffi* p, uint32_t a0);
 CORE_FFI_API double core_bench_casual(core_ffi* p, uint32_t a0);

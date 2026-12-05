@@ -12,7 +12,7 @@
 //   all_free(), replay()    whether every rope left can leave; whether the input's moves clear the board
 //   frozen()                the ropes in the input's position that can never move again
 //   guide()                 a plan from the input's position, searched as far for a hint as a solve
-//   wander(seed)            a random route from the input's position, for an auto-solve
+//   wander(seed, steps)     a random route from the input's position, for hints and auto-solve
 //   knotted()               whether the input's position is a knot (no rope can move)
 //   features(budget)        the features in reach from the input's position
 //   bench_casual(games), bench_par(), bench_solve(budget)    on the current level
@@ -46,7 +46,7 @@ import "./gen" (
   "replay" func gen_replay() -> i32
   "frozen" func gen_frozen()
   "guide" func gen_guide()
-  "wander" func gen_wander(seed: i32)
+  "wander" func gen_wander(seed: i32, steps: i32)
   "knotted" func gen_knotted() -> i32
   "features" func gen_features(budget: i32)
   "bench_casual" func gen_bench_casual(games: i32) -> f64
@@ -96,8 +96,8 @@ export func guide() {
   gen_guide()
 }
 
-export func wander(seed: i32) {
-  gen_wander(seed)
+export func wander(seed: i32, steps: i32) {
+  gen_wander(seed, steps)
 }
 
 export func knotted() -> i32 => gen_knotted()
