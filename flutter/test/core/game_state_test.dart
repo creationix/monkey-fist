@@ -140,14 +140,16 @@ void main() {
 
   test('a remote chooses ropes by direction and taps the chosen one', () {
     final g = _start(10, []);
-    double x(int i) => g.screen(g.paths[i]!.last).x;
+    double x() => g.screen(g.cursor!).x;
     expect(g.select(0, 0), isTrue);
+    expect(g.paths[g.selected], contains(g.cursor), reason: 'the cursor is on the chosen rope');
     // Right until there's no rope further right: each step lands further right.
     var steps = 0;
     while (true) {
-      final before = x(g.selected);
+      final before = x(), was = g.selected;
       if (!g.select(1, 0)) break;
-      expect(x(g.selected), greaterThan(before));
+      expect(x(), greaterThan(before));
+      expect(g.selected, isNot(was));
       expect(++steps, lessThan(g.paths.length));
     }
     expect(g.selected, greaterThanOrEqualTo(0), reason: 'kept at the edge');
@@ -163,5 +165,28 @@ void main() {
     expect(g.paths[g.selected], isNotNull);
     g.restart();
     expect(g.selected, -1);
+    expect(g.cursor, isNull);
+  });
+
+  test('every rope can be reached by arrows alone', () {
+    for (final level in [10, 59, 119]) {
+      final g = _start(level, []);
+      final reached = <int>{};
+      // From each rope, every direction: together they must reach every rope.
+      g.select(0, 0);
+      final queue = [(g.selected, g.cursor)];
+      final seen = <String>{};
+      while (queue.isNotEmpty) {
+        final (rope, at) = queue.removeLast();
+        reached.add(rope);
+        for (final (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+          g.selected = rope;
+          g.cursor = at;
+          if (g.select(dx, dy) && seen.add('${g.selected} ${g.cursor}')) queue.add((g.selected, g.cursor));
+        }
+      }
+      final ropes = [for (var i = 0; i < g.paths.length; i++) if (g.paths[i] != null) i];
+      expect(reached, containsAll(ropes), reason: 'level ${level + 1}');
+    }
   });
 }

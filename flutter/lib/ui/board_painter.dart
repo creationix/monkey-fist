@@ -286,7 +286,13 @@ class BoardPainter extends CustomPainter {
     }
     // Texture coordinates start at the moving tail; the weave moves with the rope.
     final moving = move != null && !move.waiting;
-    if (g.hint == i || g.selected == i) {
+    if (g.selected == i && g.hint != i) {
+      // The rope a remote has chosen: a soft rim, quieter than a hint's glow.
+      final pulse = .5 + .5 * math.sin(g.clock * 3);
+      _stroke(canvas, points, s * .4, s * .5, const Color(0xfffff1b4).withValues(alpha: .3 + .15 * pulse), h,
+          moving: moving);
+    }
+    if (g.hint == i) {
       final pulse = .5 + .5 * math.sin(g.clock * 7);
       _stroke(canvas, points, s * .4, s * .56 + s * .2 * pulse, const Color(0x88fff0b0), h,
           moving: moving, blur: MaskFilter.blur(BlurStyle.normal, s * (.12 + .07 * pulse)));

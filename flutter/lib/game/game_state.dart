@@ -106,7 +106,8 @@ class GameState {
   /// The rope a remote, gamepad or keyboard has chosen (-1: none), glowing as a
   /// hint does; Select taps it. The arrows move it to the nearest rope that way.
   int selected = -1;
-  Vec? _selectedAt; // where the chosen rope's head was, once it has gone
+  /// The cell of the chosen rope where the last move landed: the next move starts there.
+  Pt? cursor;
   int bump = -1;
   double bumpTime = 0;
   int clearNo = 0;
@@ -168,7 +169,7 @@ class GameState {
     hint = -1;
     hintTime = 0;
     selected = -1;
-    _selectedAt = null;
+    cursor = null;
     bump = -1;
     clearNo = 0;
     stars = -1;
@@ -914,27 +915,35 @@ class GameState {
     return best;
   }
 
-  /// Choose the rope whose head is nearest in the direction (dx, dy) from the
-  /// chosen one's, favoring those straight ahead; (0, 0) the nearest to it, or
-  /// to the board's center when none is chosen. False when there's none that way.
+  /// Move the choice the way (dx, dy) points, as a cursor would: from the spot
+  /// on the chosen rope where the last move landed, to the nearest spot of
+  /// another rope that way, nearly straight ahead first (within 45°), then
+  /// anywhere ahead. (0, 0) takes the nearest rope to that spot, or to the
+  /// board's center. False when there's no rope that way.
   bool select(int dx, int dy) {
-    final from = selected >= 0 && paths[selected] != null ? screen(paths[selected]!.last) : _selectedAt ?? Vec(_centerX, _centerY);
+    final from = cursor == null ? Vec(_centerX, _centerY) : screen(cursor!);
     var best = -1, bestScore = double.infinity;
-    for (var i = 0; i < paths.length; i++) {
-      final path = paths[i];
-      if (path == null || i == selected) continue;
-      final p = screen(path.last), x = p.x - from.x, y = p.y - from.y;
-      final ahead = x * dx + y * dy, aside = (x * dy - y * dx).abs();
-      if ((dx != 0 || dy != 0) && ahead <= aside * .2) continue; // not that way
-      final score = math.sqrt(x * x + y * y) + aside * 2;
-      if (score < bestScore) (best, bestScore) = (i, score);
+    Pt? landing;
+    for (final wide in [false, true]) {
+      for (var i = 0; i < paths.length; i++) {
+        final path = paths[i];
+        if (path == null || (i == selected && (dx != 0 || dy != 0))) continue;
+        for (final cell in path) {
+          final p = screen(cell), x = p.x - from.x, y = p.y - from.y;
+          final ahead = x * dx + y * dy, aside = (x * dy - y * dx).abs();
+          final score = dx == 0 && dy == 0 ? x * x + y * y : ahead + aside * 2;
+          if ((dx != 0 || dy != 0) && (ahead <= 0 || aside > ahead * (wide ? 4 : 1))) continue;
+          if (score < bestScore) (best, bestScore, landing) = (i, score, cell);
+        }
+      }
+      if (best >= 0) break;
     }
     if (best < 0) {
       if (selected >= 0 && paths[selected] == null) selected = -1;
       return false;
     }
     selected = best;
-    _selectedAt = screen(paths[best]!.last);
+    cursor = landing;
     _focus(best);
     return true;
   }
