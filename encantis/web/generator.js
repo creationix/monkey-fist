@@ -68,8 +68,8 @@
       },
       // A random route from paths, for an auto-solve that doesn't give away the best one: as
       // guide's answer. The seed picks the route; prefer (the route the game knows) makes it quick.
-      wander(b, paths, prefer = [], seed = 1) {
-        position(b, paths, prefer); x.wander(seed | 0); const out = read();
+      wander(b, paths, prefer = [], seed = 1, steps = -1) {
+        position(b, paths, prefer); x.wander(seed | 0, steps); const out = read();
         return { solved: out[0] === 1 ? true : out[0] === 0 ? false : null, nodes: out[1], moves: out.slice(2) };
       },
       knotted(b, paths) { position(b, paths); return x.knotted() === 1; },

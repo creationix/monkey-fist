@@ -44,7 +44,7 @@ import "./mech" (
 )
 import "./assist" (
   "guide" func assist_guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved
-  "wander" func assist_wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed: u32) -> Solved
+  "wander" func assist_wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed: u32, steps: i32) -> Solved
   "knotted" func assist_knotted(g: *mut Geo, paths: []?[]Pt) -> bool
   "reachable_features" func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i32
 )
@@ -176,11 +176,11 @@ export func guide() {
 // A random route from the position in the input, for an auto-solve that shows a way out without
 // giving away the best one: the same output as guide. The seed picks the route; the preferred
 // order is the route the game knows, which makes the checks on the way cheap.
-export func wander(seed: i32) {
+export func wander(seed: i32, steps: i32) {
   clear()
   defer release()
   let (board:, paths:, prefer:) = read_position()
-  let s = geo(board).assist_wander(paths, route_budget, prefer, seed as u32)
+  let s = geo(board).assist_wander(paths, route_budget, prefer, seed as u32, steps)
   out_clear()
   put(match s.solved { Yes => 1, No => 0, Unknown => -1 })
   put(s.nodes)

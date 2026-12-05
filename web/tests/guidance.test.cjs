@@ -30,7 +30,7 @@ test('off-certificate moves search in a worker; undo and restart reject stale an
       // An off-certificate move that keeps the board solvable, so the hint finds a route.
       await page.evaluate(() => { const g = __game.G, i = g.paths.findLastIndex((p, i) => { const m = p && i !== g.plan[0] && MFRules.tap(g.level, g.paths, i); return m && MFRules.guide(g.level, m.paths).solved === true; }); __game.tap(i); __game.hint(); });
       await page.waitForFunction(() => !__game.G.solving, null, { polling: 25 });
-      assert.equal(await page.evaluate(() => __game.G.taps), 5, 'hint charges only after the worker finds a route');
+      assert.equal(await page.evaluate(() => __game.G.taps), 4, 'hint charges only after the worker finds a route');
       assert.equal(await page.evaluate(() => MFRules.replay(__game.G.level, __game.G.plan, __game.G.paths).solved), true);
       await page.evaluate(() => { __game.G.plan = []; __game.hint(); return __game.start(0); });
       assert.equal(await page.evaluate(() => __game.G.taps), 0);

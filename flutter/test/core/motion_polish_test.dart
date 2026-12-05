@@ -116,13 +116,19 @@ void main() {
     g.update(.12);
     expect(g.zoom, 1);
     expect(g.cameraMoving, isFalse);
-    // Zoomed in on the top-left corner, the hinted rope at the bottom is off screen.
-    g.zoomAt(3, 0, 0);
-    final before = g.screen(Pt(6, 7));
-    expect(before.y, greaterThan(g.height));
-    g.showHint();
-    expect(g.hint, 1);
-    final after = g.screen(Pt(6, 7));
-    expect(after.y, lessThan(g.height - g.padBottom));
+    // Zoomed in on the top-left corner, the rope at the bottom is off screen. A hint is a
+    // random way out (#22), so ask on fresh boards until it's that rope's.
+    var h = g;
+    for (var n = 0; n < 64 && h.hint != 1; n++) {
+      h = _board([
+        [Pt(0, 0), Pt(1, 0)],
+        [Pt(5, 7), Pt(6, 7)],
+      ]);
+      h.zoomAt(3, 0, 0);
+      expect(h.screen(Pt(6, 7)).y, greaterThan(h.height));
+      h.showHint();
+    }
+    expect(h.hint, 1);
+    expect(h.screen(Pt(6, 7)).y, lessThan(h.height - h.padBottom));
   });
 }

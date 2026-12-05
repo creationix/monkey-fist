@@ -569,7 +569,7 @@ class _GameScreenState extends State<GameScreen>
         layout,
         Icons.lightbulb_outline_rounded,
         'Hint',
-        '+2',
+        '+1',
         g.canHint ? () => setState(g.showHint) : null,
         iconColor: kAccent,
       ),

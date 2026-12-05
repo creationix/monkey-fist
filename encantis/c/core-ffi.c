@@ -225,11 +225,11 @@ void core_guide(core_ffi* p) {
   if (p->trap == WASM_RT_TRAP_NONE) w2c_core_guide(&p->m);
 }
 
-void core_wander(core_ffi* p, uint32_t a0) {
+void core_wander(core_ffi* p, uint32_t a0, uint32_t a1) {
   ready();
   if (p->trap != WASM_RT_TRAP_NONE) return; /* trapped before: it stays so */
   p->trap = (int32_t)wasm_rt_impl_try();
-  if (p->trap == WASM_RT_TRAP_NONE) w2c_core_wander(&p->m, a0);
+  if (p->trap == WASM_RT_TRAP_NONE) w2c_core_wander(&p->m, a0, a1);
 }
 
 uint32_t core_knotted(core_ffi* p) {
