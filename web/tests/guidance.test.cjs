@@ -39,3 +39,21 @@ test('off-certificate moves search in a worker; undo and restart reject stale an
     }
   } finally { await browser.close(); }
 });
+
+test('a search that runs out before an answer says the board is possibly knotted (#23)', { timeout: 60000 }, async () => {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(() => { requestAnimationFrame = () => 0; });
+    await page.goto(base + '?set=U3-S-100-100-8-8-1-MS-BRAID'); await ready(page);
+    // The worker answers as a search that used up its budget: no route, and none proven missing.
+    await page.evaluate(() => { startWorker = (message, receive) => { setTimeout(() => receive({ solution: { solved: null, moves: [], nodes: 5000 } })); return { terminate() {} }; }; });
+    await page.evaluate(() => { const g = __game.G, i = g.paths.findLastIndex((p, i) => p && i !== g.plan[0] && MFRules.tap(g.level, g.paths, i)); __game.tap(i); });
+    await page.waitForFunction(() => !__game.G.solving, null, { polling: 25 });
+    assert.equal(await page.locator('#notice').textContent(), 'Possibly knotted. Undo if you’re stuck.');
+    assert.equal(await page.evaluate(() => __game.G.lost), false, 'not proven, so hints and undo stay as they are');
+    await page.evaluate(() => __game.hint()); await page.waitForFunction(() => !__game.G.solving, null, { polling: 25 });
+    assert.equal(await page.locator('#notice').textContent(), 'Possibly knotted. Try undo.');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
