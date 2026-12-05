@@ -32,6 +32,17 @@ void main() {
       expect((await Progress.load()).soundLevel, 'off');
     },
   );
+  test('a crown is kept with its score, and only a better score replaces it', () async {
+    SharedPreferences.setMockInitialValues({});
+    final p = await Progress.load();
+    p.record(4, 9, 3, crown: true);
+    p.record(4, 10, 3);
+    final restored = await Progress.load();
+    final best = restored.scoresFor(journeyCode)[4]!;
+    expect((best.taps, best.stars, best.crown), (9, 3, true));
+    restored.record(5, 12, 3);
+    expect((await Progress.load()).scoresFor(journeyCode)[5]!.crown, isFalse);
+  });
   test(
     'graphics defaults to Rope and Tiles survives reloading progress',
     () async {

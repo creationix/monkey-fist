@@ -101,6 +101,16 @@ test('earned stars have unmistakably different rhythms, lengths and melodic cont
   assert.deepEqual(cues.map(cue => cue.voices), [7, 14, 18]);
 });
 
+test('a crown plays the perfect-clear fanfare, then a rising sparkle and a fuller chord, still warm', () => {
+  const play = stars => { const { context, sources } = device(), player = createSoundPlayer(context, {}, { getChord: () => ({ bass: 60 }) }); player.win(stars); return sources; };
+  const three = play(3), crown = play(4), notes = sources => sources.map(s => [s.type, s.started, s.frequency.value].join());
+  assert.deepEqual(notes(crown).slice(0, three.length), notes(three), 'it begins as the three-star fanfare');
+  const sparkle = crown.slice(three.length).filter(s => s.type === 'triangle').map(s => s.frequency.value);
+  assert.equal(sparkle.length, 5); assert.ok(sparkle.every((f, i) => !i || f > sparkle[i - 1]), 'the sparkle rises');
+  assert.ok(Math.max(...crown.map(s => s.stopped)) > Math.max(...three.map(s => s.stopped)) + .8);
+  assert.ok(crown.every(s => s.frequency.value <= 1200)); assert.equal(crown.length, 29);
+});
+
 test('an automatic release burst cannot crowd the victory sound out of the voice budget', () => {
   const { context, sources } = device(), player = createSoundPlayer(context, {});
   for (let i = 0; i < 60; i++) { context.currentTime += .1; player.pop(i + 1); }

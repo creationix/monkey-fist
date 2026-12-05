@@ -106,6 +106,9 @@ class GameState {
   double bumpTime = 0;
   int clearNo = 0;
   int stars = -1;
+
+  /// Cleared in fewer taps than par.
+  bool crown = false;
   List<int> frozen = [];
   int serial = 0;
   double speedFactor = 1.0;
@@ -162,6 +165,7 @@ class GameState {
     bump = -1;
     clearNo = 0;
     stars = -1;
+    crown = false;
     frozen = [];
     activations.clear();
     springRotations.clear();
@@ -604,7 +608,8 @@ class GameState {
   void _finish() {
     ended = true;
     stars = usedAuto ? 0 : (taps <= par ? 3 : (taps <= par + 2 ? 2 : 1));
-    sfx(Sfx.win, stars);
+    crown = stars == 3 && taps < par;
+    sfx(Sfx.win, crown ? 4 : stars); // 4: the crown's fanfare
     onFinish?.call(stars);
   }
 

@@ -44,6 +44,29 @@ void main() {
     });
   }
 
+  test('clearing under par earns three stars, a crown and its fanfare', () {
+    final l = generate(journeyOpts, 25)!;
+    // A par one above the plan's, as when the generator's search missed a shorter route.
+    final heard = <(Sfx, int)>[];
+    final g = GameState(Level(l.board, l.par + 1, l.exact, l.layoutKey), sfx: (k, arg) => heard.add((k, arg)));
+    g.resize(400, 800);
+    for (final i in List<int>.of(g.board.plan)) {
+      g.tap(i);
+      _settle(g);
+    }
+    _settle(g);
+    expect(g.ended, isTrue);
+    expect((g.stars, g.crown), (3, true));
+    expect(heard.where((h) => h.$1 == Sfx.win), [(Sfx.win, 4)]);
+    final atPar = _start(25, []);
+    for (final i in List<int>.of(atPar.board.plan)) {
+      atPar.tap(i);
+      _settle(atPar);
+    }
+    _settle(atPar);
+    expect((atPar.stars, atPar.crown), (3, false));
+  });
+
   test('auto-solve clears the board for zero stars', () {
     final g = _start(60, []);
     var stars = -1;

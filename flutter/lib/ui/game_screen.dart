@@ -168,7 +168,7 @@ class _GameScreenState extends State<GameScreen>
   void _finished(int stars) {
     widget.audio.music.fadeOut();
     final g = game!;
-    final opened = widget.progress.record(index, g.taps, stars, code: code);
+    final opened = widget.progress.record(index, g.taps, stars, code: code, crown: g.crown);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _showResult(stars, opened),
     );
@@ -195,6 +195,7 @@ class _GameScreenState extends State<GameScreen>
         filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
         child: _ResultCard(
           stars: stars,
+          crown: g.crown,
           text: g.usedAuto
               ? 'Auto-solved · 0 stars'
               : '${g.taps} ${g.taps == 1 ? 'tap' : 'taps'} · par ${g.par}',
@@ -796,9 +797,10 @@ class _Layout {
 class _ResultCard extends StatelessWidget {
   final int stars;
   final String text, unlocked;
-  final bool hasNext;
+  final bool hasNext, crown;
   const _ResultCard({
     required this.stars,
+    required this.crown,
     required this.text,
     required this.unlocked,
     required this.hasNext,
@@ -835,7 +837,7 @@ class _ResultCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                stars == 0 ? 'Solved' : 'Untangled!',
+                crown ? 'Under par!' : (stars == 0 ? 'Solved' : 'Untangled!'),
                 style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
@@ -843,6 +845,10 @@ class _ResultCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
+              if (crown) ...[
+                const ExcludeSemantics(child: CrownIcon()),
+                const SizedBox(height: 2),
+              ],
               Text.rich(
                 TextSpan(
                   children: [
@@ -856,7 +862,7 @@ class _ResultCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                semanticsLabel: '$stars out of 3 stars',
+                semanticsLabel: '$stars out of 3 stars${crown ? ' and a crown' : ''}',
                 style: const TextStyle(fontSize: 38, letterSpacing: 7),
               ),
               const SizedBox(height: 6),

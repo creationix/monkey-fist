@@ -21,6 +21,12 @@ void main() {
     expect(renderSfx(Sfx.reflect, 0, chord: songs[0]), isNot(renderSfx(Sfx.reflect, 0, chord: songs[2])));
   });
 
+  test('the crown plays the three-star fanfare, then a sparkle', () {
+    final three = renderSfx(Sfx.win, 3, chord: songs[0]), crown = renderSfx(Sfx.win, 4, chord: songs[0]);
+    expect(crown.length, greaterThan(three.length + 22050 * 2 ~/ 3), reason: 'it rings on after the fanfare');
+    expect(crown.sublist(44, 22050), three.sublist(44, 22050), reason: 'it begins as the three-star fanfare');
+  });
+
   test('effects with random parts differ by take; plain tones do not', () {
     for (final kind in [Sfx.slide, Sfx.thud, Sfx.bump, Sfx.pop]) {
       expect(renderSfx(kind, 1, seed: 7), isNot(renderSfx(kind, 1, seed: 108)), reason: kind.name);

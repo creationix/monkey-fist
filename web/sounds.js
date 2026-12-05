@@ -75,8 +75,9 @@
       blocked() { tone(392, .07, 'sine', .1, 0, 370); tone(311, .11, 'sine', .09, .08, 294); },
       undo() { tone(620, .16, 'sine', .2, 0, 330); },
       hint() { pluck(880, .35, 0, .25); pluck(1318.5, .35, .09, .4); },
+      // 4 is a crown, under par: the three-star fanfare, then a rising sparkle and a bright chord.
       win(stars = 0) {
-        stars = Math.max(0, Math.min(3, Math.floor(Number(stars) || 0)));
+        stars = Math.max(0, Math.min(4, Math.floor(Number(stars) || 0)));
         const bass = Math.max(50, Math.min(85, options.getChord?.().bass || 65.41));
         if (stars) {
           // Distinct silhouettes make the reward audible without counting:
@@ -86,8 +87,8 @@
             [[0, 1], [.12, 1.125], [.24, 1.25], [.42, 1.5], [.74, 2]],
             [[0, 1], [.09, 1.25], [.18, 1.5], [.32, 2], [.46, 1.5], [.61, 2]],
           ];
-          const phrase = phrases[stars], root = bass * 4, end = phrase.at(-1)[0];
-          reserveVoices([0, 7, 14, 18][stars]);
+          const phrase = phrases[Math.min(3, stars)], root = bass * 4, end = phrase.at(-1)[0];
+          reserveVoices([0, 7, 14, 18, 29][stars]);
           tone(bass, stars === 1 ? .45 : 1.05, 'sine', .16, 0, undefined, .025);
           tone(bass * 2, stars === 1 ? .38 : .8, 'sine', .055, .015, undefined, .02);
           for (const [index, [delay, ratio]] of phrase.entries()) {
@@ -101,11 +102,17 @@
             tone(root * 1.25, .7, 'sine', .055, end, undefined, .025);
             tone(root * 1.5, .7, 'sine', .045, end, undefined, .025);
           }
-          if (stars === 3) {
+          if (stars >= 3) {
             tone(bass * 3, .95, 'sine', .045, end, undefined, .03);
             tone(root, .95, 'sine', .045, end, undefined, .025);
             tone(root * 2.5, .95, 'triangle', .065, end, undefined, .025);
             tone(root * 3, .95, 'sine', .05, end, undefined, .03);
+          }
+          if (stars === 4) {
+            const at = end + .3;
+            [1.25, 1.5, 2, 2.5, 3].forEach((ratio, i) => tone(root * ratio, .22, 'triangle', .06, at + i * .065, undefined, .006));
+            for (const [ratio, gain] of [[1, .06], [1.5, .05], [2, .045], [2.5, .035], [3, .025]]) tone(root * ratio, 1.2, 'sine', gain, at + .34, undefined, .02);
+            tone(bass * 2, 1.1, 'sine', .08, at + .34, undefined, .03);
           }
           return;
         }

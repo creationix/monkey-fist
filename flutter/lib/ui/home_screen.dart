@@ -716,7 +716,7 @@ class _HomeScreenState extends State<HomeScreen> {
         excludeSemantics: true,
         onTap: open ? () => _open(i) : null,
         label:
-            'Level ${i + 1}, ${hex ? 'hex' : 'square'}${!open ? ', locked' : best == null ? '' : ', ${best.stars} stars'}',
+            'Level ${i + 1}, ${hex ? 'hex' : 'square'}${!open ? ', locked' : best == null ? '' : ', ${best.stars} stars${best.crown ? ' and a crown' : ''}'}',
         child: Material(
           color: best != null && !hc ? kSolved : scheme.surfaceContainerHighest,
           shape: RoundedRectangleBorder(
@@ -744,13 +744,22 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  best == null ? '' : '★' * best.stars + '☆' * (3 - best.stars),
-                  style: const TextStyle(
-                    fontSize: 10,
-                    letterSpacing: 1,
-                    color: kAccent,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (best?.crown ?? false) ...[
+                      const CrownIcon(size: 10),
+                      const SizedBox(width: 1),
+                    ],
+                    Text(
+                      best == null ? '' : '★' * best.stars + '☆' * (3 - best.stars),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        letterSpacing: 1,
+                        color: kAccent,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

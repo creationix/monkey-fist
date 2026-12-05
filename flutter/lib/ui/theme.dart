@@ -61,6 +61,41 @@ class PageBackdrop extends StatelessWidget {
   }
 }
 
+/// The crown for a level cleared under par, as the web game's i-crown.
+class CrownIcon extends StatelessWidget {
+  final double size;
+  const CrownIcon({super.key, this.size = 46});
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size.square(size), painter: _CrownPainter());
+}
+
+class _CrownPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final k = size.width / 24;
+    const points = [(3.0, 7.5), (7.5, 12.0), (12.0, 4.5), (16.5, 12.0), (21.0, 7.5), (19.0, 19.0), (5.0, 19.0)];
+    final path = Path()..moveTo(points[0].$1 * k, points[0].$2 * k);
+    for (final (x, y) in points.skip(1)) {
+      path.lineTo(x * k, y * k);
+    }
+    path.close();
+    canvas.drawPath(path, Paint()..color = kAccent);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2 * k
+        ..strokeJoin = StrokeJoin.round
+        ..color = kAccent,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CrownPainter old) => false;
+}
+
 /// The square or hexagon grid mark from the web game's icon set.
 class GridIcon extends StatelessWidget {
   final bool hex;

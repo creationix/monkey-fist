@@ -338,16 +338,18 @@ function autoSolve() {
 function finish() {
   document.body.classList.remove('auto-solving');
   cancelGuide(); G.ended = true; const stars = G.usedAutoSolve ? 0 : G.taps <= G.level.par ? 3 : G.taps <= G.level.par + 2 ? 2 : 1;
+  const crown = stars === 3 && G.taps < G.level.par;  // under par: par is the best route the generator found, not the least
   const code = H.code(opts), scores = save.sets[code] ||= {}, old = scores[G.index];
-  if (!old || stars > old.stars || stars === old.stars && G.taps < old.taps) scores[G.index] = { taps: G.taps, stars };
+  if (!old || stars > old.stars || stars === old.stars && G.taps < old.taps) scores[G.index] = crown ? { taps: G.taps, stars, crown } : { taps: G.taps, stars };
   const previous = chaptersFor(opts);
   if (opts.kind === 'journey') save.chapterSets[code] = H.unlock(previous, G.index);
   persist();
-  $('resultTitle').textContent = stars ? 'Untangled!' : 'Solved';
-  $('stars').innerHTML = '★'.repeat(stars) + '<span>' + '★'.repeat(3 - stars) + '</span>'; $('stars').setAttribute('aria-label', stars + ' out of 3 stars');
+  $('resultTitle').textContent = crown ? 'Under par!' : stars ? 'Untangled!' : 'Solved';
+  $('stars').innerHTML = (crown ? '<svg class="crown"><use href="#i-crown"/></svg>' : '') + '★'.repeat(stars) + '<span>' + '★'.repeat(3 - stars) + '</span>';
+  $('stars').setAttribute('aria-label', stars + ' out of 3 stars' + (crown ? ' and a crown' : ''));
   $('resultText').textContent = G.usedAutoSolve ? 'Auto-solved · 0 stars' : G.taps + (G.taps === 1 ? ' tap' : ' taps') + ' · par ' + G.level.par;
   $('unlocked').textContent = chaptersFor(opts) > previous ? 'Levels ' + (previous * 10 + 1) + '–' + (chaptersFor(opts) * 10) + ' unlocked!' : opts.kind === 'journey' && G.index === 119 ? 'Journey complete. Make a new tangle in Custom.' : '';
-  $('next').hidden = G.index + 1 >= H.available(opts, chaptersFor(opts)); gameAudio.music?.fadeOut(); $('result').showModal(); syncMusic(); sfx.win(stars);
+  $('next').hidden = G.index + 1 >= H.available(opts, chaptersFor(opts)); gameAudio.music?.fadeOut(); $('result').showModal(); syncMusic(); sfx.win(crown ? 4 : stars);
 }
 function update(dt) {
   if (!G.level || $('chooser').open || $('settings').open) return;
@@ -892,9 +894,9 @@ function renderChooser() {
     }
     const button = document.createElement('button'), kind = H.spec(draft, i).grid, best = scores[i];
     button.classList.toggle('current', i === G.index && code === H.code(opts)); button.classList.toggle('solved', !!best);
-    button.innerHTML = '<svg aria-hidden="true"><use href="#i-' + kind + '"/></svg>' + (i + 1) + '<small>' + (best ? '★'.repeat(best.stars) + '☆'.repeat(3 - best.stars) : '') + '</small>';
+    button.innerHTML = '<svg aria-hidden="true"><use href="#i-' + kind + '"/></svg>' + (i + 1) + '<small>' + (best?.crown ? '<svg class="crown"><use href="#i-crown"/></svg>' : '') + (best ? '★'.repeat(best.stars) + '☆'.repeat(3 - best.stars) : '') + '</small>';
     button.dataset.level = i + 1; button.disabled = i >= available;
-    button.setAttribute('aria-label', 'Level ' + (i + 1) + ', ' + kind + (button.disabled ? ', locked' : best ? ', ' + best.stars + ' stars' : ''));
+    button.setAttribute('aria-label', 'Level ' + (i + 1) + ', ' + kind + (button.disabled ? ', locked' : best ? ', ' + best.stars + ' stars' + (best.crown ? ' and a crown' : '') : ''));
     button.onclick = () => play(i); $('grid').append(button);
   }
 }
