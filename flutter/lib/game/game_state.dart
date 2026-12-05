@@ -570,9 +570,9 @@ class GameState {
     hint = w.solved == true && w.moves.isNotEmpty ? w.moves[0] : plan[0];
     hintTime = 3;
     _focus(hint);
-    taps += 2;
+    taps += 1;
     sfx(Sfx.hint, 0);
-    _say('Hint · +2 taps');
+    _say('Hint · +1 tap');
   }
 
   bool get canAutoSolve => !ended && !usedAuto && ropesLeft > 0;

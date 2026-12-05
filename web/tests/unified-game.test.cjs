@@ -77,16 +77,17 @@ test('hint assistance survives expiry and undo; blocked taps cost one and there 
       await page.goto(base + `?set=U3-${grid}-80-80-8-8-1-MS-COMBO`); await ready(page);
       const original = await page.evaluate(() => JSON.stringify(__game.G.paths));
       await page.evaluate(() => { __game.G.combo = 4; }); await page.click('#hint'); await page.click('#hint');
-      assert.deepEqual(await page.evaluate(() => [__game.G.taps, __game.G.combo]), [2, 0]);
+      assert.deepEqual(await page.evaluate(() => [__game.G.taps, __game.G.combo]), [1, 0]);
+      const hinted = await page.evaluate(() => __game.G.hint);  // a random way out (#22), not always the plan's
       await page.evaluate(() => { for (let i = 0; i < 80; i++) __game.update(.05); });
       for (let i = 0; i < 3; i++) {
         await clickNext(page); await page.click('#undo');
         assert.equal(await page.evaluate(() => JSON.stringify(__game.G.paths)), original);
         assert.equal(await page.evaluate(() => __game.G.combo), 0);
       }
-      assert.equal(await page.locator('#undo').isDisabled(), true); assert.equal(await page.evaluate(() => __game.G.taps), 8);
-      await clickNext(page); await settle(page); assert.equal(await page.evaluate(() => __game.G.combo), 0);
-      const result = await solve(page); assert.equal(result.ended, true); assert.equal(result.taps, result.par + 8);
+      assert.equal(await page.locator('#undo').isDisabled(), true); assert.equal(await page.evaluate(() => __game.G.taps), 7);
+      await page.evaluate(i => __game.tap(i), hinted); await settle(page); assert.equal(await page.evaluate(() => __game.G.combo), 0);
+      const result = await solve(page); assert.equal(result.ended, true); assert.ok(result.taps >= result.par + 7);
       await page.click('#again'); await ready(page);
       const blocked = await page.evaluate(() => { const g = __game.G; return g.paths.findIndex((p, i) => p && !MFRules.tap(g.level, g.paths, i)); });
       assert.ok(blocked >= 0); await page.evaluate(i => __game.tap(i), blocked); assert.equal(await page.evaluate(() => __game.G.taps), 1);

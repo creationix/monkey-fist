@@ -160,7 +160,7 @@ occupied cells retain them until their tails clear. This changes drawing only,
 and undo restores the earlier features.
 
 Scoring counts player taps. Blocked taps and each of the three undos cost one;
-a hint costs two. Once everything can leave, remaining releases are automatic
+a hint costs one. Once everything can leave, remaining releases are automatic
 and free. Par is a replay-verified target; where the bounded search does not
 finish, it is the best known solution rather than a proven optimum. Three stars means par
 or better, two means within two taps, and one means completion. There is no hard

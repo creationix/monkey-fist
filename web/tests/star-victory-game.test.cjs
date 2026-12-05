@@ -13,13 +13,14 @@ test('manual results select the earned celebration and auto-solve selects calm z
         await page.evaluate(() => { window.__wins = []; sfx.win = stars => __wins.push(stars); });
         if (stars === 2 || stars === 1) {
           await page.click('#hint');
-          if (stars === 1) { await page.evaluate(() => __game.update(4)); await page.click('#hint'); }
+          // A hint costs one tap: one for two stars, three for one.
+          if (stars === 1) for (let k = 0; k < 2; k++) { await page.evaluate(() => __game.update(4)); await page.click('#hint'); }
         }
         if (stars) {
           assert.deepEqual(await page.evaluate(() => __wins), []);
           const result = await solve(page);
           assert.equal(result.ended, true);
-          assert.equal(result.taps - result.par, stars === 3 ? 0 : stars === 2 ? 2 : 4);
+          assert.equal(result.taps - result.par, stars === 3 ? 0 : stars === 2 ? 1 : 3);
         } else {
           await page.click('#autoSolve');
           assert.deepEqual(await page.evaluate(() => __wins), [], 'auto-solve stays quiet while its animation runs');

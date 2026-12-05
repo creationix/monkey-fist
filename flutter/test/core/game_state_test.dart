@@ -1,6 +1,6 @@
 // Plays generated Journey levels through the game layer: following the par plan
 // earns three stars, auto-solve earns zero, undo restores the board and costs a
-// tap, a hint costs two, and chapter unlocks follow game-engine.js.
+// tap, a hint costs one, and chapter unlocks follow game-engine.js.
 import 'package:monkey_fist/core/engine.dart';
 import 'package:monkey_fist/game/game_state.dart';
 import 'package:test/test.dart';
@@ -54,7 +54,7 @@ void main() {
     expect(stars, 0);
   });
 
-  test('undo restores the board and costs a tap; hints cost two', () {
+  test('undo restores the board and costs a tap; so does a hint', () {
     final g = _start(20, []);
     final before = List.of(g.paths);
     g.tap(g.board.plan[0]);
@@ -65,8 +65,9 @@ void main() {
     expect(g.undos, 2);
     expect(g.paths, before);
     g.showHint();
-    expect(g.taps, 4);
-    expect(g.hint, g.plan[0]);
+    expect(g.taps, 3);
+    // A random way out (#22): a rope whose tap is allowed.
+    expect(g.rules.tap(g.paths, g.hint), isNotNull);
   });
 
   test('hit-testing finds the rope under a head', () {
