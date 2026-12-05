@@ -6,6 +6,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 
 import '../core/engine.dart';
 import '../game/game_state.dart';
@@ -13,6 +14,7 @@ import '../game/levels.dart';
 import '../game/progress.dart';
 import 'audio.dart';
 import 'desktop_window.dart';
+import 'focus_ring.dart';
 import 'board_input.dart';
 import 'board_painter.dart';
 import 'theme.dart';
@@ -70,7 +72,10 @@ class _GameScreenState extends State<GameScreen>
       final g = game;
       if (g == null) return;
       widget.audio.music.activity();
-      setState(() => g.pointer(at.dx, at.dy));
+      setState(() {
+        g.selected = -1;
+        g.pointer(at.dx, at.dy);
+      });
     },
     zoomAt: (factor, at) => setState(() => game?.zoomAt(factor, at.dx, at.dy)),
     panBy: (d) => setState(() => game?.panBy(d.dx, d.dy)),
@@ -78,10 +83,48 @@ class _GameScreenState extends State<GameScreen>
   bool _resultShown = false;
   bool _settingsOpen = false;
 
+  /// The board, for a TV remote, a gamepad or a keyboard: the arrows choose a
+  /// rope (GameState.select) and Select, A, Enter or Space taps it. An arrow with
+  /// no rope that way moves on to the controls beside the board.
+  final _board = FocusNode();
+
+  KeyEventResult _key(FocusNode _, KeyEvent e) {
+    final g = game;
+    if (g == null || e is KeyUpEvent) return KeyEventResult.ignored;
+    final k = e.logicalKey;
+    final dir = {
+      LogicalKeyboardKey.arrowLeft: (-1, 0),
+      LogicalKeyboardKey.arrowRight: (1, 0),
+      LogicalKeyboardKey.arrowUp: (0, -1),
+      LogicalKeyboardKey.arrowDown: (0, 1),
+    }[k];
+    if (dir != null) {
+      if (g.ended || g.auto) return KeyEventResult.ignored;
+      final moved = g.selected < 0 ? g.select(0, 0) : g.select(dir.$1, dir.$2);
+      if (moved) setState(() {});
+      return moved ? KeyEventResult.handled : KeyEventResult.ignored;
+    }
+    if (e is KeyDownEvent && _taps.contains(k)) {
+      widget.audio.music.activity();
+      setState(g.tapSelected);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  static final _taps = {
+    LogicalKeyboardKey.select,
+    LogicalKeyboardKey.enter,
+    LogicalKeyboardKey.numpadEnter,
+    LogicalKeyboardKey.space,
+    LogicalKeyboardKey.gameButtonA,
+  };
+
   @override
   void initState() {
     super.initState();
     _ticker = createTicker(_tick)..start();
+    FocusRing.ringless.add(_board);
     widget.audio.warmUp();
     final session = widget.session;
     if (session.active &&
@@ -96,6 +139,8 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   void dispose() {
+    FocusRing.ringless.remove(_board);
+    _board.dispose();
     widget.audio.music.pause();
     _ticker.dispose();
     super.dispose();
@@ -154,6 +199,7 @@ class _GameScreenState extends State<GameScreen>
     final busy =
         g.moves.isNotEmpty ||
         g.hintTime > 0 ||
+        g.selected >= 0 ||
         g.bump >= 0 ||
         g.activations.isNotEmpty ||
         g.noticeTime > 0 ||
@@ -275,6 +321,20 @@ class _GameScreenState extends State<GameScreen>
                       ),
                     ),
                   ),
+                // Where the board is, for focus moving between it and the controls.
+                Positioned.fromRect(
+                  rect: _bands.deflateRect(Offset.zero & size),
+                  child: Focus(
+                    focusNode: _board,
+                    autofocus: true,
+                    onKeyEvent: _key,
+                    // Away from the board, the chosen rope stops glowing.
+                    onFocusChange: (on) {
+                      if (!on && g != null) setState(() => g.selected = -1);
+                    },
+                    child: const SizedBox.expand(),
+                  ),
+                ),
                 if (g == null) Center(child: _loading()),
                 // A zoomed board passes under the title and score; keep them readable.
                 Positioned(
@@ -884,6 +944,7 @@ class _ResultCard extends StatelessWidget {
               const SizedBox(height: 14),
               if (hasNext) ...[
                 FilledButton(
+                  autofocus: true, // Select on a remote goes on
                   style: FilledButton.styleFrom(
                     minimumSize: wide,
                     shape: shape,
@@ -898,6 +959,7 @@ class _ResultCard extends StatelessWidget {
                 const SizedBox(height: 12),
               ],
               OutlinedButton(
+                autofocus: !hasNext,
                 style: OutlinedButton.styleFrom(
                   minimumSize: wide,
                   shape: shape,

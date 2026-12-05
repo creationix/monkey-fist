@@ -286,7 +286,7 @@ class BoardPainter extends CustomPainter {
     }
     // Texture coordinates start at the moving tail; the weave moves with the rope.
     final moving = move != null && !move.waiting;
-    if (g.hint == i) {
+    if (g.hint == i || g.selected == i) {
       final pulse = .5 + .5 * math.sin(g.clock * 7);
       _stroke(canvas, points, s * .4, s * .56 + s * .2 * pulse, const Color(0x88fff0b0), h,
           moving: moving, blur: MaskFilter.blur(BlurStyle.normal, s * (.12 + .07 * pulse)));

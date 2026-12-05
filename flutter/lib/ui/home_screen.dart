@@ -337,6 +337,7 @@ class _HomeScreenState extends State<HomeScreen> {
       style: TextStyle(fontSize: 12, height: 1.5, color: appMuted(context)),
     );
     final play = FilledButton.icon(
+      autofocus: true, // a TV remote's Select plays at once
       key: const ValueKey('home-play'),
       style: FilledButton.styleFrom(
         minimumSize: Size(0, compact ? 44 : 52),

@@ -102,6 +102,11 @@ class GameState {
   double outro = 0; // 0..1 fade of the empty grid after auto-solve
   int hint = -1;
   double hintTime = 0;
+
+  /// The rope a remote, gamepad or keyboard has chosen (-1: none), glowing as a
+  /// hint does; Select taps it. The arrows move it to the nearest rope that way.
+  int selected = -1;
+  Vec? _selectedAt; // where the chosen rope's head was, once it has gone
   int bump = -1;
   double bumpTime = 0;
   int clearNo = 0;
@@ -162,6 +167,8 @@ class GameState {
     outro = 0;
     hint = -1;
     hintTime = 0;
+    selected = -1;
+    _selectedAt = null;
     bump = -1;
     clearNo = 0;
     stars = -1;
@@ -658,6 +665,8 @@ class GameState {
   /// Advance the animation by dt seconds.
   void update(double dt) {
     clock += dt;
+    // A chosen rope that has left hands the choice to the nearest one left.
+    if (selected >= 0 && paths[selected] == null) select(0, 0);
     _stepCamera(dt);
     if (noticeTime > 0) {
       noticeTime -= dt;
@@ -903,6 +912,40 @@ class GameState {
       }
     }
     return best;
+  }
+
+  /// Choose the rope whose head is nearest in the direction (dx, dy) from the
+  /// chosen one's, favoring those straight ahead; (0, 0) the nearest to it, or
+  /// to the board's center when none is chosen. False when there's none that way.
+  bool select(int dx, int dy) {
+    final from = selected >= 0 && paths[selected] != null ? screen(paths[selected]!.last) : _selectedAt ?? Vec(_centerX, _centerY);
+    var best = -1, bestScore = double.infinity;
+    for (var i = 0; i < paths.length; i++) {
+      final path = paths[i];
+      if (path == null || i == selected) continue;
+      final p = screen(path.last), x = p.x - from.x, y = p.y - from.y;
+      final ahead = x * dx + y * dy, aside = (x * dy - y * dx).abs();
+      if ((dx != 0 || dy != 0) && ahead <= aside * .2) continue; // not that way
+      final score = math.sqrt(x * x + y * y) + aside * 2;
+      if (score < bestScore) (best, bestScore) = (i, score);
+    }
+    if (best < 0) {
+      if (selected >= 0 && paths[selected] == null) selected = -1;
+      return false;
+    }
+    selected = best;
+    _selectedAt = screen(paths[best]!.last);
+    _focus(best);
+    return true;
+  }
+
+  /// Tap the chosen rope, choosing one first if none is.
+  void tapSelected() {
+    if (selected < 0 || paths[selected] == null) {
+      select(0, 0);
+    } else {
+      tap(selected);
+    }
   }
 
   /// A player tap at a screen point. Returns the rope tapped, or -1.

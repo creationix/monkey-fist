@@ -137,4 +137,31 @@ void main() {
     _settle(g);
     expect(g.lost, isFalse);
   });
+
+  test('a remote chooses ropes by direction and taps the chosen one', () {
+    final g = _start(10, []);
+    double x(int i) => g.screen(g.paths[i]!.last).x;
+    expect(g.select(0, 0), isTrue);
+    // Right until there's no rope further right: each step lands further right.
+    var steps = 0;
+    while (true) {
+      final before = x(g.selected);
+      if (!g.select(1, 0)) break;
+      expect(x(g.selected), greaterThan(before));
+      expect(++steps, lessThan(g.paths.length));
+    }
+    expect(g.selected, greaterThanOrEqualTo(0), reason: 'kept at the edge');
+    // Select taps the chosen rope: follow the plan's first move.
+    g.selected = g.plan.first;
+    final taps = g.taps;
+    g.tapSelected();
+    expect(g.taps, taps + 1);
+    _settle(g);
+    // Once it has gone, the choice moves to a rope still on the board.
+    g.update(1 / 60);
+    expect(g.selected, greaterThanOrEqualTo(0));
+    expect(g.paths[g.selected], isNotNull);
+    g.restart();
+    expect(g.selected, -1);
+  });
 }
