@@ -942,9 +942,17 @@ class GameState {
 
   /// Move to the neighbouring cell the way (dx, dy) points on screen.
   void _step(int dx, int dy) {
-    final from = screen(aimCell!);
     if (dy == 0) _column = null;
-    if (dx == 0) _column ??= from.x;
+    if (dx == 0) _column ??= screen(aimCell!).x;
+    aimCell = _neighbour(dx, dy) ?? aimCell;
+  }
+
+  /// Whether the cursor can move the way (dx, dy) points: false at the board's
+  /// edge, where a fresh press leaves the board for the controls.
+  bool canStep(int dx, int dy) => aimCell == null || !aimShown || _neighbour(dx, dy) != null;
+
+  Pt? _neighbour(int dx, int dy) {
+    final from = screen(aimCell!);
     Pt? best;
     var bestScore = double.infinity;
     for (final c in cells()) {
@@ -958,10 +966,10 @@ class GameState {
       }
       final d = math.sqrt(x * x + y * y);
       if (d > scale * 1.6) continue;
-      final keep = _column == null ? 0 : (p.x - _column!).abs() * .5;
+      final keep = _column == null || dx != 0 ? 0 : (p.x - _column!).abs() * .5;
       if (d + keep < bestScore) (best, bestScore) = (c, d + keep);
     }
-    if (best != null) aimCell = best;
+    return best;
   }
 
   Pt _nearestCell(Vec v) {

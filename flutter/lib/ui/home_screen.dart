@@ -581,14 +581,19 @@ class _HomeScreenState extends State<HomeScreen> {
             // The thumb reaches the field's edges, as the web range input's does.
             padding: const EdgeInsets.symmetric(horizontal: 14),
           ),
-          child: Slider(
-            key: ValueKey('custom-${label.toLowerCase()}'),
-            value: value.toDouble(),
-            min: min.toDouble(),
-            max: max.toDouble(),
-            divisions: max > min ? max - min : null,
-            semanticFormatterCallback: (v) => '${v.round()} $unit',
-            onChanged: max > min ? (v) => change(v.round()) : null,
+          // Left and right change it; up and down move on, so a TV remote
+          // isn't trapped in the slider.
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(navigationMode: NavigationMode.directional),
+            child: Slider(
+              key: ValueKey('custom-${label.toLowerCase()}'),
+              value: value.toDouble(),
+              min: min.toDouble(),
+              max: max.toDouble(),
+              divisions: max > min ? max - min : null,
+              semanticFormatterCallback: (v) => '${v.round()} $unit',
+              onChanged: max > min ? (v) => change(v.round()) : null,
+            ),
           ),
         ),
       ),

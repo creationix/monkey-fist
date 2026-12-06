@@ -83,11 +83,10 @@ class _GameScreenState extends State<GameScreen>
   bool _resultShown = false;
   bool _settingsOpen = false;
 
-  /// The board, for a TV remote, a gamepad or a keyboard. In mouse mode
-  /// (GameState.aimShown) the arrows move a cursor as a mouse would
-  /// (GameState.steer), Select, A, Enter or Space taps the rope under it, and
-  /// only Back leaves. Out of it, the whole board is one control among the
-  /// others, ringed when focused, and Select on it goes back to mouse mode.
+  /// The board, for a TV remote, a gamepad or a keyboard: while it has focus
+  /// the arrows move a cursor cell by cell (GameState.steer), and Select, A,
+  /// Enter or Space taps the rope under it. Held, the cursor stops at the edge;
+  /// a fresh press there moves on to the controls beside the board.
   final _board = FocusNode();
   final _held = <LogicalKeyboardKey>{};
 
@@ -107,58 +106,44 @@ class _GameScreenState extends State<GameScreen>
     game?.steer(dx.sign, dy.sign);
   }
 
-  void _mouse(bool on) {
+  /// With a remote in use, the cursor shows whenever the board has focus.
+  void _boardFocus(bool on) {
     final g = game;
     _held.clear();
     if (g == null) return;
-    if (on) {
-      g.steer(0, 0);
-      FocusRing.ringless.add(_board);
-    } else {
-      g.hideAim();
-      FocusRing.ringless.remove(_board);
+    if (!on) {
+      setState(g.hideAim);
+    } else if (FocusManager.instance.highlightMode ==
+            FocusHighlightMode.traditional &&
+        !g.ended &&
+        !g.auto) {
+      setState(() => g.steer(0, 0));
     }
-  }
-
-  /// A remote in use starts each level in mouse mode, on the board.
-  void _mouseIfRemote() {
-    if (FocusManager.instance.highlightMode != FocusHighlightMode.traditional) {
-      return;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || game == null || game!.ended) return;
-      _board.requestFocus();
-      setState(() => _mouse(true));
-    });
   }
 
   KeyEventResult _key(FocusNode _, KeyEvent e) {
     final g = game;
     if (g == null) return KeyEventResult.ignored;
     final k = e.logicalKey, dir = _arrows[k];
-    if (!g.aimShown) {
-      if (e is KeyDownEvent && _taps.contains(k) && !g.ended && !g.auto) {
-        setState(() => _mouse(true));
-        return KeyEventResult.handled;
-      }
-      return KeyEventResult.ignored; // arrows move between the controls
-    }
     if (dir != null) {
       if (e is KeyUpEvent) {
         if (_held.remove(k)) setState(_steer);
-      } else if (e is KeyDownEvent && !g.ended && !g.auto) {
-        _held.add(k);
-        setState(_steer);
+        return KeyEventResult.handled;
       }
-      return KeyEventResult.handled; // locked in: only Back leaves
+      // Held, it stops at the edge; only a fresh press there leaves the board.
+      if (e is KeyRepeatEvent) {
+        return _held.contains(k) ? KeyEventResult.handled : KeyEventResult.ignored;
+      }
+      if (g.ended || g.auto || (g.aimShown && !g.canStep(dir.$1, dir.$2))) {
+        return KeyEventResult.ignored;
+      }
+      _held.add(k);
+      setState(_steer);
+      return KeyEventResult.handled;
     }
     if (e is KeyDownEvent && _taps.contains(k)) {
       widget.audio.music.activity();
       setState(g.tapSelected);
-      return KeyEventResult.handled;
-    }
-    if (e is KeyDownEvent && k == LogicalKeyboardKey.escape) {
-      setState(() => _mouse(false));
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -176,6 +161,7 @@ class _GameScreenState extends State<GameScreen>
   void initState() {
     super.initState();
     _ticker = createTicker(_tick)..start();
+    FocusRing.ringless.add(_board);
     widget.audio.warmUp();
     final session = widget.session;
     if (session.active &&
@@ -183,7 +169,6 @@ class _GameScreenState extends State<GameScreen>
         setCode(session.opts) == code) {
       _adopt(session.game!);
       _startMusic();
-      _mouseIfRemote();
     } else {
       _load();
     }
@@ -225,7 +210,7 @@ class _GameScreenState extends State<GameScreen>
       return;
     }
     setState(() => _adopt(GameState(level, sfx: widget.audio.play)));
-    _mouseIfRemote();
+    if (_board.hasFocus) _boardFocus(true);
     _startMusic();
     if (index + 1 < widget.progress.availableFor(opts)) {
       widget.store.prefetch(index + 1, code);
@@ -313,7 +298,7 @@ class _GameScreenState extends State<GameScreen>
         _resultShown = false;
         setState(() => game!.restart());
         _startMusic();
-        _mouseIfRemote();
+        if (_board.hasFocus) _boardFocus(true);
       default:
         Navigator.of(context).pop();
     }
@@ -324,160 +309,150 @@ class _GameScreenState extends State<GameScreen>
     final mq = MediaQuery.of(context);
     final g = game;
     final hc = widget.progress.highContrast;
-    return PopScope(
-      // Back in mouse mode leaves it, for the controls; then Back leaves the level.
-      canPop: !(g?.aimShown ?? false),
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _mouse(false));
-      },
-      child: Scaffold(
-        body: DecoratedBox(
-          decoration: appBackground(hc),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final size = Size(box.maxWidth, box.maxHeight);
-              final layout = _Layout(context, size, opts, index, g);
-              if (size != _size || layout.bands != _bands) {
-                _size = size;
-                _bands = layout.bands;
-                if (g != null) _fit(g);
-              }
-              // While auto-solve plays, the board is the whole screen (as on the web).
-              final hud = g == null || !(g.usedAuto && !g.ended);
-              return Stack(
-                children: [
-                  if (g != null)
-                    Positioned.fill(
-                      // Each finger on its own (board_input.dart), so a resting hand
-                      // never swallows a tap.
-                      child: Listener(
-                        behavior: HitTestBehavior.opaque,
-                        onPointerDown: (e) =>
-                            _input.down(e.pointer, e.localPosition, e.kind),
-                        onPointerMove: (e) =>
-                            _input.move(e.pointer, e.localPosition),
-                        onPointerUp: (e) =>
-                            _input.up(e.pointer, e.localPosition),
-                        onPointerCancel: (e) => _input.cancel(e.pointer),
-                        // A trackpad's pinch and two-finger scroll (macOS, Windows).
-                        onPointerPanZoomStart: (e) => _lastScale = 1,
-                        onPointerPanZoomUpdate: (e) => setState(() {
-                          if (e.scale != _lastScale) {
-                            g.zoomAt(
-                              e.scale / _lastScale,
-                              e.localPosition.dx,
-                              e.localPosition.dy,
-                            );
-                          }
-                          _lastScale = e.scale;
-                          g.panBy(e.localPanDelta.dx, e.localPanDelta.dy);
-                        }),
-                        child: CustomPaint(
-                          painter: BoardPainter(
-                            g,
-                            _frame,
-                            graphics: widget.progress.graphics,
-                            oled: hc,
+    return Scaffold(
+      body: DecoratedBox(
+        decoration: appBackground(hc),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final size = Size(box.maxWidth, box.maxHeight);
+            final layout = _Layout(context, size, opts, index, g);
+            if (size != _size || layout.bands != _bands) {
+              _size = size;
+              _bands = layout.bands;
+              if (g != null) _fit(g);
+            }
+            // While auto-solve plays, the board is the whole screen (as on the web).
+            final hud = g == null || !(g.usedAuto && !g.ended);
+            return Stack(
+              children: [
+                if (g != null)
+                  Positioned.fill(
+                    // Each finger on its own (board_input.dart), so a resting hand
+                    // never swallows a tap.
+                    child: Listener(
+                      behavior: HitTestBehavior.opaque,
+                      onPointerDown: (e) =>
+                          _input.down(e.pointer, e.localPosition, e.kind),
+                      onPointerMove: (e) =>
+                          _input.move(e.pointer, e.localPosition),
+                      onPointerUp: (e) => _input.up(e.pointer, e.localPosition),
+                      onPointerCancel: (e) => _input.cancel(e.pointer),
+                      // A trackpad's pinch and two-finger scroll (macOS, Windows).
+                      onPointerPanZoomStart: (e) => _lastScale = 1,
+                      onPointerPanZoomUpdate: (e) => setState(() {
+                        if (e.scale != _lastScale) {
+                          g.zoomAt(
+                            e.scale / _lastScale,
+                            e.localPosition.dx,
+                            e.localPosition.dy,
+                          );
+                        }
+                        _lastScale = e.scale;
+                        g.panBy(e.localPanDelta.dx, e.localPanDelta.dy);
+                      }),
+                      child: CustomPaint(
+                        painter: BoardPainter(
+                          g,
+                          _frame,
+                          graphics: widget.progress.graphics,
+                          oled: hc,
+                        ),
+                        size: size,
+                      ),
+                    ),
+                  ),
+                // Where the board is, for focus moving between it and the controls.
+                Positioned.fromRect(
+                  rect: _bands.deflateRect(Offset.zero & size),
+                  child: Focus(
+                    focusNode: _board,
+                    autofocus: true,
+                    onKeyEvent: _key,
+                    // Away from the board, the chosen rope stops glowing.
+                    onFocusChange: _boardFocus,
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+                if (g == null) Center(child: _loading()),
+                // A zoomed board passes under the title and score; keep them readable.
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: mq.padding.top + 130,
+                  child: IgnorePointer(
+                    child: AnimatedOpacity(
+                      opacity: g != null && g.zoom > 1 ? .9 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Theme.of(context).scaffoldBackgroundColor,
+                              Theme.of(context).scaffoldBackgroundColor,
+                              Theme.of(context).scaffoldBackgroundColor
+                                  .withValues(alpha: 0),
+                            ],
+                            stops: const [0, .45, 1],
                           ),
-                          size: size,
                         ),
                       ),
                     ),
-                  // Where the board is, for focus moving between it and the controls.
-                  Positioned.fromRect(
-                    rect: _bands.deflateRect(Offset.zero & size),
-                    child: Focus(
-                      focusNode: _board,
-                      autofocus: true,
-                      onKeyEvent: _key,
-                      // Away from the board, the chosen rope stops glowing.
-                      onFocusChange: (on) {
-                        if (!on) setState(() => _mouse(false));
-                      },
-                      child: const SizedBox.expand(),
-                    ),
                   ),
-                  if (g == null) Center(child: _loading()),
-                  // A zoomed board passes under the title and score; keep them readable.
+                ),
+                if (hud) ...[
                   Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 0,
-                    height: mq.padding.top + 130,
+                    left: layout.headingLeft,
+                    top: layout.top,
+                    child: _heading(layout),
+                  ),
+                  Positioned(
+                    right: layout.cornerRight,
+                    top: layout.top,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (DesktopWindow.supported) ...[
+                          const FullscreenButton(),
+                          const SizedBox(width: 6),
+                        ],
+                        SettingsButton(onPressed: _settings),
+                      ],
+                    ),
+                  ),
+                  if (g != null) _score(g, layout),
+                  if (g != null) _toolbar(g, layout),
+                ],
+                if (g != null && g.notice.isNotEmpty)
+                  Center(
                     child: IgnorePointer(
-                      child: AnimatedOpacity(
-                        opacity: g != null && g.zoom > 1 ? .9 : 0,
-                        duration: const Duration(milliseconds: 200),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Theme.of(context).scaffoldBackgroundColor,
-                                Theme.of(context).scaffoldBackgroundColor,
-                                Theme.of(context).scaffoldBackgroundColor
-                                    .withValues(alpha: 0),
-                              ],
-                              stops: const [0, .45, 1],
-                            ),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 22,
+                          vertical: 11,
+                        ),
+                        decoration: BoxDecoration(
+                          color: hc
+                              ? const Color(0xffc1ccc8)
+                              : const Color(0xffe9f5ee),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          g.notice,
+                          style: const TextStyle(
+                            color: Color(0xff122c36),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                     ),
                   ),
-                  if (hud) ...[
-                    Positioned(
-                      left: layout.headingLeft,
-                      top: layout.top,
-                      child: _heading(layout),
-                    ),
-                    Positioned(
-                      right: layout.cornerRight,
-                      top: layout.top,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (DesktopWindow.supported) ...[
-                            const FullscreenButton(),
-                            const SizedBox(width: 6),
-                          ],
-                          SettingsButton(onPressed: _settings),
-                        ],
-                      ),
-                    ),
-                    if (g != null) _score(g, layout),
-                    if (g != null) _toolbar(g, layout),
-                  ],
-                  if (g != null && g.notice.isNotEmpty)
-                    Center(
-                      child: IgnorePointer(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 22,
-                            vertical: 11,
-                          ),
-                          decoration: BoxDecoration(
-                            color: hc
-                                ? const Color(0xffc1ccc8)
-                                : const Color(0xffe9f5ee),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Text(
-                            g.notice,
-                            style: const TextStyle(
-                              color: Color(0xff122c36),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
+              ],
+            );
+          },
         ),
       ),
     );
