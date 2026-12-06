@@ -1,6 +1,6 @@
-// A Google TV remote (or a gamepad's D-pad) plays a level: the arrows steer a
-// cursor, Select taps the rope under it, a press at the board's edge moves on to the controls,
-// and the focus ring follows what's focused there.
+// A Google TV remote (or a gamepad's D-pad) plays a level. In mouse mode the
+// arrows steer a cursor, Select taps the rope under it, and only Back leaves;
+// then the board is one control among the others, and Select on it goes back.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,52 +37,61 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     final game = state.game;
     final board = FocusManager.instance.primaryFocus!;
-    expect(game.selected, -1, reason: 'nothing glows before a key is pressed');
+    expect(game.aimShown, isFalse, reason: 'no cursor before a remote is used');
 
-    // The first arrow shows the cursor; steered onto a rope, Select taps it.
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    // Select on the board starts mouse mode; steered onto a rope, Select taps it.
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pump();
     expect(game.aimShown, isTrue);
     final rope = game.plan.first;
-    game.aim = game.screen(game.paths[rope]![0]);
+    game.aimCell = game.paths[rope]![0];
     await tester.pump(const Duration(milliseconds: 16));
     expect(game.selected, rope);
     await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pump(const Duration(milliseconds: 16));
     expect(game.taps, 1);
-    expect(ring(), findsNothing, reason: 'the board shows its focus as the cursor');
+    expect(ring(), findsNothing, reason: 'in mouse mode the board shows the cursor');
 
-    // Held, an arrow glides the cursor to the edge and stops there, on the board.
+    // Held, an arrow glides the cursor to the edge; there, more presses stay on the board.
     await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
     for (var k = 0; k < 120; k++) {
       await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
       await tester.pump(const Duration(milliseconds: 50));
     }
     await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowLeft);
-    expect(FocusManager.instance.primaryFocus, board);
-    expect(game.aimAtEdge(-1, 0), isTrue);
-
-    // Left past the last rope that way, focus moves to the controls left of the board.
     final (px, _, _, _) = game.panel() as (double, double, double, double);
-    for (var k = 0; k < 40 && FocusManager.instance.primaryFocus == board; k++) {
+    final edge = game.aimCell;
+    for (var k = 0; k < 3; k++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.pump(const Duration(milliseconds: 16));
     }
-    final control = FocusManager.instance.primaryFocus!;
-    expect(control, isNot(board));
-    expect(control.rect.right, lessThanOrEqualTo(px), reason: 'a control left of the board');
-    expect(game.aimShown, isFalse, reason: 'no cursor while a control has focus');
+    expect(FocusManager.instance.primaryFocus, board);
+    expect(game.aimShown, isTrue, reason: 'locked in: only Back leaves');
+    expect(game.aimCell, edge, reason: 'stopped at the edge');
+
+    // Back leaves mouse mode, not the level: the board is ringed, one control of many.
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(find.byType(GameScreen), findsOneWidget);
+    expect(game.aimShown, isFalse);
+    expect(FocusManager.instance.primaryFocus, board);
     await tester.pump(const Duration(milliseconds: 16));
     await tester.pump(const Duration(milliseconds: 16));
     expect(ring(), findsOneWidget);
 
-    // And right again, back to the board.
-    for (var k = 0; k < 4 && FocusManager.instance.primaryFocus != board; k++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pump(const Duration(milliseconds: 16));
-    }
+    // Arrows now move between the board and the controls.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump(const Duration(milliseconds: 16));
+    final control = FocusManager.instance.primaryFocus!;
+    expect(control, isNot(board));
+    expect(control.rect.right, lessThanOrEqualTo(px), reason: 'a control left of the board');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump(const Duration(milliseconds: 16));
     expect(FocusManager.instance.primaryFocus, board);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    expect(game.aimShown, isFalse);
+
+    // And Select on the board goes back to mouse mode.
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pump();
     expect(game.aimShown, isTrue);
   });

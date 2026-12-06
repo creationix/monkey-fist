@@ -103,14 +103,16 @@ class GameState {
   int hint = -1;
   double hintTime = 0;
 
-  /// A TV remote's or gamepad's cursor, moved by the arrows as a mouse would be
-  /// (steer), in screen pixels; null until an arrow is first pressed. The rope
-  /// under it, `selected`, glows softly, and Select taps it.
-  Vec? aim;
+  /// A TV remote's or gamepad's cursor, on a cell of the board, moved by the
+  /// arrows (steer); null until first shown. The rope through its cell,
+  /// `selected`, glows softly, and Select taps it.
+  Pt? aimCell;
   bool aimShown = false;
   int selected = -1;
-  int _aimDx = 0, _aimDy = 0;
-  double _aimHeld = 0; // seconds the current direction has been held
+  Vec? _aimDrawn; // where the cursor is drawn, sliding to its cell
+  double? _column; // the x a run of up and down presses keeps to, on hex boards
+  int _aimDx = 0, _aimDy = 0, _aimSteps = 0;
+  double _aimWait = 0; // seconds to the held direction's next step
   int bump = -1;
   double bumpTime = 0;
   int clearNo = 0;
@@ -916,62 +918,98 @@ class GameState {
     return best;
   }
 
+  /// Where the cursor is drawn, in screen pixels.
+  Vec? get aim => aimShown ? _aimDrawn : null;
+
   /// Hold the arrows (dx, dy), each -1, 0 or 1; (0, 0) when none are held. A
-  /// fresh press nudges the cursor a third of a cell at once; held, it glides
-  /// after a moment, from 3 cells a second up to 14 over about a second.
+  /// fresh press steps one cell at once; held, the next step comes after 0.3 s,
+  /// then each sooner, from 6 cells a second to 20.
   void steer(int dx, int dy) {
     final fresh = (dx != 0 && dx != _aimDx) || (dy != 0 && dy != _aimDy);
     _aimDx = dx;
     _aimDy = dy;
-    if (dx == 0 && dy == 0) _aimHeld = 0;
-    if (aim == null || !aimShown) {
-      aim ??= Vec(_centerX + camX, _centerY + camY);
+    _aimSteps = 0;
+    if (aimCell == null || !aimShown || paths.isEmpty) {
+      aimCell ??= _nearestCell(Vec(_centerX + camX, _centerY + camY));
       aimShown = true;
     } else if (fresh) {
-      _aimBy(dx * scale / 3, dy * scale / 3);
+      _step(dx, dy);
+      _aimWait = .3;
     }
-    selected = pick(aim!.x, aim!.y, reach: .55);
+    _aimDrawn ??= screen(aimCell!);
+    selected = _ropeAt(aimCell!);
   }
 
-  /// Whether the cursor is already at the board's edge the way (dx, dy) points,
-  /// where a fresh press leaves the board for the controls.
-  bool aimAtEdge(int dx, int dy) {
-    final a = aim;
-    if (a == null || !aimShown) return false;
-    final (x, y, w, h) = panel();
-    return (dx < 0 && a.x <= x + 1) || (dx > 0 && a.x >= x + w - 1) || (dy < 0 && a.y <= y + 1) || (dy > 0 && a.y >= y + h - 1);
+  /// Move to the neighbouring cell the way (dx, dy) points on screen.
+  void _step(int dx, int dy) {
+    final from = screen(aimCell!);
+    if (dy == 0) _column = null;
+    if (dx == 0) _column ??= from.x;
+    Pt? best;
+    var bestScore = double.infinity;
+    for (final c in cells()) {
+      final p = screen(c), x = p.x - from.x, y = p.y - from.y;
+      if (dx != 0 && dy != 0) {
+        // Diagonal: a cell ahead on both axes.
+        if (x * dx <= 0 || y * dy <= 0) continue;
+      } else {
+        final ahead = x * dx + y * dy, aside = (x * dy - y * dx).abs();
+        if (ahead <= 0 || aside > ahead * 1.2) continue;
+      }
+      final d = math.sqrt(x * x + y * y);
+      if (d > scale * 1.6) continue;
+      final keep = _column == null ? 0 : (p.x - _column!).abs() * .5;
+      if (d + keep < bestScore) (best, bestScore) = (c, d + keep);
+    }
+    if (best != null) aimCell = best;
+  }
+
+  Pt _nearestCell(Vec v) {
+    var best = cells().first;
+    var bestD = double.infinity;
+    for (final c in cells()) {
+      final p = screen(c), d = (p.x - v.x) * (p.x - v.x) + (p.y - v.y) * (p.y - v.y);
+      if (d < bestD) (best, bestD) = (c, d);
+    }
+    return best;
+  }
+
+  int _ropeAt(Pt cell) {
+    final p = screen(cell);
+    return pick(p.x, p.y);
   }
 
   void hideAim() {
     aimShown = false;
     selected = -1;
     _aimDx = _aimDy = 0;
-    _aimHeld = 0;
-  }
-
-  void _aimBy(double dx, double dy) {
-    final (x, y, w, h) = panel();
-    aim = Vec((aim!.x + dx).clamp(x, x + w), (aim!.y + dy).clamp(y, y + h));
   }
 
   void _moveAim(double dt) {
-    if (aim == null || !aimShown) return;
+    final cell = aimCell;
+    if (cell == null || !aimShown) return;
     if (_aimDx != 0 || _aimDy != 0) {
-      _aimHeld += dt;
-      final t = ((_aimHeld - .2) / 1.0).clamp(0.0, 1.0);
-      if (_aimHeld > .2) {
-        final speed = (3 + 11 * t * t) * scale * dt, n = math.sqrt((_aimDx * _aimDx + _aimDy * _aimDy).toDouble());
-        _aimBy(_aimDx / n * speed, _aimDy / n * speed);
+      _aimWait -= dt;
+      if (_aimWait <= 0) {
+        _step(_aimDx, _aimDy);
+        _aimWait += math.max(.05, .16 * math.pow(.85, _aimSteps++));
       }
     }
-    selected = pick(aim!.x, aim!.y, reach: .55);
+    final target = screen(aimCell!), at = _aimDrawn ?? target, k = 1 - math.exp(-dt * 30);
+    _aimDrawn = Vec(at.x + (target.x - at.x) * k, at.y + (target.y - at.y) * k);
+    selected = _ropeAt(aimCell!);
   }
 
-  bool get aimMoving => aimShown && (_aimDx != 0 || _aimDy != 0);
+  bool get aimMoving {
+    final at = _aimDrawn, cell = aimCell;
+    if (!aimShown || at == null || cell == null) return false;
+    final t = screen(cell);
+    return _aimDx != 0 || _aimDy != 0 || (t.x - at.x).abs() + (t.y - at.y).abs() > .5;
+  }
 
   /// Tap the rope under the cursor, showing the cursor first if it's hidden.
   void tapSelected() {
-    if (aim == null || !aimShown) {
+    if (aimCell == null || !aimShown) {
       steer(0, 0);
     } else if (selected >= 0) {
       tap(selected);
