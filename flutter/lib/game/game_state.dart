@@ -103,11 +103,14 @@ class GameState {
   int hint = -1;
   double hintTime = 0;
 
-  /// The rope a remote, gamepad or keyboard has chosen (-1: none), glowing as a
-  /// hint does; Select taps it. The arrows move it to the nearest rope that way.
+  /// A TV remote's or gamepad's cursor, moved by the arrows as a mouse would be
+  /// (steer), in screen pixels; null until an arrow is first pressed. The rope
+  /// under it, `selected`, glows softly, and Select taps it.
+  Vec? aim;
+  bool aimShown = false;
   int selected = -1;
-  /// The cell of the chosen rope where the last move landed: the next move starts there.
-  Pt? cursor;
+  int _aimDx = 0, _aimDy = 0;
+  double _aimHeld = 0; // seconds the current direction has been held
   int bump = -1;
   double bumpTime = 0;
   int clearNo = 0;
@@ -169,7 +172,6 @@ class GameState {
     hint = -1;
     hintTime = 0;
     selected = -1;
-    cursor = null;
     bump = -1;
     clearNo = 0;
     stars = -1;
@@ -666,8 +668,7 @@ class GameState {
   /// Advance the animation by dt seconds.
   void update(double dt) {
     clock += dt;
-    // A chosen rope that has left hands the choice to the nearest one left.
-    if (selected >= 0 && paths[selected] == null) select(0, 0);
+    _moveAim(dt);
     _stepCamera(dt);
     if (noticeTime > 0) {
       noticeTime -= dt;
@@ -894,10 +895,10 @@ class GameState {
   }
 
   /// The rope under a screen point, or -1.
-  int pick(double px, double py) {
+  int pick(double px, double py, {double reach = .43}) {
     if (auto) return -1;
     var best = -1;
-    var distance = math.max(scale * 0.43, 14.0);
+    var distance = math.max(scale * reach, 14.0);
     for (var i = 0; i < paths.length; i++) {
       if (paths[i] == null || !tappable(i)) continue;
       final d = drawing(i);
@@ -915,44 +916,64 @@ class GameState {
     return best;
   }
 
-  /// Move the choice the way (dx, dy) points, as a cursor would: from the spot
-  /// on the chosen rope where the last move landed, to the nearest spot of
-  /// another rope that way, nearly straight ahead first (within 45°), then
-  /// anywhere ahead. (0, 0) takes the nearest rope to that spot, or to the
-  /// board's center. False when there's no rope that way.
-  bool select(int dx, int dy) {
-    final from = cursor == null ? Vec(_centerX, _centerY) : screen(cursor!);
-    var best = -1, bestScore = double.infinity;
-    Pt? landing;
-    for (final wide in [false, true]) {
-      for (var i = 0; i < paths.length; i++) {
-        final path = paths[i];
-        if (path == null || (i == selected && (dx != 0 || dy != 0))) continue;
-        for (final cell in path) {
-          final p = screen(cell), x = p.x - from.x, y = p.y - from.y;
-          final ahead = x * dx + y * dy, aside = (x * dy - y * dx).abs();
-          final score = dx == 0 && dy == 0 ? x * x + y * y : ahead + aside * 2;
-          if ((dx != 0 || dy != 0) && (ahead <= 0 || aside > ahead * (wide ? 4 : 1))) continue;
-          if (score < bestScore) (best, bestScore, landing) = (i, score, cell);
-        }
-      }
-      if (best >= 0) break;
+  /// Hold the arrows (dx, dy), each -1, 0 or 1; (0, 0) when none are held. A
+  /// fresh press nudges the cursor a third of a cell at once; held, it glides
+  /// after a moment, from 3 cells a second up to 14 over about a second.
+  void steer(int dx, int dy) {
+    final fresh = (dx != 0 && dx != _aimDx) || (dy != 0 && dy != _aimDy);
+    _aimDx = dx;
+    _aimDy = dy;
+    if (dx == 0 && dy == 0) _aimHeld = 0;
+    if (aim == null || !aimShown) {
+      aim ??= Vec(_centerX + camX, _centerY + camY);
+      aimShown = true;
+    } else if (fresh) {
+      _aimBy(dx * scale / 3, dy * scale / 3);
     }
-    if (best < 0) {
-      if (selected >= 0 && paths[selected] == null) selected = -1;
-      return false;
-    }
-    selected = best;
-    cursor = landing;
-    _focus(best);
-    return true;
+    selected = pick(aim!.x, aim!.y, reach: .55);
   }
 
-  /// Tap the chosen rope, choosing one first if none is.
+  /// Whether the cursor is already at the board's edge the way (dx, dy) points,
+  /// where a fresh press leaves the board for the controls.
+  bool aimAtEdge(int dx, int dy) {
+    final a = aim;
+    if (a == null || !aimShown) return false;
+    final (x, y, w, h) = panel();
+    return (dx < 0 && a.x <= x + 1) || (dx > 0 && a.x >= x + w - 1) || (dy < 0 && a.y <= y + 1) || (dy > 0 && a.y >= y + h - 1);
+  }
+
+  void hideAim() {
+    aimShown = false;
+    selected = -1;
+    _aimDx = _aimDy = 0;
+    _aimHeld = 0;
+  }
+
+  void _aimBy(double dx, double dy) {
+    final (x, y, w, h) = panel();
+    aim = Vec((aim!.x + dx).clamp(x, x + w), (aim!.y + dy).clamp(y, y + h));
+  }
+
+  void _moveAim(double dt) {
+    if (aim == null || !aimShown) return;
+    if (_aimDx != 0 || _aimDy != 0) {
+      _aimHeld += dt;
+      final t = ((_aimHeld - .2) / 1.0).clamp(0.0, 1.0);
+      if (_aimHeld > .2) {
+        final speed = (3 + 11 * t * t) * scale * dt, n = math.sqrt((_aimDx * _aimDx + _aimDy * _aimDy).toDouble());
+        _aimBy(_aimDx / n * speed, _aimDy / n * speed);
+      }
+    }
+    selected = pick(aim!.x, aim!.y, reach: .55);
+  }
+
+  bool get aimMoving => aimShown && (_aimDx != 0 || _aimDy != 0);
+
+  /// Tap the rope under the cursor, showing the cursor first if it's hidden.
   void tapSelected() {
-    if (selected < 0 || paths[selected] == null) {
-      select(0, 0);
-    } else {
+    if (aim == null || !aimShown) {
+      steer(0, 0);
+    } else if (selected >= 0) {
       tap(selected);
     }
   }

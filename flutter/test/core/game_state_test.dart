@@ -138,55 +138,50 @@ void main() {
     expect(g.lost, isFalse);
   });
 
-  test('a remote chooses ropes by direction and taps the chosen one', () {
+  test('a remote steers a cursor as a mouse, and Select taps the rope under it', () {
     final g = _start(10, []);
-    double x() => g.screen(g.cursor!).x;
-    expect(g.select(0, 0), isTrue);
-    expect(g.paths[g.selected], contains(g.cursor), reason: 'the cursor is on the chosen rope');
-    // Right until there's no rope further right: each step lands further right.
-    var steps = 0;
-    while (true) {
-      final before = x(), was = g.selected;
-      if (!g.select(1, 0)) break;
-      expect(x(), greaterThan(before));
-      expect(g.selected, isNot(was));
-      expect(++steps, lessThan(g.paths.length));
+    expect(g.aimShown, isFalse);
+    g.steer(1, 0); // the first press shows the cursor, at the board's center
+    g.steer(0, 0);
+    final start = g.aim!;
+    // A quick press nudges a third of a cell.
+    g.steer(1, 0);
+    g.steer(0, 0);
+    expect(g.aim!.x - start.x, closeTo(g.scale / 3, .01));
+    // Held, it waits a moment, then glides faster and faster.
+    final y0 = g.aim!.y;
+    g.steer(0, 1);
+    for (var k = 0; k < 6; k++) {
+      g.update(1 / 60);
     }
-    expect(g.selected, greaterThanOrEqualTo(0), reason: 'kept at the edge');
-    // Select taps the chosen rope: follow the plan's first move.
-    g.selected = g.plan.first;
-    final taps = g.taps;
-    g.tapSelected();
-    expect(g.taps, taps + 1);
-    _settle(g);
-    // Once it has gone, the choice moves to a rope still on the board.
+    final early = g.aim!.y - y0;
+    for (var k = 0; k < 30; k++) {
+      g.update(1 / 60);
+    }
+    final y1 = g.aim!.y;
+    for (var k = 0; k < 30; k++) {
+      g.update(1 / 60);
+    }
+    final later = g.aim!.y - y1;
+    expect(early, closeTo(g.scale / 3, .01), reason: 'only the nudge so far');
+    expect(later, greaterThan(y1 - y0 - g.scale / 3), reason: 'speeding up');
+    // It stops at the board's edge, and says so.
+    for (var k = 0; k < 600; k++) {
+      g.update(1 / 60);
+    }
+    g.steer(0, 0);
+    final (_, py, _, ph) = g.panel();
+    expect(g.aim!.y, closeTo(py + ph, .01));
+    expect(g.aimAtEdge(0, 1), isTrue);
+    expect(g.aimAtEdge(0, -1), isFalse);
+    // Over a rope, Select taps it.
+    final rope = g.plan.first;
+    g.aim = g.screen(g.paths[rope]![g.paths[rope]!.length ~/ 2]);
     g.update(1 / 60);
-    expect(g.selected, greaterThanOrEqualTo(0));
-    expect(g.paths[g.selected], isNotNull);
-    g.restart();
+    expect(g.selected, rope);
+    g.tapSelected();
+    expect(g.taps, 1);
+    g.hideAim();
     expect(g.selected, -1);
-    expect(g.cursor, isNull);
-  });
-
-  test('every rope can be reached by arrows alone', () {
-    for (final level in [10, 59, 119]) {
-      final g = _start(level, []);
-      final reached = <int>{};
-      // From each rope, every direction: together they must reach every rope.
-      g.select(0, 0);
-      final queue = [(g.selected, g.cursor)];
-      final seen = <String>{};
-      while (queue.isNotEmpty) {
-        final (rope, at) = queue.removeLast();
-        reached.add(rope);
-        for (final (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
-          g.selected = rope;
-          g.cursor = at;
-          if (g.select(dx, dy) && seen.add('${g.selected} ${g.cursor}')) queue.add((g.selected, g.cursor));
-        }
-      }
-      final ropes = [for (var i = 0; i < g.paths.length; i++) if (g.paths[i] != null) i];
-      expect(reached, containsAll(ropes), reason: 'level ${level + 1}');
-    }
   });
 }

@@ -77,6 +77,14 @@ class BoardPainter extends CustomPainter {
     for (final MapEntry(key: i, value: remaining) in g.activations.entries) {
       _flash(canvas, i, .28 * math.min(1.0, remaining / .18));
     }
+    // A remote's cursor (GameState.steer): a ring, over everything.
+    final aim = g.aim;
+    if (aim != null && g.aimShown) {
+      final c = _o(aim), r = math.max(9.0, g.scale * .2);
+      canvas.drawCircle(c, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 6..color = const Color(0x99000000));
+      canvas.drawCircle(c, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5..color = const Color(0xffffffff));
+      canvas.drawCircle(c, 2.5, Paint()..color = const Color(0xffffffff));
+    }
   }
 
   /// Fade a mirror or spring that no rope can reach any more.

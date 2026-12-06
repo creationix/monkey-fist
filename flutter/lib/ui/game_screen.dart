@@ -20,11 +20,6 @@ import 'board_painter.dart';
 import 'theme.dart';
 import 'settings_screen.dart';
 
-/// The wait before a held arrow's next step on the board: 350 ms for the first,
-/// then each a little shorter, down to 70 ms.
-Duration holdStep(int steps) =>
-    Duration(milliseconds: steps == 0 ? 350 : math.max(70, (250 * math.pow(.85, steps - 1)).round()));
-
 const Map<String, double> moveSpeeds = {'slow': .5, 'normal': 1, 'fast': 2};
 
 /// The puzzle in progress. Levels keeps it while the player looks at the list,
@@ -78,7 +73,7 @@ class _GameScreenState extends State<GameScreen>
       if (g == null) return;
       widget.audio.music.activity();
       setState(() {
-        g.selected = -1;
+        g.hideAim();
         g.pointer(at.dx, at.dy);
       });
     },
@@ -88,37 +83,43 @@ class _GameScreenState extends State<GameScreen>
   bool _resultShown = false;
   bool _settingsOpen = false;
 
-  /// The board, for a TV remote, a gamepad or a keyboard: the arrows choose a
-  /// rope (GameState.select) and Select, A, Enter or Space taps it. An arrow with
-  /// no rope that way moves on to the controls beside the board.
+  /// The board, for a TV remote, a gamepad or a keyboard: the arrows move a
+  /// cursor as a mouse would (GameState.steer), and Select, A, Enter or Space
+  /// taps the rope under it. A fresh press at the board's edge moves on to the
+  /// controls beside it.
   final _board = FocusNode();
+  final _held = <LogicalKeyboardKey>{};
+
+  static final _arrows = {
+    LogicalKeyboardKey.arrowLeft: (-1, 0),
+    LogicalKeyboardKey.arrowRight: (1, 0),
+    LogicalKeyboardKey.arrowUp: (0, -1),
+    LogicalKeyboardKey.arrowDown: (0, 1),
+  };
+
+  void _steer() {
+    var dx = 0, dy = 0;
+    for (final k in _held) {
+      dx += _arrows[k]!.$1;
+      dy += _arrows[k]!.$2;
+    }
+    game?.steer(dx.sign, dy.sign);
+  }
 
   KeyEventResult _key(FocusNode _, KeyEvent e) {
     final g = game;
-    if (g == null || e is KeyUpEvent) return KeyEventResult.ignored;
-    final k = e.logicalKey;
-    final dir = {
-      LogicalKeyboardKey.arrowLeft: (-1, 0),
-      LogicalKeyboardKey.arrowRight: (1, 0),
-      LogicalKeyboardKey.arrowUp: (0, -1),
-      LogicalKeyboardKey.arrowDown: (0, 1),
-    }[k];
+    if (g == null) return KeyEventResult.ignored;
+    final k = e.logicalKey, dir = _arrows[k];
     if (dir != null) {
-      if (g.ended || g.auto) return KeyEventResult.ignored;
-      // Held, it steps after a pause and then faster and faster (holdStep).
-      // It never carries off the board: only a fresh press leaves it.
-      if (e is KeyRepeatEvent) {
-        if (e.timeStamp - _lastStep < holdStep(_steps)) return KeyEventResult.handled;
-        if (g.select(dir.$1, dir.$2)) setState(() {});
-        _lastStep = e.timeStamp;
-        _steps++;
+      if (e is KeyUpEvent) {
+        if (_held.remove(k)) setState(_steer);
         return KeyEventResult.handled;
       }
-      _lastStep = e.timeStamp;
-      _steps = 0;
-      final moved = g.selected < 0 ? g.select(0, 0) : g.select(dir.$1, dir.$2);
-      if (moved) setState(() {});
-      return moved ? KeyEventResult.handled : KeyEventResult.ignored;
+      if (e is KeyRepeatEvent) return _held.contains(k) ? KeyEventResult.handled : KeyEventResult.ignored;
+      if (g.ended || g.auto || g.aimAtEdge(dir.$1, dir.$2)) return KeyEventResult.ignored;
+      _held.add(k);
+      setState(_steer);
+      return KeyEventResult.handled;
     }
     if (e is KeyDownEvent && _taps.contains(k)) {
       widget.audio.music.activity();
@@ -127,9 +128,6 @@ class _GameScreenState extends State<GameScreen>
     }
     return KeyEventResult.ignored;
   }
-
-  Duration _lastStep = Duration.zero;
-  int _steps = 0; // steps taken by this hold
 
   static final _taps = {
     LogicalKeyboardKey.select,
@@ -219,6 +217,7 @@ class _GameScreenState extends State<GameScreen>
         g.moves.isNotEmpty ||
         g.hintTime > 0 ||
         g.selected >= 0 ||
+        g.aimMoving ||
         g.bump >= 0 ||
         g.activations.isNotEmpty ||
         g.noticeTime > 0 ||
@@ -349,7 +348,8 @@ class _GameScreenState extends State<GameScreen>
                     onKeyEvent: _key,
                     // Away from the board, the chosen rope stops glowing.
                     onFocusChange: (on) {
-                      if (!on && g != null) setState(() => g.selected = -1);
+                      _held.clear();
+                      if (!on && g != null) setState(g.hideAim);
                     },
                     child: const SizedBox.expand(),
                   ),
