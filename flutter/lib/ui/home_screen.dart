@@ -14,10 +14,10 @@ import '../game/progress.dart';
 import 'audio.dart';
 import 'game_screen.dart';
 import 'theme.dart';
+import 'set_editor.dart';
 import 'settings_screen.dart';
 
 const _site = 'https://monkey-fist.creationix.com/web/';
-const _grids = {'M': 'Square + hex', 'S': 'Square only', 'H': 'Hex only'};
 
 /// The header's one-line description of a set.
 String setSummary(SetOpts o) => o.journey
@@ -42,8 +42,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final session = PlaySession();
   late SetOpts draft = parseCode(widget.progress.code) ?? journeyOpts;
-  late final _seed = TextEditingController(text: draft.seed);
   bool _copied = false;
+
+  /// Wide screens show the Custom set's options in place of the levels.
+  bool _editing = false;
+  final _editButton = FocusNode();
 
   String get _code => setCode(draft);
 
@@ -56,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
-    _seed.dispose();
+    _editButton.dispose();
     super.dispose();
   }
 
@@ -97,16 +100,15 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() => _copied = true);
   }
 
-  /// Show a set; [seed] also puts a Custom seed in the seed field.
-  void _show(SetOpts next, {bool seed = true}) => setState(() {
+  void _show(SetOpts next) => setState(() {
     draft = next;
     _copied = false;
-    if (seed && !next.journey) _seed.text = next.seed;
+    if (next.journey) _editing = false;
   });
 
   /// A Custom option changed: show the new set and keep it for next time.
-  void _edit(SetOpts next, {bool seed = true}) {
-    _show(next, seed: seed);
+  void _edit(SetOpts next) {
+    _show(next);
     if (next.journey) return;
     widget.progress.custom = next;
     widget.progress.save(notify: false);
@@ -116,132 +118,215 @@ class _HomeScreenState extends State<HomeScreen> {
     if (draft.journey) _show(widget.progress.custom ?? customSet());
   }
 
-  /// The seed field also takes a whole set code, Journey's included.
-  void _seedChanged(String text) {
-    final parsed = parseCode(text);
-    if (parsed != null) {
-      _edit(parsed);
-    } else {
-      _edit(draft.edit(seed: text), seed: false);
+  /// Edit the Custom set: beside the panel on wide screens, on its own page on
+  /// phones held upright.
+  Future<void> _editSet(bool wide) async {
+    if (wide) {
+      setState(() => _editing = true);
+      return;
     }
-  }
-
-  void _dice() {
-    final random = math.Random.secure();
-    const digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    _edit(draft.edit(seed: [for (var i = 0; i < 10; i++) digits[random.nextInt(36)]].join()));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final p = widget.progress;
-    final mq = MediaQuery.of(context);
-    final compact = mq.size.height < 500;
-    final narrow = mq.size.width <= 600;
-    final side = math.max(
-      pageSide(mq.size.width),
-      math.max(mq.padding.left, mq.padding.right),
-    );
-    final scale = mq.textScaler;
-    return Scaffold(
-      body: DecoratedBox(
-        decoration: appBackground(p.highContrast),
-        child: CustomScrollView(
-          slivers: [
-            SliverAppBar(
-              // Short landscape screens let the header scroll away.
-              pinned: !compact,
-              automaticallyImplyLeading: false,
-              titleSpacing: 0,
-              toolbarHeight: scale.scale(28) + scale.scale(12) + 36,
-              flexibleSpace: PageBackdrop(highContrast: p.highContrast),
-              title: Padding(
-                padding: EdgeInsets.symmetric(horizontal: side),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Monkey Fist',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -.7,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            setSummary(draft),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: appMuted(context),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SettingsButton(
-                      onPressed: () async {
-                        await openSettings(context, p, widget.audio);
-                        if (mounted) setState(() {});
-                      },
-                    ),
-                  ],
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => Scaffold(
+          appBar: AppBar(title: const Text('Custom set')),
+          body: DecoratedBox(
+            decoration: appBackground(widget.progress.highContrast),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              children: [
+                SetEditor(
+                  value: draft,
+                  onChanged: (next) {
+                    _edit(next);
+                    if (next.journey) Navigator.of(context).pop();
+                  },
                 ),
-              ),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(side, compact ? 4 : 12, side, 0),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _tabs(compact, narrow),
-                    SizedBox(height: compact ? 10 : 16),
-                    _card(context, compact, narrow),
-                  ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  key: const ValueKey('custom-done'),
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Done'),
                 ),
-              ),
+              ],
             ),
-            for (var c = 0; c * 10 < draft.count; c++) ..._group(context, c, p, side),
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                side,
-                28,
-                side,
-                24 + mq.padding.bottom,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Divider(
-                      height: 1,
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                    ),
-                    const SizedBox(height: 15),
-                    Text(
-                      'Tap to slide. Mirrors turn. Springs reverse.',
-                      style: TextStyle(fontSize: 11, color: appMuted(context)),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  /// Journey or Custom, as two large toggle buttons.
-  Widget _tabs(bool compact, bool narrow) {
+  void _doneEditing() {
+    setState(() => _editing = false);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _editButton.requestFocus());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.progress;
+    final size = MediaQuery.sizeOf(context);
+    // Landscape: TVs, tablets, laptops and phones on their side.
+    final wide = size.width >= 640 && size.width > size.height * 1.1;
+    return PopScope(
+      // Back while editing the set returns to the levels.
+      canPop: !_editing,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _doneEditing();
+      },
+      child: Scaffold(
+        body: DecoratedBox(
+          decoration: appBackground(p.highContrast),
+          child: wide ? _wide(context, size) : _narrow(context),
+        ),
+      ),
+    );
+  }
+
+  /// The panel down the left (title, set, progress, Play) and the levels, or
+  /// the Custom set's options, filling the rest.
+  Widget _wide(BuildContext context, Size size) {
+    final mq = MediaQuery.of(context);
+    final panel = (size.width * .32).clamp(280.0, 380.0);
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          width: panel + mq.padding.left,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(20 + mq.padding.left, 16 + mq.padding.top, 20, 20 + mq.padding.bottom),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _title(),
+                const SizedBox(height: 16),
+                _tabs(true),
+                const SizedBox(height: 16),
+                ..._setCard(context, wide: true),
+              ],
+            ),
+          ),
+        ),
+        VerticalDivider(width: 1, color: scheme.outlineVariant),
+        Expanded(
+          child: _editing
+              ? _editorPane(context)
+              : CustomScrollView(
+                  slivers: [
+                    for (var c = 0; c * 10 < draft.count; c++)
+                      ..._group(context, c, widget.progress, 20, top: c == 0 ? 16 + mq.padding.top : 22, right: 20 + mq.padding.right),
+                    SliverToBoxAdapter(child: SizedBox(height: 24 + mq.padding.bottom)),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _editorPane(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return FocusTraversalGroup(
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(24, 16 + mq.padding.top, 24 + mq.padding.right, 24 + mq.padding.bottom),
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text('Custom set', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              ),
+              FilledButton(
+                key: const ValueKey('custom-done'),
+                autofocus: true,
+                onPressed: _doneEditing,
+                child: const Text('Done'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SetEditor(value: draft, onChanged: _edit),
+        ],
+      ),
+    );
+  }
+
+  /// Phones held upright: one column, the header pinned above it.
+  Widget _narrow(BuildContext context) {
+    final p = widget.progress;
+    final mq = MediaQuery.of(context);
+    final side = math.max(pageSide(mq.size.width), math.max(mq.padding.left, mq.padding.right));
+    final scale = mq.textScaler;
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          pinned: true,
+          automaticallyImplyLeading: false,
+          titleSpacing: 0,
+          toolbarHeight: scale.scale(28) + scale.scale(12) + 36,
+          flexibleSpace: PageBackdrop(highContrast: p.highContrast),
+          title: Padding(padding: EdgeInsets.symmetric(horizontal: side), child: _title()),
+        ),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(side, 12, side, 0),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _tabs(false),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surface,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: _setCard(context, wide: false),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        for (var c = 0; c * 10 < draft.count; c++) ..._group(context, c, p, side),
+        SliverToBoxAdapter(child: SizedBox(height: 24 + mq.padding.bottom)),
+      ],
+    );
+  }
+
+  Widget _title() => Row(
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Monkey Fist',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -.7),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              setSummary(draft),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12, color: appMuted(context)),
+            ),
+          ],
+        ),
+      ),
+      SettingsButton(
+        onPressed: () async {
+          await openSettings(context, widget.progress, widget.audio);
+          if (mounted) setState(() {});
+        },
+      ),
+    ],
+  );
+
+  /// Journey or Custom, as two toggle buttons.
+  Widget _tabs(bool slim) {
     final scheme = Theme.of(context).colorScheme;
     Widget tab(String title, String detail, bool on, VoidCallback tap, Key key) => Expanded(
       child: Semantics(
@@ -258,25 +343,17 @@ class _HomeScreenState extends State<HomeScreen> {
             borderRadius: BorderRadius.circular(14),
             onTap: tap,
             child: Padding(
-              padding: compact
-                  ? const EdgeInsets.symmetric(horizontal: 14, vertical: 10)
-                  : EdgeInsets.symmetric(horizontal: narrow ? 12 : 16, vertical: narrow ? 12 : 13),
+              padding: EdgeInsets.symmetric(horizontal: 14, vertical: slim ? 10 : 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: on ? kAccent : kText,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: on ? kAccent : kText),
                   ),
-                  if (!compact) ...[
-                    const SizedBox(height: 5),
-                    Text(detail, style: TextStyle(fontSize: 11, color: appMuted(context))),
-                  ],
+                  const SizedBox(height: 3),
+                  Text(detail, style: TextStyle(fontSize: 11, color: appMuted(context))),
                 ],
               ),
             ),
@@ -293,348 +370,110 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Stars, the Custom options, the unlock rule, and Play (the first level
-  /// without a score) or Continue (the puzzle in progress).
-  Widget _card(BuildContext context, bool compact, bool narrow) {
+  /// Progress, Play (the first level without a score) or Continue (the puzzle
+  /// in progress), and for Custom a summary of the set and Edit set; then the
+  /// unlock rule and the set link.
+  List<Widget> _setCard(BuildContext context, {required bool wide}) {
     final scheme = Theme.of(context).colorScheme;
+    final muted = appMuted(context);
     final total = draft.count * 3;
     final stars = widget.progress.scoresFor(_code).values.fold<int>(0, (a, b) => a + b.stars);
     final resuming = _inSession && session.active;
     final target = resuming ? session.index : _resume();
-    final progress = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Your progress',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
-            ),
-            Text(
-              '$stars / $total ★',
-              style: const TextStyle(fontSize: 13, color: kAccent),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(3),
-          child: LinearProgressIndicator(
-            value: stars / total,
-            minHeight: 4,
-            color: kAccent,
-            backgroundColor: scheme.surfaceContainerHighest,
-          ),
-        ),
-      ],
-    );
-    final rule = Text(
-      draft.journey
-          ? 'Clear each group’s last level to open the next ten. Play any open level.'
-          : 'Every level is open. Ropes fill the chosen grid; difficulty changes how much unlocking they need.',
-      style: TextStyle(fontSize: 12, height: 1.5, color: appMuted(context)),
-    );
-    final play = FilledButton.icon(
-      autofocus: true, // a TV remote's Select plays at once
-      key: const ValueKey('home-play'),
-      style: FilledButton.styleFrom(
-        minimumSize: Size(0, compact ? 44 : 52),
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-      ),
-      onPressed: () => _open(target),
-      icon: const Icon(Icons.play_arrow_rounded),
-      label: Text('${resuming ? 'Continue' : 'Play'} level ${target + 1}'),
-    );
-    final share = TextButton(
-      onPressed: _copy,
-      child: Text(
-        _copied ? 'Link copied' : 'Copy set link',
-        style: const TextStyle(fontSize: 12, color: kAccent),
-      ),
-    );
-    final options = draft.journey ? null : _options(narrow);
-    return Container(
-      padding: compact
-          ? const EdgeInsets.fromLTRB(18, 14, 18, 14)
-          : EdgeInsets.all(narrow ? 16 : 20),
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: scheme.outlineVariant),
-      ),
-      child: compact
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [progress, const SizedBox(height: 10), rule],
-                      ),
-                    ),
-                    const SizedBox(width: 24),
-                    play,
-                    share,
-                  ],
-                ),
-                if (options != null) ...[const SizedBox(height: 16), options],
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                progress,
-                if (options != null) ...[const SizedBox(height: 16), options],
-                const SizedBox(height: 16),
-                rule,
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(child: play),
-                    const SizedBox(width: 12),
-                    share,
-                  ],
-                ),
-              ],
-            ),
-    );
-  }
-
-  /// The Custom set's options, laid out like the web game's form: two columns
-  /// wider than 600 pixels, one below.
-  Widget _options(bool narrow) {
     final o = draft;
-    final lo = o.mirrors || o.springs ? 8 : 4, hi = o.colossal ? 48 : 24;
-    final scheme = Theme.of(context).colorScheme;
-    final field = BoxDecoration(
-      color: scheme.surfaceContainerLowest,
-      borderRadius: BorderRadius.circular(10),
-      border: Border.all(color: scheme.outlineVariant),
-    );
-    Widget pair(Widget a, Widget b) => narrow
-        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [a, const SizedBox(height: 8), b])
-        : Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: a), const SizedBox(width: 16), Expanded(child: b)],
-          );
-    Widget group(String legend, Widget a, Widget b) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(legend, style: TextStyle(fontSize: 12, color: appMuted(context))),
-        const SizedBox(height: 10),
-        pair(a, b),
-      ],
-    );
-    Widget hint(String text) => Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: Text(text, style: TextStyle(fontSize: 12, color: appMuted(context))),
-    );
-    Widget square(IconData icon, String tip, VoidCallback onTap, Key key) => SizedBox(
-      width: 48,
-      height: 48,
-      child: IconButton.filledTonal(
-        key: key,
-        tooltip: tip,
-        onPressed: onTap,
-        style: IconButton.styleFrom(
-          backgroundColor: scheme.surfaceContainerHighest,
-          side: BorderSide(color: scheme.outlineVariant),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        ),
-        icon: Icon(icon, size: 22, color: kText),
-      ),
-    );
-    final grid = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _label('Grid'),
-        const SizedBox(height: 7),
-        Container(
-          height: 48,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: field,
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              key: const ValueKey('custom-grid'),
-              value: o.grid,
-              isExpanded: true,
-              dropdownColor: scheme.surface,
-              borderRadius: BorderRadius.circular(12),
-              style: const TextStyle(fontSize: 16, color: kText),
-              items: [
-                for (final e in _grids.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
-              ],
-              onChanged: (v) => _edit(o.edit(grid: v)),
-            ),
-          ),
-        ),
-      ],
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _label('Seed or set code'),
-        const SizedBox(height: 7),
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                key: const ValueKey('custom-seed'),
-                controller: _seed,
-                onChanged: _seedChanged,
-                maxLength: 48,
-                autocorrect: false,
-                enableSuggestions: false,
-                textCapitalization: TextCapitalization.characters,
-                style: const TextStyle(fontSize: 16),
-                decoration: InputDecoration(
-                  counterText: '',
-                  isDense: true,
-                  filled: true,
-                  fillColor: scheme.surfaceContainerLowest,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: scheme.outlineVariant),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: kAccent, width: 2),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 7),
-            square(Icons.casino_outlined, 'Random seed', _dice, const ValueKey('custom-dice')),
-            const SizedBox(width: 7),
-            square(Icons.replay_rounded, 'Restore default seed', () => _edit(o.edit(seed: 'MONKEYFIST')),
-                const ValueKey('custom-default-seed')),
-          ],
-        ),
-        const SizedBox(height: 16),
-        pair(grid, _slider('Levels', o.count, 1, 200, 'levels', (v) => _edit(o.edit(count: v)))),
-        const SizedBox(height: 16),
-        group(
-          'Difficulty · 1 to 100',
-          _slider('From', o.min, 1, 100, 'out of 100', (v) => _edit(o.edit(min: v, max: math.max(v, o.max)))),
-          _slider('To', o.max, 1, 100, 'out of 100', (v) => _edit(o.edit(max: v, min: math.min(v, o.min)))),
-        ),
-        const SizedBox(height: 16),
-        group(
-          'Size · grid dimensions',
-          _slider('Width', o.w, lo, hi, 'columns', (v) => _edit(o.edit(w: v))),
-          _slider('Height', o.h, lo, hi, 'rows', (v) => _edit(o.edit(h: v))),
-        ),
-        if (lo == 8) hint('Mirrors and springs need at least an 8 × 8 grid.'),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 30,
-          runSpacing: 4,
-          children: [
-            _check('Mirrors', o.mirrors, (v) => _edit(o.edit(mirrors: v))),
-            _check('Springs', o.springs, (v) => _edit(o.edit(springs: v))),
-            _check('Colossal maps', o.colossal, (v) => _edit(o.edit(colossal: v))),
-          ],
-        ),
-        if (o.colossal) hint('Enables grids up to 48 × 48. Use zoom to explore.'),
-      ],
-    );
-  }
-
-  Widget _label(String text) => Text(text, style: TextStyle(fontSize: 15, color: appMuted(context)));
-
-  Widget _slider(String label, int value, int min, int max, String unit, ValueChanged<int> change) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
+    return [
       Row(
         children: [
-          Expanded(child: _label(label)),
-          Text(
-            '$value',
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: kAccent,
-              fontFeatures: [FontFeature.tabularFigures()],
-            ),
+          const Expanded(
+            child: Text('Your progress', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           ),
+          Text('$stars / $total ★', style: const TextStyle(fontSize: 13, color: kAccent)),
         ],
       ),
-      _RemoteSlider(
-        value: value,
-        min: min,
-        max: max,
-        change: change,
-        builder: (focusNode) => SizedBox(
-          height: 44,
-          child: SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              trackHeight: 6,
-              activeTrackColor: const Color(0xff365965),
-              inactiveTrackColor: const Color(0xff365965),
-              thumbShape: const _Thumb(),
-              trackShape: const RoundedRectSliderTrackShape(),
-              overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
-              overlayColor: kAccent.withValues(alpha: .12),
-              tickMarkShape: SliderTickMarkShape.noTickMark,
-              showValueIndicator: ShowValueIndicator.never,
-              // The thumb reaches the field's edges, as the web range input's does.
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-            ),
-            child: Slider(
-              key: ValueKey('custom-${label.toLowerCase()}'),
-              focusNode: focusNode,
-              value: value.toDouble(),
-              min: min.toDouble(),
-              max: max.toDouble(),
-              divisions: max > min ? max - min : null,
-              semanticFormatterCallback: (v) => '${v.round()} $unit',
-              onChanged: max > min ? (v) => change(v.round()) : null,
-            ),
+      const SizedBox(height: 10),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(3),
+        child: LinearProgressIndicator(
+          value: stars / total,
+          minHeight: 4,
+          color: kAccent,
+          backgroundColor: scheme.surfaceContainerHighest,
+        ),
+      ),
+      const SizedBox(height: 16),
+      FilledButton.icon(
+        autofocus: true, // a TV remote's Select plays at once
+        key: const ValueKey('home-play'),
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+        onPressed: () => _open(target),
+        icon: const Icon(Icons.play_arrow_rounded),
+        label: Text('${resuming ? 'Continue' : 'Play'} level ${target + 1}'),
+      ),
+      if (!o.journey) ...[
+        const SizedBox(height: 18),
+        Container(
+          key: const ValueKey('custom-summary'),
+          padding: const EdgeInsets.fromLTRB(14, 12, 8, 8),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Seed ${o.seed}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(
+                [
+                  '${o.w} × ${o.h} · ${const {'M': 'square + hex', 'S': 'square', 'H': 'hex'}[o.grid]}',
+                  'difficulty ${o.min}–${o.max}',
+                  if (o.mirrors) 'mirrors',
+                  if (o.springs) 'springs',
+                ].join(' · '),
+                style: TextStyle(fontSize: 12, height: 1.4, color: muted),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  key: const ValueKey('custom-edit'),
+                  focusNode: _editButton,
+                  onPressed: () => _editSet(wide),
+                  icon: const Icon(Icons.tune_rounded, size: 18),
+                  label: const Text('Edit set'),
+                ),
+              ),
+            ],
           ),
         ),
+      ],
+      const SizedBox(height: 14),
+      Text(
+        o.journey
+            ? 'Clear each group’s last level to open the next ten. Play any open level.'
+            : 'Every level is open. Ropes fill the chosen grid; difficulty changes how much unlocking they need.',
+        style: TextStyle(fontSize: 12, height: 1.5, color: muted),
       ),
-    ],
-  );
-
-  Widget _check(String label, bool value, ValueChanged<bool> change) => MergeSemantics(
-    child: InkWell(
-      borderRadius: BorderRadius.circular(8),
-      onTap: () => change(!value),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: 24,
-              height: 24,
-              child: Checkbox(
-                key: ValueKey('custom-${label.split(' ').first.toLowerCase()}'),
-                value: value,
-                onChanged: (v) => change(v ?? false),
-                activeColor: kAccent,
-                checkColor: kOnAccent,
-                side: BorderSide(color: appMuted(context), width: 1.5),
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(label, style: const TextStyle(fontSize: 15)),
-          ],
+      const SizedBox(height: 6),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton(
+          onPressed: _copy,
+          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+          child: Text(_copied ? 'Link copied' : 'Copy set link', style: const TextStyle(fontSize: 12, color: kAccent)),
         ),
       ),
-    ),
-  );
+      Text('Tap to slide. Mirrors turn. Springs reverse.', style: TextStyle(fontSize: 11, color: muted)),
+    ];
+  }
 
   /// A group of ten levels: a Journey chapter (locked until the one before is
   /// cleared) or a range of Custom levels.
-  List<Widget> _group(BuildContext context, int c, Progress p, double side) {
+  List<Widget> _group(BuildContext context, int c, Progress p, double side, {double top = 22, double? right}) {
     final first = c * 10, last = math.min(draft.count, first + 10);
     final open = first < p.availableFor(draft);
     final range = 'Levels ${first + 1}–$last';
@@ -643,7 +482,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final title = TextStyle(fontSize: 17, fontWeight: FontWeight.w700);
     return [
       SliverPadding(
-        padding: EdgeInsets.fromLTRB(side, 22, side, 12),
+        padding: EdgeInsets.fromLTRB(side, top, right ?? side, 12),
         sliver: SliverToBoxAdapter(
           child: draft.journey
               ? Column(
@@ -671,7 +510,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       SliverPadding(
-        padding: EdgeInsets.symmetric(horizontal: side),
+        padding: EdgeInsets.only(left: side, right: right ?? side),
         sliver: SliverLayoutBuilder(
           builder: (context, constraints) {
             final scale = MediaQuery.textScalerOf(context);
@@ -685,17 +524,16 @@ class _HomeScreenState extends State<HomeScreen> {
             )..layout();
             final minimum = math.max(48.0, measure.width + 24);
             measure.dispose();
-            final columns =
-                ((constraints.crossAxisExtent + 10) / (minimum + 10))
-                    .floor()
-                    .clamp(1, 10);
+            // Ten to a row, or five, so a chapter's rows are even.
+            final fit = ((constraints.crossAxisExtent + 10) / (minimum + 10)).floor().clamp(1, 10);
+            final columns = fit >= 10 ? 10 : fit >= 5 ? 5 : fit;
             final width =
                 (constraints.crossAxisExtent - (columns - 1) * 10) / columns;
             return SliverGrid(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: columns,
                 mainAxisExtent: math.max(
-                  math.max(width, 58),
+                  width.clamp(58, 84),
                   scale.scale(18) + scale.scale(10) + 13 + 24,
                 ),
                 mainAxisSpacing: 10,
@@ -779,130 +617,3 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 /// The web slider's thumb: an accent disc with a dark rim and a soft shadow.
-/// A slider a TV remote can pass: arrows move between it and the other
-/// controls, Select starts changing it (left and right, faster when held), and
-/// Select, Back, up or down finish. Touch and the mouse drag it as ever.
-class _RemoteSlider extends StatefulWidget {
-  final int value, min, max;
-  final ValueChanged<int> change;
-  final Widget Function(FocusNode) builder;
-  const _RemoteSlider({required this.value, required this.min, required this.max, required this.change, required this.builder});
-
-  @override
-  State<_RemoteSlider> createState() => _RemoteSliderState();
-}
-
-class _RemoteSliderState extends State<_RemoteSlider> {
-  // The slider itself never takes focus: this does, for it.
-  final _inner = FocusNode(canRequestFocus: false, skipTraversal: true);
-  bool _changing = false;
-  int _repeats = 0;
-  int? _sent; // the value last sent, until the slider shows it
-
-  @override
-  void didUpdateWidget(_RemoteSlider old) {
-    super.didUpdateWidget(old);
-    _sent = null;
-  }
-
-  @override
-  void dispose() {
-    _inner.dispose();
-    super.dispose();
-  }
-
-  KeyEventResult _key(FocusNode _, KeyEvent e) {
-    final k = e.logicalKey;
-    final done = k == LogicalKeyboardKey.select || k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.gameButtonA;
-    if (!_changing) {
-      if (e is KeyDownEvent && done && widget.max > widget.min) {
-        setState(() => _changing = true);
-        return KeyEventResult.handled;
-      }
-      return KeyEventResult.ignored;
-    }
-    if (e is KeyUpEvent) return KeyEventResult.ignored;
-    final by = k == LogicalKeyboardKey.arrowLeft ? -1 : k == LogicalKeyboardKey.arrowRight ? 1 : 0;
-    if (by != 0) {
-      _repeats = e is KeyRepeatEvent ? _repeats + 1 : 0;
-      final step = _repeats > 24 ? 10 : _repeats > 8 ? 5 : 1;
-      final now = _sent ?? widget.value, next = (now + by * step).clamp(widget.min, widget.max);
-      if (next != now) widget.change(_sent = next);
-      return KeyEventResult.handled;
-    }
-    if (e is! KeyDownEvent) return KeyEventResult.ignored;
-    final back = k == LogicalKeyboardKey.goBack || k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.gameButtonB;
-    if (done || back) {
-      setState(() => _changing = false);
-      return KeyEventResult.handled;
-    }
-    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.arrowDown) {
-      setState(() => _changing = false);
-    }
-    return KeyEventResult.ignored; // up and down go on to the next control
-  }
-
-  @override
-  Widget build(BuildContext context) => PopScope(
-    // Android's Back may come as a system back, not a key: it finishes too.
-    canPop: !_changing,
-    onPopInvokedWithResult: (didPop, _) {
-      if (!didPop) setState(() => _changing = false);
-    },
-    child: Focus(
-      onKeyEvent: _key,
-      onFocusChange: (on) {
-        if (!on && _changing) setState(() => _changing = false);
-      },
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: _changing ? kAccent.withValues(alpha: .16) : null,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: widget.builder(_inner),
-      ),
-    ),
-  );
-}
-
-class _Thumb extends SliderComponentShape {
-  const _Thumb();
-
-  @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size.square(28);
-
-  @override
-  void paint(
-    PaintingContext context,
-    Offset center, {
-    required Animation<double> activationAnimation,
-    required Animation<double> enableAnimation,
-    required bool isDiscrete,
-    required TextPainter labelPainter,
-    required RenderBox parentBox,
-    required SliderThemeData sliderTheme,
-    required TextDirection textDirection,
-    required double value,
-    required double textScaleFactor,
-    required Size sizeWithOverflow,
-  }) {
-    final canvas = context.canvas;
-    canvas.drawCircle(
-      center.translate(0, 2),
-      14,
-      Paint()
-        ..color = const Color(0x55000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5),
-    );
-    final pressed = activationAnimation.value > .5;
-    canvas.drawCircle(center, 14, Paint()..color = pressed ? const Color(0xffffda99) : kAccent);
-    canvas.drawCircle(
-      center,
-      13,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = const Color(0xff17313a),
-    );
-  }
-}

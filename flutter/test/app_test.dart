@@ -212,22 +212,31 @@ void main() {
     await tester.pump();
     expect(find.text('120 tangles · 10 × 14 · square + hex'), findsOneWidget);
     expect(find.text('Chapter 1'), findsNothing);
+    // Held upright, the options are on their own page, from Edit set.
+    expect(find.byKey(const ValueKey('custom-mirrors')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('custom-edit')));
+    await tester.pumpAndSettle();
     // Mirrors need room to turn: switching them on explains the size limit.
     expect(find.text('Mirrors and springs need at least an 8 × 8 grid.'), findsNothing);
-    // Center it: the pinned header covers the top edge of the list.
     Scrollable.ensureVisible(tester.element(find.byKey(const ValueKey('custom-mirrors'))), alignment: .5);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('custom-mirrors')));
     await tester.pump();
     expect(find.text('Mirrors and springs need at least an 8 × 8 grid.'), findsOneWidget);
     expect(progress.custom?.mirrors, isTrue);
-    await _shot(tester, 'app-custom', HomeScreen);
     // A pasted set code replaces every option.
     const code = 'U3-H-5-50-8-9-30-MS-TESTSEED';
+    Scrollable.ensureVisible(tester.element(find.byKey(const ValueKey('custom-seed'))), alignment: .5);
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('custom-seed')), code);
     await tester.pump();
-    expect(find.text('30 tangles · 8 × 9 · hex'), findsOneWidget);
     expect(setCode(progress.custom!), code);
+    await _shot(tester, 'app-custom', Scaffold);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('custom-done')), 200, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
+    await tester.tap(find.byKey(const ValueKey('custom-done')));
+    await tester.pumpAndSettle();
+    expect(find.text('30 tangles · 8 × 9 · hex'), findsOneWidget);
+    expect(find.text('Seed TESTSEED'), findsOneWidget);
     Scrollable.ensureVisible(tester.element(find.byKey(const ValueKey('home-play'))), alignment: .5);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('home-play')));

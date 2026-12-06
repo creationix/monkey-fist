@@ -91,6 +91,9 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('set-custom')));
     await tester.pumpAndSettle();
+    // On a TV the options take the levels' place, from Edit set.
+    await tester.tap(find.byKey(const ValueKey('custom-edit')));
+    await tester.pumpAndSettle();
     final from = find.byKey(const ValueKey('custom-from')), to = find.byKey(const ValueKey('custom-to'));
     Scrollable.ensureVisible(tester.element(from), alignment: .5);
     await tester.pumpAndSettle();
@@ -122,10 +125,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(value(to), toBefore - 2, reason: 'finished: left moves on');
     expect(focused().overlaps(tester.getRect(from)), isTrue);
-    // Back finishes too, without leaving the screen; and up and down go on.
+    // Back finishes too, without leaving the options; and up and down go on.
     await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pump();
-    await tester.binding.handlePopRoute();
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape); // as Back on a remote, goBack
     await tester.pump();
     expect(find.byKey(const ValueKey('custom-from')), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -135,6 +138,12 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pumpAndSettle();
     expect(focused().overlaps(tester.getRect(to)), isFalse);
+    // Back out of a slider closes the options, back to the levels and Edit set.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('custom-from')), findsNothing);
+    expect(find.text('Levels 1–10'), findsOneWidget);
+    expect(FocusManager.instance.primaryFocus!.rect.overlaps(tester.getRect(find.byKey(const ValueKey('custom-edit')))), isTrue);
   });
 }
 
