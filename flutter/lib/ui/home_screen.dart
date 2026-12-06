@@ -565,28 +565,30 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      SizedBox(
-        height: 44,
-        child: SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            trackHeight: 6,
-            activeTrackColor: const Color(0xff365965),
-            inactiveTrackColor: const Color(0xff365965),
-            thumbShape: const _Thumb(),
-            trackShape: const RoundedRectSliderTrackShape(),
-            overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
-            overlayColor: kAccent.withValues(alpha: .12),
-            tickMarkShape: SliderTickMarkShape.noTickMark,
-            showValueIndicator: ShowValueIndicator.never,
-            // The thumb reaches the field's edges, as the web range input's does.
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-          ),
-          // Left and right change it; up and down move on, so a TV remote
-          // isn't trapped in the slider.
-          child: MediaQuery(
-            data: MediaQuery.of(context).copyWith(navigationMode: NavigationMode.directional),
+      _RemoteSlider(
+        value: value,
+        min: min,
+        max: max,
+        change: change,
+        builder: (focusNode) => SizedBox(
+          height: 44,
+          child: SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              trackHeight: 6,
+              activeTrackColor: const Color(0xff365965),
+              inactiveTrackColor: const Color(0xff365965),
+              thumbShape: const _Thumb(),
+              trackShape: const RoundedRectSliderTrackShape(),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
+              overlayColor: kAccent.withValues(alpha: .12),
+              tickMarkShape: SliderTickMarkShape.noTickMark,
+              showValueIndicator: ShowValueIndicator.never,
+              // The thumb reaches the field's edges, as the web range input's does.
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+            ),
             child: Slider(
               key: ValueKey('custom-${label.toLowerCase()}'),
+              focusNode: focusNode,
               value: value.toDouble(),
               min: min.toDouble(),
               max: max.toDouble(),
@@ -777,6 +779,92 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 /// The web slider's thumb: an accent disc with a dark rim and a soft shadow.
+/// A slider a TV remote can pass: arrows move between it and the other
+/// controls, Select starts changing it (left and right, faster when held), and
+/// Select, Back, up or down finish. Touch and the mouse drag it as ever.
+class _RemoteSlider extends StatefulWidget {
+  final int value, min, max;
+  final ValueChanged<int> change;
+  final Widget Function(FocusNode) builder;
+  const _RemoteSlider({required this.value, required this.min, required this.max, required this.change, required this.builder});
+
+  @override
+  State<_RemoteSlider> createState() => _RemoteSliderState();
+}
+
+class _RemoteSliderState extends State<_RemoteSlider> {
+  // The slider itself never takes focus: this does, for it.
+  final _inner = FocusNode(canRequestFocus: false, skipTraversal: true);
+  bool _changing = false;
+  int _repeats = 0;
+  int? _sent; // the value last sent, until the slider shows it
+
+  @override
+  void didUpdateWidget(_RemoteSlider old) {
+    super.didUpdateWidget(old);
+    _sent = null;
+  }
+
+  @override
+  void dispose() {
+    _inner.dispose();
+    super.dispose();
+  }
+
+  KeyEventResult _key(FocusNode _, KeyEvent e) {
+    final k = e.logicalKey;
+    final done = k == LogicalKeyboardKey.select || k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.gameButtonA;
+    if (!_changing) {
+      if (e is KeyDownEvent && done && widget.max > widget.min) {
+        setState(() => _changing = true);
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+    if (e is KeyUpEvent) return KeyEventResult.ignored;
+    final by = k == LogicalKeyboardKey.arrowLeft ? -1 : k == LogicalKeyboardKey.arrowRight ? 1 : 0;
+    if (by != 0) {
+      _repeats = e is KeyRepeatEvent ? _repeats + 1 : 0;
+      final step = _repeats > 24 ? 10 : _repeats > 8 ? 5 : 1;
+      final now = _sent ?? widget.value, next = (now + by * step).clamp(widget.min, widget.max);
+      if (next != now) widget.change(_sent = next);
+      return KeyEventResult.handled;
+    }
+    if (e is! KeyDownEvent) return KeyEventResult.ignored;
+    final back = k == LogicalKeyboardKey.goBack || k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.gameButtonB;
+    if (done || back) {
+      setState(() => _changing = false);
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.arrowDown) {
+      setState(() => _changing = false);
+    }
+    return KeyEventResult.ignored; // up and down go on to the next control
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    // Android's Back may come as a system back, not a key: it finishes too.
+    canPop: !_changing,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) setState(() => _changing = false);
+    },
+    child: Focus(
+      onKeyEvent: _key,
+      onFocusChange: (on) {
+        if (!on && _changing) setState(() => _changing = false);
+      },
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: _changing ? kAccent.withValues(alpha: .16) : null,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: widget.builder(_inner),
+      ),
+    ),
+  );
+}
+
 class _Thumb extends SliderComponentShape {
   const _Thumb();
 

@@ -1,7 +1,7 @@
 // A Google TV remote (or a gamepad's D-pad) plays a level: the arrows move a
 // cursor cell by cell, Select taps the rope under it, a held arrow stops at the
 // board's edge and a fresh press there moves on to the controls. Custom's
-// sliders let the remote go on up and down.
+// sliders change only after Select, so arrows pass between them.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,7 +82,7 @@ void main() {
     expect(game.aimShown, isTrue);
   });
 
-  testWidgets('up and down leave a Custom slider; left and right change it', (tester) async {
+  testWidgets('a remote passes Custom sliders, and Select changes one', (tester) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
@@ -91,22 +91,50 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('set-custom')));
     await tester.pumpAndSettle();
-    final slider = find.byKey(const ValueKey('custom-levels'));
-    Scrollable.ensureVisible(tester.element(slider), alignment: .5);
+    final from = find.byKey(const ValueKey('custom-from')), to = find.byKey(const ValueKey('custom-to'));
+    Scrollable.ensureVisible(tester.element(from), alignment: .5);
     await tester.pumpAndSettle();
-    Focus.of(tester.element(find.descendant(of: slider, matching: find.byWidgetPredicate((_) => true)).last)).requestFocus();
+    double value(Finder f) => tester.widget<Slider>(f).value;
+    Rect focused() => FocusManager.instance.primaryFocus!.rect;
+    // Focus From, as a remote would reach it.
+    Focus.of(tester.element(from)).requestFocus();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight); // makes the focus highlight show
     await tester.pump();
-    final inSlider = FocusManager.instance.primaryFocus;
-    double value() => tester.widget<Slider>(slider).value;
-    final before = value();
+    Focus.of(tester.element(from)).requestFocus();
+    await tester.pump();
+    expect(focused().overlaps(tester.getRect(from)), isTrue);
+    final fromBefore = value(from), toBefore = value(to);
+    // Right moves to To beside it, changing nothing.
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(focused().overlaps(tester.getRect(to)), isTrue, reason: 'moved across to To');
+    expect((value(from), value(to)), (fromBefore, toBefore));
+    // Select, then left and right change it; Select again finishes.
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pump();
-    expect(value(), before + 1);
-    expect(FocusManager.instance.primaryFocus, inSlider);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(value(to), toBefore - 2);
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pumpAndSettle();
+    expect(value(to), toBefore - 2, reason: 'finished: left moves on');
+    expect(focused().overlaps(tester.getRect(from)), isTrue);
+    // Back finishes too, without leaving the screen; and up and down go on.
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('custom-from')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(focused().overlaps(tester.getRect(to)), isTrue, reason: 'Back finished changing From');
+    expect(value(from), fromBefore);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pumpAndSettle();
-    expect(FocusManager.instance.primaryFocus, isNot(inSlider));
-    expect(value(), before + 1);
+    expect(focused().overlaps(tester.getRect(to)), isFalse);
   });
 }
 
