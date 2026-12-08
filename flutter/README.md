@@ -206,10 +206,11 @@ key when that file is missing. Android installs an update only over a copy
 signed with the same key, so sign every build you hand out with the upload key.
 
 The [native builds workflow](../.github/workflows/native-builds.yml) builds and
-tests every push to `main` that touches `flutter/`, for Android, macOS and
-Windows. It signs the APKs with the same key, from the `ANDROID_UPLOAD_KEYSTORE`
-(base64 of the `.jks`) and `ANDROID_UPLOAD_PASSWORD` secrets, and publishes them
-on the rolling `android-latest` prerelease. To sideload, open
+tests the app for Android, macOS and Windows on each version tag, and when run
+by hand from the Actions tab (pushes to `main` don't start it). It signs the
+APKs with the same key, from the `ANDROID_UPLOAD_KEYSTORE` (base64 of the
+`.jks`) and `ANDROID_UPLOAD_PASSWORD` secrets. Run by hand on `main`, it
+publishes them on the rolling `android-latest` prerelease. To sideload, open
 https://github.com/creationix/monkey-fist/releases/download/android-latest/monkey-fist.apk
 (the 64-bit ARM APK) on the device and allow the browser to install apps. A
 version tag publishes that version's own release too (see [Versions](#versions)).
@@ -223,7 +224,7 @@ flutter build windows --release   # build/windows/x64/runner/Release/MonkeyFist.
 
 Each needs its own OS: Xcode on a Mac, Visual Studio with the C++ desktop
 workload on Windows. The workflow builds both and publishes them on the rolling
-`desktop-latest` prerelease and on each version's release: a zip of each app,
+`desktop-latest` prerelease (when run by hand on `main`) and on each version's release: a zip of each app,
 and for Windows also an installer, `monkey-fist-windows.msi`. It's built with
 WiX v5 from `windows/installer/MonkeyFist.wxs`, installs for the current user
 without an administrator prompt, adds a Start menu shortcut, and replaces any
