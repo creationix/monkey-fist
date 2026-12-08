@@ -1,9 +1,10 @@
 name: Native builds
 
-# Builds the Flutter app for Android, macOS and Windows on every push to main
-# that touches flutter/ or its generator (encantis/c), and on version tags (vX.Y.Z, from tools/release.sh).
+# Builds the Flutter app for Android, macOS and Windows on version tags (vX.Y.Z,
+# from tools/release.sh) and when run by hand (Actions > Native builds > Run
+# workflow), never on plain pushes: each build costs runner minutes.
 #
-# - main updates two rolling prereleases: android-latest, whose monkey-fist.apk
+# - A run by hand on main updates two rolling prereleases: android-latest, whose monkey-fist.apk
 #   link stays the one to send people, and desktop-latest, with the macOS and
 #   Windows zips.
 # - A version tag publishes that version's GitHub release with every file, and
@@ -20,12 +21,7 @@ name: Native builds
 
 on:
   push:
-    branches: [main]
     tags: ['v*']
-    paths:
-      - flutter/**
-      - encantis/c/**
-      - .github/workflows/native-builds.yml
   workflow_dispatch:
 
 permissions:
