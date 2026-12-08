@@ -6,6 +6,7 @@ import 'game/levels.dart';
 import 'game/progress.dart';
 import 'ui/audio.dart';
 import 'ui/desktop_window.dart';
+import 'ui/focus_ring.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme.dart';
 
@@ -40,7 +41,7 @@ class MonkeyFistApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: monkeyTheme(highContrast: progress.highContrast),
         home: HomeScreen(progress: progress, store: store, audio: audio),
-        builder: (context, child) => _belowTitleBar(context, child!),
+        builder: (context, child) => FocusRing(child: _belowTitleBar(context, child!)),
       ),
     );
   }

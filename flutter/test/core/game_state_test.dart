@@ -137,4 +137,66 @@ void main() {
     _settle(g);
     expect(g.lost, isFalse);
   });
+
+  for (final level in [10, 11]) {
+    test('level ${level + 1}: a remote steers a cursor cell by cell, and Select taps the rope there', () {
+      final g = _start(level, []);
+      expect(g.aimShown, isFalse);
+      g.steer(1, 0); // the first press shows the cursor, near the board's center
+      g.steer(0, 0);
+      double x() => g.screen(g.aimCell!).x;
+      double y() => g.screen(g.aimCell!).y;
+      // A quick press moves one whole cell; on hex, up and down keep to the column.
+      final x0 = x();
+      g.steer(1, 0);
+      g.steer(0, 0);
+      expect(x() - x0, closeTo(g.scale, g.scale * .05));
+      final column = x(), y0 = y();
+      for (final dy in [-1, -1, 1, 1, 1, 1]) {
+        g.steer(0, dy);
+        g.steer(0, 0);
+        expect((x() - column).abs(), lessThanOrEqualTo(g.scale * .51), reason: 'kept to the column');
+      }
+      expect(y(), greaterThan(y0));
+      // Held, it waits 0.3 s, then steps faster and faster, and stops at the edge.
+      g.steer(1, 0);
+      for (var k = 0; k < 600; k++) {
+        g.update(1 / 60);
+      }
+      g.steer(0, 0);
+      final right = x();
+      g.steer(-1, 0);
+      final times = <double>[0];
+      var t = 0.0, last = x();
+      for (var k = 0; k < 600; k++) {
+        g.update(1 / 60);
+        t += 1 / 60;
+        if (x() != last) {
+          times.add(t);
+          last = x();
+        }
+      }
+      g.steer(0, 0);
+      final gaps = [for (var k = 1; k < times.length; k++) times[k] - times[k - 1]];
+      expect(gaps.length, greaterThanOrEqualTo(3), reason: 'crossed the board');
+      expect(gaps.first, closeTo(.3, .02), reason: 'a pause before the hold repeats');
+      for (var k = 2; k < gaps.length; k++) {
+        expect(gaps[k], lessThanOrEqualTo(gaps[k - 1] + 1 / 60), reason: 'faster and faster');
+      }
+      final edge = g.aimCell;
+      g.steer(-1, 0);
+      g.steer(0, 0);
+      expect(g.aimCell, edge, reason: 'stopped at the edge');
+      expect(x(), lessThan(right));
+      // On a rope's cell, Select taps it.
+      final rope = g.plan.first;
+      g.aimCell = g.paths[rope]![g.paths[rope]!.length ~/ 2];
+      g.update(1 / 60);
+      expect(g.selected, rope);
+      g.tapSelected();
+      expect(g.taps, 1);
+      g.hideAim();
+      expect(g.selected, -1);
+    });
+  }
 }

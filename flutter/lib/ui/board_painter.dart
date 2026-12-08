@@ -77,6 +77,14 @@ class BoardPainter extends CustomPainter {
     for (final MapEntry(key: i, value: remaining) in g.activations.entries) {
       _flash(canvas, i, .28 * math.min(1.0, remaining / .18));
     }
+    // A remote's cursor (GameState.steer): a ring, over everything.
+    final aim = g.aim;
+    if (aim != null && g.aimShown) {
+      final c = _o(aim), r = math.max(9.0, g.scale * .2);
+      canvas.drawCircle(c, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 6..color = const Color(0x99000000));
+      canvas.drawCircle(c, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5..color = const Color(0xffffffff));
+      canvas.drawCircle(c, 2.5, Paint()..color = const Color(0xffffffff));
+    }
   }
 
   /// Fade a mirror or spring that no rope can reach any more.
@@ -286,6 +294,12 @@ class BoardPainter extends CustomPainter {
     }
     // Texture coordinates start at the moving tail; the weave moves with the rope.
     final moving = move != null && !move.waiting;
+    if (g.selected == i && g.hint != i) {
+      // The rope a remote has chosen: a soft rim, quieter than a hint's glow.
+      final pulse = .5 + .5 * math.sin(g.clock * 3);
+      _stroke(canvas, points, s * .4, s * .5, const Color(0xfffff1b4).withValues(alpha: .3 + .15 * pulse), h,
+          moving: moving);
+    }
     if (g.hint == i) {
       final pulse = .5 + .5 * math.sin(g.clock * 7);
       _stroke(canvas, points, s * .4, s * .56 + s * .2 * pulse, const Color(0x88fff0b0), h,
