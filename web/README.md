@@ -281,7 +281,7 @@ offline play and the offline tests need.
 Tests use Node and Playwright with Chromium, run here against one of those addresses:
 
 ```sh
-MF_TEST_URL=https://monkey-fist---<id>.revision.site/web/ node --test tests/*.test.cjs
+MF_TEST_URL=https://monkey-fist---<branch>.revision.site/web/ node --test tests/*.test.cjs
 ```
 
 Set `CHROMIUM_PATH` if Chromium is not at `/usr/bin/chromium`.

@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 // The game on revision: the live session or a pushed branch (see README.md).
 const base = process.env.MF_TEST_URL;
-if (!base) throw Error('Set MF_TEST_URL to the game on revision, e.g. https://monkey-fist---<id>.revision.site/web/');
+if (!base) throw Error('Set MF_TEST_URL to the game on revision, e.g. https://monkey-fist---main.revision.site/web/');
 const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
 // Once a level is up: the rules the game plays by, the Encantis core's, as MFRules for in-page checks.
 async function ready(page) {
