@@ -88,17 +88,15 @@ export func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
     width *= 2
   }
   if src != a {
-    a[0..n] = src[0..n]
+    a[..n] = src[..n]
   }
 }
 
 // Whether no element of xs must come before the one ahead of it.
 export func is_sorted(comptime T: type, xs: []T, comptime before: (T, T) -> bool) -> bool {
   let p = xs.ptr
-  let i: u32 = 1
-  while i < xs.len {
-    return false when before(p[i], p[i - 1])
-    i += 1
+  for i in xs.len {
+    return false when i > 0 && before(p[i], p[i - 1])
   }
   return true
 }
@@ -132,63 +130,50 @@ func by_order(a: Try, b: Try) -> bool => if a.order != b.order { a.order < b.ord
 func by_order_only(a: Try, b: Try) -> bool => a.order < b.order
 
 test "numbers sort ascending, and a sorted slice is found in" {
-  let scope = mark()
-  defer reset(scope)
-  let a = alloc_n(i32, 4)
-  a[0] = 3
-  a[1] = -1
-  a[2] = 2
-  a[3] = -1
-  a[0..4].sort(ascending)
+  data a = mut [3:i32, -1, 2, -1]
+  a.sort(ascending)
   assert a[0] == -1
   assert a[1] == -1
   assert a[2] == 2
   assert a[3] == 3
-  assert a[0..4].is_sorted(ascending)
-  assert lower_bound(a[0..4], 2, ascending) == 2
-  assert lower_bound(a[0..4], -5, ascending) == 0
-  assert lower_bound(a[0..4], 9, ascending) == 4
+  assert a.is_sorted(ascending)
+  assert a.lower_bound(2, ascending) == 2
+  assert a.lower_bound(-5, ascending) == 0
+  assert a.lower_bound(9, ascending) == 4
 }
 
 test "structs sort by a two-field comparator" {
-  let scope = mark()
-  defer reset(scope)
-  let t = alloc_n(Try, 3)
-  t[0] = Try(2, 7, 3)
-  t[1] = Try(0, -1, 2)
-  t[2] = Try(1, 4, 3)
-  sort(t[0..3], by_order)
+  data t = mut [Try(2, 7, 3), Try(0, -1, 2), Try(1, 4, 3)]
+  t.sort(by_order)
   assert t[0].rope == 0
   assert t[1].rope == 1
   assert t[2].rope == 2
 }
 
 test "more than a run: merged, and stable" {
+  data xs = mut [0:u32; 100]
+  data ts = mut [Try(0, 0, 0); 100]
   let scope = mark()
   defer reset(scope)
-  let n: u32 = 100
-  let xs = alloc_n(u32, n)
-  for i in n {
+  for i in xs.len {
     xs[i] = (i * 37) % 101
   }
-  xs[0..n].sort(descending)
-  assert xs[0..n].is_sorted(descending)
+  xs.sort(descending)
+  assert xs.is_sorted(descending)
   assert xs[0] == 100
   assert xs[99] == 0
   // Orders 0..9 ten times over: each order's ropes stay in the order they had.
-  let ts = alloc_n(Try, n)
-  for i in n {
+  for i in ts.len {
     ts[i] = Try(i as i32, 0, (9 - i % 10) as i32)
   }
-  ts[0..n].sort(by_order_only)
-  for i in n {
-    let t = ts[i]
+  ts.sort(by_order_only)
+  for i, t in ts {
     assert t.order == (i / 10) as i32
     assert t.rope % 10 == 9 - t.order
   }
-  for i in n - 1 {
-    let a = ts[i]
-    let b = ts[i + 1]
+  for i in ts.len - 1 {
+    let (a, b) = (ts[i], ts[i + 1])
     assert a.order < b.order || a.rope < b.rope
   }
+  assert mark() == scope
 }

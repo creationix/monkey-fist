@@ -8,7 +8,7 @@
 export func eq(a: []u8, b: []u8) -> bool {
   return false when a.len != b.len
   for i, c in a {
-    return false when c != (b[i] ?? 0)
+    return false when c != b.ptr[i]  // unchecked: b.len == a.len
   }
   return true
 }

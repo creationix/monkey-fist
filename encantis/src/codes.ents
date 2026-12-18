@@ -145,7 +145,8 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   return none when min < 0 || max < 0 || w < 0 || h < 0 || count < 0
   let known = false
   for f in flag_sets {
-    known = known || eq(flags, f)
+    known = eq(flags, f)
+    break when known
   }
   return none when !known || seed.len < 1 || seed.len > 12
   for c in seed {
@@ -156,9 +157,7 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   let colossal = has_byte(flags, 'C')
   let small = if mirrors || springs { 8 } else { 4 }
   let large = if colossal { 48 } else { 24 }
-  if min < 1 || max > 100 || min > max || w < small || w > large || h < small || h > large || count < 1 || count > 200 {
-    return none
-  }
+  return none when min < 1 || max > 100 || min > max || w < small || w > large || h < small || h > large || count < 1 || count > 200
   o.* = SetOpts(false, g, min, max, w, h, count, mirrors, springs, colossal, seed)
   return o
 }

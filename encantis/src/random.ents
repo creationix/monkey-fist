@@ -21,6 +21,7 @@ import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
   "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
   "push" func push(comptime T: type, v: *mut Vec(T), x: T)
+  "items" func items(comptime T: type, v: *Vec(T)) -> []T
 )
 
 // mulberry32's state. u32 arithmetic wraps, so `*` is Math.imul and `>>` is >>>.
@@ -108,7 +109,7 @@ export func dec(comptime S: type, s: S, v: i32, comptime put: (S, u8) -> S) -> S
     d *= 10
   }
   loop {
-    s = put(s, '0' + ((u / d) % 10) as u8)
+    s = put(s, '0' + u / d % 10)
     break when d == 1
     d /= 10
   }
@@ -122,8 +123,8 @@ export func base36(comptime S: type, s: S, u: u32, upper: bool, comptime put: (S
     d *= 36
   }
   loop {
-    let x = ((u / d) % 36) as u8
-    let c = if x < 10 { '0' + x } elif upper { 'A' + x - 10 } else { 'a' + x - 10 }
+    let x = u / d % 36
+    let c = if x < 10 { '0' + x } elif upper { 'A' - 10 + x } else { 'a' - 10 + x }
     s = put(s, c)
     break when d == 1
     d /= 36
@@ -172,7 +173,7 @@ export func contains(comptime T: eq, xs: []T, x: T) -> bool => index_from(xs, x,
 export func unique(comptime T: eq, xs: []T) -> *mut Vec(T) {
   let out = vec(T, xs.len)
   for x in xs {
-    if !contains(out.ptr[0..out.len], x) {
+    if !out.items().contains(x) {
       out.push(x)
     }
   }

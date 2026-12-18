@@ -67,19 +67,10 @@ func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {
   let q = p.q
   let r = p.r
   if flip {
-    let t = q
-    q = r
-    r = t
+    (q, r) = (r, q)
   }
   for k in turn {
-    let t2 = q
-    if hex {
-      q = -r
-      r = t2 + r
-    } else {
-      q = -r
-      r = t2
-    }
+    (q, r) = if hex { (-r, q + r) } else { (-r, q) }
   }
   return Pt(q, r)
 }

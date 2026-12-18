@@ -37,7 +37,6 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
   "alloc_one" func alloc_one(comptime T: type) -> *mut T
   "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
   "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
@@ -67,6 +66,7 @@ import "./board" (
   "size" func size(m: *SqMirrors) -> i32
 )
 import "./hex" (
+  "table" func table(n: i32, v: i32) -> [*]mut i32
   "hex_inside" func hex_inside(w: i32, h: i32, p: Pt) -> bool
   "hex_cell" func hex_cell(p: Pt, w: i32) -> i32
   "hex_point" func hex_point(c: i32, w: i32) -> Pt
@@ -105,14 +105,6 @@ type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth
 // stops at), the knots made (slides), the traps made, and the certified replay's deepest layer
 // and summed exit layers (stats.depth, and stats.averageDepth times the rope count).
 type HexBuilt = (ropes: [][]Pt, stops: [][]i32, plan: []i32, slides: i32, traps: i32, depth: i32, cost: i32)
-
-// n i32s, each v, on the stack.
-func table(n: i32, v: i32) -> [*]mut i32 {
-  assert n >= 0 && n < 0x10000000   // (n as u32) * 4 must not wrap
-  let p = alloc_n(i32, n as u32)
-  p[0..n as u32] = v
-  return p
-}
 
 // --- Replays with stops ---
 
@@ -332,9 +324,8 @@ func with_shape(base: *HexBoard, s: *Shape) -> *mut HexBoard {
     occupied_now[c] = n as i32  // unchecked: a cell
     at[c] = j as i32
   }
-  for j, c in s.ray {
-    track[body + j] = c
-  }
+  let way = track + body  // the way out, after the body
+  way[0..s.ray.len] = s.ray
   tracks[n] = track[0..body + s.ray.len]
   lengths[n] = body as i32
   offsets[n] = 0
@@ -349,11 +340,9 @@ func trial(base: *HexBoard, s: *Shape) -> ?*HexIntent => replay_stops(base.with_
 
 // Copies a certificate into one of the lists that last for the call.
 func keep_moves(moves: []i32, into: *mut Vec(i32)) {
-  into.clear()
   assert moves.len <= into.cap  // reserve: a move per stop and one more per rope
-  for i in moves {
-    into.push(i)
-  }
+  into.ptr[0..moves.len] = moves
+  into.len = moves.len
 }
 
 // Takes t as the board's certificate (result = t).
@@ -423,7 +412,6 @@ func random_head() -> i32 {
     let c = open_cells[gen.below(open_n)]  // unchecked: below(n) < n
     return c when occupied[c] != 9999  // the cells a knot's first rope holds are not free
   }
-  return -1
 }
 
 // A new rope of up to `want` cells, grown from its head backwards (shape()). Without an aim its
@@ -607,9 +595,7 @@ func knot_attempt(base: *HexBoard) {
         stop1[id] = track[target + pair.lengths[id] - 1] ?? -1
         rope_stops.ptr[id] = stop1[id as u32..id as u32 + 1]  // unchecked: id < stops.len
         found = replay_stops(base.with_shape(a).with_shape(b), area, rope_stops.items(), none)
-        if let t = found {
-          break
-        }
+        break when found != none
         rope_stops.ptr[id] = no_stops()  // unchecked: id < stops.len
       }
       if let t = found {
@@ -652,16 +638,14 @@ func aim_at() -> Aim {
   let d = gen.one_of(dirs.fixed_items())
   let j = 1 + gen.below(3)
   let head = c
-  let k = 0
-  while k < j && head >= 0 {
+  for _ in j {
+    break when head < 0
     head = step_to(head, (d + 3) % 6)
-    k += 1
   }
   let x = head
-  k = 0
-  while k < j && x >= 0 {
+  for _ in j {
+    break when x < 0
     return Anywhere when !free(x)
-    k += 1
     x = step_to(x, d)
   }
   return if head >= 0 { At(head, d) } else { Anywhere }
@@ -692,10 +676,7 @@ type Spot = (c: i32, d: i32, gap: i32, at: u32)
 // Whether cell x is on rope i's way out (wayOut[i].has(x)): a track passes no cell twice.
 func on_way_out(b: *HexBoard, i: i32, x: i32) -> bool {
   let track = b.tracks[i]  // unchecked: a rope
-  for c in track.ptr[b.lengths[i] as u32..track.len] {  // unchecked: the way out
-    return true when c == x
-  }
-  return false
+  return track.ptr[b.lengths[i] as u32..track.len].contains(x)  // unchecked: the way out
 }
 
 // Tries to lay a trap (tryTrap()): a rope aimed at a gap ahead, such that sliding it into the
@@ -758,27 +739,22 @@ func try_trap(board: *HexBoard) -> bool {
     if let shaped = shape(want, At(chosen.c, chosen.d), []) {
       let id = board.n
       rope_stops.push(no_stops())
-      let lost = false
-      let replayed = board.trial(shaped)
-      if let tr = replayed {
+      if let tr = board.trial(shaped) {
         let b = board.with_shape(shaped)
         if b.slide_to(id) == chosen.gap {
           b.place(id, chosen.gap)
-          lost = b.dead()
+          if b.dead() {  // lost: lay it
+            take(tr)
+            note_turns(commit(shaped.ids))
+            for x in cells.ptr[chosen.at..chosen.at + chosen.gap as u32] {  // unchecked: the spot's cells
+              kept[x] = 1
+              shut(x)
+              walls[x] = 1
+            }
+            traps += 1
+            return true
+          }
         }
-      }
-      if lost {
-        if let tr = replayed {
-          take(tr)
-        }
-        note_turns(commit(shaped.ids))
-        for x in cells.ptr[chosen.at..chosen.at + chosen.gap as u32] {  // unchecked: the spot's cells
-          kept[x] = 1
-          shut(x)
-          walls[x] = 1
-        }
-        traps += 1
-        return true
       }
       rope_stops.pop()
     }
@@ -888,14 +864,11 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
     let found = false
     let best_gain = 0.0
     let aim = bent.size() > turned_count
-    let n = 0
-    while n < 12 {
-      let old = attempts
+    for n in 12 {
       attempts += 1
-      break when !(old < limit)
+      break when attempts > limit
       let want = 4 + floor((0.45 + 0.55 * gen.next()) * c.length to f64) to i32
       let spot = if aim && n < 4 { aim_at() } else { Anywhere }
-      n += 1
       let cand = mark()
       defer reset(cand)
       if let s = shape(want, spot, []) {
@@ -936,9 +909,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
       out_ropes[i] = rp ?? pool.ptr[0..0]  // every rope laid is there
       let sl = rope_stops.ptr[i]  // unchecked: i < count
       assert at + sl.len <= stop_room  // reserve: the stops given
-      for j, x in sl {
-        stop_cells[at + j] = x
-      }
+      stop_cells[at..at + sl.len] = sl
       out_stops[i] = stop_cells[at..at + sl.len]
       at += sl.len
     }
@@ -953,14 +924,11 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
 
 // Paths from words q, r, ... cut at the given lengths.
 func paths_of(words: []i32, lens: []i32) -> []?[]Pt {
-  let pts = alloc(words.len * 4) as [*]mut Pt
-  for k in words.len / 2 {
-    pts[k] = Pt(words[2 * k] ?? 0, words[2 * k + 1] ?? 0)
-  }
+  let pts = view(Pt, words)
   let out = alloc_n(?[]Pt, lens.len)
   let at: u32 = 0
   for i, l in lens {
-    out[i] = pts[at..at + l as u32]
+    out[i] = pts.ptr[at..at + l as u32]
     at += l as u32
   }
   return out[0..lens.len]

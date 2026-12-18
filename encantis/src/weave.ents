@@ -261,9 +261,9 @@ type Walked = (cells: []i32, tail: []i32)
 
 func inside(x: i32, y: i32) -> bool => x >= 0 && y >= 0 && x < width && y < height
 
-func bends_of(path: []i32) -> i32 {
+func bends_of(path: []i32) -> (bends: i32) {
   let p = path.ptr
-  let bends = 0
+  bends = 0
   for i in path.len {
     continue when i < 2
     let ax = p[i - 2] % width
@@ -274,7 +274,6 @@ func bends_of(path: []i32) -> i32 {
       bends += 1
     }
   }
-  return bends
 }
 
 // --- Shaping ropes (shaper in levels.js) ----------------------------------------------
@@ -516,7 +515,7 @@ func survey() {
   }
   // up, from the costs and waits the last replay left. By cost, highest first:
   // the sort is stable, so ropes of equal cost stay in the order of `order`.
-  up[0..n as u32] = 0
+  up[..n as u32] = 0
   let by_cost = vec(i32, order.len)
   by_cost.push_all(order.items())
   by_cost.items_mut().sort(costlier)
@@ -916,7 +915,7 @@ func reaches_idle_mirror(cells: []i32) -> bool {
 // and one that brings an idle mirror into play (while any lies on no rope's way
 // out, one try per step aims at it).
 func best_rope(budget: i32, desire: f64, need: i32) -> ?*Cand {
-  let row = if n == 0 { 0 } elif budget < 1 { 1 } elif desire >= 2.0 { 2 } elif desire >= 1.0 { 3 } else { 4 }
+  let row: u32 = if n == 0 { 0 } elif budget < 1 { 1 } elif desire >= 2.0 { 2 } elif desire >= 1.0 { 3 } else { 4 }
   let aim = mirrors.len as i32 > mirrors_used && n >= 1
   let best: ?*Cand = none
   let best_miss = 1.0e300
@@ -924,7 +923,7 @@ func best_rope(budget: i32, desire: f64, need: i32) -> ?*Cand {
     // each try in a scope of its own; the best so far is kept outside it
     let scope = mark()
     defer reset(scope)
-    let kind = if aim && k == 0 { AtMirror } else { kinds.ptr[(row * 8 + k as i32) as u32] }
+    let kind = if aim && k == 0 { AtMirror } else { kinds.ptr[row * 8 + k] }
     if let c = candidate(kind, -1).fits(budget) {
       if let lane = c.lane {
         let lands = need > 0 && c.gain + c.bends >= need &&
@@ -1021,9 +1020,9 @@ func pack_gaps() {
 // --- The core -----------------------------------------------------------------------------------------
 
 // The repeated-slide core, if the generator passed one: ropes with the offsets
-// each is meant to stop at, and the order to tap them in (when planned). False if
+// each is meant to stop at, and the order to tap them in, if it has one. False if
 // it does not fit the board or does not play out.
-func seed_core(core: [][]Pt, core_stops: [][]i32, plan: []i32, planned: bool) -> bool {
+func seed_core(core: [][]Pt, core_stops: [][]i32, plan: ?[]i32) -> bool {
   return false when !core_fits(core)
   for k, rope in core {
     let cells = vec(i32, rope.len)
@@ -1031,11 +1030,11 @@ func seed_core(core: [][]Pt, core_stops: [][]i32, plan: []i32, planned: bool) ->
       cells.push(p.r * width + p.q)
     }
     // a rope the core gives no stops has none (cfg.initialStops?.[i] || [])
-    add(cells.items(), if k < core_stops.len { core_stops.ptr[k] } else { [] })  // unchecked: k < len
+    add(cells.items(), core_stops[k] ?? [])
     covered += rope.len as i32
   }
-  if planned {
-    order.push_all(plan)
+  if let planned = plan {
+    order.push_all(planned)
   } else {
     for i in n {
       order.push(i as i32)
@@ -1177,9 +1176,8 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   // The core's stops decide how many taps a replay can make.
   let core_stops = 0
   for k, st in cfg.initial_stops {
-    if k < cfg.initial_ropes.len {
-      core_stops += st.len as i32
-    }
+    break when k >= cfg.initial_ropes.len
+    core_stops += st.len as i32
   }
   let cells = (w * h) as u32
   let woven = alloc_one(Woven)              // reserve: the result, with room
@@ -1212,11 +1210,7 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   }
 
   if cfg.initial_ropes.len > 0 {
-    if let plan = cfg.initial_plan {
-      return none when !seed_core(cfg.initial_ropes, cfg.initial_stops, plan, true)
-    } else {
-      return none when !seed_core(cfg.initial_ropes, cfg.initial_stops, [], false)
-    }
+    return none when !seed_core(cfg.initial_ropes, cfg.initial_stops, cfg.initial_plan)
   }
   settled = mark()
   lay_ropes()
@@ -1236,10 +1230,8 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
     rope_room[i] = cell_room[used..used + path.len]
     used += path.len
   }
-  for j, t in taps.items() {
-    tap_room[j] = t
-  }
-  woven.* = Woven(rope_room[0..n as u32], tap_room[0..taps.len], tied_up, fatal)
+  tap_room[..taps.len] = taps.items()
+  woven.* = Woven(rope_room[..n as u32], tap_room[..taps.len], tied_up, fatal)
   return woven
 }
 
@@ -1297,9 +1289,7 @@ test "bends are counted along a path" {
   assert bends_of(list3(0, 1, 2)) == 0
   assert bends_of(list3(0, 1, 5)) == 1
   let zigzag = vec(i32, 5)
-  for c in &[0, 4, 5, 9, 13]:*[5]i32 {
-    zigzag.push(c)
-  }
+  zigzag.push_all(&[0, 4, 5, 9, 13])
   assert bends_of(zigzag.items()) == 2
 }
 

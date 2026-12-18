@@ -8,11 +8,8 @@
 // position or a level is read as zero-copy views of its words: only the outer
 // lists ([][]Pt of the ropes, []?[]Pt of a position) are built, 8 bytes a rope.
 // A level that must outlive the stack is kept as its own level words, and read
-// back the same way (read_level).
-//
-// A cast binds tighter than `&`: `&base[k] as [*]Pt` is `&(base[k] as [*]Pt)`, the
-// VALUE of word k as an address, and it compiles. The view is written
-// once, here, in pts_at and mirrors_at.
+// back the same way (read_level). The views are written once, here, in pts_at and
+// mirrors_at.
 
 import "./lib/stack" (
   "alloc_one" func alloc_one(comptime T: type) -> *mut T
@@ -73,6 +70,9 @@ export func input_bytes() -> []u8 {
   return b[0..in_n]
 }
 
+// The output words.
+export func output() -> []i32 => (outbuf as [*]i32)[0..out_n]
+
 export func out_clear() {
   out_n = 0
 }
@@ -127,10 +127,10 @@ export func put_string(s: []u8) {
 // --- Views of words ---
 
 // n points from word k of base on: words q, r, q, r ...
-export func pts_at(base: [*]i32, k: u32, n: u32) -> []Pt => ((&base[k]) as [*]Pt)[0..n]
+export func pts_at(base: [*]i32, k: u32, n: u32) -> []Pt => view(Pt, base + k)[..n]
 
 // n mirrors from word k of base on: words q, r, kind ...
-export func mirrors_at(base: [*]i32, k: u32, n: u32) -> []Mirror => ((&base[k]) as [*]Mirror)[0..n]
+export func mirrors_at(base: [*]i32, k: u32, n: u32) -> []Mirror => view(Mirror, base + k)[..n]
 
 // A cursor over words.
 type Reader = (base: [*]i32, k: u32, n: u32)
@@ -221,7 +221,7 @@ export func read_level(words: []i32) -> Level {
 // plan (put_level's first part), each given to put.
 func level_head(comptime S: type, s: S, l: *Level, comptime put: (S, i32) -> S) -> S {
   let b = l.board
-  s = s.put(if b.hex { 1 } else { 0 }).put(b.w).put(b.h).put(l.par).put(if l.exact { 1 } else { 0 })
+  s = s.put(b.hex as i32).put(b.w).put(b.h).put(l.par).put(l.exact as i32)
   s = s.put(b.ropes.len as i32)
   for p in b.ropes {
     s = s.put(p.len as i32)

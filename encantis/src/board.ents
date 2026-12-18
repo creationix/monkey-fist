@@ -53,9 +53,7 @@ export func some_paths(ropes: [][]Pt) -> []?[]Pt {
 // Whether every rope has left.
 export func all_gone(paths: []?[]Pt) -> bool {
   for p in paths {
-    if let q = p {
-      return false
-    }
+    return false when p != none
   }
   return true
 }
@@ -82,9 +80,7 @@ export func sq_mirrors(b: *Board) -> *mut SqMirrors {
   assert cells >= 0  // cells * 4 would wrap
   let m = alloc_one(SqMirrors)
   let slope = alloc_n(i32, cells as u32)
-  for c in cells as u32 {
-    slope[c] = -1
-  }
+  slope[0..cells as u32] = -1
   m.* = SqMirrors(slope, cells, vec(i32, cells as u32))  // reserve: a key per cell
   for x in b.mirrors {
     m.set_at(x.cell.r * b.w + x.cell.q, x.kind)
@@ -112,17 +108,17 @@ export func size(m: *SqMirrors) -> i32 => m.keys.len as i32
 // --- Duplicate checks ---
 
 // Stamps by cell: a cell is marked when its stamp is the current one.
-data marks = mut [0:i32; 2304]
+data marks = mut [0:i32; max_area]
 global stamp: i32 = 0
 
 // Whether a cell appears twice among cells (cells of a board of at most max_area).
 export func has_dup(cells: []i32) -> bool {
   stamp += 1
-  let m = marks as [*]mut i32
   for c in cells {
     assert c >= 0 && c < max_area
-    return true when m[c as u32] == stamp  // unchecked: asserted
-    m[c as u32] = stamp
+    let i = c as u32#max_area  // unchecked: asserted
+    return true when marks[i] == stamp
+    marks[i] = stamp
   }
   return false
 }

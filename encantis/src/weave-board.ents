@@ -171,7 +171,7 @@ export func add_mirror(c: i32, kind: i32) {
 }
 
 // (dx, dy) turned by the mirror of slope s: '/' sends it to (-dy, -dx), '\' to (dy, dx).
-func turn(s: i32, dx: i32, dy: i32) -> (i32, i32) => if s == 0 { (0 - dy, 0 - dx) } else { (dy, dx) }
+func turn(s: i32, dx: i32, dy: i32) -> (i32, i32) => if s == 0 { (-dy, -dx) } else { (dy, dx) }
 
 // Which way a rope's head points: one step from the cell behind it. A path
 // runs from tail to head.
@@ -186,12 +186,8 @@ export func head_dir(path: []i32) -> (dx: i32, dy: i32) {
 // `way`. A mirror turns the head as it enters the mirror's cell. False if that
 // way would enter a cell twice (in the game such a tap overlaps itself or never
 // settles).
-export func ray(way: *mut Vec(i32), x0: i32, y0: i32, dx0: i32, dy0: i32) -> bool {
+export func ray(way: *mut Vec(i32), x: i32, y: i32, dx: i32, dy: i32) -> bool {
   let start = way.len
-  let x = x0
-  let y = y0
-  let dx = dx0
-  let dy = dy0
   let turned = false
   loop {
     x += dx
@@ -292,11 +288,9 @@ export func place(i: i32, target: i32) {
     left -= 1
   }
   if target >= 0 {
-    let p = target
-    for c in part(s, target, target + l) {
+    for k, c in part(s, target, target + l) {
       occ[c] = i
-      at[c] = p
-      p += 1
+      at[c] = target + k as i32
     }
     left += 1
   }
@@ -305,7 +299,7 @@ export func place(i: i32, target: i32) {
 
 // Every rope back at its start.
 export func set_up() {
-  occ[0..area as u32] = -1
+  occ[..area as u32] = -1
   left = 0
   for i in n {
     off[i] = -1
@@ -328,8 +322,8 @@ export func slide_to(i: i32) -> i32 {
 // The relaxation: how many ropes certainly can never leave. Each rope advances
 // as far as it could if every rope ahead of it advanced first; repeat until
 // none moves.
-export func relax() -> i32 {
-  let waiting = 0
+export func relax() -> (waiting: i32) {
+  waiting = 0
   for i in n {
     if off[i] >= 0 {
       waiting += 1
@@ -366,9 +360,8 @@ export func relax() -> i32 {
         }
       }
     }
-    was[0..n] = now[0..n]
+    was[..n] = now[..n]
   }
-  return waiting
 }
 
 // Taps the ropes in this order from the start, each sliding as far as it goes
@@ -408,7 +401,7 @@ func tap(i: i32) -> bool {
     p += 1
   }
   let target = if p < total { p - l } else { -1 }
-  let want = if done[i] < stops[i].len as i32 { stops[i].ptr[done[i]] } else { -1 }
+  let want = stops[i][done[i]] ?? -1
   return false when target != want
   if target >= 0 {
     // what it stops against had to get there first
@@ -444,9 +437,9 @@ func tap(i: i32) -> bool {
 // every tap, so that it goes as early as it can. True if the board emptied.
 export func replay(list: []i32, fresh: i32) -> bool {
   set_up()
-  cell_at[0..area as u32] = -1
-  rope_at[0..n as u32] = -1
-  done[0..n as u32] = 0
+  cell_at[..area as u32] = -1
+  rope_at[..n as u32] = -1
+  done[..n as u32] = 0
   taps.clear()
   cost_sum = 0
   let moved = true
@@ -530,8 +523,7 @@ export func find_loops(looped: [*]mut i32) {
     while depth > 0 {
       let v = work[depth - 1]
       let k = pos[depth - 1]
-      if k < blk[v].len as i32 {
-        let x = blk[v].ptr[k]
+      if let x = blk[v][k] {
         pos[depth - 1] = k + 1
         if index[x] < 0 {
           index[x] = next
@@ -642,9 +634,7 @@ test "a rope pointing at its own body is blocked" {
   free.push(4)
   assert !self_blocked(free.items())    // head at (0, 1) leaving to the left
   let bad = vec(i32, 6)
-  for c in &[2, 6, 5, 4, 0, 1]:*[6]i32 {
-    bad.push(c)
-  }
+  bad.push_all(&[2, 6, 5, 4, 0, 1])
   assert self_blocked(bad.items())      // head at (1, 0) moving +x, its tail on (2, 0)
 }
 

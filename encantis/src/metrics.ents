@@ -90,13 +90,11 @@ type Lists = (at: [*]mut i32, list: [*]mut i32)
 // Where the head of a rope on path goes, the ropes being stamped s (mark_ropes) with owner the
 // rope on each cell (the JS's snapshot, one rope).
 func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
-  let d = g.direction(path)
-  let dq = d.q
-  let dr = d.r
+  let (q: dq, r: dr) = g.direction(path)
   let p = last(path)
   let distance = 0
   new_walk()
-  for guard in g.w * g.h * 6 + 1 {
+  for _ in g.w * g.h * 6 + 1 {
     let next = Pt(p.q + dq, p.r + dr)
     return Leaves when !g.inside(next)
     let c = g.cell(next)
@@ -110,9 +108,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
       if g.hex {
-        let t = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
-        dq = t.q
-        dr = t.r
+        (q: dq, r: dr) = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
       } else {
         (dq, dr) = turn(m, dq, dr)
       }
@@ -191,9 +187,7 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
     }
     actions[id] += 1  // unchecked: id < n
     last_action[id] = step as i32  // unchecked: id < n
-    let t = before
-    before = after
-    after = t
+    (before, after) = (after, before)
   }
   return graph(edges.items(), n as i32, revisited_count)
 }
@@ -364,11 +358,8 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let junctions = alloc_n(i32, uk)
   let branch = alloc_n(i32, uk)
   for c in uk {
-    if incoming[c] >= 2 {
-      joins += 1
-    }
-    joins += internal[c]
-    junctions[c] = (if incoming[c] >= 2 { 1 } else { 0 }) + (if internal[c] > 0 { 1 } else { 0 })
+    joins += (incoming[c] >= 2) as i32 + internal[c]
+    junctions[c] = (incoming[c] >= 2) as i32 + (internal[c] > 0) as i32
     branch[c] = junctions[c]
   }
   // the branching depth: the most junctions on a path of essential arcs, in topological order
@@ -432,15 +423,8 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
 
 // --- Tests ---
 
-// The relations of edges (pairs source, target) on n ropes, as graph() gets them.
-func edges_of(pairs: []i32) -> []Edge {
-  let n = pairs.len / 2
-  let es = alloc_n(Edge, n)
-  for k in n {
-    es[k] = Edge(pairs[2 * k] ?? 0, pairs[2 * k + 1] ?? 0)
-  }
-  return es[0..n]
-}
+// The relations of edges (pairs source, target), a view of their words, as graph() gets them.
+func edges_of(pairs: []i32) -> []Edge => view(Edge, pairs)
 
 test "a mutual wait and a chain" {
   let scope = mark()

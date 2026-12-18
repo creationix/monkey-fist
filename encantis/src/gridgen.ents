@@ -457,24 +457,23 @@ func search_spinner(board: *Board, cell: Pt) -> ?*Board {
 // the first 8 (tryCells). Every candidate is made, as the JS's map() does, and the first that fits
 // is kept with its scope; the others are freed.
 func try_cells(board: *Board, cells: []Pt) -> ?*Board {
+  let found = first_fit(board, cells, 16, with_spinner)
+  return found when found != none
+  return first_fit(board, cells, 8, search_spinner)
+}
+
+// The first board of make on the first `count` cells (cells.slice(0, count).map(cell =>
+// make(...)).find(Boolean) in the JS): each is made, the first that fits keeps its scope and
+// the others are freed.
+func first_fit(board: *Board, cells: []Pt, count: u32, comptime make: (*Board, Pt) -> ?*Board) -> ?*Board {
   let found: ?*Board = none
-  for k in min(16, cells.len) {  // cells.slice(0, 16).map(cell => withSpinner(...)).find(Boolean) in the JS
+  for k in min(count, cells.len) {
     let scope = mark()
-    let b = with_spinner(board, cells.ptr[k])  // unchecked: k < cells.len
+    let b = make(board, cells.ptr[k])  // unchecked: k < cells.len
     if found == none && b != none {
       found = b
     } else {
       reset(scope)
-    }
-  }
-  return found when found != none
-  for j in min(8, cells.len) {  // cells.slice(0, 8).map(cell => searchSpinner(...)).find(Boolean) in the JS
-    let searched = mark()
-    let sb = search_spinner(board, cells.ptr[j])  // unchecked: j < cells.len
-    if found == none && sb != none {
-      found = sb
-    } else {
-      reset(searched)
     }
   }
   return found

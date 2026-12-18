@@ -119,12 +119,13 @@ export func head_dir(path: []Pt) -> (dx: i32, dy: i32) {
 }
 
 // Which way the head leaves: its direction, turned by a mirror on its own cell.
-export func exit_dir(path: []Pt, w: i32, m: *SqMirrors) -> (i32, i32) {
+export func exit_dir(path: []Pt, w: i32, m: *SqMirrors) -> (dx: i32, dy: i32) {
   let h = last(path)
-  let (dx, dy) = head_dir(path)
+  (dx, dy) = head_dir(path)
   let s = m.slope_at(h.r * w + h.q)
-  return (dx, dy) when s < 0
-  return turn(s, dx, dy)
+  if s >= 0 {
+    (dx, dy) = turn(s, dx, dy)
+  }
 }
 
 // Pushes onto out the cells a head at (x0, y0) passes moving (dx0, dy0), up to the
@@ -171,14 +172,13 @@ export func self_blocked(path: []Pt, w: i32, h: i32, m: *SqMirrors) -> bool {
     let ahead = vec(i32, 16)
     return true when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, ahead)
     stamp += 1
-    let body = body_marks as [*]mut i32
     for p in path {
       let cell = p.r * w + p.q
       assert cell >= 0 && cell < 2304
-      body[cell] = stamp  // unchecked: asserted
+      body_marks[cell as u32#2304] = stamp  // unchecked: asserted
     }
     for c in ahead.items() {
-      return true when body[c] == stamp  // unchecked: a cell of the board
+      return true when body_marks[c as u32#2304] == stamp  // unchecked: a cell of the board
     }
     return false
   }
@@ -210,10 +210,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
     seq[i] = []
     if let path = p {
       let hd = last(path)
-      let (dx, dy) = head_dir(path)
-      if bent {
-        (dx, dy) = exit_dir(path, w, m)
-      }
+      let (dx, dy) = if bent { exit_dir(path, w, m) } else { head_dir(path) }
       let s = vec(i32, path.len + 8)
       for c in path {
         let cell = c.r * w + c.q
@@ -656,9 +653,7 @@ export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *S
         trial[n - 1] = i
         if let Clears(c) = sq_player_taps(paths, w, h, trial[0..n], m) {
           if c < count {
-            let was_best = best
-            best = trial
-            trial = was_best
+            (best, trial) = (trial, best)
             count = c
             improved = true
           }
@@ -728,7 +723,7 @@ export func sq_casual_wins(paths: []?[]Pt, w: i32, h: i32, r: *mut Rng, games: i
         let o = off[i]
         if o >= 0 {
           // inline: b.slide_to(i), with the board's tables in locals: 20% of the
-          // time of casual play (inline func is parsed but not yet implemented)
+          // time of casual play (Encantis has no inline functions)
           let s = seq[i]
           let total = s.len as i32
           let p = o + len[i]

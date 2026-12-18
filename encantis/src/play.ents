@@ -343,9 +343,7 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
   let n = plan.len
   let best = alloc_n(i32, n)
   let trial = alloc_n(i32, n)
-  for k, i in plan {
-    best[k] = i
-  }
+  best[0..n] = plan
   let taps = g.taps_of(plan)
   let k = min(taps, n as i32) - 1
   while k >= 0 {
@@ -353,12 +351,9 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
     // only a rope's last tap is its exit
     if index_from(best[0..n], i, (k + 1) as u32) < 0 {
       // best without its k-th tap, then that tap last
-      for j, x in best[0..k as u32] {
-        trial[j] = x
-      }
-      for j, x in best[(k + 1) as u32..n] {
-        trial[k as u32 + j] = x
-      }
+      let at = k as u32
+      trial[0..at] = best[0..at]
+      trial[at..n - 1] = best[at + 1..n]
       trial[n - 1] = i
       let scope = mark()
       let r = g.replay_plan(trial[0..n])
@@ -366,9 +361,7 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
       let t = r.taps
       reset(scope)
       if better {
-        let was_best = best
-        best = trial
-        trial = was_best
+        (best, trial) = (trial, best)
         taps = t
       }
     }
@@ -434,9 +427,7 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
   let exits = vec(Choice, n)  // reserve: a tap a rope
   let wins = 0
   for game in games {
-    for i, p in start {
-      cur[i] = p
-    }
+    cur[0..n] = start
     let left = n
     for step in n * 6 + 20 {
       let taps = mark()
@@ -460,9 +451,7 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
       let c = r.one_of(if exits.len > 0 { exits.items() } else { moves.items() })
       if let path = c.path {
         let own = cells[c.i]  // unchecked: a rope
-        for k, p in path {
-          own[k] = p
-        }
+        own[0..path.len] = path
         cur[c.i] = own[0..path.len]  // unchecked: a rope
       } else {
         cur[c.i] = none  // unchecked: a rope

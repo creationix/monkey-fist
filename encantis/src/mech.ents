@@ -28,7 +28,7 @@
 // Lifetimes, as square.ents: what a function returns is on the stack in the caller's scope,
 // and a search does its work in a scope of its own. Options: tap and minimum_taps return ?*T
 // (none where the JS gives null or throws); walk gives a Step whose event is Refused for none
-// (an enum tag). Solved.solved is solved_yes, solved_no or solved_unknown.
+// (an enum tag). Solved.solved is an Answer (Yes, No, or Unknown when the budget ran out).
 
 import "./lib/stack" (
   "mark" func mark() -> u32
@@ -198,9 +198,11 @@ export func mark_ropes(g: *mut Geo, paths: []?[]Pt) -> i32 {
 // paths with rope i's path replaced by p, on the stack.
 export func replace(paths: []?[]Pt, i: i32, p: ?[]Pt) -> []?[]Pt {
   let out = copy_paths(paths)
-  assert i >= 0 && (i as u32) < out.len
-  out.ptr[i as u32] = p  // unchecked: asserted
-  return out
+  if let slot = &out[i as u32] {
+    slot.* = p
+    return out
+  }
+  assert false  // not a rope of paths
 }
 
 // --- A tap ---
@@ -236,7 +238,7 @@ export func seen_before(state: i32) -> bool {
 // A walk of its own number (the table is cleared before the numbers wrap).
 export func new_walk() {
   if walks == 0x7FFFFFFF {
-    seen_at[0..20736] = 0
+    seen_at[..] = 0
     walks = 0
   }
   walks += 1
@@ -268,9 +270,7 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
     let cells = route.fixed_items()
     let n = path.len
     let tail = alloc_n(Pt, n)
-    for k, c in cells[cells.len - n..] ?? cells {
-      tail[k] = c
-    }
+    tail[0..n] = cells[cells.len - n..] ?? cells
     if event == Bounce {
       tail[0..n].reverse()
     }
@@ -542,7 +542,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
     for i in current.len {
       let st = g.walk_at(current, i as i32, stamped)
       continue when st.event == Refused
-      let order: i32 = 0
+      let order: i32
       if g.hex {
         order = if i as i32 == p0 { 0 } elif st.event == Exit { 1 } else { 2 }
       } else {
@@ -663,18 +663,16 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
   let stamped = g.mark_ropes(remaining)
   while changed {
     changed = false
-    for i in remaining.len {
-      if let p = remaining[i] {
-        if g.walk_at(remaining, i as i32, stamped).event != Refused {
-          remaining.ptr[i] = none  // unchecked: i < len
-          changed = true
-          stamped = g.mark_ropes(remaining)
-        }
+    for i, p in remaining {
+      if p != none && g.walk_at(remaining, i as i32, stamped).event != Refused {
+        remaining.ptr[i] = none  // unchecked: i < len
+        changed = true
+        stamped = g.mark_ropes(remaining)
       }
     }
   }
   for i, p in remaining {
-    if let q = p {
+    if p != none {
       out.push(i as i32)
     }
   }
@@ -684,9 +682,7 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
 // A copy of paths' list (the paths are shared), on the stack.
 func copy_paths(paths: []?[]Pt) -> []mut ?[]Pt {
   let out = alloc_n(?[]Pt, paths.len)
-  for k, q in paths {
-    out[k] = q
-  }
+  out[0..paths.len] = paths
   return out[0..paths.len]
 }
 
@@ -714,9 +710,7 @@ export func minimum_taps(g: *mut Geo, fallback: []i32, budget: i32) -> ?*Par {
   let room = fallback.len.max(taps as u32 + n)
   let plan = alloc_n(i32, room)
   let par = alloc_one(Par)
-  for k, i in fallback {
-    plan[k] = i
-  }
+  plan[0..fallback.len] = fallback
   par.* = Par(plan[0..fallback.len], taps, false, 0)
   let scope = mark()
   defer reset(scope)

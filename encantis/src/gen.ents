@@ -23,8 +23,7 @@ import "./codes" (
 import "./abi" (
   "input" func input() -> []i32
   "input_bytes" func input_bytes() -> []u8
-  "out_len" func out_len() -> i32
-  "out_get" func out_get(i: i32) -> i32
+  "output" func output() -> []i32
   "out_clear" func out_clear()
   "put" func put(w: i32)
   "read_position" func read_position() -> (board: Board, paths: []?[]Pt, prefer: []i32)
@@ -81,7 +80,7 @@ def max_area = 2304
 
 // The current level's words and how many (0: none yet), and its doubles.
 def room = 65536:u32
-data current = mut [0:i32; 65536]
+data current = mut [0:i32; room]
 global current_n: u32 = 0
 global current_wins: f64 = 0.0
 global current_challenge: f64 = 0.0
@@ -102,13 +101,9 @@ func current_level() -> ?*Level {
 func made(l: ?*Level) -> i32 {
   if let level = l {
     put_level(level)
-    let n = out_len() as u32
-    assert n <= room
-    let words = current as [*]mut i32
-    for k in n {
-      words[k] = out_get(k as i32)
-    }
-    current_n = n
+    let words = output()
+    current[..words.len] = words  // traps past room
+    current_n = words.len
     current_wins = level.wins
     current_challenge = level.challenge
     current_coverage = level.coverage
@@ -157,6 +152,17 @@ export func measure(games: i32) -> f64 {
 // the core's, so a hint never says there is no route where an auto-solve would find one.
 def route_budget = 5000:i32
 
+// A plan to the output: solved (1; 0 for a knot; -1 when the budget ran out first), the nodes
+// searched, then the moves.
+func put_plan(s: Solved) {
+  out_clear()
+  put(if s.solved == Yes { 1 } elif s.solved == No { 0 } else { -1 })
+  put(s.nodes)
+  for m in s.moves {
+    put(m)
+  }
+}
+
 // A plan from the position in the input, for a hint or an auto-solve:
 // solved (1; 0 for a knot, no route at all; -1 when route_budget ran out first), the nodes
 // searched, then the moves.
@@ -165,12 +171,7 @@ export func guide() {
   defer release()
   let (board:, paths:, prefer:) = read_position()
   let s = geo(board).assist_guide(paths, route_budget, prefer)
-  out_clear()
-  put(if s.solved == Yes { 1 } elif s.solved == No { 0 } else { -1 })
-  put(s.nodes)
-  for m in s.moves {
-    put(m)
-  }
+  put_plan(s)
 }
 
 // A random route from the position in the input, for an auto-solve that shows a way out without
@@ -181,12 +182,7 @@ export func wander(seed: i32, steps: i32) {
   defer release()
   let (board:, paths:, prefer:) = read_position()
   let s = geo(board).assist_wander(paths, route_budget, prefer, seed as u32, steps)
-  out_clear()
-  put(if s.solved == Yes { 1 } elif s.solved == No { 0 } else { -1 })
-  put(s.nodes)
-  for m in s.moves {
-    put(m)
-  }
+  put_plan(s)
 }
 
 // --- The rules of play, for the game: each reads a position from the input (read_position) ---
@@ -207,7 +203,7 @@ func put_cells(p: []Pt) {
 export func tap(i: i32) -> i32 {
   clear()
   defer release()
-  let (board:, paths:, prefer:) = read_position()
+  let (board:, paths:) = read_position()
   out_clear()
   return -1 when i < 0 || i as u32 >= paths.len
   if let m = geo(board).mech_tap(paths, i) {
@@ -227,8 +223,8 @@ export func tap(i: i32) -> i32 {
 export func all_free() -> i32 {
   clear()
   defer release()
-  let (board:, paths:, prefer:) = read_position()
-  return if geo(board).mech_all_free(paths) { 1 } else { 0 }
+  let (board:, paths:) = read_position()
+  return geo(board).mech_all_free(paths) as i32
 }
 
 // Replays the input's moves (its preferred order) from its paths, as the game does: 1 if they
@@ -240,14 +236,14 @@ export func replay() -> i32 {
   let r = geo(board).mech_replay(prefer, paths)
   out_clear()
   put(r.taps)
-  return if r.solved { 1 } else { 0 }
+  return r.solved as i32
 }
 
 // The ropes that can never move again, whatever else moves, to the output.
 export func frozen() {
   clear()
   defer release()
-  let (board:, paths:, prefer:) = read_position()
+  let (board:, paths:) = read_position()
   let f = geo(board).mech_frozen(paths)
   out_clear()
   for i in f {
@@ -260,8 +256,8 @@ export func frozen() {
 export func knotted() -> i32 {
   clear()
   defer release()
-  let (board:, paths:, prefer:) = read_position()
-  return if geo(board).assist_knotted(paths) { 1 } else { 0 }
+  let (board:, paths:) = read_position()
+  return geo(board).assist_knotted(paths) as i32
 }
 
 // The mirrors and springs still within reach from the position in the input, as indices (mirrors
@@ -269,7 +265,7 @@ export func knotted() -> i32 {
 export func features(budget: i32) {
   clear()
   defer release()
-  let (board:, paths:, prefer:) = read_position()
+  let (board:, paths:) = read_position()
   let f = geo(board).reachable_features(paths, budget)
   out_clear()
   for i in f {

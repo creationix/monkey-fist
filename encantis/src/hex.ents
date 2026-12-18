@@ -35,7 +35,6 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
   "alloc_one" func alloc_one(comptime T: type) -> *mut T
   "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
@@ -106,7 +105,7 @@ type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 def unranked = 1000000:i32    // the rank of a rope the fallback does not name (1e6), and a dead key's depth
 
 // n i32s, each v, on the stack.
-func table(n: i32, v: i32) -> [*]mut i32 {
+export func table(n: i32, v: i32) -> [*]mut i32 {
   assert n >= 0 && n < 0x10000000   // (n as u32) * 4 must not wrap
   let p = alloc_n(i32, n as u32)
   p[0..n as u32] = v
@@ -176,9 +175,7 @@ func head_dir(path: []Pt) -> (dq: i32, dr: i32) {
 // there). Its keys have room for every mirror, so set_at never grows them.
 export func hex_mirrors(w: i32, h: i32, mirrors: []Mirror) -> *mut SqMirrors {
   let cells = w * h
-  assert cells >= 0 && cells < 0x10000000  // cells * 4 must not wrap
-  let slope = alloc_n(i32, cells as u32)
-  slope[0..cells as u32] = -1
+  let slope = table(cells, -1)
   let m = alloc_one(SqMirrors)
   m.* = SqMirrors(slope, cells, vec(i32, mirrors.len))  // reserve: a key per mirror
   for x in mirrors {
@@ -339,11 +336,9 @@ export func place(b: *mut HexBoard, i: i32, target: i32) {
   }
   if target >= 0 {
     let at = b.at
-    let j = target
-    for c in track[target as u32..(target + length) as u32] {  // unchecked: the rope's cells
+    for j, c in track[target as u32..(target + length) as u32] {  // unchecked: the rope's cells
       occupied[c] = i
-      at[c] = j
-      j += 1
+      at[c] = target + j as i32
     }
     b.left += 1
   }
@@ -485,27 +480,23 @@ export func hex_postpone_exits(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt
   best[0..n] = plan
   for pass in 2 {
     let improved = false
-    let k = n as i32 - 1
-    while k >= 0 {
-      let i = best[k]
+    for back in n {  // from the last tap to the first
+      let at = n - 1 - back
+      let i = best[at]
       // only a rope's last tap is its exit
-      if index_from(best[0..n], i, (k + 1) as u32) < 0 {
-        // best without its k-th tap, then that tap last
-        let at = k as u32
+      if index_from(best[0..n], i, at + 1) < 0 {
+        // best without its tap at `at`, then that tap last
         trial[0..at] = best[0..at]
         trial[at..n - 1] = best[at + 1..n]
         trial[n - 1] = i
         if let Clears(t) = solved_taps(w, h, mirrors, trial[0..n], paths) {
           if t < taps {
-            let was_best = best
-            best = trial
-            trial = was_best
+            (best, trial) = (trial, best)
             taps = t
             improved = true
           }
         }
       }
-      k -= 1
     }
     break when !improved
   }
@@ -612,7 +603,7 @@ export func hex_casual_wins(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, r
         let o = offsets[i]
         if o >= 0 {
           // inline: b.slide_to(i), with the board's tables in locals: 10% of the time of casual
-          // play (inline func is parsed but not yet implemented)
+          // play (the compiler inlines no function)
           let track = tracks[i]
           let total = track.len as i32
           let length = lengths[i]
@@ -772,14 +763,11 @@ test "geometry" {
 
 // Paths from words q, r, ... cut at the given lengths (0: a rope that has left).
 func paths_of(words: []i32, lens: []i32) -> []?[]Pt {
-  let pts = alloc(words.len * 4) as [*]mut Pt
-  for k in words.len / 2 {
-    pts[k] = Pt(words[2 * k] ?? 0, words[2 * k + 1] ?? 0)
-  }
+  let pts = view(Pt, words)
   let out = alloc_n(?[]Pt, lens.len)
   let at: u32 = 0
   for i, l in lens {
-    out[i] = if l == 0 { none } else { pts[at..at + l as u32] }
+    out[i] = if l == 0 { none } else { pts.ptr[at..at + l as u32] }
     at += l as u32
   }
   return out[0..lens.len]

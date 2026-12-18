@@ -109,19 +109,16 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
   defer reset(scope)
   let r = rng(seed)
   let route = alloc_n(i32, room + 1)  // the route guide found last
-  let len: u32 = 0
-  for m in first.moves {
-    route[len] = m
-    len += 1
-  }
+  let len = first.moves.len
+  route[..len] = first.moves
   let ropes = alloc_n(i32, n)
   let current = paths
-  for step in limit {
+  for _ in limit {
     break when all_gone(current)
     // The ropes left, shuffled.
     let live: u32 = 0
-    for i in n {
-      if let path = current[i] {
+    for i, p in current {
+      if p != none {
         ropes[live] = i as i32
         live += 1
       }
@@ -140,11 +137,8 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
       if st.event != Refused {
         let s = g.guide(replace(current, i, st.path), check_budget, route[0..len])
         if s.solved == Yes {
-          len = 0
-          for m in s.moves {
-            route[len] = m
-            len += 1
-          }
+          len = s.moves.len
+          route[..len] = s.moves
           taken = i
         }
       }
@@ -171,8 +165,8 @@ export func knotted(g: *mut Geo, paths: []?[]Pt) -> bool {
   let scope = mark()
   defer reset(scope)
   let left = false
-  for i in paths.len {
-    if let path = paths[i] {
+  for i, p in paths {
+    if p != none {
       left = true
       return false when g.walk(paths, i as i32).event != Refused
     }
@@ -251,17 +245,11 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         if kind >= 0 {
           note(feature[at_head])  // unchecked: the head is on the board
           if g.hex {
-            let d = hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6)
-            dq = d.q
-            dr = d.r
+            (q: dq, r: dr) = hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6)
           } elif kind == 0 {
-            let t = dq
-            dq = -dr
-            dr = -t
+            (dq, dr) = (-dr, -dq)
           } else {
-            let t2 = dq
-            dq = dr
-            dr = t2
+            (dq, dr) = (dr, dq)
           }
         }
         let next = Pt(head.q + dq, head.r + dr)
@@ -274,16 +262,12 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         }
         return everything when live.len == total  // every feature reached: the JS gives them all, in index order
         // the path one step on: its tail cell off, next on; a spring reverses it
-        for k in n - 1 {
-          spare[k] = path[k + 1]
-        }
+        spare[..n - 1] = path[1..n]
         spare[n - 1] = next
         if g.spring[at] != 0 {  // unchecked: next is on the board
           spare[0..n].reverse()
         }
-        let t3 = path
-        path = spare
-        spare = t3
+        (path, spare) = (spare, path)
       }
     }
   }
