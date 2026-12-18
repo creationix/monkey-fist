@@ -22,8 +22,8 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
-  "zeroed" func zeroed(n: u32) -> u32
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
+  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -79,8 +79,8 @@ enum Snap { Gone, Leaves, Blocked(distance: i32, blocker: i32), Loops, Bounces(d
 // branchingDepth, largestCoupledGroup.
 type Complexity = (interaction: f64, joins: i32, mutual: i32, revisited: i32, branching: i32, largest: i32)
 
-// A relation: rope to depends on rope from (to was freed when from moved).
-type Edge = (from: i32, to: i32)
+// Moving the source rope freed the target rope.
+type Edge = (source: i32, target: i32)
 
 // Lists of nodes by node, in two arrays: node v's are list[at[v]..at[v + 1]].
 type Lists = (at: [*]mut i32, list: [*]mut i32)
@@ -90,13 +90,11 @@ type Lists = (at: [*]mut i32, list: [*]mut i32)
 // Where the head of a rope on path goes, the ropes being stamped s (mark_ropes) with owner the
 // rope on each cell (the JS's snapshot, one rope).
 func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
-  let d = g.direction(path)
-  let dq = d.q
-  let dr = d.r
+  let (q: dq, r: dr) = g.direction(path)
   let p = last(path)
   let distance = 0
   new_walk()
-  for guard in g.w * g.h * 6 + 1 {
+  for _ in g.w * g.h * 6 + 1 {
     let next = Pt(p.q + dq, p.r + dr)
     return Leaves when !g.inside(next)
     let c = g.cell(next)
@@ -110,11 +108,9 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
       if g.hex {
-        let t = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
-        dq = t.q
-        dr = t.r
+        (q: dq, r: dr) = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
       } else {
-        set (dq, dr) = turn(m, dq, dr)
+        (dq, dr) = turn(m, dq, dr)
       }
     }
   }
@@ -145,17 +141,17 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
   defer reset(scope)
   let n = g.b.ropes.len
   let area = (g.w * g.h) as u32
-  let owner = alloc(area * 4) as [*]mut i32
-  let before = alloc(n * sizeof(Snap)) as [*]mut Snap
-  let after = alloc(n * sizeof(Snap)) as [*]mut Snap
-  let related = zeroed(n * n) as [*]mut u8  // related[id * n + j]: j depends on id (the JS's Sets)
+  let owner = alloc_n(i32, area)
+  let before = alloc_n(Snap, n)
+  let after = alloc_n(Snap, n)
+  let related = zeroed_n(u8, n * n)  // related[id * n + j]: j depends on id (the JS's Sets)
   let edges = vec(Edge, n)  // grows in this scope only
-  let actions = zeroed(n * 4) as [*]mut i32
-  let last_action = alloc(n * 4) as [*]mut i32
-  let last_freed = alloc(n * 4) as [*]mut i32
+  let actions = zeroed_n(i32, n)
+  let last_action = alloc_n(i32, n)
+  let last_freed = alloc_n(i32, n)
   last_action[0..n] = -1
   last_freed[0..n] = -1
-  let revisited = zeroed(n) as [*]mut u8
+  let revisited = zeroed_n(u8, n)
   let revisited_count = 0
   let paths = some_paths(g.b.ropes)
   g.snapshot(paths, before, owner)
@@ -169,12 +165,11 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
     for j in n {
       continue when j as i32 == id
       if let Blocked(distance: waited, blocker:) = before[j] {  // unchecked: j < n
-        let freed = match after[j] {  // unchecked: j < n
-          Leaves => true
-          Blocked(distance:, blocker: _) => distance > waited
-          Bounces(distance:) => distance > waited
-          Gone, Loops => false
-        }
+        let now = after[j]  // unchecked: j < n
+        let freed = if let Leaves = now { true }
+          elif let Blocked(distance:, blocker: _) = now { distance > waited }
+          elif let Bounces(distance:) = now { distance > waited }
+          else { false }
         if blocker == id && freed {
           let at = id as u32 * n + j  // id < n: the tap moved it
           if related[at] == 0 {  // unchecked: id < n and j < n
@@ -192,30 +187,26 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
     }
     actions[id] += 1  // unchecked: id < n
     last_action[id] = step as i32  // unchecked: id < n
-    let t = before
-    before = after
-    after = t
+    (before, after) = (after, before)
   }
   return graph(edges.items(), n as i32, revisited_count)
 }
 
-// The lists of edges by from (by_from) or by to, each in the order the edges come: count, then fill.
-func lists(edges: []Edge, n: i32, by_from: bool) -> Lists {
-  let at = zeroed((n as u32 + 1) * 4) as [*]mut i32
-  let list = alloc(edges.len * 4) as [*]mut i32
+// Group edges by source or target, preserving their order within each group.
+func lists(edges: []Edge, n: i32, by_source: bool) -> Lists {
+  let at = zeroed_n(i32, n as u32 + 1)
+  let list = alloc_n(i32, edges.len)
   for e in edges {
-    at[(if by_from { e.from } else { e.to }) + 1] += 1  // unchecked: a node
+    at[(if by_source { e.source } else { e.target }) + 1] += 1  // unchecked: a node
   }
   for v in n as u32 {
     at[v + 1] += at[v]
   }
-  let fill = alloc((n as u32 + 1) * 4) as [*]mut i32
-  for v in n as u32 + 1 {
-    fill[v] = at[v]
-  }
+  let fill = alloc_n(i32, n as u32 + 1)
+  fill[0..n as u32 + 1] = at[0..n as u32 + 1]
   for e in edges {
-    let v = if by_from { e.from } else { e.to }
-    list[fill[v]] = if by_from { e.to } else { e.from }  // unchecked: fill[v] < at[v + 1]
+    let v = if by_source { e.source } else { e.target }
+    list[fill[v]] = if by_source { e.target } else { e.source }  // unchecked: fill[v] < at[v + 1]
     fill[v] += 1  // unchecked: a node
   }
   return Lists(at, list)
@@ -232,18 +223,18 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let pre = lists(edges, n, false)
   // Tarjan's strongly connected components: the numbering, the stack, and the components found,
   // as their members in the order they were popped (component c is members[starts[c]..starts[c + 1]])
-  let index = alloc(un * 4) as [*]mut i32
+  let index = alloc_n(i32, un)
   index[0..un] = -1
   let numbered: i32 = 0
-  let low = alloc(un * 4) as [*]mut i32
-  let on = zeroed(un) as [*]mut u8
-  let stack = alloc(un * 4) as [*]mut i32
+  let low = alloc_n(i32, un)
+  let on = zeroed_n(u8, un)
+  let stack = alloc_n(i32, un)
   let top: u32 = 0
-  let comp = alloc(un * 4) as [*]mut i32
+  let comp = alloc_n(i32, un)
   let k: i32 = 0
-  let members = alloc(un * 4) as [*]mut i32
+  let members = alloc_n(i32, un)
   let count: i32 = 0
-  let starts = alloc((un + 1) * 4) as [*]mut i32
+  let starts = alloc_n(i32, un + 1)
   func visit(v: i32) {
     index[v] = numbered  // unchecked: v is a node, as every index below
     low[v] = numbered
@@ -280,23 +271,23 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let uk = k as u32
   starts[uk] = n
   // the arcs between components, each once, in the order met
-  let arc_seen = zeroed(uk * uk) as [*]mut u8
+  let arc_seen = zeroed_n(u8, uk * uk)
   let arc_list = vec(Edge, 8)  // grows in this scope only
-  let indegree = zeroed(uk * 4) as [*]mut i32
+  let indegree = zeroed_n(i32, uk)
   for i in un {
     for j in dep.of(i as i32) {
-      let from = comp[i]
-      let to = comp[j]
-      if from != to && arc_seen[from * k + to] == 0 {  // unchecked: components
-        arc_seen[from * k + to] = 1
-        arc_list.push(Edge(from, to))
-        indegree[to] += 1
+      let source = comp[i]
+      let target = comp[j]
+      if source != target && arc_seen[source * k + target] == 0 {  // unchecked: components
+        arc_seen[source * k + target] = 1
+        arc_list.push(Edge(source, target))
+        indegree[target] += 1
       }
     }
   }
   let arcs = lists(arc_list.items(), k, true)
   // a topological order (Kahn's)
-  let queue = alloc(uk * 4) as [*]mut i32
+  let queue = alloc_n(i32, uk)
   let qn: u32 = 0
   for c in uk {
     if indegree[c] == 0 {
@@ -316,7 +307,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     q += 1
   }
   // reach[a * k + x]: x can be reached from a, for the transitive reduction
-  let reach = zeroed(uk * uk) as [*]mut u8
+  let reach = zeroed_n(u8, uk * uk)
   let qi = qn as i32 - 1
   while qi >= 0 {
     let src = queue[qi]
@@ -331,8 +322,8 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     qi -= 1
   }
   // an arc a -> c is essential where no other arc a -> x reaches c (by the arc's place in arcs.list)
-  let essential = zeroed(arc_list.len) as [*]mut u8
-  let incoming = zeroed(uk * 4) as [*]mut i32
+  let essential = zeroed_n(u8, arc_list.len)
+  let incoming = zeroed_n(i32, uk)
   for a in uk {
     let next = arcs.of(a as i32)
     let first = arcs.at[a] as u32
@@ -351,7 +342,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     }
   }
   // the ropes with two prerequisites or more in their own component, by component
-  let internal = zeroed(uk * 4) as [*]mut i32
+  let internal = zeroed_n(i32, uk)
   for i in un {
     let same = 0
     for j in pre.of(i as i32) {
@@ -364,14 +355,11 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     }
   }
   let joins = 0
-  let junctions = alloc(uk * 4) as [*]mut i32
-  let branch = alloc(uk * 4) as [*]mut i32
+  let junctions = alloc_n(i32, uk)
+  let branch = alloc_n(i32, uk)
   for c in uk {
-    if incoming[c] >= 2 {
-      joins += 1
-    }
-    joins += internal[c]
-    junctions[c] = (if incoming[c] >= 2 { 1 } else { 0 }) + (if internal[c] > 0 { 1 } else { 0 })
+    joins += (incoming[c] >= 2) as i32 + internal[c]
+    junctions[c] = (incoming[c] >= 2) as i32 + (internal[c] > 0) as i32
     branch[c] = junctions[c]
   }
   // the branching depth: the most junctions on a path of essential arcs, in topological order
@@ -394,8 +382,8 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     branching = max(branching, branch[c])
   }
   // the largest group of ropes coupled by any relation, either way (breadth first)
-  let seen = zeroed(un) as [*]mut u8
-  let group = alloc(un * 4) as [*]mut i32
+  let seen = zeroed_n(u8, un)
+  let group = alloc_n(i32, un)
   let largest = 0
   for i in un {
     continue when seen[i] != 0
@@ -426,29 +414,22 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     }
   }
   // the JS's arithmetic, in its order
-  let nd = f64(n)
-  let connected = f64(largest) / max(1.0, nd)
-  let evidence = 3.0 * min(f64(joins) / max(1.0, nd * 0.25), 1.0) + 2.5 * f64(mutual) / max(1.0, nd) +
-    2.0 * f64(revisited) / max(1.0, nd) + 1.5 * min(f64(branching) / 4.0, 1.0)
+  let nd = n to f64
+  let connected = largest to f64 / max(1.0, nd)
+  let evidence = 3.0 * min(joins to f64 / max(1.0, nd * 0.25), 1.0) + 2.5 * mutual to f64 / max(1.0, nd) +
+    2.0 * revisited to f64 / max(1.0, nd) + 1.5 * min(branching to f64 / 4.0, 1.0)
   return Complexity(to_fixed(evidence * (0.4 + 0.6 * connected), 4), joins, mutual, revisited, branching, largest)
 }
 
 // --- Tests ---
 
-// The relations of edges (pairs from, to) on n ropes, as graph() gets them.
-func edges_of(pairs: []i32) -> []Edge {
-  let n = pairs.len / 2
-  let es = alloc(n * sizeof(Edge)) as [*]mut Edge
-  for k in n {
-    es[k] = Edge(pairs[2 * k] ?? 0, pairs[2 * k + 1] ?? 0)
-  }
-  return es[0..n]
-}
+// The relations of edges (pairs source, target), a view of their words, as graph() gets them.
+func edges_of(pairs: []i32) -> []Edge => view(Edge, pairs)
 
 test "a mutual wait and a chain" {
   let scope = mark()
   defer reset(scope)
-  let c = graph(edges_of([0:i32, 1, 1, 0, 2, 3]), 4, 0)
+  let c = graph(edges_of(&[0:i32, 1, 1, 0, 2, 3]), 4, 0)
   assert c.mutual == 2 && c.joins == 0 && c.branching == 0 && c.largest == 2
   assert c.interaction == 0.875  // (2.5 * 2 / 4) * (0.4 + 0.6 * 2 / 4)
 }
@@ -456,10 +437,10 @@ test "a mutual wait and a chain" {
 test "a join, and a shortcut the reduction drops" {
   let scope = mark()
   defer reset(scope)
-  let j = graph(edges_of([0:i32, 2, 1, 2]), 3, 0)
+  let j = graph(edges_of(&[0:i32, 2, 1, 2]), 3, 0)
   assert j.joins == 1 && j.branching == 1 && j.largest == 3 && j.mutual == 0
   assert j.interaction == 3.375  // 3 * 1 + 1.5 * 1 / 4, all connected
-  let s = graph(edges_of([0:i32, 1, 1, 2, 0, 2]), 3, 1)
+  let s = graph(edges_of(&[0:i32, 1, 1, 2, 0, 2]), 3, 1)
   assert s.joins == 0 && s.branching == 0 && s.largest == 3 && s.revisited == 1
   assert s.interaction == 0.6667  // 2 * 1 / 3, rounded to 4 places
 }

@@ -22,8 +22,9 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
-  "zeroed" func zeroed(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
+  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -168,7 +169,7 @@ func index_of(hex: bool, w: i32, p: Pt) -> i32 => if hex { hex_cell(p, w) } else
 
 // The board b with another plan, on the stack.
 func with_plan(b: Board, plan: []i32) -> *mut Board {
-  let out = alloc(sizeof(Board)) as *mut Board
+  let out = alloc_one(Board)
   out.* = b
   out.plan = plan
   return out
@@ -177,10 +178,8 @@ func with_plan(b: Board, plan: []i32) -> *mut Board {
 // b's springs and one more, on the stack.
 func springs_and(b: Board, cell: Pt) -> []Pt {
   let n = b.springs.len
-  let out = alloc((n + 1) * sizeof(Pt)) as [*]mut Pt
-  for k, p in b.springs {
-    out[k] = p
-  }
+  let out = alloc_n(Pt, n + 1)
+  out[0..n] = b.springs
   out[n] = cell
   return out[0..n + 1]
 }
@@ -192,7 +191,7 @@ func springs_and(b: Board, cell: Pt) -> []Pt {
 // (placeMirrors). On the stack, in the caller's scope.
 export func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut Rng, avoid: [*]u8) -> []Mirror {
   let area = (w * height) as u32
-  let out = alloc((count as u32) * sizeof(Mirror)) as [*]mut Mirror
+  let out = alloc_n(Mirror, count as u32)
   let scope = mark()
   defer reset(scope)
   let cells = vec(Pt, area)  // reserve: every cell
@@ -203,7 +202,7 @@ export func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut 
       cells.push(p)
     }
   }
-  let near = zeroed(area) as [*]mut u8
+  let near = zeroed_n(u8, area)
   let n: u32 = 0
   let tries = 0
   while n < count as u32 && cells.len > 0 && tries < count * 40 {
@@ -240,10 +239,10 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
   let area = w * height
   let strength = d / 100.0
   let length = if long_ropes { min(w, height) * 2 } else { max(7, min(w, height) * 2) }
-  let core: ?*Core = if core_wanted && !long_ropes { repeated_core(hex, w, height, d, rng) } else { 0 }
+  let core: ?*Core = if core_wanted && !long_ropes { repeated_core(hex, w, height, d, rng) } else { none }
   let mirrors: []Mirror = []
   if mirror_count > 0 {
-    let avoid = zeroed(area as u32) as [*]mut u8
+    let avoid = zeroed_n(u8, area as u32)
     if let c = core {
       if hex {
         let hb = hex_compile_exn(w, height, [], some_paths(c.ropes))
@@ -263,11 +262,11 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
       }
     }
     mirrors = place_mirrors(hex, w, height, mirror_count, rng, avoid)
-    return 0 when mirrors.len == 0
+    return none when mirrors.len == 0
   }
   let iropes: [][]Pt = []
   let istops: [][]i32 = []
-  let iplan: ?[]i32 = 0
+  let iplan: ?[]i32 = none
   if let c = core {
     iropes = c.ropes
     istops = c.stops
@@ -276,7 +275,7 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
 
   // The mirrors whose cell is marked in used, on the stack (mirrors.filter(...)).
   func kept(used: [*]u8) -> []Mirror {
-    let out = alloc(mirrors.len * sizeof(Mirror)) as [*]mut Mirror
+    let out = alloc_n(Mirror, mirrors.len)
     let n: u32 = 0
     for m in mirrors {
       if used[index_of(hex, w, m.cell)] != 0 {  // unchecked: a mirror is on the board
@@ -289,15 +288,15 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
 
   // The Hex board: hex_build with the knots and traps of the difficulty and the area.
   func hex_board() -> ?*Board {
-    let out = alloc(sizeof(Board)) as *mut Board
-    let used = zeroed(area as u32) as [*]mut u8
-    let kf = f64(knots_for(d))
-    let share = min(1.0, f64(area) / 150.0)
+    let out = alloc_one(Board)
+    let used = zeroed_n(u8, area as u32)
+    let kf = knots_for(d) to f64
+    let share = min(1.0, area to f64 / 150.0)
     let knots = max(max(if area >= 30 && d >= 20.0 { 1 } else { 0 },
-                        round_i(f64(area) / (if long_ropes { 50.0 } else { 32.0 }) * strength * strength)),
+                        round_i(area to f64 / (if long_ropes { 50.0 } else { 32.0 }) * strength * strength)),
                     if long_ropes { 0 } else { round_i(kf * share * 0.7) })
     let traps = if long_ropes { 0 } else { round_i(kf * share) }
-    let cfg = alloc(sizeof(HexCfg)) as *mut HexCfg
+    let cfg = alloc_one(HexCfg)
     cfg.* = HexCfg(w, height, round_i(d * 0.59), 0.99, length, strength * 8.0, mirrors, knots, traps,
                    iropes, istops, iplan)
     if let raw = hex_build(rng, cfg) {
@@ -310,16 +309,16 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
       woven_built = Built(raw.slides, raw.traps, raw.depth, raw.cost, iropes.len as i32)
       return out
     }
-    return 0
+    return none
   }
 
   // The square board: weave_run with the style's rope lengths (long ropes on colossal maps).
   func square_board() -> ?*Board {
-    let out = alloc(sizeof(Board)) as *mut Board
-    let used = zeroed(area as u32) as [*]mut u8
-    let knots = if long_ropes { round_i(f64(area) / 40.0 * strength) } else { knots_for(d) }
-    let traps = if long_ropes { round_i(f64(area) / 70.0 * strength) } else { knots_for(d) }
-    let laid = alloc(sizeof(Board)) as *mut Board
+    let out = alloc_one(Board)
+    let used = zeroed_n(u8, area as u32)
+    let knots = if long_ropes { round_i(area to f64 / 40.0 * strength) } else { knots_for(d) }
+    let traps = if long_ropes { round_i(area to f64 / 70.0 * strength) } else { knots_for(d) }
+    let laid = alloc_one(Board)
     laid.* = Board(false, w, height, [], mirrors, [], [])
     let mmap = sq_mirrors(laid)
     let lo = if long_ropes { 6 } else { style.len_lo }
@@ -342,7 +341,7 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
       woven_built = Built(-1, raw.traps, -1, -1, iropes.len as i32)
       return out
     }
-    return 0
+    return none
   }
 
   return hex_board() when hex
@@ -413,12 +412,12 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
   let plan = b.plan
   for step, i in plan {
     let st = g.walk(paths, i)
-    return 0 when st.event == Refused
+    return none when st.event == Refused
     if st.event == Bounce && same(last(last_route()), cell) {
       // plan with tap i again after step, then plan with it again at the end
       let n = plan.len
-      let a = alloc((n + 1) * 4) as [*]mut i32
-      let z = alloc((n + 1) * 4) as [*]mut i32
+      let a = alloc_n(i32, n + 1)
+      let z = alloc_n(i32, n + 1)
       for k, x in plan {
         a[if k <= step { k } else { k + 1 }] = x
         z[k] = x
@@ -432,11 +431,11 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
           return b
         }
       }
-      return 0
+      return none
     }
     paths = replace(paths, i, st.path)
   }
-  return 0
+  return none
 }
 
 // The board with a spinner on cell, solved again from the start (a node budget of 12000 over the
@@ -446,36 +445,35 @@ func search_spinner(board: *Board, cell: Pt) -> ?*Board {
   let b = with_plan(board.*, board.plan)
   b.springs = springs_and(board.*, cell)
   let g = geo(b.*)
-  let solution = g.solve(some_paths(b.ropes), round_i(12000.0 / f64(b.ropes.len)), board.plan)
+  let solution = g.solve(some_paths(b.ropes), round_i(12000.0 / b.ropes.len to f64), board.plan)
   if solution.solved == Yes && g.bounce_step(solution.moves, cell) >= 0 {
     b.plan = solution.moves
     return b
   }
-  return 0
+  return none
 }
 
 // The first of cells' boards that fits: with_spinner on the first 16 cells, else search_spinner on
 // the first 8 (tryCells). Every candidate is made, as the JS's map() does, and the first that fits
 // is kept with its scope; the others are freed.
 func try_cells(board: *Board, cells: []Pt) -> ?*Board {
-  let found: ?*Board = 0
-  for k in min(16, cells.len) {  // cells.slice(0, 16).map(cell => withSpinner(...)).find(Boolean) in the JS
+  let found = first_fit(board, cells, 16, with_spinner)
+  return found when found != none
+  return first_fit(board, cells, 8, search_spinner)
+}
+
+// The first board of make on the first `count` cells (cells.slice(0, count).map(cell =>
+// make(...)).find(Boolean) in the JS): each is made, the first that fits keeps its scope and
+// the others are freed.
+func first_fit(board: *Board, cells: []Pt, count: u32, comptime make: (*Board, Pt) -> ?*Board) -> ?*Board {
+  let found: ?*Board = none
+  for k in min(count, cells.len) {
     let scope = mark()
-    let b = with_spinner(board, cells.ptr[k])  // unchecked: k < cells.len
-    if found == 0 && b != 0 {
+    let b = make(board, cells.ptr[k])  // unchecked: k < cells.len
+    if found == none && b != none {
       found = b
     } else {
       reset(scope)
-    }
-  }
-  return found when found != 0
-  for j in min(8, cells.len) {  // cells.slice(0, 8).map(cell => searchSpinner(...)).find(Boolean) in the JS
-    let searched = mark()
-    let sb = search_spinner(board, cells.ptr[j])  // unchecked: j < cells.len
-    if found == 0 && sb != 0 {
-      found = sb
-    } else {
-      reset(searched)
     }
   }
   return found
@@ -488,7 +486,7 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
   let board = start
   for n in count {
     let g = geo(board.*)
-    let blocked = zeroed((board.w * board.h) as u32) as [*]mut u8
+    let blocked = zeroed_n(u8, (board.w * board.h) as u32)
     for path in board.ropes {
       for p in path {
         blocked[g.cell(p)] = 1  // unchecked: valid(): ropes are on the board
@@ -526,11 +524,11 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       }
       paths = replace(paths, i, st.path)
     }
-    let seen = zeroed((board.w * board.h) as u32) as [*]mut u8
+    let seen = zeroed_n(u8, (board.w * board.h) as u32)
     // The cells of group on the board, off blocked and not seen before (now seen), shuffled.
     // On the stack.
     func fresh(group: []Pt) -> []Pt {
-      let cells = alloc(group.len * sizeof(Pt)) as [*]mut Pt
+      let cells = alloc_n(Pt, group.len)
       let k: u32 = 0
       for p in group {  // group.filter(p => ... && seen.add(key(p))) in the JS
         if g.inside(p) {
@@ -553,13 +551,13 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       return cells[0..k]
     }
     let placed = try_cells(board, fresh(routes.items()))
-    if placed == 0 {
+    if placed == none {
       placed = try_cells(board, fresh(ways_out(board)))
     }
     if let b = placed {
       board = b
     } else {
-      return 0
+      return none
     }
   }
   return board
@@ -577,7 +575,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
   let w = s.w
   let height = s.h
   let d = s.difficulty
-  let out = alloc(sizeof(Level)) as *mut Level
+  let out = alloc_one(Level)
   let r = rng(fnv().text("grid/3/", hash_byte).text(s.seed, hash_byte))
   let roll = r.next()
   let twisty = min(w, height) >= 7 && d >= 35.0
@@ -589,7 +587,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
   let mirror_count = if !s.mirrors {
     0
   } else {
-    min(round_i(f64(w * height) / 14.0), if s.hex { 2 * min_m + 2 } else { min_m + 2 + round_i(2.0 * strength) })
+    min(round_i((w * height) to f64 / 14.0), if s.hex { 2 * min_m + 2 } else { min_m + 2 + round_i(2.0 * strength) })
   }
   let sample_limit = if colossal { 3 } else { 10 }
   // What a candidate is measured against
@@ -618,7 +616,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
     return false when density < min_coverage || !regional(b.*)
     return false when !g.replay_plan(b.plan).solved || !g.features_used()
     let result = g.score(colossal)
-    let mech: ?*FeatureStats = if b.mirrors.len > 0 || b.springs.len > 0 { g.feature_stats(result.plan, result.par) } else { 0 }
+    let mech: ?*FeatureStats = if b.mirrors.len > 0 || b.springs.len > 0 { g.feature_stats(result.plan, result.par) } else { none }
     let nm = b.mirrors.len as i32
     let ns = b.springs.len as i32
     if let m = mech {
@@ -634,13 +632,13 @@ export func grid_generate(s: *Spec) -> ?*Level {
       let seed = fnv().text("casual/", hash_byte).text(s.seed, hash_byte).text("/", hash_byte).dec(attempt, hash_byte)
       wins = g.casual_rate(rng(seed), if ns > 0 { 10 } else { 32 })
     }
-    let work = f64(st.slides + st.bounces)
+    let work = (st.slides + st.bounces) to f64
     let challenge = work + 6.0 * (1.0 - wins)
     let value = density * 3.0 - abs(challenge - target) * 0.5 - max(0.0, wins - ceiling) * 4.0 +
       (if colossal { 0.0 } else { hardness * inter * 0.25 })
     if value > best_value {
       best_value = value
-      let l = alloc(sizeof(Level)) as *mut Level
+      let l = alloc_one(Level)
       l.* = Level(with_plan(b.*, result.plan).*, result.par, result.exact, density, wins, challenge,
                   st.slides, st.bounces, st.repeated, st.automatic, -1, -1, -1, -1)
       if let m = mech {
@@ -676,7 +674,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
       break when measure(b, attempt as i32)
     }
   }
-  return 0 when best.len == 0
+  return none when best.len == 0
   level_built = best_built
   out.* = read_level(best)
   out.wins = best_wins
@@ -690,7 +688,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
 test "mirrors keep off the edge and off each other" {
   let scope = mark()
   defer reset(scope)
-  let avoid = zeroed(100) as [*]mut u8
+  let avoid = zeroed_n(u8, 100)
   let ms = place_mirrors(false, 10, 10, 6, rng(7), avoid)
   assert ms.len > 0 && ms.len <= 6
   for i, m in ms {
@@ -703,14 +701,14 @@ test "mirrors keep off the edge and off each other" {
       }
     }
   }
-  let none = place_mirrors(true, 3, 3, 2, rng(7), avoid)  // only the middle cell is off the edge
-  assert none.len <= 1
+  let placed = place_mirrors(true, 3, 3, 2, rng(7), avoid)  // only the middle cell is off the edge
+  assert placed.len <= 1
 }
 
 test "a small square level, kept as words" {
   let scope = mark()
   defer reset(scope)
-  let s = alloc(sizeof(Spec)) as *mut Spec
+  let s = alloc_one(Spec)
   s.* = Spec(false, 6, 6, 30.0, false, false, "TEST", false, 0, 0, false)
   if let l = grid_generate(s) {
     assert l.board.w == 6 && l.board.h == 6 && l.board.ropes.len >= 2

@@ -15,8 +15,8 @@ import "./random" (
 type Rng = (a: u32)
 
 data tracebuf = mut [0:u32; 65536]   // site << 24 | n, one per draw, with tracing on
-data own = mut [0:u32; 2]            // the generator seed() makes
-global cur: *mut Rng = 0
+data own: *mut Rng = mut (a: 0)      // the generator seed() makes
+global cur: *mut Rng = own
 global count: u32 = 0
 global tracing: bool = false
 
@@ -28,9 +28,8 @@ export func use_rng(r: *mut Rng) {
 
 // The builder draws from a generator of its own, mulberry32(s) (the tests).
 export func seed(s: u32) {
-  let r = own as *mut Rng
-  r.* = Rng(s)
-  use_rng(r)
+  own.* = Rng(s)
+  use_rng(own)
 }
 
 // Whether to record each draw's site and bound (trace_at() is where they are).
@@ -87,7 +86,7 @@ test "below, chance and one_of draw once each, and are traced" {
   let a = below(3, 1000)
   let b = below(3, 7)
   let c = chance(2, 0.5)
-  let d = one_of(3, [10, 20, 30, 40, 50]:*[5]i32)
+  let d = one_of(3, &[10, 20, 30, 40, 50]:*[5]i32)
   assert draws() == 4
   assert a == 979
   assert b == 2

@@ -1,5 +1,5 @@
-// Copied from lib/text.ents of Encantis (github.com/creationix/encantis) at commit
-// cb3fc4f3514fc834b4fb6c3e2ea5fcfd11a720da (origin/main 03225bc has the same tree). Unchanged.
+// Adapted from lib/text.ents of Encantis (github.com/creationix/encantis) at commit
+// cb3fc4f3514fc834b4fb6c3e2ea5fcfd11a720da.
 //
 // Byte-string helpers for parsing text input. Nothing allocates: results are
 // slices of the input.
@@ -8,7 +8,7 @@
 export func eq(a: []u8, b: []u8) -> bool {
   return false when a.len != b.len
   for i, c in a {
-    return false when c != (b[i] ?? 0)
+    return false when c != b.ptr[i]  // unchecked: b.len == a.len
   }
   return true
 }
@@ -37,50 +37,40 @@ export func split_once(s: []u8, c: u8) -> (head: []u8, rest: []u8) {
 
 // The first line of s (without its \n) and everything after it. A final line
 // with no \n counts as a line.
-export func next_line(s: []u8) -> (line: []u8, rest: []u8) {
-  let (head:, rest: after) = split_once(s, 10)
-  line = head
-  rest = after
-}
+export func next_line(s: []u8) -> (line: []u8, rest: []u8) => split_once(s, '\n')
 
 // s without leading spaces.
 export func skip_spaces(s: []u8) -> []u8 {
   for i, c in s {
-    return s[i..] ?? "" when c != 32
+    return s[i..] ?? "" when c != ' '
   }
   return ""
 }
 
-func is_digit(c: u8) -> bool => c >= 48 && c <= 57
+func is_digit(c: u8) -> bool => c >= '0' && c <= '9'
 
 // Parses an unsigned decimal number at the start of s, after any spaces.
 // Returns the value, what follows it, and whether there were any digits.
 export func parse_u64(s: []u8) -> (value: u64, rest: []u8, ok: bool) {
   let t = skip_spaces(s)
   value = 0
-  ok = false
-  rest = t
   for i, c in t {
-    if !is_digit(c) {
-      rest = t[i..] ?? ""
-      return
-    }
-    value = value * 10 + ((c - 48) as u64)
-    ok = true
-    rest = ""
+    return (value, t[i..] ?? "", i > 0) when !is_digit(c)
+    value = value * 10 + (c - '0')
   }
+  return (value, "", t.len > 0)
 }
 
 // Like parse_u64, with an optional leading - or +.
 export func parse_i64(s: []u8) -> (value: i64, rest: []u8, ok: bool) {
   let t = skip_spaces(s)
-  let neg = t.len > 0 && (t[0] ?? 0) == 45
-  let plus = t.len > 0 && (t[0] ?? 0) == 43
-  let digits = if neg || plus { t[1..] ?? "" } else { t }
-  let (value: v, rest: r, ok: o) = parse_u64(digits)
-  value = if neg { 0 - (v as i64) } else { v as i64 }
-  rest = r
-  ok = o
+  let sign = t[0] ?? 0
+  let neg = sign == '-'
+  let digits = if neg || sign == '+' { t[1..] ?? "" } else { t }
+  let magnitude: u64
+  (magnitude, rest, ok) = parse_u64(digits)
+  value = magnitude as i64
+  if neg { value = -value }
 }
 
 test "eq and starts_with" {
@@ -110,6 +100,9 @@ test "parse numbers" {
   let (value: n, rest: r3, ok: good) = parse_i64("-42,")
   assert good
   assert n == -42
-  let (value: z, rest: r4, ok: none) = parse_u64("x")
-  assert !none
+  assert eq(r3, ",")
+  let (value: p, ok: signed) = parse_i64(" +7")
+  assert signed && p == 7
+  let (value: z, rest: r4, ok: bad) = parse_u64("x")
+  assert !bad && z == 0 && eq(r4, "x")
 }

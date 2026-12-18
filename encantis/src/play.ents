@@ -19,8 +19,10 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
   "zeroed" func zeroed(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
+  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -33,7 +35,7 @@ import "./random" (
   "rng" func rng(seed: u32) -> *mut Rng
   "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
   "hash_text" func hash_text(s: []u8) -> u32
-  "index_from" func index_from(comptime T: type, xs: []T, x: T, from: u32) -> i32
+  "index_from" func index_from(comptime T: eq, xs: []T, x: T, from: u32) -> i32
 )
 import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
@@ -107,7 +109,7 @@ export func coverage(b: Board) -> f64 {
   for p in b.ropes {
     sum += p.len as i32
   }
-  return f64(sum) / f64(b.w * b.h - b.mirrors.len as i32 - b.springs.len as i32)
+  return sum to f64 / (b.w * b.h - b.mirrors.len as i32 - b.springs.len as i32) to f64
 }
 
 // Whether b is one step from a on the grid.
@@ -123,7 +125,7 @@ export func adjacent(a: Pt, b: Pt, hex: bool) -> bool {
 export func valid(g: *Geo) -> bool {
   let scope = mark()
   defer reset(scope)
-  let used = zeroed((g.w * g.h) as u32) as [*]mut u8
+  let used = zeroed_n(u8, (g.w * g.h) as u32)
   for p in g.b.springs {
     used[g.cell(p)] = 1  // unchecked: geo() asserted every spring is on the board
   }
@@ -168,7 +170,7 @@ export func regional(b: Board) -> bool {
     }
   }
   for k in 4 {  // area.every((n, i) => used[i] / n >= .55) in the JS
-    return false when !(f64(used[k]) / f64(area[k]) >= 0.55)
+    return false when !(used[k] to f64 / area[k] to f64 >= 0.55)
   }
   return true
 }
@@ -200,7 +202,7 @@ export func trivial(g: *mut Geo) -> bool {
 export func features_used(g: *mut Geo) -> bool {
   let scope = mark()
   defer reset(scope)
-  let wanted = zeroed((g.w * g.h) as u32) as [*]mut u8
+  let wanted = zeroed_n(u8, (g.w * g.h) as u32)
   let left = 0
   for p in g.b.springs {
     let sc = g.cell(p)
@@ -238,18 +240,18 @@ export func features_used(g: *mut Geo) -> bool {
 // The mirrors the plan turned a rope on and the springs it bounced one off, and of those the
 // ones its first `manual` taps did. None where a tap is not allowed. In the caller's scope.
 export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureStats {
-  let out = alloc(sizeof (FeatureStats)) as *mut FeatureStats
+  let out = alloc_one(FeatureStats)
   let scope = mark()
   defer reset(scope)
   // by cell: 1 turned, 2 bounced, 4 turned by hand, 8 bounced by hand (the JS's four Sets of keys)
   let area = (g.w * g.h) as u32
-  let used = zeroed(area) as [*]mut u8
+  let used = zeroed_n(u8, area)
   let paths = some_paths(g.b.ropes)
   for step, i in plan {
     let by_hand: u8 = if (step as i32) < manual { 4 } else { 0 }
     let len = length(paths, i)
     let st = g.walk(paths, i)
-    return 0 when st.event == Refused
+    return none when st.event == Refused
     let route = last_route()
     let prev = Pt(0, 0)
     for k, p in route {
@@ -260,14 +262,14 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
           // the way the head came in (from the cell before: k >= len >= 1), and out
           let dq = p.q - prev.q
           let dr = p.r - prev.r
-          let oq = dq
-          let or = dr
+          let oq: i32
+          let or: i32
           if g.hex {
             let d = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
             oq = d.q
             or = d.r
           } else {
-            set (oq, or) = turn(m, dq, dr)
+            (oq, or) = turn(m, dq, dr)
           }
           if oq != dq || or != dr {
             used[c] |= 1 | by_hand  // unchecked: inside
@@ -299,7 +301,7 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
   let scope = mark()
   defer reset(scope)
   let played = g.replay_plan(plan)
-  let actions = zeroed(g.b.ropes.len * 4) as [*]mut i32
+  let actions = zeroed_n(i32, g.b.ropes.len)
   let s = SlideStats(0, 0, 0, 0, false)
   for k, e in played.events {
     let manual = (k as i32) < par
@@ -339,11 +341,9 @@ func taps_of(g: *mut Geo, plan: []i32) -> i32 {
 // In the caller's scope.
 export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
   let n = plan.len
-  let best = alloc(n * 4) as [*]mut i32
-  let trial = alloc(n * 4) as [*]mut i32
-  for k, i in plan {
-    best[k] = i
-  }
+  let best = alloc_n(i32, n)
+  let trial = alloc_n(i32, n)
+  best[0..n] = plan
   let taps = g.taps_of(plan)
   let k = min(taps, n as i32) - 1
   while k >= 0 {
@@ -351,12 +351,9 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
     // only a rope's last tap is its exit
     if index_from(best[0..n], i, (k + 1) as u32) < 0 {
       // best without its k-th tap, then that tap last
-      for j, x in best[0..k as u32] {
-        trial[j] = x
-      }
-      for j, x in best[(k + 1) as u32..n] {
-        trial[k as u32 + j] = x
-      }
+      let at = k as u32
+      trial[0..at] = best[0..at]
+      trial[at..n - 1] = best[at + 1..n]
       trial[n - 1] = i
       let scope = mark()
       let r = g.replay_plan(trial[0..n])
@@ -364,9 +361,7 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
       let t = r.taps
       reset(scope)
       if better {
-        let was_best = best
-        best = trial
-        trial = was_best
+        (best, trial) = (trial, best)
         taps = t
       }
     }
@@ -401,7 +396,6 @@ export func score(g: *mut Geo, skip: bool) -> Par {
     }
   }
   assert false  // the board's plan does not clear it
-  return Par(b.plan, -1, false, 0)
 }
 
 // --- Casual play ---
@@ -424,18 +418,16 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
   }
   let n = b.ropes.len
   // the position, and where each rope's path is kept once it has moved (its own cells)
-  let cur = alloc(n * sizeof (?[]Pt)) as [*]mut ?[]Pt
-  let cells = alloc(n * sizeof ([*]mut Pt)) as [*]mut [*]mut Pt
+  let cur = alloc_n(?[]Pt, n)
+  let cells = alloc_n([*]mut Pt, n)
   for i, p in b.ropes {
-    cells[i] = alloc(p.len * sizeof (Pt)) as [*]mut Pt
+    cells[i] = alloc_n(Pt, p.len)
   }
   let moves = vec(Choice, n)  // reserve: a tap a rope
   let exits = vec(Choice, n)  // reserve: a tap a rope
   let wins = 0
   for game in games {
-    for i, p in start {
-      cur[i] = p
-    }
+    cur[0..n] = start
     let left = n
     for step in n * 6 + 20 {
       let taps = mark()
@@ -459,12 +451,10 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
       let c = r.one_of(if exits.len > 0 { exits.items() } else { moves.items() })
       if let path = c.path {
         let own = cells[c.i]  // unchecked: a rope
-        for k, p in path {
-          own[k] = p
-        }
+        own[0..path.len] = path
         cur[c.i] = own[0..path.len]  // unchecked: a rope
       } else {
-        cur[c.i] = 0  // unchecked: a rope
+        cur[c.i] = none  // unchecked: a rope
         left -= 1
       }
       reset(taps)
@@ -474,7 +464,7 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
       }
     }
   }
-  return f64(wins) / f64(max(1, games))
+  return wins to f64 / max(1, games) to f64
 }
 
 // The casual win rate over `games` games seeded by the text seed (hashString's), on the board.
@@ -503,7 +493,7 @@ data rope_b: *[3]Pt = [(3, 0), (3, 1), (3, 2)]
 data rope_gap: *[2]Pt = [(0, 2), (2, 2)]
 
 func board_of(r0: []Pt, r1: []Pt) -> Board {
-  let rs = alloc(2 * sizeof ([]Pt)) as [*]mut []Pt
+  let rs = alloc_n([]Pt, 2)
   rs[0] = r0
   rs[1] = r1
   return Board(false, 4, 3, rs[0..2], [], [], [])
@@ -527,7 +517,7 @@ test "par and casual play on a two-rope board" {
   let scope = mark()
   defer reset(scope)
   let b = board_of(rope_a, rope_b)
-  let plan = alloc(8) as [*]mut i32
+  let plan = alloc_n(i32, 2)
   plan[0] = 1
   plan[1] = 0
   b.plan = plan[0..2]

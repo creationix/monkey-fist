@@ -9,8 +9,8 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
-  "zeroed" func zeroed(n: u32) -> u32
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
+  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -19,7 +19,7 @@ import "./lib/vec" (
   "items" func items(comptime T: type, v: *Vec(T)) -> []T
 )
 import "./random" (
-  "contains" func contains(comptime T: type, xs: []T, x: T) -> bool
+  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
   "reverse" func reverse(comptime T: type, xs: []mut T)
   "rng" func rng(seed: u32) -> *mut Rng
   "below" func below(r: *mut Rng, n: i32) -> i32
@@ -28,9 +28,11 @@ import "./board" (
   "all_gone" func all_gone(paths: []?[]Pt) -> bool
 )
 import "./lib/set" (
-  "Set" func Set(comptime K: type) -> type
-  "hashset" func hashset(comptime K: type, bits: u32) -> *mut Set(K)
-  "add" func add(comptime K: type, s: *mut Set(K), k: K) -> bool
+  "Set" func Set(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> type
+  "hashset" func hashset(comptime K: type, bits: u32, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> *mut Set(K, hash, eq)
+  "add" func add(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool, s: *mut Set(K, hash, eq), k: K) -> bool
+  "hash_words" func hash_words(k: []u32) -> u32
+  "eq_words" func eq_words(a: []u32, b: []u32) -> bool
 )
 import "./hex" (
   "hex_dir_index" func hex_dir_index(dq: i32, dr: i32) -> i32
@@ -106,20 +108,17 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
   let scope = mark()
   defer reset(scope)
   let r = rng(seed)
-  let route = alloc((room + 1) * 4) as [*]mut i32  // the route guide found last
-  let len: u32 = 0
-  for m in first.moves {
-    route[len] = m
-    len += 1
-  }
-  let ropes = alloc(n * 4) as [*]mut i32
+  let route = alloc_n(i32, room + 1)  // the route guide found last
+  let len = first.moves.len
+  route[..len] = first.moves
+  let ropes = alloc_n(i32, n)
   let current = paths
-  for step in limit {
+  for _ in limit {
     break when all_gone(current)
     // The ropes left, shuffled.
     let live: u32 = 0
-    for i in n {
-      if current[i] != 0 {
+    for i, p in current {
+      if p != none {
         ropes[live] = i as i32
         live += 1
       }
@@ -138,11 +137,8 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
       if st.event != Refused {
         let s = g.guide(replace(current, i, st.path), check_budget, route[0..len])
         if s.solved == Yes {
-          len = 0
-          for m in s.moves {
-            route[len] = m
-            len += 1
-          }
+          len = s.moves.len
+          route[..len] = s.moves
           taken = i
         }
       }
@@ -169,8 +165,8 @@ export func knotted(g: *mut Geo, paths: []?[]Pt) -> bool {
   let scope = mark()
   defer reset(scope)
   let left = false
-  for i in paths.len {
-    if paths[i] != 0 {
+  for i, p in paths {
+    if p != none {
       left = true
       return false when g.walk(paths, i as i32).event != Refused
     }
@@ -189,7 +185,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
   let b = g.b
   let nm = b.mirrors.len
   let total = nm + b.springs.len
-  let out = alloc(total * 4) as [*]mut i32
+  let out = alloc_n(i32, total)
   for k in total {
     out[k] = k as i32
   }
@@ -200,7 +196,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
   defer reset(scope)
   // the feature on each cell, -1 for none
   let area = (g.w * g.h) as u32
-  let feature = alloc(area * 4) as [*]mut i32
+  let feature = alloc_n(i32, area)
   feature[0..area] = -1
   for k, m in b.mirrors {
     feature[g.cell(m.cell)] = k as i32  // unchecked: a mirror is on the board
@@ -208,7 +204,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
   for k, p in b.springs {
     feature[g.cell(p)] = (nm + k) as i32  // unchecked: a spring is on the board
   }
-  let reached = zeroed(total) as [*]mut u8
+  let reached = zeroed_n(u8, total)
   // Feature f is reached: kept in the order reached, once.
   func note(f: i32) {
     if reached[f] == 0 {  // unchecked: a feature index
@@ -224,20 +220,18 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
       let n = start.len
       assert n >= 2
       // the rope's path as it moves (two buffers, the next written from the last)
-      let path = alloc(n * sizeof(Pt)) as [*]mut Pt
-      let spare = alloc(n * sizeof(Pt)) as [*]mut Pt
-      for k, c in start {
-        path[k] = c
-      }
+      let path = alloc_n(Pt, n)
+      let spare = alloc_n(Pt, n)
+      path[0..n] = start
       // The states seen: each its cells, kept on the stack. The set grows (lib/set doubles it at
       // the top of the stack): safe here, because nothing in this rope's scope is reset before the
       // rope is done. (A keys.ents set reserved for the whole budget, 10,000 keys, cost more to
       // clear than the walk: features(10000) took 2.8 times as long.)
-      let seen = hashset([]u32, 4)
+      let seen = hashset([]u32, 4, hash_words, eq_words)
       loop {
         return everything when visited >= budget
         visited += 1
-        let cells = alloc(n * 4) as [*]mut u32
+        let cells = alloc_n(u32, n)
         for k in n {
           cells[k] = g.cell(path[k]) as u32
         }
@@ -251,17 +245,11 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         if kind >= 0 {
           note(feature[at_head])  // unchecked: the head is on the board
           if g.hex {
-            let d = hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6)
-            dq = d.q
-            dr = d.r
+            (q: dq, r: dr) = hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6)
           } elif kind == 0 {
-            let t = dq
-            dq = -dr
-            dr = -t
+            (dq, dr) = (-dr, -dq)
           } else {
-            let t2 = dq
-            dq = dr
-            dr = t2
+            (dq, dr) = (dr, dq)
           }
         }
         let next = Pt(head.q + dq, head.r + dr)
@@ -274,16 +262,12 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         }
         return everything when live.len == total  // every feature reached: the JS gives them all, in index order
         // the path one step on: its tail cell off, next on; a spring reverses it
-        for k in n - 1 {
-          spare[k] = path[k + 1]
-        }
+        spare[..n - 1] = path[1..n]
         spare[n - 1] = next
         if g.spring[at] != 0 {  // unchecked: next is on the board
           spare[0..n].reverse()
         }
-        let t3 = path
-        path = spare
-        spare = t3
+        (path, spare) = (spare, path)
       }
     }
   }
@@ -308,7 +292,7 @@ data facing_a: *[2]Pt = [(0, 0), (1, 0)]  // heads last: these two face each oth
 data facing_b: *[2]Pt = [(3, 0), (2, 0)]
 
 test "a mirror in reach, a spring out of it, and every feature when the budget runs out" {
-  let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let rs = alloc_n([]Pt, 2)
   rs[0] = rope_a
   rs[1] = rope_b
   let g = geo(Board(false, 4, 3, rs[0..1], one_mirror, far_spring, order[0..0]))
@@ -318,7 +302,7 @@ test "a mirror in reach, a spring out of it, and every feature when the budget r
 }
 
 test "the preferred order clears the board with no search" {
-  let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let rs = alloc_n([]Pt, 2)
   rs[0] = rope_a
   rs[1] = rope_b
   let g = geo(Board(false, 4, 3, rs[0..2], [], [], order[0..0]))
@@ -327,25 +311,25 @@ test "the preferred order clears the board with no search" {
 }
 
 test "a knot is ropes left and none that can move" {
-  let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let rs = alloc_n([]Pt, 2)
   rs[0] = facing_a
   rs[1] = facing_b
   let g = geo(Board(false, 4, 1, rs[0..2], [], [], order[0..0]))
   assert g.knotted(some_paths(rs[0..2]))
-  let free = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let free = alloc_n([]Pt, 2)
   free[0] = rope_a
   free[1] = rope_b
   let h = geo(Board(false, 4, 3, free[0..2], [], [], order[0..0]))
   assert !h.knotted(some_paths(free[0..2]))
-  let gone = alloc(2 * sizeof(?[]Pt)) as [*]mut ?[]Pt
-  gone[0] = 0
-  gone[1] = 0
+  let gone = alloc_n(?[]Pt, 2)
+  gone[0] = none
+  gone[1] = none
   assert !h.knotted(gone[0..2])
 }
 
 
 test "a wandered route clears the board, whatever the seed" {
-  let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let rs = alloc_n([]Pt, 2)
   rs[0] = rope_a
   rs[1] = rope_b
   let g = geo(Board(false, 4, 3, rs[0..2], one_mirror, [], order[0..0]))
@@ -356,7 +340,7 @@ test "a wandered route clears the board, whatever the seed" {
     let again = g.guide(some_paths(rs[0..2]), 900, w.moves)
     assert again.solved == Yes && again.nodes == 0
   }
-  let k = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let k = alloc_n([]Pt, 2)
   k[0] = facing_a
   k[1] = facing_b
   let knot = geo(Board(false, 4, 1, k[0..2], [], [], order[0..0]))

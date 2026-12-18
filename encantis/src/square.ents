@@ -27,7 +27,8 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -44,7 +45,7 @@ import "./lib/sort" (
 import "./random" (
   "next" func next(r: *mut Rng) -> f64
   "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
-  "index_from" func index_from(comptime T: type, xs: []T, x: T, from: u32) -> i32
+  "index_from" func index_from(comptime T: eq, xs: []T, x: T, from: u32) -> i32
 )
 import "./board" (
   "last" func last(p: []Pt) -> Pt
@@ -55,12 +56,12 @@ import "./board" (
 import "./keys" (
   "KeySet" func KeySet(comptime W: type) -> type
   "KeyMap" func KeyMap(comptime W: type, comptime V: type) -> type
-  "keyset" func keyset(comptime W: type, keys: u32, words: u32) -> *mut KeySet(W)
-  "add_key" func add_key(comptime W: type, s: *mut KeySet(W), key: []W) -> bool
-  "has_key" func has_key(comptime W: type, s: *KeySet(W), key: []W) -> bool
-  "keymap" func keymap(comptime W: type, comptime V: type, keys: u32, words: u32) -> *mut KeyMap(W, V)
-  "set_key" func set_key(comptime W: type, comptime V: type, m: *mut KeyMap(W, V), key: []W, v: V) -> bool
-  "get_key" func get_key(comptime W: type, comptime V: type, m: *KeyMap(W, V), key: []W, fallback: V) -> V
+  "keyset" func keyset(comptime W: int, keys: u32, words: u32) -> *mut KeySet(W)
+  "add_key" func add_key(comptime W: int, s: *mut KeySet(W), key: []W) -> bool
+  "has_key" func has_key(comptime W: int, s: *KeySet(W), key: []W) -> bool
+  "keymap" func keymap(comptime W: int, comptime V: type, keys: u32, words: u32) -> *mut KeyMap(W, V)
+  "set_key" func set_key(comptime W: int, comptime V: type, m: *mut KeyMap(W, V), key: []W, v: V) -> bool
+  "get_key" func get_key(comptime W: int, comptime V: type, m: *KeyMap(W, V), key: []W, fallback: V) -> V
 )
 
 // --- The canonical type block ---
@@ -91,12 +92,12 @@ enum Event { Exit, Bounce, Slide, Refused }
 type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 def gone_at = 32767:i32   // relax(): where a rope that has left is (GONE)
-def none = 1000000:i32    // the rank of a rope the preferred order does not name (1e6)
+def unranked = 1000000:i32    // the rank of a rope the preferred order does not name (1e6)
 
 // n i32s, each v, on the stack.
 func table(n: i32, v: i32) -> [*]mut i32 {
   assert n >= 0 && n < 0x10000000   // (n as u32) * 4 must not wrap
-  let p = alloc((n as u32) * 4) as [*]mut i32
+  let p = alloc_n(i32, n as u32)
   p[0..n as u32] = v
   return p
 }
@@ -118,12 +119,13 @@ export func head_dir(path: []Pt) -> (dx: i32, dy: i32) {
 }
 
 // Which way the head leaves: its direction, turned by a mirror on its own cell.
-export func exit_dir(path: []Pt, w: i32, m: *SqMirrors) -> (i32, i32) {
+export func exit_dir(path: []Pt, w: i32, m: *SqMirrors) -> (dx: i32, dy: i32) {
   let h = last(path)
-  let dx, dy = head_dir(path)
+  (dx, dy) = head_dir(path)
   let s = m.slope_at(h.r * w + h.q)
-  return (dx, dy) when s < 0
-  return turn(s, dx, dy)
+  if s >= 0 {
+    (dx, dy) = turn(s, dx, dy)
+  }
 }
 
 // Pushes onto out the cells a head at (x0, y0) passes moving (dx0, dy0), up to the
@@ -144,7 +146,7 @@ export func ray_cells(x0: i32, y0: i32, dx0: i32, dy0: i32, w: i32, h: i32, m: *
     let s = m.slope_at(c)
     out.push(c)
     if s >= 0 {
-      set (dx, dy) = turn(s, dx, dy)
+      (dx, dy) = turn(s, dx, dy)
       turned = true
       return false when out.len - start > (2 * w * h) as u32
     }
@@ -166,22 +168,21 @@ export func self_blocked(path: []Pt, w: i32, h: i32, m: *SqMirrors) -> bool {
     assert w * h <= 2304
     let scope = mark()
     defer reset(scope)
-    let dx, dy = exit_dir(path, w, m)
+    let (dx, dy) = exit_dir(path, w, m)
     let ahead = vec(i32, 16)
     return true when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, ahead)
     stamp += 1
-    let body = body_marks as [*]mut i32
     for p in path {
       let cell = p.r * w + p.q
       assert cell >= 0 && cell < 2304
-      body[cell] = stamp  // unchecked: asserted
+      body_marks[cell as u32#2304] = stamp  // unchecked: asserted
     }
     for c in ahead.items() {
-      return true when body[c] == stamp  // unchecked: a cell of the board
+      return true when body_marks[c as u32#2304] == stamp  // unchecked: a cell of the board
     }
     return false
   }
-  let sx, sy = head_dir(path)
+  let (sx, sy) = head_dir(path)
   for p in path {
     if sx != 0 {
       return true when p.r == hd.r && (p.q - hd.q) * sx > 0
@@ -200,7 +201,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
   let n = paths.len as i32
   let occ = table(w * h, -1)
   let at = table(w * h, 0)
-  let seq = alloc(paths.len * sizeof([]i32)) as [*]mut []i32
+  let seq = alloc_n([]i32, paths.len)
   let len = table(n, 0)
   let off = table(n, -1)
   let bent = m.size() > 0
@@ -209,10 +210,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
     seq[i] = []
     if let path = p {
       let hd = last(path)
-      let dx, dy = head_dir(path)
-      if bent {
-        set (dx, dy) = exit_dir(path, w, m)
-      }
+      let (dx, dy) = if bent { exit_dir(path, w, m) } else { head_dir(path) }
       let s = vec(i32, path.len + 8)
       for c in path {
         let cell = c.r * w + c.q
@@ -222,7 +220,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
         s.push(cell)
       }
       if bent {
-        return 0 when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, s)
+        return none when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, s)
       } else {
         let x = hd.q + dx
         let y = hd.r + dy
@@ -242,7 +240,7 @@ export func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqB
       left += 1
     }
   }
-  let b = alloc(sizeof(SqBoard)) as *mut SqBoard
+  let b = alloc_one(SqBoard)
   b.* = SqBoard(n, left, occ, at, seq, len, off, table(n, 0), table(n, 0))
   return b
 }
@@ -253,7 +251,6 @@ export func sq_board_exn(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> *mut 
     return b
   }
   assert false  // A rope's way out passes a cell twice
-  return 0 as *mut SqBoard
 }
 
 // Where rope i would stop if tapped: its new offset, or -1 if it would leave.
@@ -270,8 +267,8 @@ export func slide_to(b: *SqBoard, i: i32) -> i32 {
   return p - l
 }
 
-// Puts rope i at offset `to` (-1 takes it off the board). Also takes a move back.
-export func place(b: *mut SqBoard, i: i32, to: i32) {
+// Puts rope i at offset `target` (-1 takes it off the board). Also takes a move back.
+export func place(b: *mut SqBoard, i: i32, target: i32) {
   let s = b.seq[i].ptr  // unchecked: a rope
   let l = b.len[i]
   let from = b.off[i]
@@ -282,17 +279,17 @@ export func place(b: *mut SqBoard, i: i32, to: i32) {
     }
     b.left -= 1
   }
-  if to >= 0 {
+  if target >= 0 {
     let at = b.at
-    let p = to
-    for c in s[to as u32..(to + l) as u32] {  // unchecked: the rope's cells
+    let p = target
+    for c in s[target as u32..(target + l) as u32] {  // unchecked: the rope's cells
       occ[c] = i
       at[c] = p
       p += 1
     }
     b.left += 1
   }
-  b.off[i] = to
+  b.off[i] = target
 }
 
 // The relaxation: how many ropes certainly can never leave. Each rope pushes forward as
@@ -343,9 +340,7 @@ export func relax(b: *mut SqBoard) -> i32 {
         }
       }
     }
-    for i in n {
-      was[i] = now[i]
-    }
+    was[0..n] = now[0..n]
   }
   return waiting
 }
@@ -360,14 +355,14 @@ export func all_free(b: *SqBoard) -> bool {
 
 // The paths on the board, none where a rope has left, in the caller's scope.
 export func paths_of(b: *SqBoard, w: i32) -> []?[]Pt {
-  let out = alloc((b.n as u32) * sizeof(?[]Pt)) as [*]mut ?[]Pt
+  let out = alloc_n(?[]Pt, b.n as u32)
   for i in b.n {
     let o = b.off[i]
     if o < 0 {
-      out[i] = 0
+      out[i] = none
     } else {
       let l = b.len[i] as u32
-      let ps = alloc(l * sizeof(Pt)) as [*]mut Pt
+      let ps = alloc_n(Pt, l)
       for j, c in b.seq[i].ptr[o as u32..o as u32 + l] {  // unchecked: the rope's cells
         ps[j] = Pt(c % w, c / w)
       }
@@ -405,13 +400,13 @@ export func sq_tracks(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?[][]i32
   if let b = sq_board(paths, w, h, m) {
     return b.seq[0..b.n as u32]
   }
-  return 0
+  return none
 }
 
 // --- The solver ---
 
 // A tap to try: rope i to offset `to`, tried in order of rank, then of i.
-type Try = (i: i32, to: i32, rank: i32)
+type Try = (i: i32, target: i32, rank: i32)
 func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.i < b.i)
 
 // For each rope, where it first (rank) and last (later) comes in order: a knot is
@@ -419,7 +414,7 @@ func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.
 func ranks(n: i32, order: []i32, rank: [*]mut i32, later: [*]mut i32) {
   for k, i in order {
     if i >= 0 && i < n {
-      if rank[i] == none {
+      if rank[i] == unranked {
         rank[i] = k as i32
       }
       later[i] = k as i32
@@ -445,8 +440,8 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
   let scope = mark()
   defer reset(scope)
   let b = sq_board_exn(paths, w, h, m)
-  let rank = table(b.n, none)
-  let later = table(b.n, none)
+  let rank = table(b.n, unranked)
+  let later = table(b.n, unranked)
   ranks(b.n, prefer, rank, later)
   // reserve: a hopeless key per node
   // (room for the whole budget at the default budget on a 223-rope board would be 17.8 MB,
@@ -475,16 +470,16 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
     for i in b.n {
       let o = b.off[i]
       continue when o < 0
-      let to = b.slide_to(i as i32)
-      if to != o {
+      let target = b.slide_to(i as i32)
+      if target != o {
         let r = if o != 0 { later[i] } else { rank[i] }
-        tries.push(Try(i as i32, to, r * 2 + (if to < 0 { 0 } else { 1 })))
+        tries.push(Try(i as i32, target, r * 2 + (if target < 0 { 0 } else { 1 })))
       }
     }
     tries.items_mut().sort(first)
     for t in tries.items() {
       let from = b.off[t.i]
-      b.place(t.i, t.to)
+      b.place(t.i, t.target)
       assert moves.len < moves.cap  // reserve: moves outlives the node
       moves.push(t.i)
       return true when search()
@@ -515,12 +510,12 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
   for i in taps {
     assert i >= 0 && i < b.n
     continue when b.off[i] < 0
-    let to = b.slide_to(i)
-    return Fails when to == b.off[i]
+    let target = b.slide_to(i)
+    return Fails when target == b.off[i]
     if !released {
       count += 1
     }
-    b.place(i, to)
+    b.place(i, target)
     if !released && b.all_free() {
       released = true
     }
@@ -534,21 +529,21 @@ export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMi
 // whose taps it tries first). `budget` caps the positions looked at (0: 6,000). None
 // if `known` is not a solution. The plan is in the caller's scope.
 export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, budget: i32, m: *SqMirrors) -> ?*Par {
-  let count = if let Clears(t) = sq_player_taps(paths, w, h, known, m) { t } else { return 0 }
-  let par = alloc(sizeof(Par)) as *mut Par
+  let count = if let Clears(t) = sq_player_taps(paths, w, h, known, m) { t } else { return none }
+  let par = alloc_one(Par)
   let moves = vec(i32, known.len + paths.len)  // reserve: fewer taps than known's, then the free ropes
   let scope = mark()
   defer reset(scope)
   let b = sq_board_exn(paths, w, h, m)
   let limit = if budget == 0 { 6000 } else { budget }
-  let rank = table(b.n, none)
-  let later = table(b.n, none)
+  let rank = table(b.n, unranked)
+  let later = table(b.n, unranked)
   ranks(b.n, known, rank, later)
   let room = reserve(limit, b.n)
   // reserve: a key per node
   // (2.2 MB at 2,500 on 223 ropes)
   let tried = keymap(i32, i32, room.keys, room.words)
-  let blockers = alloc(b.n as u32) as [*]mut u8
+  let blockers = alloc_n(u8, b.n as u32)
   let nodes = 0
   let gave_up = false
 
@@ -586,7 +581,7 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
     let key = b.off[0..b.n as u32]
     return false when tried.get_key(key, -1) >= remaining
     if b.relax() > 0 {
-      tried.set_key(key, none)
+      tried.set_key(key, unranked)
       return false
     }
     let node = mark()
@@ -595,16 +590,16 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
     for i in b.n {
       let o = b.off[i]
       if o >= 0 {
-        let to = b.slide_to(i as i32)
-        if to != o {
-          choices.push(Try(i as i32, to, if o != 0 { later[i] } else { rank[i] }))
+        let target = b.slide_to(i as i32)
+        if target != o {
+          choices.push(Try(i as i32, target, if o != 0 { later[i] } else { rank[i] }))
         }
       }
     }
     choices.items_mut().sort(first)
     for t in choices.items() {
       let from = b.off[t.i]
-      b.place(t.i, t.to)
+      b.place(t.i, t.target)
       assert moves.len < moves.cap  // reserve: moves outlives the node
       moves.push(t.i)
       return true when deepen(remaining - 1)
@@ -639,13 +634,11 @@ export func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, 
 // that lowers the player taps (two passes at most). None if taps is not a solution.
 // The taps are in the caller's scope.
 export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> ?[]i32 {
-  let count = if let Clears(t) = sq_player_taps(paths, w, h, taps, m) { t } else { return 0 }
+  let count = if let Clears(t) = sq_player_taps(paths, w, h, taps, m) { t } else { return none }
   let n = taps.len
-  let best = alloc(n * 4) as [*]mut i32
-  let trial = alloc(n * 4) as [*]mut i32
-  for k, i in taps {
-    best[k] = i
-  }
+  let best = alloc_n(i32, n)
+  let trial = alloc_n(i32, n)
+  best[0..n] = taps
   for pass in 2 {
     let improved = false
     let k = n as i32 - 1
@@ -654,18 +647,13 @@ export func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *S
       // only a rope's last tap is its exit
       if index_from(best[0..n], i, (k + 1) as u32) < 0 {
         // best without its k-th tap, then that tap last
-        for j, x in best[0..k as u32] {
-          trial[j] = x
-        }
-        for j, x in best[(k + 1) as u32..n] {
-          trial[k as u32 + j] = x
-        }
+        let at = k as u32
+        trial[0..at] = best[0..at]
+        trial[at..n - 1] = best[at + 1..n]
         trial[n - 1] = i
         if let Clears(c) = sq_player_taps(paths, w, h, trial[0..n], m) {
           if c < count {
-            let was_best = best
-            best = trial
-            trial = was_best
+            (best, trial) = (trial, best)
             count = c
             improved = true
           }
@@ -691,13 +679,13 @@ export func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors
   for i in taps {
     assert i >= 0 && i < b.n
     let o = b.off[i]
-    let to = if o < 0 { o } else { b.slide_to(i) }
-    return Replayed(false, count, events.items(), b.paths_of(w)) when to == o
+    let target = if o < 0 { o } else { b.slide_to(i) }
+    return Replayed(false, count, events.items(), b.paths_of(w)) when target == o
     if !released {
       count += 1
     }
-    b.place(i, to)
-    events.push(if to < 0 { Exit } else { Slide })
+    b.place(i, target)
+    events.push(if target < 0 { Exit } else { Slide })
     if b.all_free() {
       released = true
     }
@@ -735,26 +723,26 @@ export func sq_casual_wins(paths: []?[]Pt, w: i32, h: i32, r: *mut Rng, games: i
         let o = off[i]
         if o >= 0 {
           // inline: b.slide_to(i), with the board's tables in locals: 20% of the
-          // time of casual play (inline func is parsed but not yet implemented)
+          // time of casual play (Encantis has no inline functions)
           let s = seq[i]
           let total = s.len as i32
           let p = o + len[i]
           while p < total && occ[s.ptr[p]] == -1 {
             p += 1
           }
-          let to = if p == total { -1 } else { p - len[i] }
-          if to < 0 {
+          let target = if p == total { -1 } else { p - len[i] }
+          if target < 0 {
             exits.push(i as i32)
-          } elif to != o {
+          } elif target != o {
             moves.push(i as i32)
-            moves.push(to)
+            moves.push(target)
           }
         }
       }
       if exits.len > 0 {
         b.place(r.one_of(exits.items()), -1)
       } elif moves.len > 0 {
-        let k = 2 * i32(floor(r.next() * f64(moves.len) / 2.0))
+        let k = 2 * floor(r.next() * moves.len to f64 / 2.0) to i32
         b.place(moves.ptr[k], moves.ptr[k + 1])  // unchecked: k < moves.len, even
       } else {
         break
@@ -765,35 +753,35 @@ export func sq_casual_wins(paths: []?[]Pt, w: i32, h: i32, r: *mut Rng, games: i
       }
     }
   }
-  return f64(wins) / f64(max(1, games))
+  return wins to f64 / max(1, games) to f64
 }
 
 // --- Tests ---
 
 test "turn" {
-  let a, c = turn(0, 1, 0)
+  let (a, c) = turn(0, 1, 0)
   assert a == 0 && c == -1
-  let d, e = turn(1, 1, 0)
+  let (d, e) = turn(1, 1, 0)
   assert d == 0 && e == 1
 }
 
 // A 3 x 3 board: rope 0 on (0, 1), (1, 1) heads +x into rope 1, on (2, 2), (2, 1),
 // which heads -y off the board.
 func two_ropes() -> []?[]Pt {
-  let pts = alloc(4 * sizeof(Pt)) as [*]mut Pt
+  let pts = alloc_n(Pt, 4)
   pts[0] = Pt(0, 1)
   pts[1] = Pt(1, 1)
   pts[2] = Pt(2, 2)
   pts[3] = Pt(2, 1)
-  let paths = alloc(2 * sizeof(?[]Pt)) as [*]mut ?[]Pt
+  let paths = alloc_n(?[]Pt, 2)
   paths[0] = pts[0..2]
   paths[1] = pts[2..4]
   return paths[0..2]
 }
 
 func nothing() -> *SqMirrors {
-  let m = alloc(sizeof(SqMirrors)) as *mut SqMirrors
-  m.* = SqMirrors(alloc(0) as [*]mut i32, 0, vec(i32, 1))
+  let m = alloc_one(SqMirrors)
+  m.* = SqMirrors(alloc_n(i32, 0), 0, vec(i32, 1))
   return m
 }
 
@@ -816,7 +804,7 @@ test "a rope in another's way" {
   assert s.solved == Yes && s.nodes == 2  // the empty board is not counted
   assert s.moves.len == 2 && (s.moves[0] ?? -1) == 1 && (s.moves[1] ?? -1) == 0
   assert if let Clears(t) = sq_player_taps(paths, 3, 3, s.moves, m) { t == 1 } else { false }
-  assert if let Fails = sq_player_taps(paths, 3, 3, [0:i32, 1], m) { true } else { false }
+  assert if let Fails = sq_player_taps(paths, 3, 3, &[0:i32, 1], m) { true } else { false }
   let r = sq_replay(paths, 3, 3, s.moves, m)
   assert r.solved && r.taps == 1 && r.events.len == 2
   if let f = sq_fewest_player_taps(paths, 3, 3, s.moves, 0, m) {
@@ -828,7 +816,7 @@ test "a rope in another's way" {
 
 test "a rope whose way out runs into its own body" {
   // on a 4 x 2 board: (3, 1) (3, 0) (2, 0) (1, 0) (1, 1) (2, 1), heading +x into (3, 1)
-  let pts = alloc(6 * sizeof(Pt)) as [*]mut Pt
+  let pts = alloc_n(Pt, 6)
   pts[0] = Pt(3, 1)
   pts[1] = Pt(3, 0)
   pts[2] = Pt(2, 0)
