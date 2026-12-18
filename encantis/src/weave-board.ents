@@ -19,7 +19,8 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 
 import "./lib/vec" (
@@ -38,24 +39,24 @@ import "./lib/vec" (
 
 // x, stored on the stack.
 export func new(comptime T: type, x: T) -> *mut T {
-  let p = alloc(sizeof(T)) as *mut T
+  let p = alloc_one(T)
   p.* = x
   return p
 }
 
 // A table of n elements, each set to v.
 export func table(comptime T: type, n: i32, v: T) -> [*]mut T {
-  let p = alloc((n as u32) * sizeof(T)) as [*]mut T
+  let p = alloc_n(T, n as u32)
   for i in n {
     p[i] = v
   }
   return p
 }
 
-// Elements from..to (to not included) of the array at p.
-export func part(p: [*]i32, from: i32, to: i32) -> []i32 => p[from as u32..to as u32]
+// Elements lo..hi (hi not included) of the array at p.
+export func part(p: [*]i32, lo: i32, hi: i32) -> []i32 => p[lo as u32..hi as u32]
 
-export func contains(comptime T: type, xs: []T, x: T) -> bool {
+export func contains(comptime T: eq, xs: []T, x: T) -> bool {
   for y in xs {
     return true when y == x
   }
@@ -92,38 +93,38 @@ def gone = 32767:i32
 export global width: i32 = 0
 export global height: i32 = 0
 export global area: i32 = 0             // width * height; a cell is y * width + x
-export global slope: [*]mut i32 = 0     // per cell: -1 no mirror, 0 '/', 1 '\'
-export global mirrors: *mut Vec(i32) = 0  // the cells with a mirror, in the order they were given
+export global slope: [*]mut i32 = 0 as [*]mut i32     // per cell: -1 no mirror, 0 '/', 1 '\'
+export global mirrors: *mut Vec(i32) = 0 as *mut Vec(i32)  // the cells with a mirror, in the order they were given
 
-global seen: [*]mut i32 = 0             // per cell: a stamp, to ask "was this cell passed?"
+global seen: [*]mut i32 = 0 as [*]mut i32             // per cell: a stamp, to ask "was this cell passed?"
 global stamp: i32 = 0
 
 // --- The board (SqBoard) ----------------------------------------------------
 
 export global n: i32 = 0                // ropes on the board
 export global left: i32 = 0             // of them, those that have not left
-export global seq: [*]mut []i32 = 0     // per rope: its track
-export global len: [*]mut i32 = 0       // per rope: its length
-global occ: [*]mut i32 = 0              // per cell: the rope on it, or -1
-global at: [*]mut i32 = 0               // per cell: its index along that rope's track
-global off: [*]mut i32 = 0              // per rope: how far along it has slid, -1 once gone
-global was: [*]mut i32 = 0              // per rope: relax() scratch
-global now: [*]mut i32 = 0              // per rope: relax() scratch
+export global seq: [*]mut []i32 = 0 as [*]mut []i32     // per rope: its track
+export global len: [*]mut i32 = 0 as [*]mut i32       // per rope: its length
+global occ: [*]mut i32 = 0 as [*]mut i32              // per cell: the rope on it, or -1
+global at: [*]mut i32 = 0 as [*]mut i32               // per cell: its index along that rope's track
+global off: [*]mut i32 = 0 as [*]mut i32              // per rope: how far along it has slid, -1 once gone
+global was: [*]mut i32 = 0 as [*]mut i32              // per rope: relax() scratch
+global now: [*]mut i32 = 0 as [*]mut i32              // per rope: relax() scratch
 
 // --- Intentions, and what the last replay found -------------------------------
 // cost and dep are whatever the last replay left, and a trial is a replay. A
 // replay that fails part-way leaves the cost of a rope that never left as it
 // was. The builder reads them in that state, as the JS does: do not tidy.
 
-export global stops: [*]mut []i32 = 0   // per rope: the offsets it is meant to stop at, in order
-export global cost: [*]mut i32 = 0      // per rope: its block cost, the layer of the tap that took it off
-export global dep: [*]mut i32 = 0       // per rope: the rope its last wait was for, or -1
-export global taps: *mut Vec(i32) = 0  // the taps the last replay made, in order
+export global stops: [*]mut []i32 = 0 as [*]mut []i32   // per rope: the offsets it is meant to stop at, in order
+export global cost: [*]mut i32 = 0 as [*]mut i32      // per rope: its block cost, the layer of the tap that took it off
+export global dep: [*]mut i32 = 0 as [*]mut i32       // per rope: the rope its last wait was for, or -1
+export global taps: *mut Vec(i32) = 0 as *mut Vec(i32)  // the taps the last replay made, in order
 export global cost_sum: i32 = 0         // the block costs of the ropes that left, summed
-global cell_at: [*]mut i32 = 0          // per cell: the layer of the tap that last emptied it, or -1
-global cell_by: [*]mut i32 = 0          // per cell: the rope that tap moved
-global rope_at: [*]mut i32 = 0          // per rope: the layer of its last tap, or -1
-global done: [*]mut i32 = 0             // per rope: how many of its stops it has made
+global cell_at: [*]mut i32 = 0 as [*]mut i32          // per cell: the layer of the tap that last emptied it, or -1
+global cell_by: [*]mut i32 = 0 as [*]mut i32          // per cell: the rope that tap moved
+global rope_at: [*]mut i32 = 0 as [*]mut i32          // per rope: the layer of its last tap, or -1
+global done: [*]mut i32 = 0 as [*]mut i32             // per rope: how many of its stops it has made
 
 // An empty w x h board, in the caller's scope. A replay taps each rope once for
 // each of its stops and once to leave: max_taps must cover the most that can be,
@@ -199,7 +200,7 @@ export func ray(way: *mut Vec(i32), x0: i32, y0: i32, dx0: i32, dy0: i32) -> boo
     let c = y * width + x
     way.push(c)
     if slope[c] >= 0 {
-      set (dx, dy) = turn(slope[c], dx, dy)
+      (dx, dy) = turn(slope[c], dx, dy)
       turned = true
       return false when way.len - start > (2 * area) as u32
     }
@@ -219,11 +220,11 @@ export func self_blocked(path: []i32) -> bool {
   let h = path.ptr[path.len - 1]
   let hx = h % width
   let hy = h / width
-  let dx, dy = head_dir(path)
+  let (dx, dy) = head_dir(path)
   if mirrors.len > 0 {
     // A head lying on a mirror leaves it already turned.
     if slope[h] >= 0 {
-      set (dx, dy) = turn(slope[h], dx, dy)
+      (dx, dy) = turn(slope[h], dx, dy)
     }
     let scope = mark()
     defer reset(scope)
@@ -258,7 +259,7 @@ export func self_blocked(path: []i32) -> bool {
 export func add(path: []i32, st: []i32) -> i32 {
   assert n < area
   let h = path.ptr[path.len - 1]
-  let dx, dy = head_dir(path)
+  let (dx, dy) = head_dir(path)
   let track = vec(i32, 2 * path.len)
   track.push_all(path)
   // The builder only adds ropes it has checked with self_blocked.
@@ -279,8 +280,8 @@ export func drop() {
 // Rope i's path as it starts: the first len[i] cells of its track.
 export func path_of(i: i32) -> []i32 => part(seq[i].ptr, 0, len[i])
 
-// Puts rope i at offset `to` (-1 takes it off the board).
-export func place(i: i32, to: i32) {
+// Puts rope i at offset `target` (-1 takes it off the board).
+export func place(i: i32, target: i32) {
   let s = seq[i].ptr
   let l = len[i]
   let from = off[i]
@@ -290,16 +291,16 @@ export func place(i: i32, to: i32) {
     }
     left -= 1
   }
-  if to >= 0 {
-    let p = to
-    for c in part(s, to, to + l) {
+  if target >= 0 {
+    let p = target
+    for c in part(s, target, target + l) {
       occ[c] = i
       at[c] = p
       p += 1
     }
     left += 1
   }
-  off[i] = to
+  off[i] = target
 }
 
 // Every rope back at its start.
@@ -365,9 +366,7 @@ export func relax() -> i32 {
         }
       }
     }
-    for i in n {
-      was[i] = now[i]
-    }
+    was[0..n] = now[0..n]
   }
   return waiting
 }
@@ -408,10 +407,10 @@ func tap(i: i32) -> bool {
     }
     p += 1
   }
-  let to = if p < total { p - l } else { -1 }
+  let target = if p < total { p - l } else { -1 }
   let want = if done[i] < stops[i].len as i32 { stops[i].ptr[done[i]] } else { -1 }
-  return false when to != want
-  if to >= 0 {
+  return false when target != want
+  if target >= 0 {
     // what it stops against had to get there first
     let z = occ[q[p]]
     if rope_at[z] > lay {
@@ -420,16 +419,16 @@ func tap(i: i32) -> bool {
     }
   }
   lay += 1
-  let end = if to >= 0 { min(from + l, to) } else { from + l }
+  let end = if target >= 0 { min(from + l, target) } else { from + l }
   for emptied in part(q, from, end) {
     cell_at[emptied] = lay
     cell_by[emptied] = i
   }
-  place(i, to)
+  place(i, target)
   rope_at[i] = lay
   assert taps.len < taps.cap
   taps.push(i)
-  if to < 0 {
+  if target < 0 {
     cost[i] = lay
     dep[i] = by
     cost_sum += lay
@@ -643,7 +642,7 @@ test "a rope pointing at its own body is blocked" {
   free.push(4)
   assert !self_blocked(free.items())    // head at (0, 1) leaving to the left
   let bad = vec(i32, 6)
-  for c in [2, 6, 5, 4, 0, 1]:*[6]i32 {
+  for c in &[2, 6, 5, 4, 0, 1]:*[6]i32 {
     bad.push(c)
   }
   assert self_blocked(bad.items())      // head at (1, 0) moving +x, its tail on (2, 0)

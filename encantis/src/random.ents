@@ -14,7 +14,8 @@
 // (stable, with a comptime `before`).
 
 import "./lib/stack" (
-  "alloc" func alloc(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -43,7 +44,7 @@ export func traced(k: u32) -> u32 => trace[k & 0xFFFF]
 
 // A generator seeded with seed, on the stack: mulberry32(seed) of random.js.
 export func rng(seed: u32) -> *mut Rng {
-  let r = alloc(sizeof(Rng)) as *mut Rng
+  let r = alloc_one(Rng)
   r.* = Rng(seed)
   return r
 }
@@ -58,7 +59,7 @@ export func next(r: *mut Rng) -> f64 {
   let a = r.a
   let t: u32 = (a ^ (a >> 15)) * (1 | a)
   t = (t + (t ^ (t >> 7)) * (61 | t)) ^ t
-  return f64(t ^ (t >> 14)) / 4294967296.0
+  return (t ^ (t >> 14)) to f64 / 4294967296.0
 }
 
 // Math.floor(rng() * n): an index below n.
@@ -67,7 +68,7 @@ export func below(r: *mut Rng, n: i32) -> i32 {
   if tracing {
     trace[(count - 1) & 0xFFFF] = n as u32
   }
-  return i32(floor(x * n))
+  return floor(x * n to f64) to i32
 }
 
 // rng() < p
@@ -147,7 +148,7 @@ export func js_round(x: f64) -> f64 {
 }
 
 // Math.round(x) as an i32.
-export func round_i(x: f64) -> i32 => i32(js_round(x))
+export func round_i(x: f64) -> i32 => js_round(x) to i32
 
 // Math.floor(a / b) for b > 0. For a < 0 it is ~(~a / b):
 // -((-a + b - 1) / b) overflows for a below -(2^31 - b), and ~a never does.
@@ -156,19 +157,19 @@ export func floor_div(a: i32, b: i32) -> i32 => if a >= 0 { a / b } else { ~(~a 
 // --- Lists ---
 
 // The index of the first x in xs at or after from, or -1.
-export func index_from(comptime T: type, xs: []T, x: T, from: u32) -> i32 {
-  let k = from
-  while k < xs.len {
-    return k as i32 when xs.ptr[k] == x  // unchecked: k < xs.len
-    k += 1
+export func index_from(comptime T: eq, xs: []T, x: T, from: u32) -> i32 {
+  if let rest = xs[from..] {
+    for i, y in rest {
+      return (from + i) as i32 when y == x
+    }
   }
   return -1
 }
 
-export func contains(comptime T: type, xs: []T, x: T) -> bool => index_from(xs, x, 0) >= 0
+export func contains(comptime T: eq, xs: []T, x: T) -> bool => index_from(xs, x, 0) >= 0
 
 // [...new Set(xs)]: the first of each, in order, in a new Vec.
-export func unique(comptime T: type, xs: []T) -> *mut Vec(T) {
+export func unique(comptime T: eq, xs: []T) -> *mut Vec(T) {
   let out = vec(T, xs.len)
   for x in xs {
     if !contains(out.ptr[0..out.len], x) {
@@ -211,7 +212,7 @@ test "below, chance and one_of draw once each, and are counted" {
   assert r.below(1000) == 979
   assert r.below(7) == 2
   assert r.chance(0.5)
-  assert r.one_of(i32, [10, 20, 30, 40, 50]) == 50
+  assert r.one_of(i32, &[10, 20, 30, 40, 50]) == 50
   assert draws() == 4
   assert traced(0) == 1000
   assert traced(2) == 0
@@ -248,7 +249,7 @@ test "index_from, contains, unique and reverse" {
   let u = unique(some)
   assert u.len == 3
   assert u.ptr[2] == 2
-  let m = alloc(12) as [*]mut i32
+  let m = alloc_n(i32, 3)
   m[0] = 1
   m[1] = 2
   m[2] = 3

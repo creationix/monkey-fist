@@ -11,7 +11,8 @@
 // 20 KB) on the stack in the caller's scope. None where nothing fits, or the pair does not solve.
 
 import "./lib/stack" (
-  "alloc" func alloc(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -87,7 +88,7 @@ func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {
 // are measured with each row's offset, floor((r - r0 + row) / 2), but moved without it, as the
 // JS moves them.)
 func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> []Pt {
-  let out = alloc(rope.len * sizeof(Pt)) as [*]mut Pt
+  let out = alloc_n(Pt, rope.len)
   for k, p in rope {
     let t = turned(p, turn, flip, hex)
     out[k] = Pt(t.q + dq, t.r + dr)
@@ -99,8 +100,8 @@ func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> [
 export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng) -> ?*Core {
   let options = vec(Placing, 2 * 2 * 6)  // reserve: every turn and flip of one depth
   let maximum = (10).min(w.min(height) / 2).min(w.max(height) - 4)
-  let wanted = js_round(3.0 + (0.0).max((1.0).min((d - 60.0) / 40.0)) * f64(maximum - 3))
-  let depth = maximum.min(i32(wanted))
+  let wanted = js_round(3.0 + (0.0).max((1.0).min((d - 60.0) / 40.0)) * (maximum - 3) to f64)
+  let depth = maximum.min(wanted to i32)
   let laid: i32 = 0
   while depth >= 3 {
     let roomy = w.min(height) >= 10
@@ -200,21 +201,21 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
     }
     depth -= 1
   }
-  return 0 when options.len == 0
+  return none when options.len == 0
   let chosen = options.ptr[rng.below(options.len as i32) as u32]  // unchecked: below(n) < n
-  let ropes = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let ropes = alloc_n([]Pt, 2)
   ropes[0] = chosen.a
   ropes[1] = chosen.b
   let pair = ropes[0..2]
   let g = geo(Board(hex, w, height, pair, [], [], []))
   let start = some_paths(pair)
   let solution = g.solve(start, 2000, [])
-  return 0 when solution.solved != Yes
+  return none when solution.solved != Yes
   if let proven = g.minimum_taps(solution.moves, 20000) {
     // each rope's stops along the proven plan: how far it has slid after each of its slides
-    let stops = alloc(2 * sizeof([]i32)) as [*]mut []i32
-    let offsets = alloc(2 * 4) as [*]mut i32
-    let lists = alloc(2 * sizeof(*mut Vec(i32))) as [*]mut *mut Vec(i32)
+    let stops = alloc_n([]i32, 2)
+    let offsets = alloc_n(i32, 2)
+    let lists = alloc_n(*mut Vec(i32), 2)
     for k in 2 {
       offsets[k] = 0
       lists[k] = vec(i32, proven.plan.len)  // reserve: a stop a tap at most
@@ -222,7 +223,7 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
     let paths = start
     for i in proven.plan {
       let st = g.walk(paths, i)
-      return 0 when st.event == Refused
+      return none when st.event == Refused
       if st.event == Slide {
         offsets[i] += st.distance  // unchecked: a rope of the pair
         lists[i].push(offsets[i])  // unchecked: a rope of the pair
@@ -232,11 +233,11 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
     for k in 2 {
       stops[k] = lists[k].items()
     }
-    let core = alloc(sizeof(Core)) as *mut Core
+    let core = alloc_one(Core)
     core.* = Core(pair, stops[0..2], proven.plan, proven.par, proven.exact, laid)
     return core
   }
-  return 0
+  return none
 }
 
 // --- Tests ---
@@ -248,5 +249,5 @@ test "a deep core on a roomy board, none on a narrow one" {
   } else {
     assert false
   }
-  assert repeated_core(true, 4, 4, 50.0, rng(7)) == 0
+  assert repeated_core(true, 4, 4, 50.0, rng(7)) == none
 }

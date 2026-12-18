@@ -81,6 +81,15 @@ export func zeroed(n: u32) -> (p: u32) {
   bytes[0..n] = 0
 }
 
+// Room for one T, 8-byte aligned: write it before reading it.
+export func alloc_one(comptime T: type) -> *mut T => alloc(sizeof(T)) as *mut T
+
+// Room for n Ts, 8-byte aligned.
+export func alloc_n(comptime T: type, n: u32) -> [*]mut T => alloc(n * sizeof(T)) as [*]mut T
+
+// n Ts, all zero.
+export func zeroed_n(comptime T: type, n: u32) -> [*]mut T => zeroed(n * sizeof(T)) as [*]mut T
+
 test "a scope frees what it allocates, on every way out" {
   let base = mark()
   let a = alloc(10)

@@ -24,8 +24,9 @@
 import "./stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
   "extend" func extend(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 
 export func Vec(comptime T: type) -> type => (ptr: [*]mut T, len: u32, cap: u32)
@@ -33,8 +34,8 @@ export func Vec(comptime T: type) -> type => (ptr: [*]mut T, len: u32, cap: u32)
 // An empty Vec with room for cap elements (at least one).
 export func vec(comptime T: type, cap: u32) -> *mut Vec(T) {
   let room = if cap == 0 { 1 } else { cap }
-  let v = alloc(sizeof(Vec(T))) as *mut Vec(T)
-  v.* = Vec(T)(alloc(room * sizeof(T)) as [*]mut T, 0, room)
+  let v = alloc_one(Vec(T))
+  v.* = Vec(T)(alloc_n(T, room), 0, room)
   return v
 }
 
@@ -45,10 +46,8 @@ export func push(comptime T: type, v: *mut Vec(T), x: T) {
     if (v.ptr as u32) + bytes == mark() {
       extend(bytes)
     } else {
-      let moved = alloc(bytes * 2) as [*]mut T
-      for i in v.len {
-        moved[i] = v.ptr[i]
-      }
+      let moved = alloc_n(T, v.cap * 2)
+      moved[0..v.len] = v.ptr[0..v.len]
       v.ptr = moved
     }
     v.cap *= 2

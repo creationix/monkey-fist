@@ -33,8 +33,9 @@
 import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
-  "zeroed" func zeroed(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
+  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -54,12 +55,11 @@ import "./lib/sort" (
   "sort" func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
 )
 import "./lib/set" (
-  "Set" func Set(comptime K: type) -> type
-  "hashset" func hashset(comptime K: type, bits: u32) -> *mut Set(K)
-  "add" func add(comptime K: type, s: *mut Set(K), k: K) -> bool
+  "Set" func Set(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> type
+  "hashset" func hashset(comptime K: type, bits: u32, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> *mut Set(K, hash, eq)
+  "add" func add(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool, s: *mut Set(K, hash, eq), k: K) -> bool
 )
 import "./random" (
-  "contains" func contains(comptime T: type, xs: []T, x: T) -> bool
   "reverse" func reverse(comptime T: type, xs: []mut T)
 )
 import "./board" (
@@ -71,13 +71,13 @@ import "./board" (
 )
 import "./keys" (
   "KeySet" func KeySet(comptime W: type) -> type
-  "keyset" func keyset(comptime W: type, keys: u32, words: u32) -> *mut KeySet(W)
-  "add_key" func add_key(comptime W: type, s: *mut KeySet(W), key: []W) -> bool
-  "has_key" func has_key(comptime W: type, s: *KeySet(W), key: []W) -> bool
+  "keyset" func keyset(comptime W: int, keys: u32, words: u32) -> *mut KeySet(W)
+  "add_key" func add_key(comptime W: int, s: *mut KeySet(W), key: []W) -> bool
+  "has_key" func has_key(comptime W: int, s: *KeySet(W), key: []W) -> bool
   "KeyMap" func KeyMap(comptime W: type, comptime V: type) -> type
-  "keymap" func keymap(comptime W: type, comptime V: type, keys: u32, words: u32) -> *mut KeyMap(W, V)
-  "set_key" func set_key(comptime W: type, comptime V: type, m: *mut KeyMap(W, V), key: []W, v: V) -> bool
-  "ref_key" func ref_key(comptime W: type, comptime V: type, m: *KeyMap(W, V), key: []W) -> ?*mut V
+  "keymap" func keymap(comptime W: int, comptime V: type, keys: u32, words: u32) -> *mut KeyMap(W, V)
+  "set_key" func set_key(comptime W: int, comptime V: type, m: *mut KeyMap(W, V), key: []W, v: V) -> bool
+  "ref_key" func ref_key(comptime W: int, comptime V: type, m: *KeyMap(W, V), key: []W) -> ?*mut V
 )
 import "./square" (
   "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
@@ -141,10 +141,10 @@ export func geo(b: Board) -> *mut Geo {
   let area = b.w * b.h
   assert area >= 0 && area < 0x10000000  // area * 4 must not wrap
   let n = area as u32
-  let mirror = alloc(n * 4) as [*]mut i32
+  let mirror = alloc_n(i32, n)
   mirror[0..n] = -1
-  let g = alloc(sizeof(Geo)) as *mut Geo
-  g.* = Geo(b, b.hex, b.w, b.h, mirror, zeroed(n) as [*]mut u8, zeroed(n * 4) as [*]mut i32, 0, Unknown, no_mirrors())
+  let g = alloc_one(Geo)
+  g.* = Geo(b, b.hex, b.w, b.h, mirror, zeroed_n(u8, n), zeroed_n(i32, n), 0, Unknown, no_mirrors())
   if !b.hex {
     g.sqm = sq_mirrors(&g.b)
   }
@@ -172,11 +172,11 @@ export func inside(g: *Geo, p: Pt) -> bool {
 
 // The way a rope leaves: its head's direction, turned by a mirror under the head.
 export func direction(g: *Geo, path: []Pt) -> Pt {
-  let dq, dr = head_dir(path)
+  let (dq, dr) = head_dir(path)
   let m = g.mirror[g.cell(last(path))]  // unchecked: the head is on the board
   return Pt(dq, dr) when m < 0
   return hex_dir(hex_reflect(hex_dir_index(dq, dr), m)) when g.hex
-  let tq, tr = turn(m, dq, dr)
+  let (tq, tr) = turn(m, dq, dr)
   return Pt(tq, tr)
 }
 
@@ -210,7 +210,7 @@ export func replace(paths: []?[]Pt, i: i32, p: ?[]Pt) -> []?[]Pt {
 // those steps, and an exit's path.len + 2: 6 * max_area + 2 at most.
 // The bound is in the type (FixedVec(n, T)), and every push is checked by it.
 data route_cells: *mut [13826]Pt = mut [(0, 0); 13826]
-data route: FixedVec(13826, Pt) = mut (0, route_cells)
+data route: *mut FixedVec(13826, Pt) = mut (0, route_cells)
 
 func to_route(p: Pt) {
   assert route.fixed_push(p)  // a cell past the bound above: not a board this game makes
@@ -231,7 +231,6 @@ export func seen_before(state: i32) -> bool {
     return false
   }
   assert false  // a state past 9 a cell of max_area: not a board this game makes
-  return true
 }
 
 // A walk of its own number (the table is cleared before the numbers wrap).
@@ -262,13 +261,13 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
     for c in path {
       to_route(c)
     }
-    let event, distance = if g.hex { g.walk_hex(path, s) } else { g.walk_square(path, s) }
-    return Step(Refused, 0, 0) when event == Refused || (event == Slide && distance == 0)
-    return Step(Exit, distance, 0) when event == Exit
+    let (event, distance) = if g.hex { g.walk_hex(path, s) } else { g.walk_square(path, s) }
+    return Step(Refused, 0, none) when event == Refused || (event == Slide && distance == 0)
+    return Step(Exit, distance, none) when event == Exit
     // the rope's cells after: the route's last path.len, reversed by a spring
     let cells = route.fixed_items()
     let n = path.len
-    let tail = alloc(n * sizeof(Pt)) as [*]mut Pt
+    let tail = alloc_n(Pt, n)
     for k, c in cells[cells.len - n..] ?? cells {
       tail[k] = c
     }
@@ -277,7 +276,7 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
     }
     return Step(event, distance, tail[0..n])
   }
-  return Step(Refused, 0, 0)
+  return Step(Refused, 0, none)
 }
 
 // The square walk (mechanics.js tap): the head moves on until a rope or the edge; a mirror
@@ -317,7 +316,7 @@ func walk_square(g: *Geo, path: []Pt, s: i32) -> (event: Event, distance: i32) {
     }
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
-      set (dq, dr) = turn(m, dq, dr)
+      (dq, dr) = turn(m, dq, dr)
     }
   }
 }
@@ -368,13 +367,11 @@ func walk_hex(g: *Geo, path: []Pt, s: i32) -> (event: Event, distance: i32) {
 // else the paths after, the event, the distance and the route, on the stack.
 export func tap(g: *mut Geo, paths: []?[]Pt, i: i32) -> ?*Move {
   let st = g.walk(paths, i)
-  return 0 when st.event == Refused
+  return none when st.event == Refused
   let cells = last_route()
-  let copy = alloc(cells.len * sizeof(Pt)) as [*]mut Pt
-  for k, c in cells {
-    copy[k] = c
-  }
-  let m = alloc(sizeof(Move)) as *mut Move
+  let copy = alloc_n(Pt, cells.len)
+  copy[0..cells.len] = cells
+  let m = alloc_one(Move)
   m.* = Move(replace(paths, i, st.path), st.event, st.distance, copy[0..cells.len])
   return m
 }
@@ -430,7 +427,7 @@ func eq(a: []?[]Pt, b: []?[]Pt) -> bool {
         return false
       }
     } else {
-      return false when q != 0
+      return false when q != none
     }
   }
   return true
@@ -467,8 +464,8 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
   let moves = vec(i32, keys + 1)  // reserve: a move per position at most
   let scope = mark()
   defer reset(scope)
-  let first = alloc(n * 4) as [*]mut i32
-  let lastk = alloc(n * 4) as [*]mut i32
+  let first = alloc_n(i32, n)
+  let lastk = alloc_n(i32, n)
   first[0..n] = -1
   lastk[0..n] = -1
   for k, i in prefer {
@@ -494,9 +491,9 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
   // current position's numbers and how many paths are numbered; how often each rope has moved.
   let visited = keyset(u32, keys, keys * n)
   let states = keymap(u16, u32, n + keys + 1, n + cells + (keys + 1) * (longest + 1))
-  let ids = alloc(n * 4) as [*]mut u32
+  let ids = alloc_n(u32, n)
   let count: u32 = 0
-  let moved = zeroed(n * 4) as [*]mut i32
+  let moved = zeroed_n(i32, n)
   let unranked = (n * 4) as i32  // the rank of a rope the preferred order does not name
   let nodes = 0
   let unknown = false
@@ -550,7 +547,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
         order = if i as i32 == p0 { 0 } elif st.event == Exit { 1 } else { 2 }
       } else {
         let rank = if moved[i] > 0 { lastk[i] } else { first[i] }  // unchecked: a rope
-        let kind = match st.event { Exit => 0, Bounce => 1, _ => 2 }
+        let kind = if st.event == Exit { 0 } elif st.event == Bounce { 1 } else { 2 }
         order = (if rank < 0 { unranked } else { rank }) * 3 + kind
       }
       tries.push(Try(i as i32, order, st.path))
@@ -595,9 +592,9 @@ export func tracked(g: *mut Geo) -> bool {
     let ok = if g.b.springs.len > 0 {
       false
     } elif g.hex {
-      hex_compile(g.w, g.h, g.b.mirrors, some_paths(g.b.ropes)) != 0
+      hex_compile(g.w, g.h, g.b.mirrors, some_paths(g.b.ropes)) != none
     } else {
-      sq_board(some_paths(g.b.ropes), g.w, g.h, g.sqm) != 0
+      sq_board(some_paths(g.b.ropes), g.w, g.h, g.sqm) != none
     }
     g.kernels = if ok { Yes } else { No }
   }
@@ -669,7 +666,7 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
     for i in remaining.len {
       if let p = remaining[i] {
         if g.walk_at(remaining, i as i32, stamped).event != Refused {
-          remaining.ptr[i] = 0  // unchecked: i < len
+          remaining.ptr[i] = none  // unchecked: i < len
           changed = true
           stamped = g.mark_ropes(remaining)
         }
@@ -686,7 +683,7 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
 
 // A copy of paths' list (the paths are shared), on the stack.
 func copy_paths(paths: []?[]Pt) -> []mut ?[]Pt {
-  let out = alloc(paths.len * sizeof(?[]Pt)) as [*]mut ?[]Pt
+  let out = alloc_n(?[]Pt, paths.len)
   for k, q in paths {
     out[k] = q
   }
@@ -712,11 +709,11 @@ type Node = (paths: []?[]Pt, parent: i32, rope: i32, depth: i32)
 // JS throws). Gives up after budget positions with the fallback, not exact. The plan is in the
 // caller's scope.
 export func minimum_taps(g: *mut Geo, fallback: []i32, budget: i32) -> ?*Par {
-  let taps = if let Clears(t) = g.plan_taps(fallback) { t } else { return 0 }
+  let taps = if let Clears(t) = g.plan_taps(fallback) { t } else { return none }
   let n = g.b.ropes.len
   let room = fallback.len.max(taps as u32 + n)
-  let plan = alloc(room * 4) as [*]mut i32
-  let par = alloc(sizeof(Par)) as *mut Par
+  let plan = alloc_n(i32, room)
+  let par = alloc_one(Par)
   for k, i in fallback {
     plan[k] = i
   }
@@ -726,7 +723,7 @@ export func minimum_taps(g: *mut Geo, fallback: []i32, budget: i32) -> ?*Par {
   let start = some_paths(g.b.ropes)
   let queue = vec(Node, 64)
   queue.push(Node(start, -1, -1, 0))
-  let known = hashset([]?[]Pt, 10)
+  let known = hashset([]?[]Pt, 10, hash, eq)
   known.add(start)
   let q: u32 = 0
   while q < queue.len {
@@ -790,7 +787,7 @@ data rope_b: *[2]Pt = [(3, 0), (3, 1)]
 data spring_at: *[1]Pt = [(2, 0)]
 
 test "a tap slides, leaves, and bounces off a spring" {
-  let rs = alloc(2 * sizeof([]Pt)) as [*]mut []Pt
+  let rs = alloc_n([]Pt, 2)
   rs[0] = rope_a
   rs[1] = rope_b
   let g = geo(Board(false, 4, 3, rs[0..2], [], [], []))
@@ -807,7 +804,7 @@ test "a tap slides, leaves, and bounces off a spring" {
     assert false
   }
   let st = g.walk(paths, 1)
-  assert st.event == Exit && st.distance == 5 && st.path == 0
+  assert st.event == Exit && st.distance == 5 && st.path == none
   assert g.walk(paths, 2).event == Refused
   assert !g.all_free_full(paths)
   assert g.tracked()

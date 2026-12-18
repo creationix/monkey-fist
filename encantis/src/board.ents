@@ -9,8 +9,8 @@
 // path, or none once the rope has left.
 
 import "./lib/stack" (
-  "alloc" func alloc(n: u32) -> u32
-  "zeroed" func zeroed(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -33,7 +33,7 @@ type Level = (board: Board, par: i32, exact: bool, coverage: f64, wins: f64, cha
 // Tables by cell are sized for max_area.
 def max_w = 48
 def max_h = 48
-def max_area = 2304
+def max_area = max_w * max_h
 
 // Fixed two-sided mirrors of a square board by cell (y * W + x): -1 none, 0 '/',
 // 1 '\'. keys keeps the cells in the order they were set, as a JS Map does.
@@ -43,7 +43,7 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 
 // Every rope still there: a position for ropes.
 export func some_paths(ropes: [][]Pt) -> []?[]Pt {
-  let p = alloc(ropes.len * 8) as [*]mut ?[]Pt
+  let p = alloc_n(?[]Pt, ropes.len)
   for i, rope in ropes {
     p[i] = rope
   }
@@ -70,8 +70,8 @@ export func last(p: []Pt) -> Pt {
 
 // No mirrors on any cell.
 export func no_mirrors() -> *mut SqMirrors {
-  let m = alloc(sizeof(SqMirrors)) as *mut SqMirrors
-  m.* = SqMirrors(alloc(0) as [*]mut i32, 0, vec(i32, 1))
+  let m = alloc_one(SqMirrors)
+  m.* = SqMirrors(alloc_n(i32, 0), 0, vec(i32, 1))
   return m
 }
 
@@ -80,8 +80,8 @@ export func no_mirrors() -> *mut SqMirrors {
 export func sq_mirrors(b: *Board) -> *mut SqMirrors {
   let cells = b.w * b.h
   assert cells >= 0  // cells * 4 would wrap
-  let m = alloc(sizeof(SqMirrors)) as *mut SqMirrors
-  let slope = alloc((cells as u32) * 4) as [*]mut i32
+  let m = alloc_one(SqMirrors)
+  let slope = alloc_n(i32, cells as u32)
   for c in cells as u32 {
     slope[c] = -1
   }
@@ -130,17 +130,17 @@ export func has_dup(cells: []i32) -> bool {
 // --- Tests ---
 
 test "a position, and its ropes gone" {
-  let ropes = alloc(16) as [*]mut []Pt
-  let a = alloc(16) as [*]mut Pt
+  let ropes = alloc_n([]Pt, 2)
+  let a = alloc_n(Pt, 2)
   a[0] = Pt(1, 2)
   a[1] = Pt(3, 4)
   ropes[0] = a[0..2]
   ropes[1] = a[1..2]
   let paths = some_paths(ropes[0..2])
   assert !all_gone(paths)
-  let p = alloc(16) as [*]mut ?[]Pt
-  p[0] = 0
-  p[1] = 0
+  let p = alloc_n(?[]Pt, 2)
+  p[0] = none
+  p[1] = none
   assert all_gone(p[0..2])
   if let q = paths[0] {
     assert last(q).r == 4
@@ -150,10 +150,10 @@ test "a position, and its ropes gone" {
 }
 
 test "mirrors keep the order they were set in" {
-  let mirrors = alloc(2 * sizeof(Mirror)) as [*]mut Mirror
+  let mirrors = alloc_n(Mirror, 2)
   mirrors[0] = Mirror(Pt(2, 1), 1)
   mirrors[1] = Mirror(Pt(0, 0), 0)
-  let b = alloc(sizeof(Board)) as *mut Board
+  let b = alloc_one(Board)
   b.* = Board(false, 4, 3, [], mirrors[0..2], [], [])
   let m = sq_mirrors(b)
   assert m.size() == 2
@@ -167,7 +167,7 @@ test "mirrors keep the order they were set in" {
 }
 
 test "has_dup" {
-  let c = alloc(16) as [*]mut i32
+  let c = alloc_n(i32, 4)
   c[0] = 5
   c[1] = 7
   c[2] = 5

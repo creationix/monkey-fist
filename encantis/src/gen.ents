@@ -11,7 +11,7 @@
 import "./lib/stack" (
   "clear" func clear()
   "release" func release()
-  "alloc" func alloc(n: u32) -> u32
+  "alloc_one" func alloc_one(comptime T: type) -> *mut T
 )
 import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
@@ -89,8 +89,8 @@ global current_coverage: f64 = 0.0
 
 // The current level, as views of its words, with its doubles; none before the first level.
 func current_level() -> ?*Level {
-  return 0 when current_n == 0
-  let l = alloc(sizeof(Level)) as *mut Level
+  return none when current_n == 0
+  let l = alloc_one(Level)
   l.* = read_level((current as [*]i32)[0..current_n])
   l.wins = current_wins
   l.challenge = current_challenge
@@ -122,7 +122,7 @@ export func generate(index: i32) -> i32 {
   clear()
   defer release()
   if let o = parse_code(input()) {
-    let s = alloc(sizeof(Spec)) as *mut Spec
+    let s = alloc_one(Spec)
     s.* = level_spec(o, index)
     return made(grid_generate(s))
   }
@@ -136,7 +136,7 @@ export func generate_spec(hex: i32, w: i32, h: i32, difficulty: f64, mirrors: i3
   clear()
   defer release()
   return 0 when w < 1 || h < 1 || w > max_area || h > max_area || w * h > max_area
-  let s = alloc(sizeof(Spec)) as *mut Spec
+  let s = alloc_one(Spec)
   s.* = Spec(hex == 1, w, h, difficulty, mirrors == 1, springs == 1, input_bytes(), require_slide == 1,
              min_mirrors, min_springs, colossal == 1)
   return made(grid_generate(s))
@@ -166,7 +166,7 @@ export func guide() {
   let (board:, paths:, prefer:) = read_position()
   let s = geo(board).assist_guide(paths, route_budget, prefer)
   out_clear()
-  put(match s.solved { Yes => 1, No => 0, Unknown => -1 })
+  put(if s.solved == Yes { 1 } elif s.solved == No { 0 } else { -1 })
   put(s.nodes)
   for m in s.moves {
     put(m)
@@ -182,7 +182,7 @@ export func wander(seed: i32, steps: i32) {
   let (board:, paths:, prefer:) = read_position()
   let s = geo(board).assist_wander(paths, route_budget, prefer, seed as u32, steps)
   out_clear()
-  put(match s.solved { Yes => 1, No => 0, Unknown => -1 })
+  put(if s.solved == Yes { 1 } elif s.solved == No { 0 } else { -1 })
   put(s.nodes)
   for m in s.moves {
     put(m)
@@ -218,7 +218,7 @@ export func tap(i: i32) -> i32 {
     } else {
       put(0)
     }
-    return match m.event { Exit => 0, Bounce => 1, Slide => 2, Refused => -1 }
+    return if m.event == Exit { 0 } elif m.event == Bounce { 1 } elif m.event == Slide { 2 } else { -1 }
   }
   return -1
 }

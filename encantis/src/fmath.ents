@@ -20,24 +20,10 @@
 // is preserved.
 // ====================================================
 
-// The words of an f64, through a scratch cell (there is no reinterpret).
-data scratch = mut [0:u8; 8]
-
-func high(x: f64) -> u32 {
-  scratch.f64[0] = x
-  return scratch.u32[1]
-}
-
-func low(x: f64) -> u32 {
-  scratch.f64[0] = x
-  return scratch.u32[0]
-}
-
-func of_words(hi: u32, lo: u32) -> f64 {
-  scratch.u32[0] = lo
-  scratch.u32[1] = hi
-  return scratch.f64[0]
-}
+// The two 32-bit words of an IEEE 754 double.
+func high(x: f64) -> u32 => (x asbits u64) >> 32
+func low(x: f64) -> u32 => (x asbits u64) to u32
+func of_words(hi: u32, lo: u32) -> f64 => (hi as u64 << 32 | lo) asbits f64
 
 func with_low(x: f64, lo: u32) -> f64 => of_words(high(x), lo)
 func with_high(x: f64, hi: u32) -> f64 => of_words(hi, low(x))
@@ -104,26 +90,19 @@ func scalbn(x: f64, e: i32) -> f64 {
 
 // Math.pow(x, y)
 export func pow(x: f64, y: f64) -> f64 {
-  let z: f64 = 0
-  let ax: f64 = 0
-  let z_h: f64 = 0
-  let z_l: f64 = 0
-  let p_h: f64 = 0
-  let p_l: f64 = 0
-  let y1: f64 = 0
-  let t1: f64 = 0
-  let t2: f64 = 0
-  let r: f64 = 0
-  let s: f64 = 0
-  let t: f64 = 0
-  let u: f64 = 0
-  let v: f64 = 0
-  let w: f64 = 0
-  let i: i32 = 0
-  let j: i32 = 0
-  let k: i32 = 0
-  let yisint: i32 = 0
-  let n: i32 = 0
+  let z: f64
+  let p_h: f64
+  let p_l: f64
+  let t1: f64
+  let t2: f64
+  let r: f64
+  let t: f64
+  let u: f64
+  let v: f64
+  let w: f64
+  let j: i32
+  let k: i32
+  let yisint = 0
   let hx = high(x) as i32
   let lx = low(x)
   let hy = high(y) as i32
@@ -176,7 +155,7 @@ export func pow(x: f64, y: f64) -> f64 {
       return sqrt(x) when hx >= 0               // y is 0.5, x >= +0
     }
   }
-  ax = abs(x)
+  let ax = abs(x)
   // special value of x
   if lx == 0 {
     if ix == 0x7ff00000 || ix == 0 || ix == 0x3ff00000 {
@@ -194,10 +173,10 @@ export func pow(x: f64, y: f64) -> f64 {
       return z
     }
   }
-  n = (hx >> 31) + 1
+  let n = (hx >> 31) + 1
   // (x<0)**(non-int) is NaN
   return of_words(0x7ff80000, 0) when (n | yisint) == 0
-  s = 1.0                                       // s (sign of result -ve**odd) = -1 else = 1
+  let s = 1.0                                   // s (sign of result -ve**odd) = -1 else = 1
   if (n | (yisint - 1)) == 0 {
     s = -1.0                                    // (-ve)**(odd int)
   }
@@ -268,21 +247,21 @@ export func pow(x: f64, y: f64) -> f64 {
     p_h = u + v
     p_h = with_low(p_h, 0)
     p_l = v - (p_h - u)
-    z_h = cp_h * p_h                            // cp_h+cp_l = 2/(3*log2)
-    z_l = cp_l * p_h + p_l * cp + dp_l
+    let z_h = cp_h * p_h                        // cp_h+cp_l = 2/(3*log2)
+    let z_l = cp_l * p_h + p_l * cp + dp_l
     // log2(ax) = (ss+..)*2/(3*log2) = n + dp_h + z_h + z_l
-    t = f64(n)
+    t = n to f64
     t1 = z_h + z_l + dp_h + t
     t1 = with_low(t1, 0)
     t2 = z_l - (t1 - t - dp_h - z_h)
   }
   // split up y into y1+y2 and compute (y1+y2)*(t1+t2)
-  y1 = with_low(y, 0)
+  let y1 = with_low(y, 0)
   p_l = (y - y1) * t1 + y * t2
   p_h = y1 * t1
   z = p_l + p_h
   j = high(z) as i32
-  i = low(z) as i32
+  let i = low(z) as i32
   if j >= 0x40900000 {
     // z >= 1024
     return s * huge * huge when ((j - 0x40900000) | i) != 0      // overflow
@@ -364,6 +343,13 @@ export func to_fixed(x: f64, digits: u32) -> f64 {
 }
 
 // --- Tests ---
+
+test "the high and low words preserve all the bits of a double" {
+  let x = of_words(0xbff12345, 0x89abcdef)
+  assert high(x) == 0xbff12345 && low(x) == 0x89abcdef
+  assert of_words(0x3ff00000, 0) == 1.0
+  assert high(-0.0) == 0x80000000
+}
 
 test "pow gives V8's Math.pow on the generator's inputs" {
   // values from V8

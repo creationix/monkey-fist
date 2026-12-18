@@ -1,5 +1,5 @@
-// Copied from lib/sort.ents of Encantis (github.com/creationix/encantis) at commit
-// cb3fc4f3514fc834b4fb6c3e2ea5fcfd11a720da (origin/main 03225bc has the same tree). Unchanged.
+// Adapted from lib/sort.ents of Encantis (github.com/creationix/encantis) at commit
+// cb3fc4f3514fc834b4fb6c3e2ea5fcfd11a720da (origin/main 03225bc has the same tree).
 //
 // Sorting in place, with the order given at compile time.
 //
@@ -20,18 +20,18 @@
 import "./stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
-  "alloc" func alloc(n: u32) -> u32
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 
 def run = 16:u32
 
-// p[from..to] by insertion
-func insertion(comptime T: type, p: [*]mut T, from: u32, to: u32, comptime before: (T, T) -> bool) {
-  let i = from + 1
-  while i < to {
+// p[lo..hi] by insertion
+func insertion(comptime T: type, p: [*]mut T, lo: u32, hi: u32, comptime before: (T, T) -> bool) {
+  let i = lo + 1
+  while i < hi {
     let x = p[i]
     let j = i
-    while j > from && before(x, p[j - 1]) {
+    while j > lo && before(x, p[j - 1]) {
       p[j] = p[j - 1]
       j -= 1
     }
@@ -72,28 +72,23 @@ export func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
   return when n <= run
   let scope = mark()
   defer reset(scope)
-  let b = alloc(n * sizeof(T)) as [*]mut T
   // Each pass merges pairs of runs from one buffer into the other.
-  let from = a
-  let to = b
+  let src = a
+  let dst = alloc_n(T, n)
   let width = run
   while width < n {
     let lo: u32 = 0
     while lo < n {
       let mid = min(lo + width, n)
       let hi = min(lo + 2 * width, n)
-      merge(T, from, to, lo, mid, hi, before)
+      merge(T, src, dst, lo, mid, hi, before)
       lo = hi
     }
-    let done = from
-    from = to
-    to = done
+    (src, dst) = (dst, src)
     width *= 2
   }
-  if from != a {
-    for i in n {
-      a[i] = from[i]
-    }
+  if src != a {
+    a[0..n] = src[0..n]
   }
 }
 
@@ -130,7 +125,7 @@ export func lower_bound(comptime T: type, xs: []T, x: T, comptime before: (T, T)
 func ascending(a: i32, b: i32) -> bool => a < b
 func descending(a: u32, b: u32) -> bool => a > b
 
-type Try = (rope: i32, to: i32, order: i32)
+type Try = (rope: i32, target: i32, order: i32)
 // By order, then by rope
 func by_order(a: Try, b: Try) -> bool => if a.order != b.order { a.order < b.order } else { a.rope < b.rope }
 // By order alone, so that equal orders keep their places
@@ -139,7 +134,7 @@ func by_order_only(a: Try, b: Try) -> bool => a.order < b.order
 test "numbers sort ascending, and a sorted slice is found in" {
   let scope = mark()
   defer reset(scope)
-  let a = alloc(16) as [*]mut i32
+  let a = alloc_n(i32, 4)
   a[0] = 3
   a[1] = -1
   a[2] = 2
@@ -158,7 +153,7 @@ test "numbers sort ascending, and a sorted slice is found in" {
 test "structs sort by a two-field comparator" {
   let scope = mark()
   defer reset(scope)
-  let t = alloc(3 * sizeof(Try)) as [*]mut Try
+  let t = alloc_n(Try, 3)
   t[0] = Try(2, 7, 3)
   t[1] = Try(0, -1, 2)
   t[2] = Try(1, 4, 3)
@@ -172,7 +167,7 @@ test "more than a run: merged, and stable" {
   let scope = mark()
   defer reset(scope)
   let n: u32 = 100
-  let xs = alloc(n * 4) as [*]mut u32
+  let xs = alloc_n(u32, n)
   for i in n {
     xs[i] = (i * 37) % 101
   }
@@ -181,7 +176,7 @@ test "more than a run: merged, and stable" {
   assert xs[0] == 100
   assert xs[99] == 0
   // Orders 0..9 ten times over: each order's ropes stay in the order they had.
-  let ts = alloc(n * sizeof(Try)) as [*]mut Try
+  let ts = alloc_n(Try, n)
   for i in n {
     ts[i] = Try(i as i32, 0, (9 - i % 10) as i32)
   }
