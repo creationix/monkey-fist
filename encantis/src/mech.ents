@@ -282,9 +282,7 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
 // The square walk (mechanics.js tap): the head moves on until a rope or the edge; a mirror
 // turns it, a spring stops it (bounce). A state (cell and direction) met twice never settles.
 func walk_square(g: *Geo, path: []Pt, s: i32) -> (event: Event, distance: i32) {
-  let d = g.direction(path)
-  let dq = d.q
-  let dr = d.r
+  let (dq, dr) = g.direction(path)
   let p = last(path)
   event = Slide
   distance = 0

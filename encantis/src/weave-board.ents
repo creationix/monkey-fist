@@ -47,14 +47,13 @@ export func new(comptime T: type, x: T) -> *mut T {
 // A table of n elements, each set to v.
 export func table(comptime T: type, n: i32, v: T) -> [*]mut T {
   let p = alloc_n(T, n as u32)
-  for i in n {
-    p[i] = v
-  }
+  p[..n as u32] = v
   return p
 }
 
-// Elements lo..hi (hi not included) of the array at p.
-export func part(p: [*]i32, lo: i32, hi: i32) -> []i32 => p[lo as u32..hi as u32]
+// Elements lo..hi (hi not included) of the array at p. Inline: the builder
+// takes parts in loops everywhere, and each call cost more than the slice.
+export inline func part(p: [*]i32, lo: i32, hi: i32) -> []i32 => p[lo as u32..hi as u32]
 
 export func contains(comptime T: eq, xs: []T, x: T) -> bool {
   for y in xs {

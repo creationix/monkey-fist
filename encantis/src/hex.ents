@@ -125,7 +125,7 @@ export func hex_inside(w: i32, h: i32, p: Pt) -> bool {
 }
 
 // The cell index of p (cell() of the JS). r >> 1 is floor_div(r, 2) for every r, in one
-// instruction: the call to floor_div was 8% of casual play (nothing inlines it).
+// instruction: the call to floor_div, which is not inline, was 8% of casual play.
 export func hex_cell(p: Pt, w: i32) -> i32 => p.r * w + p.q + (p.r >> 1)
 
 // The point of cell c, c >= 0 (point() of the JS).
@@ -149,7 +149,7 @@ export func hex_dir_index(dq: i32, dr: i32) -> i32 {
 // d as a direction index. Traps on anything but 0 to 5, as the JS does (DIRS[d] is undefined).
 func dir(d: i32) -> u32#6 {
   let k = d as u32
-  if k >= 6 { assert false }
+  assert k < 6
   return k
 }
 
@@ -310,16 +310,18 @@ export func slide_to(b: *HexBoard, i: i32) -> i32 {
   return -2 when i < 0 || i >= b.n
   let o = b.offsets[i]  // unchecked: i < n
   return -2 when o < 0
-  let track = b.tracks[i]  // unchecked: i < n
+  return slide(b.tracks[i], b.lengths[i], o, b.occupied)  // unchecked: i < n
+}
+
+// slide_to's walk, for a rope on the board: rope at offset o of track, length long. Inline, for
+// casual play, which calls it for every rope on every turn with the board's tables in locals.
+export inline func slide(track: []i32, length: i32, o: i32, occupied: [*]i32) -> i32 {
   let total = track.len as i32
-  let length = b.lengths[i]
-  let occupied = b.occupied
   let p = o + length
   while p < total && occupied[track.ptr[p]] < 0 {  // unchecked: p < total
     p += 1
   }
-  return -1 when p == total
-  return p - length
+  return if p == total { -1 } else { p - length }
 }
 
 // Puts rope i at offset target (-1 takes it off the board). Also takes a move back.
@@ -602,16 +604,7 @@ export func hex_casual_wins(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, r
       for i in n {
         let o = offsets[i]
         if o >= 0 {
-          // inline: b.slide_to(i), with the board's tables in locals: 10% of the time of casual
-          // play (the compiler inlines no function)
-          let track = tracks[i]
-          let total = track.len as i32
-          let length = lengths[i]
-          let p = o + length
-          while p < total && occupied[track.ptr[p]] < 0 {  // unchecked: p < total
-            p += 1
-          }
-          let t = if p == total { -1 } else { p - length }
+          let t = slide(tracks[i], lengths[i], o, occupied)
           if t == -1 {
             exits.push(i as i32)
           } elif t != o {

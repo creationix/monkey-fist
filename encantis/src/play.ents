@@ -262,15 +262,7 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
           // the way the head came in (from the cell before: k >= len >= 1), and out
           let dq = p.q - prev.q
           let dr = p.r - prev.r
-          let oq: i32
-          let or: i32
-          if g.hex {
-            let d = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
-            oq = d.q
-            or = d.r
-          } else {
-            (oq, or) = turn(m, dq, dr)
-          }
+          let (oq, or) = if g.hex { hex_dir(hex_reflect(hex_dir_index(dq, dr), m)) } else { turn(m, dq, dr) }
           if oq != dq || or != dr {
             used[c] |= 1 | by_hand  // unchecked: inside
           }

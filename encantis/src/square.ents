@@ -173,9 +173,9 @@ export func self_blocked(path: []Pt, w: i32, h: i32, m: *SqMirrors) -> bool {
     return true when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, ahead)
     stamp += 1
     for p in path {
-      let cell = p.r * w + p.q
-      assert cell >= 0 && cell < 2304
-      body_marks[cell as u32#2304] = stamp  // unchecked: asserted
+      let cell = (p.r * w + p.q) as u32
+      assert cell < 2304  // and p.r * w + p.q >= 0: a negative one is above it as a u32
+      body_marks[cell] = stamp
     }
     for c in ahead.items() {
       return true when body_marks[c as u32#2304] == stamp  // unchecked: a cell of the board
@@ -254,17 +254,17 @@ export func sq_board_exn(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> *mut 
 }
 
 // Where rope i would stop if tapped: its new offset, or -1 if it would leave.
-export func slide_to(b: *SqBoard, i: i32) -> i32 {
-  let s = b.seq[i]  // unchecked: a rope
+export func slide_to(b: *SqBoard, i: i32) -> i32 => slide(b.seq[i], b.len[i], b.off[i], b.occ)  // unchecked: a rope
+
+// slide_to's walk: rope at offset o of seq s, l long. Inline, for casual play, which calls it for
+// every rope on every turn with the board's tables in locals.
+inline func slide(s: []i32, l: i32, o: i32, occ: [*]i32) -> i32 {
   let total = s.len as i32
-  let l = b.len[i]
-  let occ = b.occ
-  let p = b.off[i] + l
+  let p = o + l
   while p < total && occ[s.ptr[p]] == -1 {  // unchecked: p < total
     p += 1
   }
-  return -1 when p == total
-  return p - l
+  return if p == total { -1 } else { p - l }
 }
 
 // Puts rope i at offset `target` (-1 takes it off the board). Also takes a move back.
@@ -722,15 +722,7 @@ export func sq_casual_wins(paths: []?[]Pt, w: i32, h: i32, r: *mut Rng, games: i
       for i in n {
         let o = off[i]
         if o >= 0 {
-          // inline: b.slide_to(i), with the board's tables in locals: 20% of the
-          // time of casual play (Encantis has no inline functions)
-          let s = seq[i]
-          let total = s.len as i32
-          let p = o + len[i]
-          while p < total && occ[s.ptr[p]] == -1 {
-            p += 1
-          }
-          let target = if p == total { -1 } else { p - len[i] }
+          let target = slide(seq[i], len[i], o, occ)
           if target < 0 {
             exits.push(i as i32)
           } elif target != o {

@@ -65,14 +65,12 @@ func slot_of(comptime W: int, s: *KeySet(W), h: u32, key: []W) -> u32 {
     return i when at.len == 0
     if at.hash == h && at.len == n {
       let old = s.pool + at.at
-      let same = true
-      for j, w in key {
-        if old[j] != w {  // unchecked: the key kept has key.len words
-          same = false
-          break
+      do differ {
+        for j, w in key {
+          break differ when old[j] != w  // unchecked: the key kept has key.len words
         }
+        return i
       }
-      return i when same
     }
     i = (i + 1) & s.mask
   }
@@ -91,11 +89,11 @@ export func add_key(comptime W: int, s: *mut KeySet(W), key: []W) -> bool {
 // Fills the empty slot i with key.
 func keep(comptime W: int, s: *mut KeySet(W), i: u32, h: u32, key: []W) {
   assert s.count < s.limit
-  assert s.used + key.len <= s.room
-  let dst = s.pool + s.used
-  dst[0..key.len] = key
-  s.slots[i] = Slot(h, s.used, key.len + 1)
-  s.used += key.len
+  let at = s.used
+  assert at + key.len <= s.room
+  s.pool[at..at + key.len] = key
+  s.slots[i] = Slot(h, at, key.len + 1)
+  s.used = at + key.len
   s.count += 1
 }
 
