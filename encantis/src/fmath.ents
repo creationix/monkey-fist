@@ -20,13 +20,15 @@
 // is preserved.
 // ====================================================
 
-// The two 32-bit words of an IEEE 754 double.
-func high(x: f64) -> u32 => (x asbits u64) >> 32
-func low(x: f64) -> u32 => (x asbits u64) to u32
-func of_words(hi: u32, lo: u32) -> f64 => (hi as u64 << 32 | lo) asbits f64
+// The two 32-bit words of an IEEE 754 double. Inline: each is an instruction or two, and pow
+// is too big for the release build to put them in by itself (as calls the module is 855 bytes
+// bigger).
+inline func high(x: f64) -> u32 => (x asbits u64) >> 32
+inline func low(x: f64) -> u32 => (x asbits u64) to u32
+inline func of_words(hi: u32, lo: u32) -> f64 => (hi as u64 << 32 | lo) asbits f64
 
-func with_low(x: f64, lo: u32) -> f64 => of_words(high(x), lo)
-func with_high(x: f64, hi: u32) -> f64 => of_words(hi, low(x))
+inline func with_low(x: f64, lo: u32) -> f64 => of_words(high(x), lo)
+inline func with_high(x: f64, hi: u32) -> f64 => of_words(hi, low(x))
 
 def two53 = 9007199254740992.0
 def huge = 1.0e300

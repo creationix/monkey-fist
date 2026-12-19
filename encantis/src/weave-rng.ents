@@ -42,7 +42,9 @@ export func draws() -> u32 => count
 
 export func trace_at() -> u32 => tracebuf as u32
 
-func note(site: u32, n: i32) {
+// Inline: its two callers are smaller with its body written into them than
+// with a call.
+inline func note(site: u32, n: i32) {
   if tracing {
     if let p = &tracebuf[count] {
       p.* = (site << 24) | ((n as u32) & 0xFFFFFF)

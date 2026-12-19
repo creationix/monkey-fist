@@ -159,8 +159,8 @@ func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]
     }
     let layer = moved_at[i]
     let end = if target < 0 { total } else { target + length }
-    for j in (end - from - length) as u32 {
-      layer = max(layer, released[track[from + length + j as i32]])
+    for c in track[(from + length) as u32..end as u32] {  // unchecked: the cells it passes
+      layer = max(layer, released[c])
     }
     if target >= 0 {
       let owner = occupied_now[track[end]]
@@ -263,6 +263,11 @@ func step_to(c: i32, d: i32) -> i32 => nb[c * 6 + d]  // unchecked: c a cell, d 
 // A cell no rope, mirror or kept gap holds (free()).
 func free(c: i32) -> bool => c >= 0 && occupied[c] < 0 && walls[c] == 0  // unchecked: a cell
 
+// A cell free() and not taken by the shape stamped st, its body or its way out (the JS's free(c)
+// && !seen.has(c) && !forward.has(c)). The hottest test of the builder, so inline, and free()
+// written out in it: a call to free() there made generation 3% slower.
+inline func open_to(c: i32, st: i32) -> bool => c >= 0 && occupied[c] < 0 && walls[c] == 0 && taken[c] != st  // unchecked: a cell
+
 // The cells ahead of `head` going in direction d, to the edge (ray()); none where the way out
 // would pass a cell twice. In the caller's scope.
 func ray(head: i32, d: i32, out: *mut Vec(i32)) -> bool {
@@ -320,8 +325,7 @@ func with_shape(base: *HexBoard, s: *Shape) -> *mut HexBoard {
     occupied_now[c] = n as i32  // unchecked: a cell
     at[c] = j as i32
   }
-  let way = track + body  // the way out, after the body
-  way[0..s.ray.len] = s.ray
+  track[body..body + s.ray.len] = s.ray  // the way out, after the body
   tracks[n] = track[0..body + s.ray.len]
   lengths[n] = body as i32
   offsets[n] = 0
@@ -452,16 +456,13 @@ func shape(want: i32, aim: Aim, must: []i32) -> ?*Shape {
   let n: u32 = 2
   let previous = back
   let tip = second
-  let occ = occupied
-  let wall = walls
   let around = nb
   while (n as i32) < want {
-    // free(c) && !seen && !forward, by hand: the hottest test of the builder (no inliner)
     choices.fixed_clear()
     let straight = false
     for d in 6 {
       let nc = around[tip * 6 + d as i32]  // unchecked: tip a cell
-      if nc >= 0 && occ[nc] < 0 && wall[nc] == 0 && mine[nc] != st {
+      if open_to(nc, st) {
         choices.fixed_push(d as i32)
         if d as i32 == previous {
           straight = true
@@ -519,10 +520,10 @@ func lay_core() -> bool {
     }
     let start = pool.len
     assert start + path.len <= pool.cap  // reserve: the core's own cells
-    for p in path {
-      pool.push(p)
-    }
-    ropes.push(pool.ptr[start..pool.len])
+    let room = pool.ptr + start
+    room[0..path.len] = path
+    pool.len += path.len
+    ropes.push(room[0..path.len])
   }
   if let core = hex_compile(bw, bh, cfg.mirrors, ropes.items()) {
     for i in core.n {
@@ -582,7 +583,6 @@ func knot_attempt(base: *HexBoard) {
       rope_stops.push(no_stops())
       rope_stops.push(no_stops())
       let pair = base.with_shape(a).with_shape(b)  // played by nothing: copied for each replay
-      let found: ?*HexIntent = none
       for k in 2 {
         let id = i + k as i32
         let target = pair.slide_to(id)
@@ -590,19 +590,17 @@ func knot_attempt(base: *HexBoard) {
         let track = pair.tracks[id]  // unchecked: a rope
         stop1[id] = track[target + pair.lengths[id] - 1] ?? -1
         rope_stops.ptr[id] = stop1[id as u32..id as u32 + 1]  // unchecked: id < stops.len
-        found = replay_stops(base.with_shape(a).with_shape(b), area, rope_stops.items(), none)
-        break when found != none
+        if let t = replay_stops(base.with_shape(a).with_shape(b), area, rope_stops.items(), none) {
+          take(t)
+          knots += 1
+          commit(a.ids)
+          commit(b.ids)
+          return
+        }
         rope_stops.ptr[id] = no_stops()  // unchecked: id < stops.len
       }
-      if let t = found {
-        take(t)
-        knots += 1
-        commit(a.ids)
-        commit(b.ids)
-      } else {
-        rope_stops.pop()
-        rope_stops.pop()
-      }
+      rope_stops.pop()
+      rope_stops.pop()
     }
   }
 }
@@ -700,27 +698,25 @@ func try_trap(board: *HexBoard) -> bool {
         gap += 1
       }
       continue when gap < 1 || gap > 3 || gap >= way.len as i32 || occupied[way.ptr[gap]] < 0  // unchecked: gap < len
-      let ok = true
-      for x in way.ptr[0..gap as u32] {  // unchecked: gap < len
-        if kept[x] != 0 {
-          ok = false
+      do open_gap {  // left at once if a cell of the gap is kept for another trap
+        for x in way.ptr[0..gap as u32] {  // unchecked: gap < len
+          break open_gap when kept[x] != 0
         }
-      }
-      continue when !ok
-      let at = cells.len
-      for x in way.ptr[0..gap as u32] {
-        cells.push(x)
-      }
-      let spot = Spot(cell, dir, gap, at)
-      let blocker = occupied[way.ptr[gap]]
-      spots.push(spot)
-      if blocker < board.n {
-        let fatal = board.on_way_out(blocker, cell)
+        let at = cells.len
         for x in way.ptr[0..gap as u32] {
-          fatal = fatal || board.on_way_out(blocker, x)
+          cells.push(x)
         }
-        if fatal {
-          deadly.push(spot)
+        let spot = Spot(cell, dir, gap, at)
+        let blocker = occupied[way.ptr[gap]]
+        spots.push(spot)
+        if blocker < board.n {
+          let fatal = board.on_way_out(blocker, cell)
+          for x in way.ptr[0..gap as u32] {
+            fatal = fatal || board.on_way_out(blocker, x)
+          }
+          if fatal {
+            deadly.push(spot)
+          }
         }
       }
     }

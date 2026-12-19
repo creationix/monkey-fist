@@ -159,15 +159,18 @@ export func floor_div(a: i32, b: i32) -> i32 => if a >= 0 { a / b } else { ~(~a 
 
 // The index of the first x in xs at or after from, or -1.
 export func index_from(comptime T: eq, xs: []T, x: T, from: u32) -> i32 {
-  if let rest = xs[from..] {
-    for i, y in rest {
-      return (from + i) as i32 when y == x
-    }
+  for i, y in xs {
+    return i as i32 when i >= from && y == x
   }
   return -1
 }
 
-export func contains(comptime T: eq, xs: []T, x: T) -> bool => index_from(xs, x, 0) >= 0
+export func contains(comptime T: eq, xs: []T, x: T) -> bool {
+  for y in xs {
+    return true when y == x
+  }
+  return false
+}
 
 // [...new Set(xs)]: the first of each, in order, in a new Vec.
 export func unique(comptime T: eq, xs: []T) -> *mut Vec(T) {

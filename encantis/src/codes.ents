@@ -26,6 +26,7 @@ import "./random" (
   "dec" func dec(comptime S: type, s: S, v: i32, comptime put: (S, u8) -> S) -> S
   "base36" func base36(comptime S: type, s: S, u: u32, upper: bool, comptime put: (S, u8) -> S) -> S
   "collect" func collect(v: *mut Vec(u8), c: u8) -> *mut Vec(u8)
+  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
 )
 import "./fmath" (
   "pow" func pow(x: f64, y: f64) -> f64
@@ -143,18 +144,19 @@ export func parse_code(units: []i32) -> ?*SetOpts {
   let h = digits(ph, 1, 2)
   let count = digits(pcount, 1, 3)
   return none when min < 0 || max < 0 || w < 0 || h < 0 || count < 0
-  let known = false
-  for f in flag_sets {
-    known = eq(flags, f)
-    break when known
+  do known {
+    for f in flag_sets {
+      break known when eq(flags, f)
+    }
+    return none
   }
-  return none when !known || seed.len < 1 || seed.len > 12
+  return none when seed.len < 1 || seed.len > 12
   for c in seed {
     return none when !((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z'))
   }
-  let mirrors = has_byte(flags, 'M')
-  let springs = has_byte(flags, 'S')
-  let colossal = has_byte(flags, 'C')
+  let mirrors = flags.contains('M')
+  let springs = flags.contains('S')
+  let colossal = flags.contains('C')
   let small = if mirrors || springs { 8 } else { 4 }
   let large = if colossal { 48 } else { 24 }
   return none when min < 1 || max > 100 || min > max || w < small || w > large || h < small || h > large || count < 1 || count > 200
@@ -164,13 +166,6 @@ export func parse_code(units: []i32) -> ?*SetOpts {
 
 // The characters a code is trimmed of.
 func is_space(c: i32) -> bool => c == ' ' || c == '\t' || c == '\n' || c == '\r'
-
-func has_byte(t: []u8, b: u8) -> bool {
-  for c in t {
-    return true when c == b
-  }
-  return false
-}
 
 // --- Specifications ---
 
@@ -240,9 +235,10 @@ export func layout_json(comptime S: type, s: S, b: Board, comptime put: (S, u8) 
 // [q,r]
 func pair(comptime S: type, s: S, p: Pt, comptime put: (S, u8) -> S) -> S => s.put('[').dec(p.q, put).put(',').dec(p.r, put).put(']')
 
-// Two FNV-1a hashes at once: of the text, and of 'layout:' and the text.
+// Two FNV-1a hashes at once: of the text, and of 'layout:' and the text. Inline: the sink is
+// called for every byte of the JSON.
 type Two = (plain: u32, prefixed: u32)
-func both(s: Two, c: u8) -> Two => Two(hash_byte(s.plain, c), hash_byte(s.prefixed, c))
+inline func both(s: Two, c: u8) -> Two => Two(hash_byte(s.plain, c), hash_byte(s.prefixed, c))
 
 // The layout key of b: hashString(data).toString(36) + '-' + hashString('layout:' + data).toString(36),
 // the JSON hashed as it is written, both ways at once, with no text built.

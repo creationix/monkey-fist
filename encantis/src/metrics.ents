@@ -90,7 +90,7 @@ type Lists = (at: [*]mut i32, list: [*]mut i32)
 // Where the head of a rope on path goes, the ropes being stamped s (mark_ropes) with owner the
 // rope on each cell (the JS's snapshot, one rope).
 func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
-  let (q: dq, r: dr) = g.direction(path)
+  let (dq, dr) = g.direction(path)
   let p = last(path)
   let distance = 0
   new_walk()
@@ -107,11 +107,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
     return Bounces(distance) when g.spring[c] != 0  // unchecked: on the board
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
-      if g.hex {
-        (q: dq, r: dr) = hex_dir(hex_reflect(hex_dir_index(dq, dr), m))
-      } else {
-        (dq, dr) = turn(m, dq, dr)
-      }
+      (dq, dr) = if g.hex { hex_dir(hex_reflect(hex_dir_index(dq, dr), m)) } else { turn(m, dq, dr) }
     }
   }
   return Loops
@@ -328,14 +324,10 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     let next = arcs.of(a as i32)
     let first = arcs.at[a] as u32
     for e, c in next {
-      let implied = false
-      for x in next {
-        if x != c && reach[x * k + c] != 0 {
-          implied = true
-          break
+      do implied {
+        for x in next {
+          break implied when x != c && reach[x * k + c] != 0
         }
-      }
-      if !implied {
         essential[first + e] = 1
         incoming[c] += 1
       }

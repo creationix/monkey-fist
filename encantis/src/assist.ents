@@ -244,13 +244,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         let kind = g.mirror[at_head]  // unchecked: the head is on the board
         if kind >= 0 {
           note(feature[at_head])  // unchecked: the head is on the board
-          if g.hex {
-            (q: dq, r: dr) = hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6)
-          } elif kind == 0 {
-            (dq, dr) = (-dr, -dq)
-          } else {
-            (dq, dr) = (dr, dq)
-          }
+          (dq, dr) = if g.hex { hex_dir((2 * kind - hex_dir_index(dq, dr) + 6) % 6) } elif kind == 0 { (-dr, -dq) } else { (dr, dq) }
         }
         let next = Pt(head.q + dq, head.r + dr)
         break when !g.inside(next)

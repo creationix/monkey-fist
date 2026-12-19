@@ -173,9 +173,9 @@ export func self_blocked(path: []Pt, w: i32, h: i32, m: *SqMirrors) -> bool {
     return true when !ray_cells(hd.q, hd.r, dx, dy, w, h, m, ahead)
     stamp += 1
     for p in path {
-      let cell = p.r * w + p.q
-      assert cell >= 0 && cell < 2304
-      body_marks[cell as u32#2304] = stamp  // unchecked: asserted
+      let cell = (p.r * w + p.q) as u32
+      assert cell < 2304  // and p.r * w + p.q >= 0: a negative one is above it as a u32
+      body_marks[cell] = stamp
     }
     for c in ahead.items() {
       return true when body_marks[c as u32#2304] == stamp  // unchecked: a cell of the board

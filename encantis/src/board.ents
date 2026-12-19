@@ -44,9 +44,7 @@ type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
 // Every rope still there: a position for ropes.
 export func some_paths(ropes: [][]Pt) -> []?[]Pt {
   let p = alloc_n(?[]Pt, ropes.len)
-  for i, rope in ropes {
-    p[i] = rope
-  }
+  p[0..ropes.len] = ropes
   return p[0..ropes.len]
 }
 
@@ -115,8 +113,8 @@ global stamp: i32 = 0
 export func has_dup(cells: []i32) -> bool {
   stamp += 1
   for c in cells {
-    assert c >= 0 && c < max_area
-    let i = c as u32#max_area  // unchecked: asserted
+    let i = c as u32
+    assert i < max_area  // and c >= 0: a negative c is above it as a u32
     return true when marks[i] == stamp
     marks[i] = stamp
   }

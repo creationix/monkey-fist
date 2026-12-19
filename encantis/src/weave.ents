@@ -1083,10 +1083,14 @@ func core_fits(ropes: [][]Pt) -> bool {
 
 // --- The finished level ----------------------------------------------------------------------------------
 
+// What finished() makes of the woven board.
+enum Finish { Rejected, Kept(knots: i32, traps: i32) }
+
 // Checks and measures the woven board (the last replay must have emptied it):
-// false if it is too sparse or too loose, otherwise the knots and traps it
-// really has. The board is never trimmed or turned: keepBounds is always set.
-func finished() -> (bool, i32, i32) {
+// Rejected if it is too sparse or too loose, otherwise Kept with the knots and
+// traps it really has. The board is never trimmed or turned: keepBounds is
+// always set.
+func finished() -> Finish {
   let scope = mark()
   defer reset(scope)
   let cells = 0
@@ -1102,12 +1106,12 @@ func finished() -> (bool, i32, i32) {
   let filled = cells to f64 / (width * height) to f64
   let share = blocked to f64 / n to f64
   if width <= small_w {
-    return (false, 0, 0) when filled < min_coverage_small
+    return Rejected when filled < min_coverage_small
   } elif filled < min_coverage_slide || share < min_blocked_share {
-    return (false, 0, 0)
+    return Rejected
   }
   // cannot happen; but never hand out a level without its solution
-  return (false, 0, 0) when !plays_out(taps.items())
+  return Rejected when !plays_out(taps.items())
   // Count the knots that really are one (a rope meant to slide that starts in a
   // loop), and the slides open at the start that would leave ropes that can
   // never get out.
@@ -1130,7 +1134,7 @@ func finished() -> (bool, i32, i32) {
       place(id, 0)
     }
   }
-  return (true, tied_up, fatal)
+  return Kept(tied_up, fatal)
 }
 
 // --- Entry point --------------------------------------------------------------------------------------------
@@ -1216,8 +1220,7 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   lay_ropes()
   pack_gaps()
   return none when n < min_ropes || !replay(order.items(), -1)
-  let (ok, tied_up, fatal) = finished()
-  return none when !ok
+  let (tied_up, fatal) = if let Kept(k, t) = finished() { (k, t) } else { return none }
   // The board, as Pt paths, into the room taken for it.
   assert n as u32 <= cells / 2 + 1 && taps.len <= cells + 2 + core_stops as u32
   let used: u32 = 0
@@ -1230,8 +1233,9 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
     rope_room[i] = cell_room[used..used + path.len]
     used += path.len
   }
-  tap_room[..taps.len] = taps.items()
-  woven.* = Woven(rope_room[..n as u32], tap_room[..taps.len], tied_up, fatal)
+  let solution = taps.items()
+  tap_room[..solution.len] = solution
+  woven.* = Woven(rope_room[..n as u32], tap_room[..solution.len], tied_up, fatal)
   return woven
 }
 
