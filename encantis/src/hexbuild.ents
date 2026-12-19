@@ -77,6 +77,7 @@ import "./hex" (
   "hex_compile" func hex_compile(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> ?*mut HexBoard
   "hex_compile_exn" func hex_compile_exn(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> *mut HexBoard
   "slide_to" func slide_to(b: *HexBoard, i: i32) -> i32
+  "slide" func slide(track: []i32, length: i32, o: i32, occupied: [*]i32) -> i32
   "place" func place(b: *mut HexBoard, i: i32, target: i32)
   "dead" func dead(b: *HexBoard) -> bool
 )
@@ -141,17 +142,12 @@ func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]
     return false when i < 0 || i >= n
     let from = b.offsets[i]  // unchecked: i < n
     return false when from < 0
-    // inline: b.slide_to(i), with the tables in locals (most steps tried move nothing)
     let whole = b.tracks[i]  // unchecked: i < n
     let track = whole.ptr  // unchecked: the indices below are on the track
     let total = whole.len as i32
     let length = b.lengths[i]
     let occupied_now = b.occupied
-    let p = from + length
-    while p < total && occupied_now[track[p]] < 0 {
-      p += 1
-    }
-    let target = if p == total { -1 } else { p - length }
+    let target = slide(whole, length, from, occupied_now)  // b.slide_to(i), inline
     return false when target == from
     let expected = stops[i] ?? []  // a rope with no stops given has none
     let k = done[i]  // unchecked: a rope

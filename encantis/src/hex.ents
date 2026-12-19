@@ -310,16 +310,18 @@ export func slide_to(b: *HexBoard, i: i32) -> i32 {
   return -2 when i < 0 || i >= b.n
   let o = b.offsets[i]  // unchecked: i < n
   return -2 when o < 0
-  let track = b.tracks[i]  // unchecked: i < n
+  return slide(b.tracks[i], b.lengths[i], o, b.occupied)  // unchecked: i < n
+}
+
+// slide_to's walk, for a rope on the board: rope at offset o of track, length long. Inline, for
+// casual play, which calls it for every rope on every turn with the board's tables in locals.
+export inline func slide(track: []i32, length: i32, o: i32, occupied: [*]i32) -> i32 {
   let total = track.len as i32
-  let length = b.lengths[i]
-  let occupied = b.occupied
   let p = o + length
   while p < total && occupied[track.ptr[p]] < 0 {  // unchecked: p < total
     p += 1
   }
-  return -1 when p == total
-  return p - length
+  return if p == total { -1 } else { p - length }
 }
 
 // Puts rope i at offset target (-1 takes it off the board). Also takes a move back.
@@ -602,16 +604,7 @@ export func hex_casual_wins(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, r
       for i in n {
         let o = offsets[i]
         if o >= 0 {
-          // inline: b.slide_to(i), with the board's tables in locals: 10% of the time of casual
-          // play (the compiler inlines no function)
-          let track = tracks[i]
-          let total = track.len as i32
-          let length = lengths[i]
-          let p = o + length
-          while p < total && occupied[track.ptr[p]] < 0 {  // unchecked: p < total
-            p += 1
-          }
-          let t = if p == total { -1 } else { p - length }
+          let t = slide(tracks[i], lengths[i], o, occupied)
           if t == -1 {
             exits.push(i as i32)
           } elif t != o {
