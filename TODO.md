@@ -25,10 +25,17 @@ Paused on 2026-12-22. This is the list to pick up from. Remove items as they're 
    (`.github/workflows/native-builds.yml`). The listing is in
    `flutter/store/google-play/`, and the tester and feedback pages are
    `testers/` and `feedback/`.
-3. **Small cleanups.** Several Encantis modules keep their own copy of the same
+3. **Feedback.** Since 2026-12-22 feedback/ and the web game's chapter rating send
+   to Tim's revision inbox (`/_revision/feedback.js`). The old `feedback` table
+   (`read-feedback`, `mark-feedback`, testers/) only holds notes from before; it
+   was empty on main that day, so it can be dropped once Tim agrees. The native
+   apps have no way to send feedback yet: a Send feedback item in their settings
+   could open `feedback/?platform=…` in the browser, or POST to
+   `/_revision/feedback` with channel "store" or "test".
+4. **Small cleanups.** Several Encantis modules keep their own copy of the same
    small table and equality helpers. They could share one in `encantis/src/lib/`
    if the bytes stay the same or shrink.
-4. **Encantis feedback.** Some clearer forms of code were left out of the core
+5. **Encantis feedback.** Some clearer forms of code were left out of the core
    because they compiled larger than the hand-written form. Each was reported to
    the Encantis project with a repro (one is on creationix/encantis#625). When
    a fix lands, try that form again.
