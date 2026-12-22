@@ -92,38 +92,38 @@ def gone = 32767:i32
 export global width: i32 = 0
 export global height: i32 = 0
 export global area: i32 = 0             // width * height; a cell is y * width + x
-export global slope: [*]mut i32 = 0 as [*]mut i32     // per cell: -1 no mirror, 0 '/', 1 '\'
-export global mirrors: *mut Vec(i32) = 0 as *mut Vec(i32)  // the cells with a mirror, in the order they were given
+export global slope: [*]mut i32     // per cell: -1 no mirror, 0 '/', 1 '\'
+export global mirrors: *mut Vec(i32)  // the cells with a mirror, in the order they were given
 
-global seen: [*]mut i32 = 0 as [*]mut i32             // per cell: a stamp, to ask "was this cell passed?"
+global seen: [*]mut i32             // per cell: a stamp, to ask "was this cell passed?"
 global stamp: i32 = 0
 
 // --- The board (SqBoard) ----------------------------------------------------
 
 export global n: i32 = 0                // ropes on the board
 export global left: i32 = 0             // of them, those that have not left
-export global seq: [*]mut []i32 = 0 as [*]mut []i32     // per rope: its track
-export global len: [*]mut i32 = 0 as [*]mut i32       // per rope: its length
-global occ: [*]mut i32 = 0 as [*]mut i32              // per cell: the rope on it, or -1
-global at: [*]mut i32 = 0 as [*]mut i32               // per cell: its index along that rope's track
-global off: [*]mut i32 = 0 as [*]mut i32              // per rope: how far along it has slid, -1 once gone
-global was: [*]mut i32 = 0 as [*]mut i32              // per rope: relax() scratch
-global now: [*]mut i32 = 0 as [*]mut i32              // per rope: relax() scratch
+export global seq: [*]mut []i32     // per rope: its track
+export global len: [*]mut i32       // per rope: its length
+global occ: [*]mut i32              // per cell: the rope on it, or -1
+global at: [*]mut i32               // per cell: its index along that rope's track
+global off: [*]mut i32              // per rope: how far along it has slid, -1 once gone
+global was: [*]mut i32              // per rope: relax() scratch
+global now: [*]mut i32              // per rope: relax() scratch
 
 // --- Intentions, and what the last replay found -------------------------------
 // cost and dep are whatever the last replay left, and a trial is a replay. A
 // replay that fails part-way leaves the cost of a rope that never left as it
 // was. The builder reads them in that state, as the JS does: do not tidy.
 
-export global stops: [*]mut []i32 = 0 as [*]mut []i32   // per rope: the offsets it is meant to stop at, in order
-export global cost: [*]mut i32 = 0 as [*]mut i32      // per rope: its block cost, the layer of the tap that took it off
-export global dep: [*]mut i32 = 0 as [*]mut i32       // per rope: the rope its last wait was for, or -1
-export global taps: *mut Vec(i32) = 0 as *mut Vec(i32)  // the taps the last replay made, in order
+export global stops: [*]mut []i32   // per rope: the offsets it is meant to stop at, in order
+export global cost: [*]mut i32      // per rope: its block cost, the layer of the tap that took it off
+export global dep: [*]mut i32       // per rope: the rope its last wait was for, or -1
+export global taps: *mut Vec(i32)  // the taps the last replay made, in order
 export global cost_sum: i32 = 0         // the block costs of the ropes that left, summed
-global cell_at: [*]mut i32 = 0 as [*]mut i32          // per cell: the layer of the tap that last emptied it, or -1
-global cell_by: [*]mut i32 = 0 as [*]mut i32          // per cell: the rope that tap moved
-global rope_at: [*]mut i32 = 0 as [*]mut i32          // per rope: the layer of its last tap, or -1
-global done: [*]mut i32 = 0 as [*]mut i32             // per rope: how many of its stops it has made
+global cell_at: [*]mut i32          // per cell: the layer of the tap that last emptied it, or -1
+global cell_by: [*]mut i32          // per cell: the rope that tap moved
+global rope_at: [*]mut i32          // per rope: the layer of its last tap, or -1
+global done: [*]mut i32             // per rope: how many of its stops it has made
 
 // An empty w x h board, in the caller's scope. A replay taps each rope once for
 // each of its stops and once to leave: max_taps must cover the most that can be,

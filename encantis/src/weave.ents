@@ -198,11 +198,11 @@ global cover_goal: f64 = 0.0  // cells to fill before the laying stops
 
 // --- The build so far: the locals of the JS weave() ------------------------------
 
-global grid: [*]mut i32 = 0 as [*]mut i32         // the board as the level starts: per cell a rope id, -1, or a mark
-global rest: [*]mut i32 = 0 as [*]mut i32         // per cell: the knot that will come to rest here (it is empty for now), or -1
-global mirror_used: [*]mut i32 = 0 as [*]mut i32  // per cell: 1 once the mirror here lies on some rope's track
+global grid: [*]mut i32         // the board as the level starts: per cell a rope id, -1, or a mark
+global rest: [*]mut i32         // per cell: the knot that will come to rest here (it is empty for now), or -1
+global mirror_used: [*]mut i32  // per cell: 1 once the mirror here lies on some rope's track
 global mirrors_used: i32 = 0
-global order: *mut Vec(i32) = 0 as *mut Vec(i32)     // the ropes in the order the last replay first tapped them
+global order: *mut Vec(i32)     // the ropes in the order the last replay first tapped them
 global total0: i32 = 0              // the total block cost of the board as it stands
 global bend_sum: i32 = 0
 global covered: i32 = 0             // cells under rope
@@ -210,20 +210,20 @@ global knots: i32 = 0
 global traps: i32 = 0
 
 // What survey() found, for one step.
-global ahead: [*]mut []i32 = 0 as [*]mut []i32      // per rope: the empty cells on its way out, along the track
-global blk: [*]mut []i32 = 0 as [*]mut []i32        // per rope: the ropes on its way out
-global lanes: [*]mut *mut Vec(i32) = 0 as [*]mut *mut Vec(i32)  // per cell: the ropes whose way out crosses it (empty cells only)
-global up: [*]mut i32 = 0 as [*]mut i32           // per rope: roughly how long a chain of ropes waits on it
+global ahead: [*]mut []i32      // per rope: the empty cells on its way out, along the track
+global blk: [*]mut []i32        // per rope: the ropes on its way out
+global lanes: [*]mut *mut Vec(i32)  // per cell: the ropes whose way out crosses it (empty cells only)
+global up: [*]mut i32           // per rope: roughly how long a chain of ropes waits on it
 
 // mark_below() stamps the ropes it reaches.
-global waits: [*]mut i32 = 0 as [*]mut i32
+global waits: [*]mut i32
 global stamp: i32 = 0
 
 // The step's choice, copied out of the scope it was tried in (keep).
-global kept: *mut Cand = 0 as *mut Cand
-global kept_path: *mut Vec(i32) = 0 as *mut Vec(i32)
-global kept_rest: *mut Vec(i32) = 0 as *mut Vec(i32)
-global kept_gap: *mut Vec(i32) = 0 as *mut Vec(i32)
+global kept: *mut Cand
+global kept_path: *mut Vec(i32)
+global kept_rest: *mut Vec(i32)
+global kept_gap: *mut Vec(i32)
 
 // The top of the stack whenever only the call's scope is open: commit() checks
 // it, because the track it adds must not be freed by a step or a try.
