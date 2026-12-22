@@ -34,6 +34,9 @@ build step), `flutter/` (the native apps) and `encantis/` (the game's generator 
 rules of play for the web and the apps, compiled to WebAssembly and C, with its
 output tracked in `encantis/dist/` and `encantis/c/`; `encantis/build.sh` builds it).
 
+TODO.md lists the open work and what each old branch holds. Read it first, and
+keep it current.
+
 - The whole repository is served, so the game is at `<url>/web/`, and `<url>/`
   shows README.md. The web app's manifest scope is `web/`, so the installed
   app opens straight to the game.
