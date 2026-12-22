@@ -30,7 +30,7 @@ button:disabled { opacity: .6; cursor: default; }
 </head>
 <body>
 <h1>Send feedback</h1>
-<p>A bug, a level that felt wrong, an idea: anything helps. Only the developer reads it.</p>
+<p>A bug, a level that felt wrong, an idea: anything helps. Tim, who makes Monkey Fist, reads every note.</p>
 <form id="feedback">
   <fieldset>
     <legend>Which version?</legend>
@@ -40,41 +40,43 @@ button:disabled { opacity: .6; cursor: default; }
   </fieldset>
   <div>
     <label class="field" for="words">What happened, or what would you change?</label>
-    <textarea id="words" name="words" required maxlength="4000" placeholder="If something went wrong, say what you were doing, and which level if you know."></textarea>
+    <textarea id="words" name="words" required maxlength="3200" placeholder="If something went wrong, say what you were doing, and which level if you know."></textarea>
   </div>
   <div>
-    <label class="field" for="email">Email <span class="hint">(optional, if you'd like a reply)</span></label>
+    <label class="field" for="email">Email <span class="hint">(optional, if you'd like a reply: it goes with your note to Tim)</span></label>
     <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
   </div>
   <button type="submit">Send</button>
   <p class="note" role="status"></p>
 </form>
-<p><a href="../">Monkey Fist home</a> · <a href="../privacy.md">Privacy</a></p>
+<p><a href="../web/">Play</a> · <a href="../">Monkey Fist home</a> · <a href="../privacy.md">Privacy</a></p>
 
 <script type="module">
-// Sends feedback (_sql/actions/send-feedback.sql); the owner reads it on testers/.
+// Sends the note to Tim's feedback inbox on revision (/_revision/feedback.js), which adds the game,
+// the address, the commit and the channel. The version, the reply address and the browser's
+// description of itself go in the text, a line each.
 // ?platform=android (Play's feedback URL for the closed test), ios or web chooses the version.
 const form = document.getElementById('feedback'), note = form.querySelector('.note'), button = form.querySelector('button');
+const VERSIONS = { android: 'Android', ios: 'iPhone or iPad', web: 'Web' };
 const choose = () => {
   const radio = form.querySelector(`input[name=platform][value="${CSS.escape(new URLSearchParams(location.search).get('platform') || '')}"]`);
   if (radio) radio.checked = true;
 };
 choose();
-let sql = null;
-try { ({ sql } = await import('/_revision/sql.js')); } catch {}
-const failed = () => note.replaceChildren("Couldn't send that. Try again later, or use Contact at the foot of the ",
-  Object.assign(document.createElement('a'), { href: '../', textContent: 'home page' }), '.');
+let feedback = null;
+try { ({ feedback } = await import('/_revision/feedback.js')); } catch {}
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!sql) return failed();
+  if (!feedback) return note.replaceChildren("Couldn't send that. Try again later, or use Contact at the foot of the ",
+    Object.assign(document.createElement('a'), { href: '../', textContent: 'home page' }), '.');
   button.disabled = true; note.textContent = 'Sending…';
-  try {
-    await sql('send-feedback', { platform: form.platform.value, words: form.words.value, email: form.email.value, device: navigator.userAgent.slice(0, 600) });
-    form.reset(); choose();
-    note.textContent = 'Thank you! It’s sent.';
-  } catch (error) {
-    if (error.refused) note.textContent = error.message; else failed();
-  } finally { button.disabled = false; }
+  const email = form.email.value.trim();
+  const text = [form.words.value.trim(), '', 'Version: ' + VERSIONS[form.platform.value],
+    ...(email ? ['Reply to: ' + email] : []), 'Device: ' + navigator.userAgent.slice(0, 300)].join('\n');
+  const sent = await feedback.send(text);
+  if (sent.ok) { form.reset(); choose(); note.textContent = 'Thanks: Tim will see it.'; }
+  else note.textContent = sent.error;
+  button.disabled = false;
 });
 navigator.serviceWorker?.register('/_revision/sw.js', { scope: '/' }).catch(() => {});
 </script>
