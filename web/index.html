@@ -121,6 +121,11 @@
       </div></fieldset>
       <label class="switch"><span><b>High contrast</b><small>Black backgrounds and clearer grid lines.</small></span><input id="oled" type="checkbox" role="switch"></label>
     </div>
+    <h3 class="section">Feedback</h3>
+    <div class="card">
+      <a class="link-button" href="../feedback/?platform=web">Send feedback</a>
+      <p class="settings-hint">A bug, a level that felt wrong, an idea: Tim, who makes Monkey Fist, reads every note.</p>
+    </div>
     <p class="saved">Changes are saved automatically.</p>
     <p class="saved" id="version">Monkey Fist </p>
   </div>
@@ -128,6 +133,11 @@
 <dialog id="result">
   <div class="eyebrow">KNOT CLEARED</div><h2 id="resultTitle">Untangled!</h2><div id="stars" aria-label="Stars earned"></div><p id="resultText"></p><p id="unlocked"></p>
   <button id="next" class="primary">Next level →</button><button id="again">Play again</button><button id="resultLevels" class="quiet">Levels</button>
+  <fieldset id="rating"><legend>How was this chapter?</legend><button value="1">1</button><button value="2">2</button><button value="3">3</button><button value="4">4</button><button value="5">5</button><p id="rateNote" role="status"></p></fieldset>
+</dialog>
+<dialog id="replies">
+  <div class="eyebrow">FROM TIM</div><h2>Tim answered your note</h2><div id="replyList"></div>
+  <form method="dialog"><button class="primary">OK</button></form>
 </dialog>
 <script src="random.js"></script>
 <script src="grid-journey.js"></script>

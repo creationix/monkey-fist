@@ -20,8 +20,10 @@ what you choose to send: an email address to join the beta, or feedback.
   shared or sold. To have it removed, email tim@creationix.com.
 - **Sending feedback.** The feedback page sends what you write, the email address
   you add if you'd like a reply, and your browser's description of itself (such as
-  "Android 16, Chrome"), to help find a problem. Only the developer reads it, and
-  it's never shared or sold.
+  "Android 16, Chrome"), to help find a problem. In the web game, rating a chapter
+  sends the rating, the level's number and its set code. Either goes, with the
+  game's version, to Tim, who makes Monkey Fist, and nobody else reads it. It's
+  never shared or sold, and nothing is sent unless you choose to send it.
 - **Sharing is up to you.** "Copy set link" copies a link to a custom level set to
   your clipboard. Nothing is sent unless you paste it somewhere.
 
@@ -29,4 +31,4 @@ Monkey Fist is suitable for all ages and collects nothing from children.
 
 Questions: tim@creationix.com.
 
-Last updated 3 December 2026.
+Last updated 22 December 2026.

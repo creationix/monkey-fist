@@ -147,15 +147,15 @@ function weave(options) {
       if (attempts < 2) retryTimer = setTimeout(run, 180);
       else local(broken);
     };
+    // Runs only while unsettled: finish clears the one timer that could call it.
     const run = () => {
-      if (settled) return;
       retryTimer = null; attempts++;
       try {
         const url = WORKER + (attempts > 1 ? '?retry=' + Date.now().toString(36) : '');
         const current = worker = new Worker(url);
         current.onmessage = ({ data }) => {
           if (settled || worker !== current) return;
-          if (data?.error) { failed(); return; }
+          // A worker's error comes with no level, so it fails here too.
           if (!Array.isArray(data?.level?.ropes) || !Array.isArray(data.level.plan)) { failed(); return; }
           finish(data.level);
         };
@@ -242,12 +242,12 @@ const allMotions = () => {
   return motions;
 };
 function prepareTraffic(move) {
-  move.visits = new Map(move.route.map((p, index) => [p.q + ',' + p.r, index]));
+  move.visits = new Map(move.route.map((p, index) => [springKey(p), index]));
   move.traffic = [];
   for (const before of allMotions()) {
     if (before.i === move.i) continue;
     for (let index = move.path.length; index < move.route.length; index++) {
-      const p = move.route[index], crossing = before.visits.get(p.q + ',' + p.r);
+      const p = move.route[index], crossing = before.visits.get(springKey(p));
       if (crossing !== undefined) move.traffic.push({ before, clear: crossing + 1, stop: Math.max(0, index - move.path.length) });
     }
   }
@@ -352,7 +352,15 @@ function finish() {
   $('stars').setAttribute('aria-label', stars + ' out of 3 stars' + (crown ? ' and a crown' : ''));
   $('resultText').textContent = G.usedAutoSolve ? 'Auto-solved · 0 stars' : G.taps + (G.taps === 1 ? ' tap' : ' taps') + ' · par ' + G.level.par;
   $('unlocked').textContent = chaptersFor(opts) > previous ? 'Levels ' + (previous * 10 + 1) + '–' + (chaptersFor(opts) * 10) + ' unlocked!' : opts.kind === 'journey' && G.index === 119 ? 'Journey complete. Make a new tangle in Custom.' : '';
+  $('rating').disabled = false; $('rateNote').textContent = 'Sends Tim your rating and this level’s number.';
   $('next').hidden = G.index + 1 >= H.available(opts, chaptersFor(opts)); gameAudio.music?.fadeOut(); $('result').showModal(); syncMusic(); sfx.win(crown ? 4 : stars);
+}
+/** A rating where a chapter ends, one tap, sent to Tim's inbox on revision with the game's address,
+ *  which names the set and the level. */
+async function rate(rating) {
+  $('rating').disabled = true; $('rateNote').textContent = 'Sending…';
+  const sent = await feedback.send('Rated ' + rating + ' of 5\n' + location.href, { rating });
+  $('rating').disabled = sent.ok; $('rateNote').textContent = sent.ok ? 'Thanks: Tim will see it.' : sent.error;
 }
 function update(dt) {
   if (!G.level || $('chooser').open || $('settings').open) return;
@@ -722,11 +730,11 @@ function drawMirrors(activeSprings, dynamic = false) {
 function drawGrid() {
   const v = G.view, s = v.scale;
   if (!v.grid || v.grid.ox !== v.ox || v.grid.oy !== v.oy || v.grid.scale !== s) {
-    const cells = H.cells(G.level), points = new Map(cells.map(p => [p.q + ',' + p.r, screen(p)]));
+    const cells = H.cells(G.level), points = new Map(cells.map(p => [springKey(p), screen(p)]));
     const directions = G.level.grid === 'hex' ? H.DIRS.slice(0, 3) : [[1, 0], [0, 1]];
     const lines = new Path2D(), dots = new Path2D(), radius = Math.max(1.2, s * .035);
     for (const p of cells) {
-      const at = points.get(p.q + ',' + p.r);
+      const at = points.get(springKey(p));
       dots.moveTo(at.x + radius, at.y); dots.arc(at.x, at.y, radius, 0, Math.PI * 2);
       // One half of the directions draws each valid neighbor link exactly once.
       for (const [dq, dr] of directions) {
@@ -927,8 +935,9 @@ $('custom').onclick = () => { const previous = draft.kind === 'custom' ? draft :
 $('chooser').addEventListener('cancel', e => { e.preventDefault(); closeChooser(); });
 $('settings').addEventListener('close', syncMusic);
 $('result').addEventListener('cancel', e => { e.preventDefault(); chooser(); });
-$('restart').onclick = () => start(G.index); $('again').onclick = () => start(G.index); $('next').onclick = () => start(G.index + 1);
+$('restart').onclick = $('again').onclick = () => start(G.index); $('next').onclick = () => start(G.index + 1);
 $('undo').onclick = undo; $('hint').onclick = hint; $('autoSolve').onclick = autoSolve;
+$('rating').querySelectorAll('button').forEach((button, i) => button.onclick = () => rate(i + 1));
 for (const id of ['seed', 'gridChoice', 'mirrors', 'springs', 'colossal']) $(id).onchange = () => settings(id);
 for (const id of ['count', 'minDifficulty', 'maxDifficulty', 'gridWidth', 'gridHeight']) $(id).oninput = () => settings(id);
 $('dice').onclick = () => { const n = new Uint32Array(2); crypto.getRandomValues(n); $('seed').value = (n[0].toString(36) + n[1].toString(36)).slice(0, 10).toUpperCase(); settings(); };
@@ -973,6 +982,16 @@ function resume(level) {
   Object.assign(G, saved.state, { assisted: new Set(saved.state.assisted) });
   notice('Updated. Your progress is kept.'); return true;
 }
+// Feedback goes to Tim's one inbox through revision's feedback.js (the settings link to feedback/,
+// and the rating in #result, which shows only once it loads). Tim's answers to notes sent from this
+// device are shown once, when the game opens.
+let feedback;
+import('/_revision/feedback.js').then(async module => {
+  feedback = module.feedback; document.documentElement.classList.add('feedback');
+  const answers = await feedback.replies();
+  $('replyList').textContent = answers.map(a => '“' + a.asked + '”\n' + a.text).join('\n\n');
+  if (answers.length) { $('replies').showModal(); feedback.heard(answers.map(a => a.id)); }
+}, () => { /* Offline, or not on revision: no rating, and answers wait for the next time. */ });
 // Offline support: revision's worker keeps each version's files, minus these folders.
 const SKIP = 'tests/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
 navigator.serviceWorker?.register('/_revision/sw.js?skip=' + SKIP, { scope: location.pathname.replace(/[^/]*$/, '') }).catch(() => {});

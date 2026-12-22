@@ -43,6 +43,14 @@ Settings; the back arrow on a puzzle opens Levels. In portrait the title and sco
 sit above the board and the actions below it; on wide screens they move to the
 sides so the board keeps the full height.
 
+**Feedback.** Settings links to the feedback page (`../feedback/?platform=web`).
+Where a chapter ends (the result says levels are unlocked, or the Journey is
+complete), the result offers a one-tap rating from 1 to 5, sent with the game's
+address, which names the set and the level. Both go to Tim's one inbox through
+revision's `/_revision/feedback.js`; when the game opens it shows Tim's answers to
+notes sent from this device, once. Without revision (offline, or served elsewhere)
+the rating stays hidden.
+
 ## Custom sets
 
 Open **Levels → Custom** to choose:
