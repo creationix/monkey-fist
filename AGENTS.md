@@ -58,11 +58,13 @@ keep it current.
   shows README.md. The web app's manifest scope is `web/`, so the installed
   app opens straight to the game.
 - `web/encantis` is a symlink to `../encantis`, which revision follows.
-- Deploys come from GitHub: the revision project is linked to the repository, so
-  `git push origin <branch>` deploys it (main is the published game), and a
-  branch deleted on GitHub is deleted on revision, preview and all. Don't push
-  to `revision`. After a push, `node agent.mjs --server https://revision.studio
-  --wait monkey-fist` (or `monkey-fist--<branch>`) waits until it's served.
+- Deploys come from the `revision` remote: `git push revision <branch>` deploys
+  it (main is the published game). Push every branch and tag to both remotes,
+  `revision` and `origin` (GitHub, which has the issues and builds the native
+  apps). The project is also linked to the GitHub repository, so a branch
+  deleted on GitHub is deleted on revision, preview and all. After a push,
+  `node agent.mjs --wait monkey-fist` (or `monkey-fist--<branch>`) waits until
+  it's served.
 - Browser tests (web/README.md) take the game's address in `MF_TEST_URL`: the
   session's branch address, `https://monkey-fist---<branch>.revision.site/web/`,
   which stays the same across agent restarts.
@@ -75,6 +77,6 @@ keep it current.
   keeping the level's progress.
 - Releases: `tools/release.sh X.Y.Z` sets one version for the web game and the
   native apps (`flutter/pubspec.yaml`), commits, tags `vX.Y.Z` and pushes both
-  to GitHub, which deploys them. The web settings show revision's `<meta name="release">` (`v1.0.0`,
+  to `revision`, which deploys them, and to GitHub, which builds the apps. The web settings show revision's `<meta name="release">` (`v1.0.0`,
   `v1.0.0+3` past it, `dev` otherwise). Build numbers are the commit count, in
   CI and locally. Don't edit the version by hand.
