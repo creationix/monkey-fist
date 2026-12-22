@@ -209,34 +209,34 @@ func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]
 
 // --- Builder state (one hex_build at a time; set up again by every call) ---
 
-global gen: *mut Rng = 0 as *mut Rng
-global cfg: *HexCfg = 0 as *HexCfg
+global gen: *mut Rng
+global cfg: *HexCfg
 global bw: i32 = 0                    // the board's columns, rows and cells
 global bh: i32 = 0
 global area: i32 = 0
-global nb: [*]mut i32 = 0 as [*]mut i32             // neighbours: cell c's in direction d at c * 6 + d, -1 off the board
-global occupied: [*]mut i32 = 0 as [*]mut i32       // per cell: the rope laid on it, -1, or 9999 while a knot's first rope is held
-global taken: [*]mut i32 = 0 as [*]mut i32          // per cell: the stamp of the shape whose body or way out holds it (seen and forward)
-global walls: [*]mut u8 = 0 as [*]mut u8           // per cell: 1 where a mirror stands or a trap's gap is kept (tile, or kept)
-global kept: [*]mut u8 = 0 as [*]mut u8            // per cell: 1 in the gap ahead of a trap, which no rope may fill
-global turned_by: [*]mut u8 = 0 as [*]mut u8       // per cell: 1 on a mirror some laid rope's way out turns on
+global nb: [*]mut i32             // neighbours: cell c's in direction d at c * 6 + d, -1 off the board
+global occupied: [*]mut i32       // per cell: the rope laid on it, -1, or 9999 while a knot's first rope is held
+global taken: [*]mut i32          // per cell: the stamp of the shape whose body or way out holds it (seen and forward)
+global walls: [*]mut u8           // per cell: 1 where a mirror stands or a trap's gap is kept (tile, or kept)
+global kept: [*]mut u8            // per cell: 1 in the gap ahead of a trap, which no rope may fill
+global turned_by: [*]mut u8       // per cell: 1 on a mirror some laid rope's way out turns on
 global turned_count: i32 = 0
-global bent: *mut SqMirrors = 0 as *mut SqMirrors       // the mirrors by cell
-global ropes: *mut Vec(?[]Pt) = 0 as *mut Vec(?[]Pt)     // reserve: the ropes laid
-global rope_stops: *mut Vec([]i32) = 0 as *mut Vec([]i32)  // reserve: per rope the head cells it stops at, the candidates' too
-global laid: *mut HexBoard = 0 as *mut HexBoard        // the ropes laid, compiled (in a phase's scope), and whether a rope
+global bent: *mut SqMirrors       // the mirrors by cell
+global ropes: *mut Vec(?[]Pt)     // reserve: the ropes laid
+global rope_stops: *mut Vec([]i32)  // reserve: per rope the head cells it stops at, the candidates' too
+global laid: *mut HexBoard        // the ropes laid, compiled (in a phase's scope), and whether a rope
 global stale: bool = true             // has been laid since
-global stop1: [*]mut i32 = 0 as [*]mut i32          // per rope: the one stop a knot's rope is given (stops[i] is stop1[i..i + 1])
-global pool: *mut Vec(Pt) = 0 as *mut Vec(Pt)         // reserve: the cells of every rope laid for good
-global plan: *mut Vec(i32) = 0 as *mut Vec(i32)        // reserve: the certificate of the board as laid (result.moves)
+global stop1: [*]mut i32          // per rope: the one stop a knot's rope is given (stops[i] is stop1[i..i + 1])
+global pool: *mut Vec(Pt)         // reserve: the cells of every rope laid for good
+global plan: *mut Vec(i32)        // reserve: the certificate of the board as laid (result.moves)
 global plan_cost: i32 = 0             // and its cost (result.cost)
-global best_ids: *mut Vec(i32) = 0 as *mut Vec(i32)    // reserve: the best candidate of a step, its cells
-global best_moves: *mut Vec(i32) = 0 as *mut Vec(i32)  // reserve: and its certificate
+global best_ids: *mut Vec(i32)    // reserve: the best candidate of a step, its cells
+global best_moves: *mut Vec(i32)  // reserve: and its certificate
 global best_cost: i32 = 0
 global stamp: i32 = 0
 global covered: i32 = 0
-global open_cells: [*]mut i32 = 0 as [*]mut i32     // D2: the free cells (free()), in no order, open_n of them,
-global open_at: [*]mut i32 = 0 as [*]mut i32        // and per cell its place in that list, -1 for none
+global open_cells: [*]mut i32     // D2: the free cells (free()), in no order, open_n of them,
+global open_at: [*]mut i32        // and per cell its place in that list, -1 for none
 global open_n: i32 = 0
 global held: i32 = 0                  // how many of them a knot's first rope holds (occupied 9999)
 global knots: i32 = 0
