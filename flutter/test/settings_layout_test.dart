@@ -42,6 +42,24 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('settings-contrast')));
       await tester.pump();
       expect(progress.highContrast, isTrue);
+      // The Feedback section below it fits too: the switch, and the note's dialog.
+      const share = ValueKey('settings-share'), feedback = ValueKey('settings-feedback');
+      await tester.scrollUntilVisible(find.byKey(share), 160, scrollable: find.byType(Scrollable).first);
+      await Scrollable.ensureVisible(tester.element(find.byKey(share)), alignment: 1);
+      await tester.pump();
+      await tester.tap(find.byKey(share));
+      await tester.pump();
+      expect(progress.sharing.choice, isTrue);
+      await Scrollable.ensureVisible(tester.element(find.byKey(feedback)), alignment: .5);
+      await tester.pump();
+      await tester.tap(find.byKey(feedback));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('feedback-text')).hitTestable(), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('feedback-close')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('feedback-close')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('feedback-text')), findsNothing);
       // Back remains pinned and tappable even after scrolling to the bottom.
       expect(
         tester.getRect(find.byTooltip('Back')).top,

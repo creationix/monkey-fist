@@ -1,7 +1,8 @@
 // The game layer of app.js: state, taps and queued motions with shared-path
 // traffic, automatic release, undo, hints, auto-solve, scoring and stars, the
-// camera (fit, rotation, zoom and pan) and hit-testing. Pure Dart: the Flutter
-// widgets only draw what this exposes, forward taps and play the effects it emits.
+// camera (fit, rotation, zoom and pan) and hit-testing, and the play's log for
+// sharing. Pure Dart: the Flutter widgets only draw what this exposes, forward
+// taps and play the effects it emits.
 import 'dart:math' as math;
 
 import '../core/generator.dart';
@@ -9,6 +10,7 @@ import '../core/hex.dart';
 import '../core/mech.dart';
 import '../core/util.dart';
 import 'curve.dart';
+import 'play_log.dart';
 
 /// Sound effects, as in sounds.js. `arg` carries a pitch index or the star count.
 enum Sfx { activate, slide, reflect, spring, pop, bump, thud, blocked, undo, hint, win }
@@ -138,6 +140,11 @@ class GameState {
   double noticeTime = 0;
   void Function(int stars)? onFinish;
 
+  /// What the player did in this play, with times, to share once it's finished
+  /// (play_log.dart). A restart is a new play, with a new log.
+  late PlayLog log;
+  final int Function()? _now;
+
   // ---- view ----
   double width = 360, height = 640;
   double padTop = 80, padBottom = 90, padLeft = 12, padRight = 12;
@@ -146,7 +153,8 @@ class GameState {
   double scale = 30, ox = 0, oy = 0;
   double _cx = 0, _cy = 0, _bw = 0, _bh = 0;
 
-  GameState(this.level, {SfxSink? sfx})
+  /// [now] is the log's clock in milliseconds, for tests.
+  GameState(this.level, {SfxSink? sfx, this._now})
       : geo = level.board.geo(),
         rules = Rules(level.board),
         sfx = sfx ?? ((_, _) {}) {
@@ -160,6 +168,7 @@ class GameState {
   bool get zoomable => fitScale < 56;
 
   void restart() {
+    log = PlayLog(now: _now);
     paths = somePaths(board.ropes);
     plan = List<int>.of(board.plan);
     moves.clear();
@@ -429,8 +438,10 @@ class GameState {
     return m == null || (m.event == evBounce && m.queued == null);
   }
 
-  /// Tap rope i (a player tap unless `automatic`).
-  void tap(int i, {bool automatic = false, bool solveFast = false}) {
+  /// Tap rope i (a player tap unless `automatic`). `how` is how the player
+  /// made it, for the log: 'touch', 'mouse', 'pen', 'keyboard', 'gamepad' or
+  /// 'remote'.
+  void tap(int i, {bool automatic = false, bool solveFast = false, String how = 'touch'}) {
     if (i < 0 || i >= paths.length || paths[i] == null || ended) return;
     var previous = moves[i];
     if (solveFast) {
@@ -444,6 +455,7 @@ class GameState {
       taps++;
       hint = -1;
     }
+    log.tap(i, automatic ? 'auto' : how);
     final path = paths[i]!;
     final mv = rules.tap(paths, i);
     if (mv == null) {
@@ -553,6 +565,7 @@ class GameState {
 
   void undo() {
     if (!canUndo) return;
+    log.undo();
     final s = history.removeLast();
     paths = s.paths;
     plan = s.plan;
@@ -592,6 +605,7 @@ class GameState {
     final w = rules.wander(paths, plan, math.Random().nextInt(1 << 31), steps: 1);
     hint = w.solved == true && w.moves.isNotEmpty ? w.moves[0] : plan[0];
     hintTime = 3;
+    log.hint(hint);
     _focus(hint);
     taps += 1;
     sfx(Sfx.hint, 0);
@@ -628,6 +642,7 @@ class GameState {
     ended = true;
     stars = usedAuto ? 0 : (taps <= par ? 3 : (taps <= par + 2 ? 2 : 1));
     crown = stars == 3 && taps < par;
+    log.finish();
     sfx(Sfx.win, crown ? 4 : stars); // 4: the crown's fanfare
     onFinish?.call(stars);
   }
@@ -1016,18 +1031,18 @@ class GameState {
   }
 
   /// Tap the rope under the cursor, showing the cursor first if it's hidden.
-  void tapSelected() {
+  void tapSelected({String how = 'keyboard'}) {
     if (aimCell == null || !aimShown) {
       steer(0, 0);
     } else if (selected >= 0) {
-      tap(selected);
+      tap(selected, how: how);
     }
   }
 
   /// A player tap at a screen point. Returns the rope tapped, or -1.
-  int pointer(double px, double py) {
+  int pointer(double px, double py, {String how = 'touch'}) {
     final i = pick(px, py);
-    if (i >= 0) tap(i);
+    if (i >= 0) tap(i, how: how);
     return i;
   }
 

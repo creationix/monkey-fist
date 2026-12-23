@@ -8,6 +8,7 @@ import 'ui/audio.dart';
 import 'ui/desktop_window.dart';
 import 'ui/focus_ring.dart';
 import 'ui/home_screen.dart';
+import 'ui/install_channel.dart';
 import 'ui/theme.dart';
 
 Future<void> main() async {
@@ -15,6 +16,9 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
   DesktopWindow.init();
   final progress = await Progress.load();
+  // Where this copy came from decides whether sharing starts on. The app
+  // doesn't wait for the answer: until it comes, this counts as a store copy.
+  installChannel().then(progress.setChannel);
   final audio = SfxPlayer(enabled: progress.sound);
   audio.setSetting(progress.soundLevel);
   audio.music.setSetting(progress.music);

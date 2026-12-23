@@ -71,6 +71,24 @@ void main() {
       expect(restored.sound, isFalse);
     },
   );
+  test('the sharing choice is kept once made, and not before', () async {
+    SharedPreferences.setMockInitialValues({});
+    final p = await Progress.load();
+    expect(p.sharing.choice, isNull);
+    p.save();
+    final saved = (await SharedPreferences.getInstance()).getString('monkey-fist-unified-v1')!;
+    expect((jsonDecode(saved) as Map).containsKey('share'), isFalse);
+    expect((await Progress.load()).sharing.choice, isNull, reason: 'still follows where the app came from');
+    p.sharing.choice = false;
+    p.save();
+    final off = await Progress.load()
+      ..setChannel('test');
+    expect((off.sharing.choice, off.sharing.on), (false, false));
+    off.sharing.choice = true;
+    off.save();
+    final on = await Progress.load();
+    expect((on.sharing.choice, on.sharing.channel, on.sharing.on), (true, 'store', true));
+  });
   test('best scores and chapter unlocks', () {
     final p = Progress.memory();
     expect(p.available, 10);

@@ -1,5 +1,6 @@
 import AVFoundation
 import Flutter
+import StoreKit
 import UIKit
 
 @main
@@ -15,6 +16,48 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "MonkeyFistMusic") {
       MusicChannel.register(with: registrar)
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "MonkeyFistInstall") {
+      InstallChannel.register(with: registrar)
+    }
+  }
+}
+
+/// The `monkey_fist/install` channel (lib/ui/install_channel.dart): where this
+/// copy came from. "test" for a development or ad hoc install, which carries
+/// its provisioning profile, and for TestFlight, whose App Store environment
+/// isn't production. "store" from the App Store, and for any doubt: an older
+/// iOS, or no answer from StoreKit.
+final class InstallChannel: NSObject, FlutterPlugin {
+  static func register(with registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(
+      name: "monkey_fist/install", binaryMessenger: registrar.messenger())
+    registrar.addMethodCallDelegate(InstallChannel(), channel: channel)
+  }
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard call.method == "channel" else {
+      result(FlutterMethodNotImplemented)
+      return
+    }
+    if Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") != nil {
+      result("test")
+      return
+    }
+    guard #available(iOS 16.0, *) else {
+      result("store")
+      return
+    }
+    Task {
+      // `shared` reads what the system already has. Never `refresh()`, which
+      // can ask the person to sign in.
+      var answer = "store"
+      if let shared = try? await AppTransaction.shared, case .verified(let app) = shared,
+        app.environment != .production
+      {
+        answer = "test"
+      }
+      DispatchQueue.main.async { result(answer) }
     }
   }
 }

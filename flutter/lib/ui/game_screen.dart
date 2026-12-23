@@ -2,7 +2,7 @@
 // score above the board and the actions below it in portrait, or down the left
 // and right sides on wide screens; pinch zoom and pan; and the result card.
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
+import 'dart:ui' show ImageFilter, KeyEventDeviceType, PointerDeviceKind;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
@@ -68,13 +68,13 @@ class _GameScreenState extends State<GameScreen>
   late final BoardInput _input = BoardInput(
     size: () => _size,
     zoom: () => (zoom: game?.zoom ?? 1, zoomable: game?.zoomable ?? false),
-    tap: (at) {
+    tap: (at, kind) {
       final g = game;
       if (g == null) return;
       widget.audio.music.activity();
       setState(() {
         g.hideAim();
-        g.pointer(at.dx, at.dy);
+        g.pointer(at.dx, at.dy, how: _pointerHow(kind));
       });
     },
     zoomAt: (factor, at) => setState(() => game?.zoomAt(factor, at.dx, at.dy)),
@@ -143,11 +143,33 @@ class _GameScreenState extends State<GameScreen>
     }
     if (e is KeyDownEvent && _taps.contains(k)) {
       widget.audio.music.activity();
-      setState(g.tapSelected);
+      setState(() => g.tapSelected(how: _keyHow(e)));
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
   }
+
+  /// How a tap on the board was made, for the play's log (play_log.dart).
+  static String _pointerHow(PointerDeviceKind kind) => switch (kind) {
+    PointerDeviceKind.mouse || PointerDeviceKind.trackpad => 'mouse',
+    PointerDeviceKind.stylus || PointerDeviceKind.invertedStylus => 'pen',
+    _ => 'touch',
+  };
+
+  /// The same for a key. Few devices say what they are (Android reports most
+  /// remotes and gamepads as keyboards), so the key decides when the device
+  /// doesn't: only a remote has Select, and only a gamepad has A. A remote
+  /// that sends Enter counts as a keyboard.
+  static String _keyHow(KeyEvent e) => switch (e.deviceType) {
+    KeyEventDeviceType.gamepad || KeyEventDeviceType.joystick => 'gamepad',
+    KeyEventDeviceType.directionalPad || KeyEventDeviceType.hdmi => 'remote',
+    KeyEventDeviceType.keyboard =>
+      e.logicalKey == LogicalKeyboardKey.gameButtonA
+          ? 'gamepad'
+          : e.logicalKey == LogicalKeyboardKey.select
+          ? 'remote'
+          : 'keyboard',
+  };
 
   static final _taps = {
     LogicalKeyboardKey.select,
@@ -253,17 +275,38 @@ class _GameScreenState extends State<GameScreen>
   void _finished(int stars) {
     widget.audio.music.fadeOut();
     final g = game!;
-    final opened = widget.progress.record(index, g.taps, stars, code: code, crown: g.crown);
+    final p = widget.progress;
+    final opened = p.record(index, g.taps, stars, code: code, crown: g.crown);
+    // Tim gets the finished level if sharing is on (the switch in Settings):
+    // which board, each move with its time, and the result.
+    final shared = p.sharing.sendPlay(
+      g.log.id,
+      g.log.json(
+        set: code,
+        level: index + 1,
+        grid: gridVersion,
+        speed: p.speed,
+        art: p.graphics,
+        taps: g.taps,
+        par: g.par,
+        stars: stars,
+        crown: g.crown,
+        auto: g.usedAuto,
+      ),
+    );
+    final play = shared ? g.log.id : null;
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _showResult(stars, opened),
+      (_) => _showResult(stars, opened, play),
     );
   }
 
-  Future<void> _showResult(int stars, int opened) async {
+  /// `play` is the finished play's id if it was shared, for a rating to name.
+  Future<void> _showResult(int stars, int opened, String? play) async {
     if (!mounted || _resultShown) return;
     _resultShown = true;
     final g = game!;
     final p = widget.progress;
+    final level = index + 1;
     final hasNext = index + 1 < p.availableFor(opts);
     final unlocked = opened > 0
         ? 'Levels ${(p.chapters - opened) * 10 + 1}–${p.chapters * 10} unlocked!'
@@ -286,6 +329,15 @@ class _GameScreenState extends State<GameScreen>
               : '${g.taps} ${g.taps == 1 ? 'tap' : 'taps'} · par ${g.par}',
           unlocked: unlocked,
           hasNext: hasNext,
+          // A rating where a chapter ends, as on the web: when levels were
+          // unlocked or the Journey is complete.
+          rate: unlocked.isEmpty
+              ? null
+              : (rating) => p.sharing.sendFeedback(
+                  p.sharing.ratingText(rating, code, level),
+                  rating: rating,
+                  play: play,
+                ),
         ),
       ),
     );
@@ -891,21 +943,49 @@ class _Layout {
 }
 
 /// The web game's result card: an eyebrow, the title, stars, the score, and
-/// full-width actions in order of importance.
-class _ResultCard extends StatelessWidget {
+/// full-width actions in order of importance; then, where a chapter ends, a
+/// rating to send Tim.
+class _ResultCard extends StatefulWidget {
   final int stars;
   final String text, unlocked;
   final bool hasNext, crown;
+
+  /// Sends a rating from 1 to 5: null once it's sent, or what went wrong. The
+  /// card asks for one only when this is given.
+  final Future<String?> Function(int rating)? rate;
   const _ResultCard({
     required this.stars,
     required this.crown,
     required this.text,
     required this.unlocked,
     required this.hasNext,
+    this.rate,
   });
 
   @override
+  State<_ResultCard> createState() => _ResultCardState();
+}
+
+class _ResultCardState extends State<_ResultCard> {
+  /// The card's first action, where focus starts and where it returns once a
+  /// rating is sent.
+  final _main = FocusNode();
+
+  @override
+  void dispose() {
+    _main.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final (stars, crown, text, unlocked, hasNext) = (
+      widget.stars,
+      widget.crown,
+      widget.text,
+      widget.unlocked,
+      widget.hasNext,
+    );
     final scheme = Theme.of(context).colorScheme;
     final wide = Size(double.infinity, 48);
     final shape = RoundedRectangleBorder(
@@ -919,7 +999,8 @@ class _ResultCard extends StatelessWidget {
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 370),
-        child: Padding(
+        // Scrolls when the card is taller than a phone held sideways.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(26, 38, 26, 26),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -982,6 +1063,7 @@ class _ResultCard extends StatelessWidget {
               const SizedBox(height: 14),
               if (hasNext) ...[
                 FilledButton(
+                  focusNode: _main,
                   autofocus: true, // Select on a remote goes on
                   style: FilledButton.styleFrom(
                     minimumSize: wide,
@@ -997,6 +1079,7 @@ class _ResultCard extends StatelessWidget {
                 const SizedBox(height: 12),
               ],
               OutlinedButton(
+                focusNode: hasNext ? null : _main,
                 autofocus: !hasNext,
                 style: OutlinedButton.styleFrom(
                   minimumSize: wide,
@@ -1019,10 +1102,105 @@ class _ResultCard extends StatelessWidget {
                 onPressed: () => Navigator.pop(context, 'levels'),
                 child: const Text('Levels'),
               ),
+              if (widget.rate != null) ...[
+                const SizedBox(height: 14),
+                _Rating(send: widget.rate!, onward: _main),
+              ],
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "How was this chapter?": one tap on 1 to 5 sends Tim the rating, with the
+/// set and the level's number, as the note under the buttons says.
+class _Rating extends StatefulWidget {
+  final Future<String?> Function(int rating) send;
+
+  /// Takes the focus when the buttons are disabled.
+  final FocusNode onward;
+  const _Rating({required this.send, required this.onward});
+
+  @override
+  State<_Rating> createState() => _RatingState();
+}
+
+class _RatingState extends State<_Rating> {
+  bool _enabled = true, _focused = false;
+  String _note = 'Sends Tim your rating and this level’s number.';
+
+  Future<void> _rate(int rating) async {
+    // A disabled button can't keep the focus, and a remote must not lose its
+    // place: it moves on to the card's first action.
+    if (_focused) widget.onward.requestFocus();
+    setState(() {
+      _enabled = false;
+      _note = 'Sending…';
+    });
+    final error = await widget.send(rating);
+    if (!mounted) return;
+    setState(() {
+      // Sent, they stay disabled: one rating a chapter.
+      _enabled = error != null;
+      _note = error ?? 'Thanks: Tim will see it.';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final muted = appMuted(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Divider(height: 1, color: scheme.outlineVariant),
+        const SizedBox(height: 14),
+        Text(
+          'How was this chapter?',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 13, color: muted),
+        ),
+        const SizedBox(height: 8),
+        Focus(
+          // Only watches whether one of the buttons has the focus.
+          canRequestFocus: false,
+          skipTraversal: true,
+          onFocusChange: (focused) => _focused = focused,
+          child: Row(
+            children: [
+              for (var rating = 1; rating <= 5; rating++) ...[
+                if (rating > 1) const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    key: ValueKey('rate-$rating'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 44),
+                      padding: EdgeInsets.zero,
+                      foregroundColor: kText,
+                      side: BorderSide(color: scheme.outlineVariant),
+                      textStyle: const TextStyle(fontSize: 16),
+                    ),
+                    onPressed: _enabled ? () => _rate(rating) : null,
+                    child: Text('$rating'),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            _note,
+            key: const ValueKey('rate-note'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: muted),
+          ),
+        ),
+      ],
     );
   }
 }

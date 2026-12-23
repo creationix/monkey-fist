@@ -20,7 +20,9 @@ class BoardInput {
 
   /// The camera's zoom (1 is Fit), and whether pinching can change it.
   final ({double zoom, bool zoomable}) Function() zoom;
-  final void Function(Offset at) tap;
+
+  /// A tap, and what made it (a finger, a mouse, a pen).
+  final void Function(Offset at, PointerDeviceKind kind) tap;
   final void Function(double factor, Offset focus) zoomAt;
   final void Function(Offset delta) panBy;
   final Duration Function()? now;
@@ -40,7 +42,7 @@ class BoardInput {
     _contacts[id] = _Contact(
       at,
       _now,
-      touch,
+      kind,
       edge:
           touch &&
           (at.dx < e ||
@@ -134,7 +136,7 @@ class BoardInput {
         !(c.edge && held > const Duration(milliseconds: 500)) &&
         c.moved <= (c.touch ? 42 : 7);
     cancel(id);
-    if (accept) tap(c.start);
+    if (accept) tap(c.start, c.kind);
   }
 
   void reset() {
@@ -147,11 +149,13 @@ class BoardInput {
 enum _Mode { tap, pan, pinch, spent }
 
 class _Contact {
-  _Contact(this.start, this.time, this.touch, {required this.edge})
+  _Contact(this.start, this.time, this.kind, {required this.edge})
     : at = start;
   final Offset start;
   final Duration time;
-  final bool touch, edge;
+  final PointerDeviceKind kind;
+  final bool edge;
+  bool get touch => kind == PointerDeviceKind.touch;
   Offset at;
   double moved = 0;
   _Mode mode = _Mode.tap;

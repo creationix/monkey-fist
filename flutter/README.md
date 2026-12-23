@@ -30,6 +30,33 @@ settings screen contains:
 - Movement speed: Slow / Normal / Fast.
 - Art style: Rope / Tiles, including matching mirrors and springs.
 - High contrast: black backgrounds, clearer grid lines and stronger UI outlines.
+- Feedback: **Send feedback**, a note to Tim, and the switch **Share finished
+  levels with Tim, who makes this game.**
+
+## Sharing and feedback
+
+The game plays without the network. The app uses it for two things only, both
+to the game's server, `https://monkey-fist.revision.site`
+(`lib/game/sharing.dart`):
+
+- **Finished levels**, while sharing is on: the set and the level, each move
+  with its time and how it was made (touch, mouse, pen, keyboard, gamepad or
+  remote), the score, and the app's version and platform, under a random id,
+  with no name or account. A copy from an app store sends nothing until the
+  switch in Settings is turned on. A copy installed by hand, from TestFlight,
+  or built for debugging sends until it's turned off, and Levels says so beside
+  Play, with a way to the switch. The app asks where it came from once, at
+  startup (`lib/ui/install_channel.dart`): Android's installing package and
+  iOS's provisioning profile and StoreKit `AppTransaction` answer; the desktop
+  apps count as store copies. A play that can't be sent is lost, and a level
+  restarted or left unfinished is never sent.
+- **Feedback**, when the player sends it: a note from Settings, with the app's
+  version and the device's system version, and a rating from 1 to 5 where a
+  chapter ends, with the set and the level's number. These go to Tim's inbox on
+  revision whatever the switch says.
+
+The rule is revision's: https://revision.studio/usage/telemetry.md. If the app
+starts to send anything more, the words beside the switch must say so.
 
 The board is drawn as on the web: springs fold a rope back over its own drawn
 line while its arrowhead turns around and the spinner spins half a turn; a head
@@ -61,10 +88,13 @@ flutter/
   lib/game/      game logic, pure Dart except progress.dart
     game_state.dart  taps, queued motions, traffic, undo, hints, auto-solve, stars, camera,
                      hit-testing, spring folds, mirror turns and feature fades (as drawn)
+    play_log.dart    one play's moves and times, and its JSON, for sharing
+    sharing.dart     what the app sends and when: finished levels, notes and ratings (dart:io)
     curve.dart       the rope's filleted centerline, shared by the game layer and the painter
     sounds.dart      the sounds.js effects as offline synthesis to WAV
     levels.dart      level generation in an isolate, with a cache and prefetch
-    progress.dart    scores per set, chapter unlocks, Custom options (shared_preferences)
+    progress.dart    scores per set, chapter unlocks, Custom options, settings and the
+                     sharing choice (shared_preferences)
   lib/ui/        Flutter widgets: level list, game screen, CustomPainter, rope art, audio
   test/core/     parity and game-logic tests (`dart test`)
   test/          widget, rendering and storage tests (`flutter test`)

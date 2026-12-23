@@ -57,6 +57,7 @@ void main() {
     await tester.pump();
     expect(find.text('Monkey Fist'), findsOneWidget);
     expect(find.text('Play level 1'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-sharing')), findsNothing);
     Future<void> choose(String group, String value) async {
       final target = find.descendant(
         of: find.byKey(ValueKey('settings-$group')),
@@ -195,6 +196,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Next level →'), findsOneWidget);
     expect(progress.scores[0]?.stars, 3);
+    // Level 1 ends no chapter, so the card asks for no rating.
+    expect(find.text('How was this chapter?'), findsNothing);
     await _shot(tester, 'app-result', GameScreen);
   });
 

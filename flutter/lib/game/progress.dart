@@ -1,8 +1,8 @@
 // Saved progress, as app.js keeps it under its save key: best scores for every
 // set (Journey and each Custom set, by set code), Journey chapter unlocks, the
-// last Custom options and set played, and the settings. Scores belong to
-// generated boards, so they are cleared when gridVersion changes; chapter
-// unlocks are kept.
+// last Custom options and set played, and the settings, with the choice about
+// sharing finished levels. Scores belong to generated boards, so they are
+// cleared when gridVersion changes; chapter unlocks are kept.
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/engine.dart';
+import 'sharing.dart';
 
 class Best {
   final int taps;
@@ -39,10 +40,21 @@ class Progress extends ChangeNotifier {
   String graphics = 'rope';
   String speed = 'normal';
 
-  Progress._(this._prefs);
+  /// What the app sends to the game's server, and whether finished levels are
+  /// shared now. The person's choice is saved here with the settings.
+  final Sharing sharing;
+
+  Progress._(this._prefs) : sharing = Sharing();
 
   /// In-memory progress (tests, or when storage is unavailable).
-  Progress.memory() : _prefs = null;
+  Progress.memory({Sharing? sharing}) : _prefs = null, sharing = sharing ?? Sharing();
+
+  /// Where this copy was installed from, once the platform has answered: the
+  /// Levels screen shows whether finished levels are shared.
+  void setChannel(String channel) {
+    sharing.channel = channel;
+    notifyListeners();
+  }
 
   int get chapters => chaptersFor(journeyCode);
   set chapters(int value) => chapterSets[journeyCode] = value;
@@ -86,6 +98,7 @@ class Progress extends ChangeNotifier {
     this.music = ['off', 'soft', 'full'].contains(music) ? music as String : 'off';
     graphics = j['graphics'] == 'tiles' ? 'tiles' : 'rope';
     speed = ['slow', 'normal', 'fast'].contains(j['speed']) ? j['speed'] as String : 'normal';
+    sharing.choice = const {'on': true, 'off': false}[j['share']];
     final unlocked = j['chapterSets'];
     if (unlocked is Map) {
       for (final e in unlocked.entries) {
@@ -146,6 +159,8 @@ class Progress extends ChangeNotifier {
         'music': music,
         'graphics': graphics,
         'speed': speed,
+        // Left out until they choose, so the default can follow the install.
+        'share': ?switch (sharing.choice) { true => 'on', false => 'off', null => null },
         'code': code,
         if (custom != null) 'custom': setCode(custom!),
         'sets': {
