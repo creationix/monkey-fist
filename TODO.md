@@ -1,6 +1,6 @@
 # Where things stand
 
-Paused on 2026-12-22. This is the list to pick up from. Remove items as they're done.
+Updated on 2026-12-23. This is the list to pick up from. Remove items as they're done.
 
 ## State of main
 
@@ -9,8 +9,11 @@ Paused on 2026-12-22. This is the list to pick up from. Remove items as they're 
   0.9.0 migrations (smaller wasm, the same play: the differential check found no
   differences in 20,000 cases and the Journey is byte for byte the same) and doc updates. No
   release is needed for those alone.
-- On 2026-12-22 the whole web suite passed against the live game: 121 tests,
-  browser tests included (web/README.md says how to run them).
+- Since 2026-12-23 main also has shared levels and the apps' feedback (below),
+  which no release carries yet: the web game has them at once, the apps from
+  the next release.
+- On 2026-12-23 the whole web suite passed against the branch's session: 128
+  tests, browser tests included (web/README.md says how to run them).
 
 ## Open work
 
@@ -25,13 +28,20 @@ Paused on 2026-12-22. This is the list to pick up from. Remove items as they're 
    (`.github/workflows/native-builds.yml`). The listing is in
    `flutter/store/google-play/`, and the tester and feedback pages are
    `testers/` and `feedback/`.
-3. **Feedback.** Since 2026-12-22 feedback/ and the web game's chapter rating send
-   to Tim's revision inbox (`/_revision/feedback.js`). The old `feedback` table
-   (`read-feedback`, `mark-feedback`, testers/) only holds notes from before; it
-   was empty on main that day, so it can be dropped once Tim agrees. The native
-   apps have no way to send feedback yet: a Send feedback item in their settings
-   could open `feedback/?platform=…` in the browser, or POST to
-   `/_revision/feedback` with channel "store" or "test".
+3. **Shared levels and feedback.** Since 2026-12-23 the web game and the apps
+   can send each finished level to the `plays` table, only after someone turns
+   on the switch in Settings (Tim's decision: the game is for every age, so
+   nothing goes without a yes), and the apps have Send feedback and the chapter
+   rating, which go to Tim's revision inbox like the web's. Read the plays with
+   `node agent.mjs --sql monkey-fist plays '{"after": 0}'`. Still open:
+   - Before a store release, Tim answers Play Console's Data safety and Families
+     questions again, and Apple's privacy labels: `flutter/store/google-play/listing.md`
+     says what the apps can send now.
+   - The apps label what they send `store` or `test` by where they were
+     installed from. Only a hand-installed copy has been seen on a device; check
+     a TestFlight build and a Play test track when there is one.
+   - Nothing reads the plays yet: a replay, or a report of where players get
+     stuck, is the point of having them.
 4. **Small cleanups.** Several Encantis modules keep their own copy of the same
    small table and equality helpers. They could share one in `encantis/src/lib/`
    if the bytes stay the same or shrink.
@@ -40,6 +50,9 @@ Paused on 2026-12-22. This is the list to pick up from. Remove items as they're 
    the Encantis project with a repro (one is on creationix/encantis#625). When
    a fix lands, try that form again.
    Clarity counts, not only size.
+6. **Encantis 0.9.1** is out and is the `encantis` on the PATH; the build pins
+   0.9.0 (`encantis/versions`), which is still installed as `encantis-0.9.0`.
+   Moving the pin is Tim's call.
 
 ## Checks for an Encantis change
 
