@@ -200,9 +200,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 16),
                     const Divider(height: 1),
                     const SizedBox(height: 12),
-                    // Shows whether finished levels are shared now, which
-                    // before they choose depends on where the app came from
-                    // (game/sharing.dart), and sets their choice.
+                    // Shows whether finished levels are shared now, off
+                    // until they turn it on (game/sharing.dart), and sets
+                    // their choice.
                     SwitchListTile(
                       key: const ValueKey('settings-share'),
                       contentPadding: EdgeInsets.zero,

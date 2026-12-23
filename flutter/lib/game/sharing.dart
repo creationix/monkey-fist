@@ -1,9 +1,9 @@
 // Everything the app sends over the network, and when it may: each finished
 // level while sharing is on, and the notes and ratings a person sends
-// themselves. The rule for sharing is revision's
-// (https://revision.studio/usage/telemetry.md): a copy from an app store sends
-// nothing until the person turns it on, and any other copy sends until they
-// turn it off. Pure Dart, with dart:io for the requests.
+// themselves. The rule for sharing is revision's for a game that children
+// play (https://revision.studio/usage/telemetry.md): finished levels are sent
+// only after the person says yes, with the switch in Settings, in every copy
+// however it was installed. Pure Dart, with dart:io for the requests.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -45,8 +45,9 @@ Future<Reply> httpPost(Uri url, String json) async {
 
 class Sharing {
   /// 'store' for a copy installed from an app store, 'test' for one installed
-  /// by hand or from TestFlight (install_channel.dart asks at startup). 'store'
-  /// until that's known, so nothing is sent on a guess.
+  /// by hand or from TestFlight (install_channel.dart asks at startup), and
+  /// 'store' until that's known. It only labels what's sent: it doesn't decide
+  /// whether anything is.
   String channel = 'store';
 
   /// The person's choice, from the switch in Settings: null until they make
@@ -69,10 +70,9 @@ class Sharing {
         os = os ?? Platform.operatingSystem,
         osVersion = osVersion ?? Platform.operatingSystemVersion;
 
-  /// Whether to send finished levels now: their choice if they've made one,
-  /// and otherwise only in a copy that didn't come from a store. Asked just
-  /// before each send.
-  bool get on => choice ?? channel == 'test';
+  /// Whether to send finished levels now: only once they've said yes. Asked
+  /// just before each send.
+  bool get on => choice == true;
 
   /// Which build a play came from, such as '1.3.0+412 android'.
   String get build => _cut('$version $os', 64);

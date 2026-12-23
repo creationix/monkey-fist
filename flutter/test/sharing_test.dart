@@ -1,6 +1,6 @@
-// What the app sends, and when it may (lib/game/sharing.dart): the default by
-// where the app came from, the person's choice, a finished level's request, and
-// a note's text and request.
+// What the app sends, and when it may (lib/game/sharing.dart): finished levels
+// only after a yes, however the app was installed, a finished level's request,
+// and a note's text and request.
 import 'dart:convert';
 import 'dart:io';
 
@@ -26,24 +26,30 @@ void main() {
     reply = (status: 200, body: '{"id":"n1"}');
   });
 
-  test('before they choose, sharing is on in a test copy and off in a store copy', () {
-    final s = sharing();
-    expect((s.channel, s.choice, s.on), ('store', null, false), reason: 'a copy that hasn\'t been told is a store copy');
-    s.channel = 'test';
-    expect(s.on, isTrue);
-  });
-
-  test('their choice wins over where the app came from', () {
-    final s = sharing()..choice = true;
-    expect(s.on, isTrue, reason: 'a store copy, turned on');
-    s
-      ..channel = 'test'
-      ..choice = false;
-    expect(s.on, isFalse, reason: 'a test copy, turned off');
+  test('sharing is on only after a yes, in a test copy and a store copy alike', () async {
+    for (final channel in ['store', 'test']) {
+      final s = sharing()..channel = channel;
+      expect((s.choice, s.on), (null, false), reason: '$channel, before they choose');
+      expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: '$channel, before they choose');
+      s.choice = false;
+      expect(s.on, isFalse, reason: '$channel, after a no');
+      expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: '$channel, after a no');
+      await pumpEventQueue();
+      expect(sent, isEmpty);
+      s.choice = true;
+      expect(s.on, isTrue, reason: '$channel, after a yes');
+      expect(s.sendPlay('id-of-a-play', '{}'), isTrue, reason: '$channel, after a yes');
+      await pumpEventQueue();
+      expect(sent.single.$2['channel'], channel, reason: 'where it came from only labels it');
+      sent.clear();
+    }
+    expect(sharing().channel, 'store', reason: 'a copy that hasn\'t been told is a store copy');
   });
 
   test('a finished level goes to submit-play with its id, build, channel and log', () async {
-    final s = sharing()..channel = 'test';
+    final s = sharing()
+      ..channel = 'test'
+      ..choice = true;
     expect(s.sendPlay('0b0e8a52-3a5e-4c58-9d5f-2f6f3c1d7a10', '{"v":1}'), isTrue);
     await pumpEventQueue();
     expect(sent, hasLength(1));
@@ -58,10 +64,8 @@ void main() {
 
   test('nothing is sent while sharing is off, or for a log that is too long', () async {
     final s = sharing();
-    expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: 'a store copy, not chosen');
-    s
-      ..channel = 'test'
-      ..choice = false;
+    expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: 'not chosen');
+    s.choice = false;
     expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: 'turned off');
     s.choice = true;
     expect(s.sendPlay('id-of-a-play', 'x' * 30001), isFalse, reason: 'too long');
@@ -74,10 +78,10 @@ void main() {
   });
 
   test('a send that fails is lost without a word', () async {
-    final s = sharing(post: (_, _) => throw const SocketException('offline'))..channel = 'test';
+    final s = sharing(post: (_, _) => throw const SocketException('offline'))..choice = true;
     expect(s.sendPlay('id-of-a-play', '{}'), isTrue);
     await pumpEventQueue();
-    final late = sharing(post: (_, _) => Future.error(const SocketException('offline')))..channel = 'test';
+    final late = sharing(post: (_, _) => Future.error(const SocketException('offline')))..choice = true;
     expect(late.sendPlay('id-of-a-play', '{}'), isTrue);
     await pumpEventQueue();
   });

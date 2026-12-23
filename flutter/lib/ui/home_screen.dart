@@ -325,10 +325,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
-  /// Said beside Play whenever finished levels are shared, which in a copy
-  /// that didn't come from a store is before the person has chosen. All of it
-  /// opens Settings, where the switch is: one target for a finger, and one
-  /// stop for a keyboard or a TV remote.
+  /// Said beside Play while finished levels are shared, which is only after
+  /// the person has turned the switch on. All of it opens Settings, where the
+  /// switch is: one target for a finger, and one stop for a keyboard or a TV
+  /// remote.
   Widget _sharingNote() => Semantics(
     button: true,
     child: InkWell(

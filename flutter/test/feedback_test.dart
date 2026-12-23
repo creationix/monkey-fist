@@ -82,35 +82,28 @@ Future<void> _show(WidgetTester tester, Key key) async {
 Rect _focused() => FocusManager.instance.primaryFocus!.rect;
 
 void main() {
-  testWidgets('the switch shows whether sharing is on now, and sets the choice', (tester) async {
-    final progress = Progress.memory()..setChannel('test');
-    await _openSettings(tester, progress);
-    await _show(tester, _share);
-    expect(find.text('FEEDBACK'), findsOneWidget);
-    expect(find.text('Share finished levels with Tim, who makes this game.'), findsOneWidget);
-    expect(
-      find.text('Sends the level, your moves and their timing, the score and the app’s version, with no name or account.'),
-      findsOneWidget,
-    );
+  testWidgets('the switch is off until they turn it on, however the app was installed', (tester) async {
     bool shown() => tester.widget<SwitchListTile>(find.byKey(_share)).value;
-    expect((shown(), progress.sharing.choice), (true, null), reason: 'on in a test copy, before any choice');
-    await _shot(tester, 'feedback-settings');
-    await tester.tap(find.byKey(_share));
-    await tester.pump();
-    expect((shown(), progress.sharing.choice, progress.sharing.on), (false, false, false));
-    await tester.tap(find.byKey(_share));
-    await tester.pump();
-    expect((shown(), progress.sharing.choice), (true, true));
-    await tester.pumpWidget(const SizedBox());
-
-    final store = Progress.memory();
-    await _openSettings(tester, store);
-    await _show(tester, _share);
-    expect(shown(), isFalse, reason: 'off in a store copy, before any choice');
-    await tester.tap(find.byKey(_share));
-    await tester.pump();
-    expect((shown(), store.sharing.choice, store.sharing.on), (true, true, true));
-    await tester.pumpWidget(const SizedBox());
+    for (final channel in ['test', 'store']) {
+      final progress = Progress.memory()..setChannel(channel);
+      await _openSettings(tester, progress);
+      await _show(tester, _share);
+      expect(find.text('FEEDBACK'), findsOneWidget);
+      expect(find.text('Share finished levels with Tim, who makes this game.'), findsOneWidget);
+      expect(
+        find.text('Sends the level, your moves and their timing, the score and the app’s version, with no name or account.'),
+        findsOneWidget,
+      );
+      expect((shown(), progress.sharing.choice, progress.sharing.on), (false, null, false), reason: '$channel, before any choice');
+      await tester.tap(find.byKey(_share));
+      await tester.pump();
+      expect((shown(), progress.sharing.choice, progress.sharing.on), (true, true, true), reason: '$channel, after a yes');
+      await _shot(tester, 'feedback-settings');
+      await tester.tap(find.byKey(_share));
+      await tester.pump();
+      expect((shown(), progress.sharing.choice, progress.sharing.on), (false, false, false), reason: '$channel, after a no');
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('Send feedback sends the note with the versions, and says so', (tester) async {
@@ -251,10 +244,15 @@ void main() {
     );
     await tester.pump();
     final note = find.byKey(const ValueKey('home-sharing'));
-    expect(note, findsNothing, reason: 'a store copy shares nothing until it is turned on');
+    expect(note, findsNothing, reason: 'nothing is shared until it is turned on');
 
-    // The platform's answer arrives after the first frame.
+    // A copy installed by hand says nothing either: only a yes turns it on.
     progress.setChannel('test');
+    progress.save();
+    await tester.pump();
+    expect(note, findsNothing);
+    progress.sharing.choice = true;
+    progress.save();
     await tester.pump();
     expect(note, findsOneWidget);
     expect(
@@ -276,14 +274,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(progress.sharing.on, isFalse);
+    expect((progress.sharing.choice, progress.sharing.on), (false, false));
     expect(note, findsNothing, reason: 'turned off');
-
-    // Turned on by choice, it still says so.
-    progress.sharing.choice = true;
-    progress.save();
-    await tester.pump();
-    expect(note, findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -333,7 +325,12 @@ void main() {
 
   testWidgets('where a chapter ends, the finished level is shared and a rating names it', (tester) async {
     final server = _Server();
-    final game = await finishLevel10(tester, Progress.memory(sharing: server.sharing)..setChannel('test'));
+    final game = await finishLevel10(
+      tester,
+      Progress.memory(sharing: server.sharing)
+        ..setChannel('test')
+        ..sharing.choice = true,
+    );
 
     // The finished level went first, as sharing is on.
     final (path, play) = server.sent.single;
@@ -386,9 +383,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('with sharing off nothing is shared, and a rating names no play', (tester) async {
+  testWidgets('before a yes nothing is shared, in a test copy too, and a rating names no play', (tester) async {
     final server = _Server();
-    await finishLevel10(tester, Progress.memory(sharing: server.sharing));
+    await finishLevel10(tester, Progress.memory(sharing: server.sharing)..setChannel('test'));
     expect(server.sent, isEmpty);
     await tester.ensureVisible(find.byKey(const ValueKey('rate-5')));
     await tester.tap(find.byKey(const ValueKey('rate-5')));
@@ -397,7 +394,7 @@ void main() {
     expect(server.sent.single.$2, {
       'text': 'Rated 5 of 5\nSet J3-MONKEYFIST, level 10\nVersion: Android app 1.3.0+412',
       'rating': 5,
-      'channel': 'store',
+      'channel': 'test',
     });
     server.answer(200, '{"id":"n3"}');
     await tester.pump();

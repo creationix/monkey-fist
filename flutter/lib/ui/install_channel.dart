@@ -1,8 +1,10 @@
-// Where this copy of the app came from, which decides whether sharing starts
-// on (game/sharing.dart): 'store' from an app store, 'test' installed by hand
-// or from TestFlight. Native code answers on Android (MainActivity.kt, the
-// installing package) and iOS (AppDelegate.swift, the provisioning profile and
-// StoreKit's AppTransaction). When in doubt, 'store'.
+// Where this copy of the app came from: 'store' from an app store, 'test'
+// installed by hand or from TestFlight. It goes with each finished level and
+// each note as their `channel` (game/sharing.dart), so Tim can tell testers'
+// from players'; it doesn't decide whether anything is sent. Native code
+// answers on Android (MainActivity.kt, the installing package) and iOS
+// (AppDelegate.swift, the provisioning profile and StoreKit's AppTransaction).
+// When in doubt, 'store'.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 

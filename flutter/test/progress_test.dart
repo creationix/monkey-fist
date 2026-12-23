@@ -78,7 +78,9 @@ void main() {
     p.save();
     final saved = (await SharedPreferences.getInstance()).getString('monkey-fist-unified-v1')!;
     expect((jsonDecode(saved) as Map).containsKey('share'), isFalse);
-    expect((await Progress.load()).sharing.choice, isNull, reason: 'still follows where the app came from');
+    final unasked = await Progress.load()
+      ..setChannel('test');
+    expect((unasked.sharing.choice, unasked.sharing.on), (null, false), reason: 'off until a yes, in a test copy too');
     p.sharing.choice = false;
     p.save();
     final off = await Progress.load()

@@ -42,18 +42,20 @@ to the game's server, `https://monkey-fist.revision.site`
 - **Finished levels**, while sharing is on: the set and the level, each move
   with its time and how it was made (touch, mouse, pen, keyboard, gamepad or
   remote), the score, and the app's version and platform, under a random id,
-  with no name or account. A copy from an app store sends nothing until the
-  switch in Settings is turned on. A copy installed by hand, from TestFlight,
-  or built for debugging sends until it's turned off, and Levels says so beside
-  Play, with a way to the switch. The app asks where it came from once, at
-  startup (`lib/ui/install_channel.dart`): Android's installing package and
-  iOS's provisioning profile and StoreKit `AppTransaction` answer; the desktop
-  apps count as store copies. A play that can't be sent is lost, and a level
-  restarted or left unfinished is never sent.
+  with no name or account. Nothing is sent until the player turns the switch
+  on in Settings, in any copy, however it was installed: children play the
+  game, so sharing starts only after a yes. While it's on, Levels says so
+  beside Play, with a way to the switch. Each play is labelled `store` or
+  `test` (a copy installed by hand, from TestFlight, or built for debugging),
+  which the app asks once, at startup (`lib/ui/install_channel.dart`):
+  Android's installing package and iOS's provisioning profile and StoreKit
+  `AppTransaction` answer; the desktop apps count as store copies. The label
+  doesn't change when anything is sent. A play that can't be sent is lost, and
+  a level restarted or left unfinished is never sent.
 - **Feedback**, when the player sends it: a note from Settings, with the app's
   version and the device's system version, and a rating from 1 to 5 where a
-  chapter ends, with the set and the level's number. These go to Tim's inbox on
-  revision whatever the switch says.
+  chapter ends, with the set and the level's number, and the same label. These
+  go to Tim's inbox on revision whatever the switch says.
 
 The rule is revision's: https://revision.studio/usage/telemetry.md. If the app
 starts to send anything more, the words beside the switch must say so.

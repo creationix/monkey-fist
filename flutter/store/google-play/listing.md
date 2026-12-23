@@ -70,8 +70,9 @@ same for everyone, and Custom sets have no end.
   (`flutter/README.md`, Sharing and feedback), over HTTPS, with no name, account
   or advertising id, and to nobody else:
   - finished levels, only after the player turns on "Share finished levels" in
-    Settings (off in a copy from Google Play until then): the level, the moves
-    and their timing, the score, and the app's version and platform;
+    Settings (off until then in every copy, however it was installed): the
+    level, the moves and their timing, the score, and the app's version and
+    platform;
   - feedback the player writes and sends: the note, or a rating with the
     level's number, with the app's version and the device's system version.
 
