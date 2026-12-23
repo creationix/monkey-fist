@@ -316,13 +316,42 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      SettingsButton(
-        onPressed: () async {
-          await openSettings(context, widget.progress, widget.audio);
-          if (mounted) setState(() {});
-        },
-      ),
+      SettingsButton(onPressed: _settings),
     ],
+  );
+
+  Future<void> _settings() async {
+    await openSettings(context, widget.progress, widget.audio);
+    if (mounted) setState(() {});
+  }
+
+  /// Said beside Play while finished levels are shared, which is only after
+  /// the person has turned the switch on. All of it opens Settings, where the
+  /// switch is: one target for a finger, and one stop for a keyboard or a TV
+  /// remote.
+  Widget _sharingNote() => Semantics(
+    button: true,
+    child: InkWell(
+      key: const ValueKey('home-sharing'),
+      borderRadius: BorderRadius.circular(8),
+      onTap: _settings,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text.rich(
+          const TextSpan(
+            children: [
+              TextSpan(text: 'Finished levels are shared with Tim, who makes this game. Change this in '),
+              TextSpan(
+                text: 'Settings',
+                style: TextStyle(color: kAccent, decoration: TextDecoration.underline, decorationColor: kAccent),
+              ),
+              TextSpan(text: '.'),
+            ],
+          ),
+          style: TextStyle(fontSize: 12, height: 1.5, color: appMuted(context)),
+        ),
+      ),
+    ),
   );
 
   /// Journey or Custom, as two toggle buttons.
@@ -413,6 +442,10 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: const Icon(Icons.play_arrow_rounded),
         label: Text('${resuming ? 'Continue' : 'Play'} level ${target + 1}'),
       ),
+      if (widget.progress.sharing.on) ...[
+        const SizedBox(height: 6),
+        _sharingNote(),
+      ],
       if (!o.journey) ...[
         const SizedBox(height: 18),
         Container(

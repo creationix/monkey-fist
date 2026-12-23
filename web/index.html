@@ -88,6 +88,7 @@
       </div>
       <p id="unlockRule" class="rules"></p>
       <div class="hero-actions"><button id="play" class="primary"><svg aria-hidden="true"><use href="#i-play"/></svg><span id="playLabel">Play level 1</span></button><button id="share" class="quiet">Copy set link</button></div>
+      <p id="sharingNote" class="settings-hint" hidden>Finished levels are shared with Tim, who makes this game. <button id="sharingSettings" class="link">Change this in Settings.</button></p>
     </section>
     <div id="grid" aria-label="Levels"></div>
     <footer class="menu-footer"><p>Tap to slide. Mirrors turn. Springs reverse.</p><p>Enjoying it? <a href="../#get">Get the app</a> to support Monkey Fist.</p></footer>
@@ -125,6 +126,7 @@
     <div class="card">
       <a class="link-button" href="../feedback/?platform=web">Send feedback</a>
       <p class="settings-hint">A bug, a level that felt wrong, an idea: Tim, who makes Monkey Fist, reads every note.</p>
+      <label class="switch sharing"><span><b>Share finished levels with Tim, who makes this game.</b><small>Sends the level, your moves and their timing, the score and the game's version, with no name or account.</small></span><input id="sharing" type="checkbox" role="switch"></label>
     </div>
     <p class="saved">Changes are saved automatically.</p>
     <p class="saved" id="version">Monkey Fist </p>

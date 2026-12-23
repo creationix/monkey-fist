@@ -9,6 +9,7 @@ void main() {
   const touch = PointerDeviceKind.touch;
   late Duration clock;
   late List<Offset> taps;
+  late List<PointerDeviceKind> kinds;
   late List<double> zooms;
   late BoardInput input;
   late double zoom;
@@ -16,12 +17,16 @@ void main() {
   setUp(() {
     clock = Duration.zero;
     taps = [];
+    kinds = [];
     zooms = [];
     zoom = 1;
     input = BoardInput(
       size: () => const Size(400, 800),
       zoom: () => (zoom: zoom, zoomable: true),
-      tap: taps.add,
+      tap: (at, kind) {
+        taps.add(at);
+        kinds.add(kind);
+      },
       zoomAt: (factor, at) => zooms.add(factor),
       panBy: (d) {},
       now: () => clock,
@@ -88,6 +93,16 @@ void main() {
     }
     input.up(1, const Offset(200, 490));
     expect(taps, isEmpty);
+  });
+
+  test('a tap says what made it, for the play\'s log', () {
+    input.down(1, const Offset(200, 400), touch);
+    input.up(1, const Offset(200, 400));
+    input.down(2, const Offset(100, 300), PointerDeviceKind.mouse);
+    input.up(2, const Offset(100, 300));
+    input.down(3, const Offset(120, 300), PointerDeviceKind.stylus);
+    input.up(3, const Offset(120, 300));
+    expect(kinds, [touch, PointerDeviceKind.mouse, PointerDeviceKind.stylus]);
   });
 
   test('a long press is not a tap', () {

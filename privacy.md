@@ -1,18 +1,30 @@
 # Monkey Fist privacy policy
 
-Monkey Fist doesn't collect, store or share any information about you, except
-what you choose to send: an email address to join the beta, or feedback.
+Monkey Fist doesn't collect, store or share any information about who you are.
+It sends only what you choose to send: finished levels, with no name or account,
+if you turn that on in Settings; an email address to join the beta; or feedback.
 
-- **No accounts, no tracking, no ads.** The game has no sign-in, no analytics, no
-  advertising and no third-party services.
+- **No accounts, no tracking, no ads.** The game has no sign-in, no advertising
+  and no third-party services, and nothing it sends says who you are.
 - **Your progress stays on your device.** Scores, unlocked chapters and settings
   are saved only on the device you play on: in the browser's storage for the web
   game, and in the app's own storage for the Android, iPhone, iPad, Mac and
   Windows apps. Uninstalling the app, or clearing the site's data, removes them.
-- **The apps don't use the network.** Every level is generated on the device. The
-  web game is downloaded from monkey-fist.creationix.com like any web page, and
-  then works offline; the server sees the requests any website sees, and keeps
-  nothing about you.
+- **The game works without the network.** Every level is generated on the device,
+  and the apps use the network only to send what's listed here. The web game is
+  downloaded from monkey-fist.creationix.com like any web page, and then works
+  offline; the server sees the requests any website sees, and keeps nothing
+  about you.
+- **Sharing finished levels.** Nothing is sent unless you turn on "Share finished
+  levels with Tim" in Settings, in the web game or in an app. While it's on, each
+  level you finish goes to Tim, who makes Monkey Fist, to find levels that are
+  too hard, too easy or broken. It sends which level it was, each move and when you made it, whether
+  it was by touch, mouse, keyboard or remote, the score, your movement speed and
+  art style, and the game's version. It sends no name, no account and nothing
+  that identifies you or your device, and each level gets a new random id, so
+  levels can't be tied to each other or to you. The same switch turns it off
+  again. Shared levels are kept for at most 180 days, and are never shared or
+  sold.
 - **Joining the beta.** If you ask to test the iPhone, iPad or Android app before
   it's in the stores, the form on the home page sends your email address to the
   site's server. Only the developer can read it, and it's used only to add you to
@@ -27,8 +39,9 @@ what you choose to send: an email address to join the beta, or feedback.
 - **Sharing is up to you.** "Copy set link" copies a link to a custom level set to
   your clipboard. Nothing is sent unless you paste it somewhere.
 
-Monkey Fist is suitable for all ages and collects nothing from children.
+Monkey Fist is suitable for all ages. It sends nothing unless someone turns
+sharing on or sends feedback, and never anything that says who is playing.
 
 Questions: tim@creationix.com.
 
-Last updated 22 December 2026.
+Last updated 23 December 2026.

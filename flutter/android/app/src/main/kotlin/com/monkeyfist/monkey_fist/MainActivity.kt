@@ -6,6 +6,7 @@ import io.flutter.plugin.common.MethodChannel
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.os.Build
 import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
@@ -15,6 +16,10 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "monkey_fist/install")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "channel") result.success(installChannel()) else result.notImplemented()
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "monkey_fist/music")
             .setMethodCallHandler { call, result ->
                 try {
@@ -67,6 +72,27 @@ class MainActivity : FlutterActivity() {
                 }
             }
     }
+
+    // Where this copy came from (lib/ui/install_channel.dart): "test" when it was
+    // installed by hand, which adb and an APK opened on the device both show as no
+    // installer or the system's package installer. Google Play (its test tracks
+    // included) and every other store are "store", and so is any doubt.
+    private fun installChannel(): String = try {
+        val installer = installerPackage()
+        if (installer == null ||
+            installer == "com.google.android.packageinstaller" ||
+            installer == "com.android.packageinstaller") "test" else "store"
+    } catch (_: Exception) {
+        "store"
+    }
+
+    @Suppress("DEPRECATION")
+    private fun installerPackage(): String? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            packageManager.getInstallSourceInfo(packageName).installingPackageName
+        } else {
+            packageManager.getInstallerPackageName(packageName)
+        }
 
     private fun stopMusic(id: Int? = null) {
         val previous = music ?: return

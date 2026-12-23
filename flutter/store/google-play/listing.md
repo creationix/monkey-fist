@@ -60,12 +60,24 @@ same for everyone, and Custom sets have no end.
   sharing location, digital purchases). Expect Everyone / PEGI 3.
 - **Target audience:** every age group, children under 13 included (Tim's
   decision, 2 Dec 2026): the game is for everyone. That brings Google's Families
-  policy, which the app meets: no ads, no data collected, no third-party
-  services, no links out of the app except the set link a player copies. Answer
-  the Families questions in that light; joining "Teacher Approved" is optional.
-- **Data safety:** "Does your app collect or share any of the required user data
-  types?" No. Progress and settings are stored on the device and never leave it,
-  which isn't collection. Then no data types to declare.
+  policy. The app has no ads, no third-party services, and no links out of the
+  app except the set link a player copies. It's no longer true that it collects
+  no data (see Data safety, next), so the Families answers given on that basis
+  need checking again; joining "Teacher Approved" is optional.
+- **Data safety:** to be answered again. The answer was No to "Does your app
+  collect or share any of the required user data types?", when nothing left the
+  device. The app can now send two things to the game's own server
+  (`flutter/README.md`, Sharing and feedback), over HTTPS, with no name, account
+  or advertising id, and to nobody else:
+  - finished levels, only after the player turns on "Share finished levels" in
+    Settings (off until then in every copy, however it was installed): the
+    level, the moves and their timing, the score, and the app's version and
+    platform;
+  - feedback the player writes and sends: the note, or a rating with the
+    level's number, with the app's version and the device's system version.
+
+  Saved progress stays on the device. Which of the form's data types these are
+  is Tim's to decide; it isn't decided here.
 - **Government apps, financial features, health, news:** No to each.
 
 ## Closed testing (the 14-day test before production)

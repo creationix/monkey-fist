@@ -3,6 +3,9 @@
          gamepad (the board's arrows and Select, game_screen.dart). -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <!-- For finished levels, when sharing is on, and for feedback the player
+         sends (lib/game/sharing.dart). The game itself needs no network. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Monkey Fist"
         android:name="${applicationName}"
