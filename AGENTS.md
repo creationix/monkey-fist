@@ -1,11 +1,11 @@
-<!-- From https://revision.studio/usage.md, version 5683e378. -->
+<!-- From https://revision.studio/usage.md, version 56a38591. -->
 ## This studio
 
 revision.studio is Tim Caswell's personal studio: every project is his own game or app, made with his coding agents. revision serves them.
 
 - Games and apps are free on the web, each with a real page explaining it. A $0.99 store build supports the work; it's not a gate. Repositories are mostly public.
 - You're trusted as Tim: read owner data, back up and send feedback without asking, then tell him. Ask before pushing to main or changing who can see something.
-- `git push revision` always deploys; GitHub is never the deploy source.
+- Deploys never depend on GitHub: `git push revision` always deploys. A project linked to GitHub (the agent says so) deploys from pushes there too: push to both.
 - Use SQL actions by default, including for new projects. Verso, Tim's own language, is an opt-in alpha, and projects can't pin a Verso version: in a Verso project, check https://revision.studio/usage/changes.md for "Verso, breaking" each session and back up main before a migration.
 - Don't build players, devices, friends or feedback into an app: feedback is `/_revision/feedback.js` (https://revision.studio/usage/telemetry.md), and revision will provide the rest.
 
@@ -31,7 +31,7 @@ Fetch only relevant guides with `curl -fsSL` before the work.
 - https://revision.studio/usage/preview.md for sessions, sign-in, worktrees and verification.
 - https://revision.studio/usage/cloud.md for short-lived sessions with `--once`.
 - https://revision.studio/usage/config.md for public files and configuration.
-- https://revision.studio/usage/deploy.md before publishing, and for store builds.
+- https://revision.studio/usage/deploy.md before publishing, and for store builds, VS Code extensions and npm packages.
 - https://revision.studio/usage/build.md for TypeScript, JSX, Markdown and versions.
 - https://revision.studio/usage/offline.md for service workers, safe updates and older projects.
 - https://revision.studio/usage/phone.md for touch and installation.
