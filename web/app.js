@@ -20,9 +20,10 @@ save.sound = MFAudio.setting('sound', save.sound).id; save.music = MFAudio.setti
 const MOVE_SPEEDS = { slow: .5, normal: 1, fast: 2 };
 if (!Object.hasOwn(MOVE_SPEEDS, save.moveSpeed)) save.moveSpeed = 'normal';
 if (save.graphics !== 'tiles') save.graphics = 'rope';
-// Settings radios are named after their save keys; the switch is High contrast (save.oled).
+// Settings radios are named after their save keys; the High contrast switch is save.oled.
 function syncDisplay() {
-  for (const input of $('settings').querySelectorAll('input')) input.checked = input.type === 'radio' ? save[input.name] === input.value : !!save.oled;
+  for (const input of $('settings').querySelectorAll('input[type=radio]')) input.checked = save[input.name] === input.value;
+  $('oled').checked = !!save.oled;
   document.documentElement.classList.toggle('oled', !!save.oled);
   document.querySelector('meta[name="theme-color"]').content = save.oled ? '#000000' : '#0b1f2a';
 }
@@ -212,7 +213,8 @@ async function start(index) {
     rules ||= (await MFEncantis.core()).rules;
     const level = await weave({ ...opts, index: G.index }); if (request !== generation || !level) return;
     G.level = level; springRotations.delete(level); G.paths = level.ropes; G.plan = level.plan.slice(); G.loading = false;
-    Object.assign(G, { frozen: new Set(), taps: 0, undos: 3, history: [], auto: false, usedAutoSolve: false, clearOutro: null, ended: false, hint: -1, hintTime: 0, selected: -1, bump: null, lost: false, clearNo: 0, combo: 0, assisted: new Set(), camera: { zoom: 1, x: 0, y: 0 } });
+    Object.assign(G, { frozen: new Set(), taps: 0, undos: 3, history: [], auto: false, usedAutoSolve: false, clearOutro: null, ended: false, hint: -1, hintTime: 0, selected: -1, bump: null, lost: false, clearNo: 0, combo: 0, assisted: new Set(), camera: { zoom: 1, x: 0, y: 0 },
+      play: { id: crypto.randomUUID(), from: Date.now(), moves: [] } });
     if (resume(level)) { refreshFrozen(); if (!G.plan.length && !G.lost && !G.auto) seekPlan(); }
     resetFeatures(); hud(); resize(); draw(0);
   } catch (error) {
@@ -261,11 +263,14 @@ function motionLimit(move, positions) {
   });
   return limit;
 }
+/** Adds what the player just did to this play's moves, with its time: [ms, rope, how], [ms, 'undo'] or [ms, 'hint', rope]. */
+const record = (...move) => G.play.moves.push([Date.now() - G.play.from, ...move]);
 function tap(i, automatic = false, solveFast = false) {
   let previous = G.moves.get(i);
   if (solveFast) while (previous?.queued) previous = previous.queued;
   if (G.loading || !G.paths[i] || !solveFast && previous && (previous.event !== 'bounce' || previous.queued) || G.ended || (G.auto && !automatic)) return;
   if (!automatic) { audio(); gameAudio.music?.activity(); G.taps++; G.hint = -1; }
+  record(i, automatic ? 'auto' : how);
   const m = rules.tap(G.level, G.paths, i);
   // The bounce animation shows the rope is blocked; a light sound confirms it.
   if (!m) { G.bump = { i, time: .25 }; G.combo = 0; if (!automatic) sfx.blocked(); hud(); return; }
@@ -310,7 +315,7 @@ function commit(m) {
 }
 function undo() {
   if (G.loading || !G.undos || !G.history.length || G.auto || G.ended) return;
-  cancelGuide(); const state = G.history.pop(); Object.assign(G, state); G.moves.clear(); G.activations.clear(); springRotations.delete(G.level); G.bump = null; G.undos--; G.taps++; G.hint = -1; G.combo = 0;
+  cancelGuide(); record('undo'); const state = G.history.pop(); Object.assign(G, state); G.moves.clear(); G.activations.clear(); springRotations.delete(G.level); G.bump = null; G.undos--; G.taps++; G.hint = -1; G.combo = 0;
   refreshFrozen(); resetFeatures();
   if (!G.plan.length && !G.lost) seekPlan();
   sfx.undo(); notice('Undo · +1 tap'); hud(); draw(0);
@@ -325,7 +330,7 @@ function hint() {
   if (G.hint >= 0 && G.hintTime > 0) { G.hintTime = 3; focusRope(G.hint); return; }
   // The first move of a random way out, as auto-solve plays, not the level's best (#22).
   const route = rules.wander(G.level, G.paths, G.plan, Math.random() * 2 ** 31, 1);
-  G.hint = route.solved && route.moves.length ? route.moves[0] : G.plan[0]; G.hintTime = 3; G.taps += 1; G.combo = 0; G.assisted.add(G.hint); focusRope(G.hint); sfx.hint(); notice('Hint · +1 tap'); hud();
+  G.hint = route.solved && route.moves.length ? route.moves[0] : G.plan[0]; G.hintTime = 3; G.taps += 1; G.combo = 0; record('hint', G.hint); G.assisted.add(G.hint); focusRope(G.hint); sfx.hint(); notice('Hint · +1 tap'); hud();
 }
 function autoSolve() {
   if (G.loading || !G.level || G.ended || G.usedAutoSolve || G.autoSolveRequested || G.paths.every(p => !p)) return;
@@ -346,7 +351,7 @@ function finish() {
   if (!old || stars > old.stars || stars === old.stars && G.taps < old.taps) scores[G.index] = crown ? { taps: G.taps, stars, crown } : { taps: G.taps, stars };
   const previous = chaptersFor(opts);
   if (opts.kind === 'journey') save.chapterSets[code] = H.unlock(previous, G.index);
-  persist();
+  persist(); sharePlay(code, stars, !!crown);
   $('resultTitle').textContent = crown ? 'Under par!' : stars ? 'Untangled!' : 'Solved';
   $('stars').innerHTML = (crown ? '<svg class="crown"><use href="#i-crown"/></svg>' : '') + '★'.repeat(stars) + '<span>' + '★'.repeat(3 - stars) + '</span>';
   $('stars').setAttribute('aria-label', stars + ' out of 3 stars' + (crown ? ' and a crown' : ''));
@@ -355,11 +360,21 @@ function finish() {
   $('rating').disabled = false; $('rateNote').textContent = 'Sends Tim your rating and this level’s number.';
   $('next').hidden = G.index + 1 >= H.available(opts, chaptersFor(opts)); gameAudio.music?.fadeOut(); $('result').showModal(); syncMusic(); sfx.win(crown ? 4 : stars);
 }
+/** Sends Tim the finished level, if sharing is on (the switch in Settings): the set and the level,
+ *  which name the board, each move with its time, and the result. With those it can be played again.
+ *  If it can't be sent it's lost: nothing here holds up the game. */
+function sharePlay(set, stars, crown) {
+  if (!sharing?.on) return;
+  const { id, from, moves } = G.play, build = document.querySelector('meta[name=version]')?.content;
+  const log = JSON.stringify({ v: 1, set, level: G.index + 1, grid: H.GRID_VERSION, speed: save.moveSpeed, art: save.graphics, moves,
+    taps: G.taps, par: G.level.par, stars, crown, auto: G.usedAutoSolve, ms: Date.now() - from });
+  sql('submit-play', { id, build, channel: sharing.channel, log }).catch(() => {});
+}
 /** A rating where a chapter ends, one tap, sent to Tim's inbox on revision with the game's address,
  *  which names the set and the level. */
 async function rate(rating) {
   $('rating').disabled = true; $('rateNote').textContent = 'Sending…';
-  const sent = await feedback.send('Rated ' + rating + ' of 5\n' + location.href, { rating });
+  const sent = await feedback.send('Rated ' + rating + ' of 5\n' + location.href, { rating, play: G.play.id });
   $('rating').disabled = sent.ok; $('rateNote').textContent = sent.ok ? 'Thanks: Tim will see it.' : sent.error;
 }
 function update(dt) {
@@ -811,7 +826,8 @@ const pointerPosition = e => { const r = canvas.getBoundingClientRect(); return 
 const input = MFInput.create({ view: () => ({ ...G.view, width, height }), camera: () => G.camera, change: camera => setCamera(camera),
   pick: pickRope, tap: i => { G.selected = -1; tap(i); } });
 const consume = e => { if (e.cancelable) e.preventDefault(); e.stopPropagation(); };
-const contact = e => ({ ...pointerPosition(e), id: e.pointerId, type: e.pointerType, width: e.width, height: e.height });
+let how = 'touch'; // How the last tap was made: touch, mouse, pen or keyboard, for the play's record.
+const contact = e => ({ ...pointerPosition(e), id: e.pointerId, type: how = e.pointerType, width: e.width, height: e.height });
 function resetInput() {
   for (const id of input.pointers.keys()) { try { canvas.releasePointerCapture(id); } catch { /* A canceled pointer may already be released. */ } }
   input.reset();
@@ -867,11 +883,9 @@ document.addEventListener('fullscreenchange', () => {
 });
 canvas.addEventListener('keydown', e => {
   if (['+', '=', '-', '0'].includes(e.key)) { e.preventDefault(); if (e.key === '0') fitBoard(); else zoomTo(G.camera.zoom * (e.key === '-' ? 1 / 1.5 : 1.5)); }
-});
-canvas.addEventListener('keydown', e => {
   const ropes = G.paths.flatMap((p, i) => p ? [i] : []); if (!ropes.length) return;
   if (e.key.startsWith('Arrow')) { e.preventDefault(); const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1; G.selected = ropes[(ropes.indexOf(G.selected) + step + ropes.length) % ropes.length]; focusRope(G.selected); }
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (G.selected >= 0) tap(G.selected); }
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); how = 'keyboard'; if (G.selected >= 0) tap(G.selected); }
 });
 function renderChooser() {
   const journey = draft.kind === 'journey', code = H.code(draft), available = H.available(draft, chaptersFor(draft));
@@ -929,11 +943,12 @@ function settings(changed = '') {
   if (draft.kind === 'custom') { save.custom = draft; persist(); } renderChooser();
 }
 $('levels').onclick = chooser; $('resultLevels').onclick = chooser;
-$('openSettings').onclick = $('homeSettings').onclick = openSettings;
+$('openSettings').onclick = $('homeSettings').onclick = $('sharingSettings').onclick = openSettings;
 $('journey').onclick = () => { draft = { ...H.DEFAULT }; renderChooser(); };
 $('custom').onclick = () => { const previous = draft.kind === 'custom' ? draft : save.custom; draft = H.normalize({ ...previous, kind: 'custom', seed: previous?.seed || 'MONKEYFIST', count: previous?.count || 120, grid: previous?.grid || 'mixed' }); renderChooser(); };
 $('chooser').addEventListener('cancel', e => { e.preventDefault(); closeChooser(); });
 $('settings').addEventListener('close', syncMusic);
+$('sharing').onchange = () => { sharing.set($('sharing').checked); syncSharing(); };
 $('result').addEventListener('cancel', e => { e.preventDefault(); chooser(); });
 $('restart').onclick = $('again').onclick = () => start(G.index); $('next').onclick = () => start(G.index + 1);
 $('undo').onclick = undo; $('hint').onclick = hint; $('autoSolve').onclick = autoSolve;
@@ -944,7 +959,8 @@ $('dice').onclick = () => { const n = new Uint32Array(2); crypto.getRandomValues
 $('defaultSeed').onclick = () => { $('seed').value = 'MONKEYFIST'; settings(); };
 $('share').onclick = async () => { const u = new URL(location.href); u.searchParams.set('set', H.code(draft)); u.searchParams.delete('level'); try { await navigator.clipboard.writeText(u.href); $('share').textContent = 'Link copied'; } catch { $('share').textContent = H.code(draft); } };
 $('settings').addEventListener('change', e => {
-  if (e.target.type === 'radio') save[e.target.name] = e.target.value; else save.oled = e.target.checked;
+  if (e.target.type === 'radio') save[e.target.name] = e.target.value;
+  save.oled = $('oled').checked;
   audio(); persist(); syncDisplay(); syncMusic(); restingKey = []; drawNext = true;
 });
 new ResizeObserver(resize).observe($('boardWrap'));
@@ -963,10 +979,10 @@ if (window.appUpdate) window.appUpdate.onupdatefound = () => {
 $('update').onclick = () => {
   if (G.ended) { if (G.index + 1 < H.available(opts, chaptersFor(opts))) { G.index++; updateURL(); } }
   else if (G.level) {
-    const { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera } = G;
+    const { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, play } = G;
     try {
       sessionStorage.setItem('monkey-fist-resume', JSON.stringify({ code: H.code(opts), index: G.index, board: boardKey(G.level),
-        state: { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, assisted: [...G.assisted] } }));
+        state: { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, play, assisted: [...G.assisted] } }));
     } catch { /* Without storage the level starts over. */ }
   }
   $('update').disabled = true; window.appUpdate.reload();
@@ -984,14 +1000,17 @@ function resume(level) {
 }
 // Feedback goes to Tim's one inbox through revision's feedback.js (the settings link to feedback/,
 // and the rating in #result, which shows only once it loads). Tim's answers to notes sent from this
-// device are shown once, when the game opens.
-let feedback;
-import('/_revision/feedback.js').then(async module => {
-  feedback = module.feedback; document.documentElement.classList.add('feedback');
+// device are shown once, when the game opens. Finished levels go to the plays table (sharePlay),
+// while revision's sharing.js says they may: it keeps the person's choice, from the switch in
+// Settings, and Levels says so while it's on.
+let feedback, sharing, sql;
+const syncSharing = () => { $('sharing').checked = sharing.on; $('sharingNote').hidden = !sharing.on; };
+Promise.all(['feedback', 'sharing', 'sql'].map(name => import('/_revision/' + name + '.js'))).then(async modules => {
+  [{ feedback }, { sharing }, { sql }] = modules; document.documentElement.classList.add('feedback'); syncSharing();
   const answers = await feedback.replies();
   $('replyList').textContent = answers.map(a => '“' + a.asked + '”\n' + a.text).join('\n\n');
   if (answers.length) { $('replies').showModal(); feedback.heard(answers.map(a => a.id)); }
-}, () => { /* Offline, or not on revision: no rating, and answers wait for the next time. */ });
+}, () => { /* Offline, or not on revision: no rating or sharing, and answers wait for the next time. */ });
 // Offline support: revision's worker keeps each version's files, minus these folders.
 const SKIP = 'tests/,scripts/,docs/,encantis/src/,encantis/scripts/,encantis/tests/';
 navigator.serviceWorker?.register('/_revision/sw.js?skip=' + SKIP, { scope: location.pathname.replace(/[^/]*$/, '') }).catch(() => {});

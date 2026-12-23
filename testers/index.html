@@ -24,20 +24,17 @@ li:first-child { border-top: 0; }
 li .email { flex: 1; min-width: 12em; overflow-wrap: anywhere; }
 li .when { color: var(--muted); font-size: 14px; }
 li.done .email { color: var(--muted); }
-li .words { flex-basis: 100%; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; color: var(--text); }
-li.done .words { color: var(--muted); }
 li button { padding: 4px 12px; font-size: 14px; }
 </style>
 </head>
 <body>
 <h1>Testers</h1>
-<p>Requests to join the beta, from the <a href="../#get">home page</a>, and feedback sent on <a href="../feedback/">feedback/</a> before 22 December 2026. Only you can read them, signed in as the project's owner. Newer feedback goes to your revision inbox.</p>
+<p>Requests to join the beta, from the <a href="../#get">home page</a>. Only you can read them, signed in as the project's owner. Feedback goes to your revision inbox.</p>
 <div id="out"><p>Loading…</p></div>
 
 <script type="module">
 // Lists the requests from the home page's beta forms (_sql/actions/read-beta-requests.sql,
-// mark-beta-request.sql) and the feedback from feedback/ (read-feedback, mark-feedback).
-// All four actions are @owner: revision answers them for no one else.
+// mark-beta-request.sql). Both actions are @owner: revision answers them for no one else.
 const out = document.getElementById('out');
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const say = (...kids) => out.replaceChildren(el('p', {}, ...kids));
@@ -54,8 +51,8 @@ async function show() {
     return out.replaceChildren(el('p', {}, 'Sign in as the project owner to see the requests.'),
       el('div', { className: 'bar' }, el('button', { className: 'primary', textContent: 'Sign in', onclick: () => revision.signIn() })));
   }
-  let rows, notes;
-  try { [rows, notes] = await Promise.all([revision.sql('read-beta-requests'), revision.sql('read-feedback')]); }
+  let rows;
+  try { rows = await revision.sql('read-beta-requests'); }
   catch (error) { return say(error.message || "Couldn't load the requests.", ' ', el('a', { href: '#', textContent: 'Try again', onclick: e => { e.preventDefault(); show(); } })); }
   out.replaceChildren(...PLATFORMS.flatMap(([key, name, how]) => {
     const mine = rows.filter(r => r.platform === key), fresh = mine.filter(r => r.status === 'new');
@@ -69,21 +66,10 @@ async function show() {
       el('div', { className: 'bar' }, copy, markAll),
       mine.length ? el('ul', {}, ...mine.map(row)) : el('p', {}, 'None yet.'),
     ];
-  }), el('h2', {}, `Feedback: ${notes.filter(n => !n.done).length} unread, ${notes.length} in all`),
-  notes.length ? el('ul', {}, ...notes.map(feedback)) : el('p', {}, 'None yet.'));
+  }));
 }
 
-const PLATFORM_NAMES = { android: 'Android', ios: 'iPhone or iPad', web: 'Web' };
 const when = at => new Date(at.replace(' ', 'T') + 'Z').toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
-function feedback(n) {
-  const mark = async () => { await revision.sql('mark-feedback', { id: n.id, done: n.done ? 0 : 1 }); show(); };
-  return el('li', { className: n.done ? 'done' : '' },
-    el('span', { className: 'email', textContent: `${PLATFORM_NAMES[n.platform]} · ${n.email || `sender ${n.sender}`}` }),
-    el('span', { className: 'when', textContent: when(n.at), title: n.device }),
-    el('button', { textContent: n.done ? 'Unread' : 'Read', onclick: mark }),
-    el('p', { className: 'words', textContent: n.words }));
-}
 
 function row(r) {
   const set = status => async () => { await revision.sql('mark-beta-request', { id: r.id, status }); show(); };
