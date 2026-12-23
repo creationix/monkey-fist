@@ -321,16 +321,12 @@ TestFlight installs builds on testers' devices without publishing the app.
 1. In App Store Connect, add the app once (My Apps → + → New App) with the
    bundle identifier above. The App Store name must be unique; the name under
    the icon stays "Monkey Fist".
-2. Build an App Store archive and .ipa; the commit count gives every upload a
-   higher build number:
-
-   ```sh
-   flutter build ipa --release --build-number "$(git rev-list --count HEAD)"
-   ```
-
-3. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open
-   `build/ios/archive/Runner.xcarchive` in Xcode and choose Distribute App →
-   App Store Connect.
+2. Release with `tools/release.sh`. `.github/workflows/stores.yml` builds, signs and
+   uploads the version to TestFlight, with its notes from
+   https://testers.revision.site/admin/#releases, and to Google Play's closed test.
+   To try one store again, run the Stores workflow by hand with the version.
+3. To upload by hand instead: `flutter build ipa --release --build-number "$(git rev-list --count HEAD)"`,
+   then Apple's Transporter app with `build/ios/ipa/*.ipa`.
 4. In the app's TestFlight tab, add testers. Internal testers (members of the
    App Store Connect team) get a build as soon as it is processed. External
    testers join by email or a public link after the first build of each

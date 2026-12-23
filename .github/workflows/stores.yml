@@ -1,0 +1,34 @@
+name: Stores
+
+# Sends a released version of Monkey Fist to its testers on Google Play and TestFlight,
+# through creationix/store-release. A release runs it; run it by hand to try one
+# store again, which skips what's already done.
+
+on:
+  workflow_call:
+    inputs:
+      version: { type: string, required: true }
+    secrets:
+      ASC_KEY: { required: false }
+  workflow_dispatch:
+    inputs:
+      version: { type: string, required: true, description: "The released version, X.Y.Z" }
+      stores: { type: choice, options: [both, play, testflight], default: both }
+
+permissions:
+  contents: read
+  id-token: write # Google lends the upload a token for it, so there's no key
+
+jobs:
+  stores:
+    uses: creationix/store-release/.github/workflows/stores.yml@v1
+    secrets:
+      ASC_KEY: ${{ secrets.ASC_KEY }}
+    with:
+      version: ${{ inputs.version }}
+      stores: ${{ inputs.stores || 'both' }}
+      slug: monkey-fist
+      folder: flutter
+      app-id: com.creationix.monkeyfist
+      team: WH3H4749G6
+      flutter: 3.50.1
