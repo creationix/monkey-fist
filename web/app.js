@@ -360,11 +360,12 @@ function finish() {
   $('rating').disabled = false; $('rateNote').textContent = 'Sends Tim your rating and this level’s number.';
   $('next').hidden = G.index + 1 >= H.available(opts, chaptersFor(opts)); gameAudio.music?.fadeOut(); $('result').showModal(); syncMusic(); sfx.win(crown ? 4 : stars);
 }
-/** Sends Tim the finished level, if sharing is on (the switch in Settings): the set and the level,
+/** Sends Tim the finished level, once the person has turned sharing on (the switch in Settings,
+ *  off until they do: the game is for every age, so nothing goes without a yes): the set and the level,
  *  which name the board, each move with its time, and the result. With those it can be played again.
  *  If it can't be sent it's lost: nothing here holds up the game. */
 function sharePlay(set, stars, crown) {
-  if (!sharing?.on) return;
+  if (!sharing?.choice) return;
   const { id, from, moves } = G.play, build = document.querySelector('meta[name=version]')?.content;
   const log = JSON.stringify({ v: 1, set, level: G.index + 1, grid: H.GRID_VERSION, speed: save.moveSpeed, art: save.graphics, moves,
     taps: G.taps, par: G.level.par, stars, crown, auto: G.usedAutoSolve, ms: Date.now() - from });
@@ -1000,11 +1001,11 @@ function resume(level) {
 }
 // Feedback goes to Tim's one inbox through revision's feedback.js (the settings link to feedback/,
 // and the rating in #result, which shows only once it loads). Tim's answers to notes sent from this
-// device are shown once, when the game opens. Finished levels go to the plays table (sharePlay),
-// while revision's sharing.js says they may: it keeps the person's choice, from the switch in
-// Settings, and Levels says so while it's on.
+// device are shown once, when the game opens. Finished levels go to the plays table (sharePlay)
+// only after a yes: revision's sharing.js keeps the person's choice, from the switch in Settings,
+// and Levels says so while it's on.
 let feedback, sharing, sql;
-const syncSharing = () => { $('sharing').checked = sharing.on; $('sharingNote').hidden = !sharing.on; };
+const syncSharing = () => { $('sharing').checked = !!sharing.choice; $('sharingNote').hidden = !sharing.choice; };
 Promise.all(['feedback', 'sharing', 'sql'].map(name => import('/_revision/' + name + '.js'))).then(async modules => {
   [{ feedback }, { sharing }, { sql }] = modules; document.documentElement.classList.add('feedback'); syncSharing();
   const answers = await feedback.replies();

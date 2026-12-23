@@ -2,16 +2,7 @@ const { chromium } = require('playwright');
 // The game on revision: the live session or a pushed branch (see README.md).
 const base = process.env.MF_TEST_URL;
 if (!base) throw Error('Set MF_TEST_URL to the game on revision, e.g. https://monkey-fist---main.revision.site/web/');
-// A test's plays aren't worth keeping, and a run against the published game would put them in its
-// table: sharing is off in every page, unless a test turns it back on with an init script of its own.
-async function launch() {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
-  for (const make of ['newPage', 'newContext']) {
-    const original = browser[make].bind(browser);
-    browser[make] = async options => { const made = await original(options); await made.addInitScript(() => localStorage.setItem('revision:sharing', 'off')); return made; };
-  }
-  return browser;
-}
+const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
 // Once a level is up: the rules the game plays by, the Encantis core's, as MFRules for in-page checks.
 async function ready(page) {
   await page.waitForFunction(() => window.__game?.G.level && !__game.G.loading, null, { polling: 50 });

@@ -2,7 +2,7 @@
 
 A tap-to-untangle puzzle with colorful braided ropes on square and hexagonal grids.
 No build step, dependencies or accounts. The only network request during play sends a
-finished level to Tim, while sharing is on (see Feedback and shared levels).
+finished level to Tim, and only once sharing is turned on (see Shared levels).
 
 **Play:** https://monkey-fist.creationix.com/web/
 
@@ -61,13 +61,13 @@ how it was made: `touch`, `mouse`, `pen`, `keyboard`, or `auto` for the game's o
 `[ms, "undo"]`; `[ms, "hint", rope]`), and the result (taps, par, stars, crown,
 whether auto-solve was used, and the time taken). With the set, the level and the
 moves, a play can be played again. No name, account, or id for the browser goes
-with it. revision's `/_revision/sharing.js` keeps the choice: on the web it's on
-until the **Share finished levels with Tim** switch in Settings is turned off, and
-Levels says so while it's on. A play in progress goes with the level over an
-update. A play that can't be sent is lost, and nothing waits for it. The owner
-reads them with `node agent.mjs --sql monkey-fist plays '{"after": 0}'`. The
-browser tests turn sharing off (`browser-helpers.cjs`), so a run against the
-published game adds nothing.
+with it. Sharing is off until someone turns on the **Share finished levels with
+Tim** switch in Settings: the game is for every age, children included, so it
+follows revision's rule for those and sends nothing without a yes.
+revision's `/_revision/sharing.js` keeps the choice, and Levels says so while
+it's on. A play in progress goes with the level over an update. A play that
+can't be sent is lost, and nothing waits for it. The owner reads them with
+`node agent.mjs --sql monkey-fist plays '{"after": 0}'`.
 
 ## Custom sets
 
