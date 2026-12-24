@@ -36,7 +36,8 @@ the right order, and clear the board in as few taps as you can.
   of levels made just for those settings. Share a set with a link.
 - Undo, hints and an auto-solve when you're stuck.
 - Gentle music and sound, high-contrast mode and adjustable speed.
-- No ads, no in-app purchases, no accounts, no tracking. Works offline.
+- No ads, no in-app purchases, no accounts. Nothing about your play is shared
+  unless you say yes. Works offline.
 
 Every level is generated on your device from its own seed, so the Journey is the
 same for everyone, and Custom sets have no end.
