@@ -3,6 +3,9 @@
 #
 #   tools/release.sh 1.1.0
 #
+# The Release button at https://testers.revision.site/admin/#releases does the same
+# from GitHub's main, with no checkout (.github/workflows/start-release.yml).
+#
 # Sets the version in flutter/pubspec.yaml, commits "Release 1.1.0", tags v1.1.0,
 # and pushes main and the tag to revision, which deploys them, and to GitHub. revision tells
 # every page of a deploy its release from the tags (<meta name="release">:

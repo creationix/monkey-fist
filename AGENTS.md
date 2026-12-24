@@ -75,7 +75,8 @@ keep it current.
 - New versions: `web/app.js` handles `appUpdate`. It shows the update button,
   and loads the new version when the next level starts, or at once on a click,
   keeping the level's progress.
-- Releases: `tools/release.sh X.Y.Z` sets one version for the web game and the
+- Releases: the Release button at https://testers.revision.site/admin/#releases, which releases GitHub's `main`, or
+  `tools/release.sh X.Y.Z`, which does the same from a checkout. Only when Tim asks. Either sets one version for the web game and the
   native apps (`flutter/pubspec.yaml`), commits, tags `vX.Y.Z` and pushes both
   to `revision`, which deploys them, and to GitHub, which builds the apps. The web settings show revision's `<meta name="release">` (`v1.0.0`,
   `v1.0.0+3` past it, `dev` otherwise). Build numbers are the commit count, in
