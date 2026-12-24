@@ -74,7 +74,7 @@ class PlayLog {
     required bool crown,
     required bool auto,
   }) => jsonEncode({
-    'v': 1,
+    'v': 2, // from 2 on, blocked taps are free and an undo takes its tap back
     'set': set,
     'level': level,
     'grid': grid,

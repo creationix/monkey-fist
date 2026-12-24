@@ -1,6 +1,6 @@
 // Plays generated Journey levels through the game layer: following the par plan
-// earns three stars, auto-solve earns zero, undo restores the board and costs a
-// tap, a hint costs one, and chapter unlocks follow game-engine.js.
+// earns three stars, auto-solve earns zero, undo restores the board and gives
+// its tap back, a blocked tap is free, a hint costs one, and chapter unlocks follow game-engine.js.
 import 'package:monkey_fist/core/engine.dart';
 import 'package:monkey_fist/game/game_state.dart';
 import 'package:test/test.dart';
@@ -77,18 +77,33 @@ void main() {
     expect(stars, 0);
   });
 
-  test('undo restores the board and costs a tap; so does a hint', () {
+  test('undo is unlimited and gives its tap back; a blocked tap is free and a hint costs one', () {
     final g = _start(20, []);
     final before = List.of(g.paths);
     g.tap(g.board.plan[0]);
     _settle(g);
     expect(g.taps, 1);
     g.undo();
-    expect(g.taps, 2);
-    expect(g.undos, 2);
+    expect(g.taps, 0);
+    expect(g.canUndo, isFalse);
     expect(g.paths, before);
+    g.tap([
+      for (var i = 0; i < g.paths.length; i++)
+        if (g.rules.tap(g.paths, i) == null) i,
+    ].first);
+    expect(g.taps, 0);
+    expect(g.canUndo, isFalse, reason: 'a blocked tap leaves nothing to undo');
     g.showHint();
-    expect(g.taps, 3);
+    for (var k = 0; k < 5; k++) {
+      g.tap(g.board.plan[0]);
+      _settle(g);
+      expect(g.taps, 2);
+      g.undo();
+      expect(g.taps, 1, reason: 'the hint stays paid for');
+      expect(g.paths, before);
+    }
+    g.showHint();
+    expect(g.taps, 2);
     // A random way out (#22): a rope whose tap is allowed.
     expect(g.rules.tap(g.paths, g.hint), isNotNull);
   });

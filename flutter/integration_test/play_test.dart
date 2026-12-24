@@ -155,7 +155,7 @@ void main() {
     // The tools, on level 12: a blocked tap, undo, hint, restart, then solve.
     final game = await open(12);
     final tools = <String, Object?>{'par': game.par};
-    // A rope the rules won't move: tapping it costs a tap and bounces it back.
+    // A rope the rules won't move: tapping it bounces it back and costs nothing.
     final blocked = List.generate(game.paths.length, (i) => i).where((i) => game.paths[i] != null && game.rules.tap(game.paths, i) == null);
     if (blocked.isNotEmpty) {
       await tapRope(game, blocked.first);
@@ -163,17 +163,17 @@ void main() {
       await shot('900-blocked-tap');
     }
     await tapRope(game, game.board.plan.first);
-    tools['afterPlanTap'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft, 'undos': game.undos};
+    tools['afterPlanTap'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft};
     await tester.tap(find.textContaining('Undo', findRichText: true).first);
     await settle(800);
-    tools['afterUndo'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft, 'undos': game.undos};
+    tools['afterUndo'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft};
     await tester.tap(find.textContaining('Hint', findRichText: true).first);
     await settle(800);
     tools['afterHint'] = {'taps': game.taps, 'hint': game.hint};
     await shot('901-hint');
     await tester.tap(find.textContaining('Restart', findRichText: true).first);
     await settle(800);
-    tools['afterRestart'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft, 'undos': game.undos};
+    tools['afterRestart'] = {'taps': game.taps, 'ropesLeft': game.ropesLeft};
     await tester.tap(find.textContaining('Solve', findRichText: true).first);
     await settle(300);
     await wait(() => game.ended, ms: 60000);

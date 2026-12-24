@@ -12,6 +12,9 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
 - Since 2026-12-23 main also has shared levels and the apps' feedback (below),
   which no release carries yet: the web game has them at once, the apps from
   the next release.
+- Undo is unlimited and gives its tap back, and a tap on a rope that can't move is
+  free. The apps get this with the next release. Plays logged with `v` 2 are scored
+  this way; `v` 1 charged for both.
 - On 2026-12-23 the whole web suite passed against the branch's session: 128
   tests, browser tests included (web/README.md says how to run them).
 

@@ -28,7 +28,7 @@ function syncDisplay() {
   document.querySelector('meta[name="theme-color"]').content = save.oled ? '#000000' : '#0b1f2a';
 }
 syncDisplay();
-const G = { level: null, loading: false, solving: false, paths: [], plan: [], moves: new Map(), activations: new Map(), get moving() { return this.moves.size > 0; }, taps: 0, undos: 3, history: [], auto: false, ended: false, hint: -1, selected: -1, view: {}, camera: { zoom: 1, x: 0, y: 0 }, bump: null };
+const G = { level: null, loading: false, solving: false, paths: [], plan: [], moves: new Map(), activations: new Map(), get moving() { return this.moves.size > 0; }, taps: 0, history: [], auto: false, ended: false, hint: -1, selected: -1, view: {}, camera: { zoom: 1, x: 0, y: 0 }, bump: null };
 const springRotations = new WeakMap();
 const springKey = p => p.q + ',' + p.r;
 let rules; // The rules of play: the Encantis core's (encantis/web/generator.js), loaded with the first level.
@@ -213,7 +213,7 @@ async function start(index) {
     rules ||= (await MFEncantis.core()).rules;
     const level = await weave({ ...opts, index: G.index }); if (request !== generation || !level) return;
     G.level = level; springRotations.delete(level); G.paths = level.ropes; G.plan = level.plan.slice(); G.loading = false;
-    Object.assign(G, { frozen: new Set(), taps: 0, undos: 3, history: [], auto: false, usedAutoSolve: false, clearOutro: null, ended: false, hint: -1, hintTime: 0, selected: -1, bump: null, lost: false, clearNo: 0, combo: 0, assisted: new Set(), camera: { zoom: 1, x: 0, y: 0 },
+    Object.assign(G, { frozen: new Set(), taps: 0, history: [], auto: false, usedAutoSolve: false, clearOutro: null, ended: false, hint: -1, hintTime: 0, selected: -1, bump: null, lost: false, clearNo: 0, combo: 0, assisted: new Set(), camera: { zoom: 1, x: 0, y: 0 },
       play: { id: crypto.randomUUID(), from: Date.now(), moves: [] } });
     if (resume(level)) { refreshFrozen(); if (!G.plan.length && !G.lost && !G.auto) seekPlan(); }
     resetFeatures(); hud(); resize(); draw(0);
@@ -235,8 +235,7 @@ function hud() {
   if (!l) { $('hint').disabled = $('undo').disabled = true; return; }
   $('remaining').textContent = left + (left === 1 ? ' rope left' : ' ropes left');
   $('score').textContent = G.taps + (G.taps === 1 ? ' tap' : ' taps'); $('par').textContent = 'Par ' + l.par;
-  $('undos').textContent = G.undos;
-  $('undo').disabled = !G.undos || !G.history.length || G.auto || G.ended;
+  $('undo').disabled = !G.history.length || G.auto || G.ended;
   $('hint').disabled = G.auto || G.ended || G.lost || G.moves.has(G.plan[0]);
 }
 const allMotions = () => {
@@ -269,12 +268,12 @@ function tap(i, automatic = false, solveFast = false) {
   let previous = G.moves.get(i);
   if (solveFast) while (previous?.queued) previous = previous.queued;
   if (G.loading || !G.paths[i] || !solveFast && previous && (previous.event !== 'bounce' || previous.queued) || G.ended || (G.auto && !automatic)) return;
-  if (!automatic) { audio(); gameAudio.music?.activity(); G.taps++; G.hint = -1; }
+  if (!automatic) { audio(); gameAudio.music?.activity(); G.hint = -1; }
   record(i, automatic ? 'auto' : how);
   const m = rules.tap(G.level, G.paths, i);
-  // The bounce animation shows the rope is blocked; a light sound confirms it.
+  // The bounce animation shows the rope is blocked; a light sound confirms it. It costs no tap.
   if (!m) { G.bump = { i, time: .25 }; G.combo = 0; if (!automatic) sfx.blocked(); hud(); return; }
-  if (!automatic) G.history.push({ paths: G.paths, plan: G.plan.slice(), lost: G.lost });
+  if (!automatic) { G.taps++; G.history.push({ paths: G.paths, plan: G.plan.slice(), lost: G.lost }); }
   if (G.bump?.i === i) G.bump = null;
   const reflections = mirrorCrossings(m.route, G.paths[i].length);
   if (m.event === 'exit') {
@@ -313,12 +312,13 @@ function commit(m) {
   if (G.lost && !wasLost) { sfx.bump(); notice('Knotted. Undo or restart.'); }
   hud();
 }
+/** Takes back the last move and its tap, as often as there are moves. Hints stay paid for. */
 function undo() {
-  if (G.loading || !G.undos || !G.history.length || G.auto || G.ended) return;
-  cancelGuide(); record('undo'); const state = G.history.pop(); Object.assign(G, state); G.moves.clear(); G.activations.clear(); springRotations.delete(G.level); G.bump = null; G.undos--; G.taps++; G.hint = -1; G.combo = 0;
+  if (G.loading || !G.history.length || G.auto || G.ended) return;
+  cancelGuide(); record('undo'); const state = G.history.pop(); Object.assign(G, state); G.moves.clear(); G.activations.clear(); springRotations.delete(G.level); G.bump = null; G.taps--; G.hint = -1; G.combo = 0;
   refreshFrozen(); resetFeatures();
   if (!G.plan.length && !G.lost) seekPlan();
-  sfx.undo(); notice('Undo · +1 tap'); hud(); draw(0);
+  sfx.undo(); notice('Undo'); hud(); draw(0);
 }
 function hint() {
   if (G.loading || !G.level || G.auto || G.ended || G.lost || G.moves.has(G.plan[0])) return;
@@ -367,7 +367,7 @@ function finish() {
 function sharePlay(set, stars, crown) {
   if (!sharing?.on || opts.kind !== 'journey') return;
   const { id, from, moves } = G.play, build = document.querySelector('meta[name=version]')?.content;
-  const log = JSON.stringify({ v: 1, set, level: G.index + 1, grid: H.GRID_VERSION, speed: save.moveSpeed, art: save.graphics, moves,
+  const log = JSON.stringify({ v: 2, set, level: G.index + 1, grid: H.GRID_VERSION, speed: save.moveSpeed, art: save.graphics, moves,
     taps: G.taps, par: G.level.par, stars, crown, auto: G.usedAutoSolve, ms: Date.now() - from });
   sql('submit-play', { id, build, channel: sharing.channel, log }).catch(() => {});
 }
@@ -972,18 +972,18 @@ requestAnimationFrame(frame);
 // now and keeps this level's progress; otherwise it loads when the next level starts.
 // The release revision tells each deploy (v1.0.0, or v1.0.0+3 past it); "dev" elsewhere.
 $('version').textContent += document.querySelector('meta[name=release]').content;
-// If nobody's playing when it's found (no taps yet, no dialog open), it loads at once: revision
+// If nobody's playing when it's found (no moves yet, no dialog open), it loads at once: revision
 // keeps serving the old version, even to a reload or a new tab, until the page asks for it.
 if (window.appUpdate) window.appUpdate.onupdatefound = () => {
-  $('update').hidden = false; if (!G.taps && !G.ended && !document.querySelector('dialog[open]')) $('update').onclick();
+  $('update').hidden = false; if (!G.play?.moves.length && !G.ended && !document.querySelector('dialog[open]')) $('update').onclick();
 };
 $('update').onclick = () => {
   if (G.ended) { if (G.index + 1 < H.available(opts, chaptersFor(opts))) { G.index++; updateURL(); } }
   else if (G.level) {
-    const { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, play } = G;
+    const { paths, plan, taps, history, lost, auto, usedAutoSolve, combo, clearNo, camera, play } = G;
     try {
       sessionStorage.setItem('monkey-fist-resume', JSON.stringify({ code: H.code(opts), index: G.index, board: boardKey(G.level),
-        state: { paths, plan, taps, undos, history, lost, auto, usedAutoSolve, combo, clearNo, camera, play, assisted: [...G.assisted] } }));
+        state: { paths, plan, taps, history, lost, auto, usedAutoSolve, combo, clearNo, camera, play, assisted: [...G.assisted] } }));
     } catch { /* Without storage the level starts over. */ }
   }
   $('update').disabled = true; window.appUpdate.reload();

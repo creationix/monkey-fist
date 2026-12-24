@@ -69,7 +69,7 @@ test('custom controls, worker fallback, and offline saves use the same game', { 
   } finally { await browser.close(); }
 });
 
-test('hint assistance survives expiry and undo; blocked taps cost one and there are only three undos', { timeout: 60000 }, async () => {
+test('hint assistance survives expiry and undo; undo is unlimited and refunds its tap; blocked taps are free', { timeout: 60000 }, async () => {
   const browser = await launch();
   try {
     const page = await browser.newPage(); await page.addInitScript(() => { requestAnimationFrame = () => 0; });
@@ -80,19 +80,20 @@ test('hint assistance survives expiry and undo; blocked taps cost one and there 
       assert.deepEqual(await page.evaluate(() => [__game.G.taps, __game.G.combo]), [1, 0]);
       const hinted = await page.evaluate(() => __game.G.hint);  // a random way out (#22), not always the plan's
       await page.evaluate(() => { for (let i = 0; i < 80; i++) __game.update(.05); });
-      for (let i = 0; i < 3; i++) {
-        await clickNext(page); await page.click('#undo');
+      for (let i = 0; i < 5; i++) {
+        await clickNext(page); assert.equal(await page.evaluate(() => __game.G.taps), 2); await page.click('#undo');
         assert.equal(await page.evaluate(() => JSON.stringify(__game.G.paths)), original);
         assert.equal(await page.evaluate(() => __game.G.combo), 0);
       }
-      assert.equal(await page.locator('#undo').isDisabled(), true); assert.equal(await page.evaluate(() => __game.G.taps), 7);
+      assert.equal(await page.locator('#undo').isDisabled(), true); assert.equal(await page.evaluate(() => __game.G.taps), 1, 'only the hint is still counted');
       await page.evaluate(i => __game.tap(i), hinted); await settle(page); assert.equal(await page.evaluate(() => __game.G.combo), 0);
       // The hinted tap may leave the plan, so let the worker find the new one before following it.
       await page.waitForFunction(() => !__game.G.solving, null, { polling: 25 });
-      const result = await solve(page); assert.equal(result.ended, true, JSON.stringify(result)); assert.ok(result.taps >= 8, JSON.stringify(result));
+      const result = await solve(page); assert.equal(result.ended, true, JSON.stringify(result)); assert.ok(result.taps >= 2, JSON.stringify(result));
       await page.click('#again'); await ready(page);
       const blocked = await page.evaluate(() => { const g = __game.G; return g.paths.findIndex((p, i) => p && !MFRules.tap(g.level, g.paths, i)); });
-      assert.ok(blocked >= 0); await page.evaluate(i => __game.tap(i), blocked); assert.equal(await page.evaluate(() => __game.G.taps), 1);
+      assert.ok(blocked >= 0); await page.evaluate(i => __game.tap(i), blocked); assert.equal(await page.evaluate(() => __game.G.taps), 0);
+      assert.equal(await page.locator('#undo').isDisabled(), true, 'a blocked tap leaves nothing to undo');
     }
   } finally { await browser.close(); }
 });

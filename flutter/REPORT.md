@@ -74,8 +74,8 @@ Ported from `app.js` (with `moonbit/src/game/game.mbt` as a typed guide):
 - Exits run at half speed and are removed once fully off screen. Acceleration
   and top speed (38 cells/s) are as in app.js. Slow/Normal/Fast speeds.
 - Automatic release once every rope can leave, and the knotted (lost) state.
-- Scoring: blocked taps cost one, undo (3 per level) costs one, a hint costs
-  one. Stars: par or better 3, within two taps 2, otherwise 1, auto-solve 0.
+- Scoring: a tap that moves a rope costs one, a blocked tap nothing, a hint one.
+  Undo is unlimited and gives its tap back. Stars: par or better 3, within two taps 2, otherwise 1, auto-solve 0.
   Auto-solve queues the whole solution, hides the HUD and fades the empty grid
   for one second.
 - Hints and replanning use the same guide as game-engine.js: the preferred

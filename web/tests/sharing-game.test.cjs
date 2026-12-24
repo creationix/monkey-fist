@@ -45,14 +45,14 @@ test('a finished Journey level goes with its moves until sharing is turned off, 
     assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     assert.equal(channel, 'web'); assert.ok(build.length > 0 && build.length <= 64, 'the version revision gives the page');
     assert.ok(log.length <= 30000);
-    assert.deepEqual({ ...play, moves: null, ms: null }, { v: 1, set: await page.evaluate(() => MFGame.code(MFGame.DEFAULT)), level: 10, grid: await page.evaluate(() => MFGame.GRID_VERSION),
+    assert.deepEqual({ ...play, moves: null, ms: null }, { v: 2, set: await page.evaluate(() => MFGame.code(MFGame.DEFAULT)), level: 10, grid: await page.evaluate(() => MFGame.GRID_VERSION),
       speed: 'normal', art: 'rope', moves: null, taps: result.taps, par: result.par, stars: play.stars, crown: play.crown, auto: false, ms: null });
     const [hinted, tapped, undone, ...rest] = play.moves;
     assert.deepEqual(hinted.slice(1), ['hint', first]);
     assert.deepEqual(tapped.slice(1), [first, 'touch'], 'a tap no pointer made, before any is seen');
     assert.deepEqual(undone.slice(1), ['undo']);
     assert.ok(rest.length > 0 && rest.every(move => Number.isInteger(move[1]) && ['mouse', 'keyboard', 'auto'].includes(move[2])), JSON.stringify(rest));
-    assert.equal(play.moves.filter(move => move[2] !== 'auto').length, result.taps, 'every tap, the hint and the undo count');
+    assert.equal(play.moves.filter(move => move[2] !== 'auto').length - 2, result.taps, 'the hint counts, and the undo takes its tap back');
     const times = play.moves.map(move => move[0]);
     assert.deepEqual(times, times.slice().sort((a, b) => a - b)); assert.ok(times.at(-1) <= play.ms);
 

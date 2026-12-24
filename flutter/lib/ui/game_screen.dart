@@ -23,7 +23,7 @@ import 'settings_screen.dart';
 const Map<String, double> moveSpeeds = {'slow': .5, 'normal': 1, 'fast': 2};
 
 /// The puzzle in progress. Levels keeps it while the player looks at the list,
-/// so Continue returns to the same board, taps and undos.
+/// so Continue returns to the same board, taps and moves to undo.
 class PlaySession {
   SetOpts opts = journeyOpts;
   int index = 0;
@@ -714,7 +714,7 @@ class _GameScreenState extends State<GameScreen>
         layout,
         Icons.undo_rounded,
         'Undo',
-        '${g.undos}',
+        null,
         g.canUndo ? () => setState(g.undo) : null,
       ),
       _action(

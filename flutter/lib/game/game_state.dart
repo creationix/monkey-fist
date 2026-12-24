@@ -95,7 +95,6 @@ class GameState {
   late List<int> plan;
   final Map<int, Motion> moves = {};
   int taps = 0;
-  int undos = 3;
   final List<Snapshot> history = [];
   bool auto = false;
   bool ended = false;
@@ -173,7 +172,6 @@ class GameState {
     plan = List<int>.of(board.plan);
     moves.clear();
     taps = 0;
-    undos = 3;
     history.clear();
     auto = false;
     ended = false;
@@ -451,10 +449,7 @@ class GameState {
     }
     if (!solveFast && previous != null && (previous.event != evBounce || previous.queued != null)) return;
     if (auto && !automatic) return;
-    if (!automatic) {
-      taps++;
-      hint = -1;
-    }
+    if (!automatic) hint = -1;
     log.tap(i, automatic ? 'auto' : how);
     final path = paths[i]!;
     final mv = rules.tap(paths, i);
@@ -464,7 +459,10 @@ class GameState {
       if (!automatic) sfx(Sfx.blocked, 0);
       return;
     }
-    if (!automatic) history.add(Snapshot(paths, List<int>.of(plan), lost));
+    if (!automatic) {
+      taps++; // a blocked tap costs nothing
+      history.add(Snapshot(paths, List<int>.of(plan), lost));
+    }
     if (bump == i) bump = -1;
     final route = List<Pt>.of(mv.route);
     var distance = mv.distance.toDouble();
@@ -561,8 +559,10 @@ class GameState {
     frozen = (!auto && plan.isEmpty) ? rules.frozen(paths) : <int>[];
   }
 
-  bool get canUndo => undos > 0 && history.isNotEmpty && !auto && !ended;
+  bool get canUndo => history.isNotEmpty && !auto && !ended;
 
+  /// Takes back the last move and its tap, as often as there are moves. Hints
+  /// stay paid for.
   void undo() {
     if (!canUndo) return;
     log.undo();
@@ -575,13 +575,12 @@ class GameState {
     springRotations.clear();
     _resetFeatures();
     bump = -1;
-    undos--;
-    taps++;
+    taps--;
     hint = -1;
     _refreshFrozen();
     if (plan.isEmpty && !lost) _seekPlan();
     sfx(Sfx.undo, 0);
-    _say('Undo · +1 tap');
+    _say('Undo');
   }
 
   bool get canHint => !auto && !ended && !lost;

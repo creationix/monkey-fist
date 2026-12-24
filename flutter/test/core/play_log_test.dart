@@ -30,7 +30,7 @@ void main() {
     at(1520);
     log.tap(3, 'touch');
     at(2100);
-    log.tap(7, 'remote'); // blocked: a tap all the same
+    log.tap(7, 'remote'); // blocked: logged all the same
     at(2800);
     log.undo();
     at(4100);
@@ -53,7 +53,7 @@ void main() {
         crown: false,
         auto: true,
       ),
-      '{"v":1,"set":"J3-MONKEYFIST","level":12,"grid":9,"speed":"normal","art":"rope",'
+      '{"v":2,"set":"J3-MONKEYFIST","level":12,"grid":9,"speed":"normal","art":"rope",'
       '"moves":[[1520,3,"touch"],[2100,7,"remote"],[2800,"undo"],[4100,"hint",5],[5000,5,"auto"],[5000,3,"auto"]],'
       '"taps":4,"par":11,"stars":0,"crown":false,"auto":true,"ms":61234}',
     );
@@ -81,7 +81,7 @@ void main() {
     final hinted = g.hint;
     clock = 3200;
     g.showHint(); // still showing: no new hint, and no tap
-    expect(g.taps, 4);
+    expect(g.taps, 1, reason: 'the blocked tap is free and the undo took its tap back');
     clock = 4000;
     g.autoSolve();
     clock = 9000;
@@ -98,7 +98,6 @@ void main() {
     final autos = moves.skip(4).toList();
     expect(autos.every((m) => m[0] == 4000 && m[2] == 'auto'), isTrue);
     expect({for (final m in autos) m[1]}, {for (var i = 0; i < g.paths.length; i++) i}, reason: 'auto-solve taps every rope');
-    expect(moves.where((m) => m.last != 'auto'), hasLength(g.taps), reason: 'what the player did is what the score counts');
     expect(g.log.ms, 9000);
 
     final log = jsonDecode(g.log.json(
@@ -115,7 +114,7 @@ void main() {
     )) as Map<String, dynamic>;
     expect(log.keys, ['v', 'set', 'level', 'grid', 'speed', 'art', 'moves', 'taps', 'par', 'stars', 'crown', 'auto', 'ms']);
     expect(log['moves'], moves);
-    expect((log['taps'], log['stars'], log['auto'], log['ms']), (4, 0, true, 9000));
+    expect((log['taps'], log['stars'], log['auto'], log['ms']), (1, 0, true, 9000));
 
     // Restarting begins a new play: a new id, no moves, and its own clock.
     g.restart();

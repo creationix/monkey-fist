@@ -102,7 +102,7 @@ try {
   await until('return typeof G === "object" && G.level && !G.loading', 60000);
   await sleep(800);
   const click = async id => { await js('document.getElementById(arguments[0]).click()', id); await sleep(800); };
-  const state = () => js('return { taps: G.taps, ropesLeft: G.paths.filter(Boolean).length, undos: G.undos, hint: G.hint }');
+  const state = () => js('return { taps: G.taps, ropesLeft: G.paths.filter(Boolean).length, hint: G.hint }');
   const tools = { par: await js('return G.level.par') };
   const blocked = await js('return G.paths.findIndex((p, i) => p && !rules().tap(G.level, G.paths, i))');
   if (blocked >= 0) { await tapRope(blocked); tools.afterBlockedTap = await state(); await shot('900-blocked-tap'); }

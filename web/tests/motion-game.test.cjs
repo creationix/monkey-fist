@@ -93,7 +93,7 @@ test('four rapid pointer taps queue a spring release and solve the Hex regressio
       tap(1); tap(0); const afterBounce = JSON.stringify(G.paths); tap(0); const queued = !!G.moves.get(0).queued;
       undo(); return { queued, restored: JSON.stringify(G.paths) === afterBounce, cancelled: !G.moving, taps: G.taps };
     });
-    assert.deepEqual(undoResult, { queued: true, restored: true, cancelled: true, taps: 4 });
+    assert.deepEqual(undoResult, { queued: true, restored: true, cancelled: true, taps: 2 });
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

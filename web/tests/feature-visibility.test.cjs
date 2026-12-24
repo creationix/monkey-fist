@@ -82,7 +82,7 @@ test('unused features fade, in-flight bounces and queued tails retain them, and 
       await page.evaluate(grid => {
         const p = (q, r) => ({ q, r }); cancelGuide(); $('result').close();
         Object.assign(G, { level: { grid, W: 8, H: 8, locks: [], springs: [], mirrors: [{ cell: p(5, 1), ...(grid === 'hex' ? { axis: 0 } : { slope: '/' }) }], par: 3 },
-          paths: [[p(2, 1), p(3, 1)], [p(0, 5), p(1, 5)], [p(3, 5), p(2, 5)]], plan: [], moves: new Map(), history: [], undos: 3,
+          paths: [[p(2, 1), p(3, 1)], [p(0, 5), p(1, 5)], [p(3, 5), p(2, 5)]], plan: [], moves: new Map(), history: [],
           auto: false, ended: false, loading: false, usedAutoSolve: false, camera: { zoom: 1, x: 0, y: 0 } });
         G.level.ropes = G.paths; resetFeatures(); resize(); tap(0);
       }, grid); await checked();

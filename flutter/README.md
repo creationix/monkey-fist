@@ -23,7 +23,7 @@ The app has the same three screens as the web game, laid out the same way:
 code), grid, number of levels, difficulty range, size, mirrors, springs and
 colossal maps; every Custom level is open and each set keeps its own scores.
 **Copy set link** shares the set as a web link. The Settings gear is in the top-right corner of Levels and of the
-puzzle. Continue returns to the puzzle in progress with its taps and undos. The
+puzzle. Continue returns to the puzzle in progress with its taps and the moves you can undo. The
 settings screen contains:
 
 - Sound effects and background music: Off / Soft / Full, independently.

@@ -59,7 +59,8 @@ name the board, the grid version, the movement speed and art style, each move wi
 its time in milliseconds (`[ms, rope, how]` for a tap, blocked ones included, with
 how it was made: `touch`, `mouse`, `pen`, `keyboard`, or `auto` for the game's own;
 `[ms, "undo"]`; `[ms, "hint", rope]`), and the result (taps, par, stars, crown,
-whether auto-solve was used, and the time taken). With the set, the level and the
+whether auto-solve was used, and the time taken). Its `v` is 2 since blocked taps
+became free and undo gave its tap back; in `v` 1 each of those cost a tap. With the set, the level and the
 moves, a play can be played again. No name, account, or id for the browser goes
 with it, and a Custom set is never sent: its code has the seed, which a child may
 have typed their name into. The action refuses one too, and drops plays older
@@ -186,8 +187,9 @@ future reversals; uncertain results keep features visible. Queued animations and
 occupied cells retain them until their tails clear. This changes drawing only,
 and undo restores the earlier features.
 
-Scoring counts player taps. Blocked taps and each of the three undos cost one;
-a hint costs one. Once everything can leave, remaining releases are automatic
+Scoring counts the taps that move a rope. Blocked taps are free, and undo is
+unlimited and takes its tap back, so the score is the length of the route that
+cleared the board. A hint costs one, and undo doesn't give it back. Once everything can leave, remaining releases are automatic
 and free. Par is a replay-verified target; where the bounded search does not
 finish, it is the best known solution rather than a proven optimum. Three stars means par
 or better, two means within two taps, and one means completion. Fewer taps than

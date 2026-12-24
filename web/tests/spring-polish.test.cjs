@@ -49,7 +49,7 @@ test('spring 180-degree reflections keep the arrow visible and preserve solver r
         const landed = !G.moves.has(0) && JSON.stringify(G.paths[0]) === JSON.stringify(expected);
         drawRestingBoard = original; cancelGuide();
         // Undo is allowed during a U-turn, and clears the spring animation.
-        G.moves.clear(); G.paths = paths; G.plan = [0, 2, 1, 0]; G.auto = G.ended = false; G.undos = 3; G.history = [];
+        G.moves.clear(); G.paths = paths; G.plan = [0, 2, 1, 0]; G.auto = G.ended = false; G.history = [];
         tap(0); while (!G.moves.get(0).impacted) update(.001); update(.02); undo(); draw(0);
         const hitsBeforeUndo = hits - 1, undone = !G.moving && JSON.stringify(G.paths) === JSON.stringify(paths);
         G.paths = [paths[0].concat(p(4, 3)), paths[1], paths[2]]; G.plan = [0, 2, 1, 0];
