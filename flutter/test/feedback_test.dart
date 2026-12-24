@@ -37,7 +37,7 @@ class _Server {
 
   void answer(int status, String body) => _waiting.removeAt(0).complete((status: status, body: body));
 
-  late final sharing = Sharing(post: post, version: '1.3.0+412', os: 'android', osVersion: 'BP4A.251205.006');
+  late final sharing = Sharing(post: post, version: '1.3.0+412', os: 'android');
 }
 
 const _share = ValueKey('settings-share');
@@ -82,84 +82,66 @@ Future<void> _show(WidgetTester tester, Key key) async {
 Rect _focused() => FocusManager.instance.primaryFocus!.rect;
 
 void main() {
-  testWidgets('the switch shows whether sharing is on now, and sets the choice', (tester) async {
+  testWidgets('the switch is off until they turn it on', (tester) async {
+    final progress = Progress.memory();
     bool shown() => tester.widget<SwitchListTile>(find.byKey(_share)).value;
-    for (final channel in ['test', 'store']) {
-      final progress = Progress.memory()..setChannel(channel);
-      await _openSettings(tester, progress);
-      await _show(tester, _share);
-      expect(find.text('FEEDBACK'), findsOneWidget);
-      expect(find.text('Share finished levels with Tim, who makes this game.'), findsOneWidget);
-      expect(
-        find.text('Sends the level, your moves and their timing, the score and the app’s version, with no name or account.'),
-        findsOneWidget,
-      );
-      final test = channel == 'test';
-      expect((shown(), progress.sharing.choice, progress.sharing.on), (test, null, test), reason: '$channel, before any choice');
-      if (test) {
-        await tester.tap(find.byKey(_share));
-        await tester.pump();
-        expect((shown(), progress.sharing.choice, progress.sharing.on), (false, false, false), reason: 'a tester says no');
-      }
+    await _openSettings(tester, progress);
+    await _show(tester, _share);
+    expect(find.text('Share finished levels with Tim, who makes this game.'), findsOneWidget);
+    expect(
+      find.text('Sends the Journey level, your moves and their timing, the score and the app’s version, with no name or account.'),
+      findsOneWidget,
+    );
+    expect((shown(), progress.sharing.choice), (false, null));
+    for (final on in [true, false]) {
       await tester.tap(find.byKey(_share));
       await tester.pump();
-      expect((shown(), progress.sharing.choice, progress.sharing.on), (true, true, true), reason: '$channel, after a yes');
-      await _shot(tester, 'feedback-settings');
-      await tester.tap(find.byKey(_share));
-      await tester.pump();
-      expect((shown(), progress.sharing.choice, progress.sharing.on), (false, false, false), reason: '$channel, after a no');
-      await tester.pumpWidget(const SizedBox());
+      expect((shown(), progress.sharing.choice, progress.sharing.on), (on, on, on));
+      if (on) await _shot(tester, 'feedback-settings');
     }
+    await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Send feedback sends the note with the versions, and says so', (tester) async {
-    final server = _Server();
-    await _openSettings(tester, Progress.memory(sharing: server.sharing));
+  Future<void> open(WidgetTester tester, Sharing sharing) async {
+    await _openSettings(tester, Progress.memory(sharing: sharing));
     await _show(tester, const ValueKey('settings-feedback'));
-    expect(
-      find.text('A bug, a level that felt wrong, an idea: Tim, who makes Monkey Fist, reads every note.'),
-      findsOneWidget,
-    );
     await tester.tap(find.byKey(const ValueKey('settings-feedback')));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Your note goes to Tim with the app’s version and your device’s system version.'),
-      findsOneWidget,
-    );
-    FilledButton send() => tester.widget<FilledButton>(find.byKey(const ValueKey('feedback-send')));
-    expect(send().onPressed, isNull, reason: 'nothing to send yet');
-    expect(tester.widget<TextField>(find.byKey(const ValueKey('feedback-text'))).maxLength, 3200);
+  }
 
-    await tester.enterText(find.byKey(const ValueKey('feedback-text')), '  Level 12 felt wrong.\n');
-    await tester.pump();
+  FilledButton send(WidgetTester tester) => tester.widget<FilledButton>(find.byKey(const ValueKey('feedback-send')));
+
+  testWidgets('Send feedback sends the answers picked, with nothing to type', (tester) async {
+    final server = _Server();
+    await open(tester, server.sharing);
+    expect(find.byType(TextField), findsNothing);
+    expect(send(tester).onPressed, isNull, reason: 'nothing picked yet');
+    for (final answer in ['I like it', 'Too easy', 'Too hard', 'Too easy']) {
+      await tester.tap(find.text(answer));
+      await tester.pump();
+    }
     await _shot(tester, 'feedback-dialog');
     await tester.tap(find.byKey(const ValueKey('feedback-send')));
     await tester.pump();
     expect(find.text('Sending…'), findsOneWidget);
-    expect(send().onPressed, isNull);
+    expect(send(tester).onPressed, isNull);
     expect(server.sent.single.$1, '/_revision/feedback');
     expect(server.sent.single.$2, {
-      'text': 'Level 12 felt wrong.\n\nVersion: Android app 1.3.0+412\nDevice: BP4A.251205.006',
+      'text': 'Too hard, I like it\n\nVersion: Android app 1.3.0+412',
       'channel': 'store',
-    }, reason: 'sent though sharing is off: a note is their own act');
+    }, reason: 'sent though sharing is off: it is their own act');
 
-    // Refused: the server's reason, and the note is kept to send again.
+    // Refused: the server's reason, and the answers are kept to send again.
     server.answer(429, '{"error":"That’s enough notes for now."}');
     await tester.pump();
     expect(find.text('That’s enough notes for now.'), findsOneWidget);
-    expect(
-      tester.widget<TextField>(find.byKey(const ValueKey('feedback-text'))).controller!.text,
-      '  Level 12 felt wrong.\n',
-    );
-    expect(send().onPressed, isNotNull);
+    expect(send(tester).onPressed, isNotNull);
     await tester.tap(find.byKey(const ValueKey('feedback-send')));
     await tester.pump();
     server.answer(200, '{"id":"n1"}');
     await tester.pump();
     expect(find.text('Thanks: Tim will see it.'), findsOneWidget);
-    expect(tester.widget<TextField>(find.byKey(const ValueKey('feedback-text'))).controller!.text, isEmpty);
-    await _shot(tester, 'feedback-sent');
-    expect(find.text('Done'), findsOneWidget);
+    expect(send(tester).onPressed, isNull);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     expect(find.byType(FeedbackDialog), findsNothing);
@@ -167,12 +149,8 @@ void main() {
   });
 
   testWidgets('no answer from the server says so', (tester) async {
-    final sharing = Sharing(post: (_, _) => throw Exception('offline'), version: '1', os: 'android', osVersion: '');
-    await _openSettings(tester, Progress.memory(sharing: sharing));
-    await _show(tester, const ValueKey('settings-feedback'));
-    await tester.tap(find.byKey(const ValueKey('settings-feedback')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('feedback-text')), 'Hi');
+    await open(tester, Sharing(post: (_, _) => throw Exception('offline'), version: '1', os: 'android'));
+    await tester.tap(find.text('Too hard'));
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('feedback-send')));
     await tester.pump();
@@ -181,58 +159,98 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('a keyboard or a TV remote gets in and out of Send feedback', (tester) async {
+  testWidgets('a keyboard or a TV remote picks an answer and sends it', (tester) async {
     final server = _Server();
-    await _openSettings(tester, Progress.memory(sharing: server.sharing));
-    await _show(tester, const ValueKey('settings-feedback'));
-    Focus.of(tester.element(find.text('Send feedback'))).requestFocus();
-    await tester.pump();
+    await open(tester, server.sharing);
+    final close = find.byKey(const ValueKey('feedback-close')), button = find.byKey(const ValueKey('feedback-send'));
+    expect(_focused().overlaps(tester.getRect(find.text('Too hard'))), isTrue, reason: 'ready to pick');
     await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-    final field = find.byKey(const ValueKey('feedback-text'));
-    final close = find.byKey(const ValueKey('feedback-close')), send = find.byKey(const ValueKey('feedback-send'));
-    expect(_focused().overlaps(tester.getRect(field)), isTrue, reason: 'ready to type');
-
-    // Down leaves the empty field for the buttons: Cancel, as Send has nothing to send.
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
-    expect(_focused().overlaps(tester.getRect(close)), isTrue);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-    await tester.pump();
-    expect(_focused().overlaps(tester.getRect(field)), isTrue);
-
-    // With a note, Down inside the text moves the caret, and at its end moves on.
-    await tester.enterText(field, 'One\nTwo');
-    final text = tester.widget<TextField>(field).controller!;
-    text.selection = const TextSelection.collapsed(offset: 1);
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    expect(_focused().overlaps(tester.getRect(field)), isTrue, reason: 'still in the text');
-    text.selection = TextSelection.collapsed(offset: text.text.length);
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    expect(_focused().overlaps(tester.getRect(field)), isFalse);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pump();
-    expect(_focused().overlaps(tester.getRect(send)), isTrue);
-
-    // Select sends. Send is disabled meanwhile, so the focus waits on the other button.
+    for (var i = 0; i < 6 && !_focused().overlaps(tester.getRect(button)); i++) {
+      await tester.sendKeyEvent(_focused().overlaps(tester.getRect(close)) ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowDown);
+      await tester.pump();
+    }
+    expect(_focused().overlaps(tester.getRect(button)), isTrue);
+    // Send is disabled while it sends, so the focus waits on the other button.
     await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pump();
     expect(server.sent, hasLength(1));
     expect(_focused().overlaps(tester.getRect(close)), isTrue);
     server.answer(200, '{"id":"n1"}');
     await tester.pump();
-    expect(find.text('Thanks: Tim will see it.'), findsOneWidget);
-    expect(_focused().overlaps(tester.getRect(close)), isTrue);
-
-    // Back (Escape here) closes it.
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     expect(find.byType(FeedbackDialog), findsNothing);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  /// The app on its Levels screen.
+  Future<void> levels(WidgetTester tester, Progress progress) async {
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final audio = SfxPlayer(enabled: false);
+    addTearDown(audio.music.dispose);
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: _screen,
+        child: MonkeyFistApp(progress: progress, store: LevelStore(), audio: audio),
+      ),
+    );
+    await tester.pump();
+  }
+
+  testWidgets('a test build asks once whether to share, and keeps either answer', (tester) async {
+    final question = find.text('Share finished levels?');
+    for (final yes in [false, true]) {
+      final progress = Progress.memory();
+      await levels(tester, progress);
+      expect(question, findsNothing, reason: 'a store copy never asks');
+      // The answer about the build arrives after the first frame.
+      progress.setChannel('test');
+      await tester.pumpAndSettle();
+      expect(question, findsOneWidget);
+      expect(progress.sharing.on, isFalse, reason: 'nothing before an answer');
+      await _shot(tester, 'share-question');
+      expect(_focused().overlaps(tester.getRect(find.text('No thanks'))), isTrue, reason: 'for a remote');
+      await tester.tap(find.byKey(ValueKey('share-$yes')));
+      await tester.pumpAndSettle();
+      expect((progress.sharing.choice, progress.sharing.on), (yes, yes));
+      progress.save();
+      await tester.pumpAndSettle();
+      expect(question, findsNothing, reason: 'asked once');
+      expect(find.byKey(const ValueKey('home-sharing')), yes ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('leaving the question without an answer is a no', (tester) async {
+    final progress = Progress.memory()..setChannel('test');
+    await levels(tester, progress);
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Share finished levels?'), findsNothing);
+    expect(progress.sharing.choice, isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the privacy policy opens from Levels, inside the app', (tester) async {
+    await levels(tester, Progress.memory());
+    await tester.scrollUntilVisible(find.text('Privacy'), 100, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Privacy'));
+    await tester.pumpAndSettle();
+    // The file is read in real time, outside the test's clock.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pumpAndSettle();
+    expect(find.text('Privacy policy'), findsOneWidget);
+    expect(find.textContaining('never asks who you are'), findsOneWidget);
+    await _shot(tester, 'privacy');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('the app has the same privacy policy as the site', () {
+    expect(File('assets/privacy.md').readAsStringSync(), File('../privacy.md').readAsStringSync());
   });
 
   testWidgets('Levels says when finished levels are shared, and leads to the switch', (tester) async {
@@ -252,8 +270,8 @@ void main() {
     final note = find.byKey(const ValueKey('home-sharing'));
     expect(note, findsNothing, reason: 'a store copy shares nothing until it is turned on');
 
-    // The answer arrives after the first frame: this is a tester's copy.
-    progress.setChannel('test');
+    progress.sharing.choice = true;
+    progress.save();
     await tester.pump();
     expect(note, findsOneWidget);
     expect(
@@ -399,14 +417,6 @@ void main() {
     });
     server.answer(200, '{"id":"n3"}');
     await tester.pump();
-    await tester.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('before a choice a test copy shares the finished level', (tester) async {
-    final server = _Server();
-    await finishLevel10(tester, Progress.memory(sharing: server.sharing)..setChannel('test'));
-    expect((server.sent.single.$1, server.sent.single.$2['channel']), ('/_revision/sql/submit-play', 'test'));
-    server.answer(200, '{}');
     await tester.pumpWidget(const SizedBox());
   });
 

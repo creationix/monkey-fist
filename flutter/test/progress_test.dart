@@ -80,7 +80,7 @@ void main() {
     expect((jsonDecode(saved) as Map).containsKey('share'), isFalse);
     final unasked = await Progress.load()
       ..setChannel('test');
-    expect((unasked.sharing.choice, unasked.sharing.on), (null, true), reason: 'on in a test copy until a no');
+    expect((unasked.sharing.ask, unasked.sharing.on), (true, false), reason: 'a test copy asks, and sends nothing yet');
     p.sharing.choice = false;
     p.save();
     final off = await Progress.load()

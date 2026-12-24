@@ -1,8 +1,8 @@
 // Everything the app sends over the network, and when it may: each finished
-// level while sharing is on, and the notes and ratings a person sends
-// themselves. The rule for sharing is Tim's: a tester's copy sends finished
-// levels until they turn it off, and says so beside Play; every other copy
-// sends them only after the person says yes, with the switch in Settings.
+// level while sharing is on, and the answers and ratings a person sends
+// themselves. Children play this game, so nothing goes that they typed, and no
+// level goes before a yes: from the switch in Settings, or in a test build from
+// a question it asks once (home_screen.dart).
 // Pure Dart, with dart:io for the requests.
 import 'dart:async';
 import 'dart:convert';
@@ -74,8 +74,8 @@ Future<bool> inTesting({String build = appBuild, Future<Reply> Function(Uri url)
 
 class Sharing {
   /// 'test' once a check proves this is a test build (install_channel.dart asks
-  /// at startup). 'store' for any other, and until that's known, so nothing is
-  /// sent on a guess.
+  /// at startup), which asks its player to share. 'store' for any other, and
+  /// until that's known.
   String channel = 'store';
 
   /// The person's choice, from the switch in Settings: null until they make
@@ -88,19 +88,19 @@ class Sharing {
   /// 'android', 'ios', 'macos', 'windows' or 'linux'.
   final String os;
 
-  /// The system's own description of its version.
-  final String osVersion;
   final Post post;
 
-  Sharing({Post? post, String? version, String? os, String? osVersion})
+  Sharing({Post? post, String? version, String? os})
       : post = post ?? httpPost,
         version = version ?? '$appVersion+$appBuild',
-        os = os ?? Platform.operatingSystem,
-        osVersion = osVersion ?? Platform.operatingSystemVersion;
+        os = os ?? Platform.operatingSystem;
 
-  /// Whether to send finished levels now: their choice if they've made one,
-  /// and otherwise only in a tester's copy. Asked just before each send.
-  bool get on => choice ?? channel == 'test';
+  /// Whether to send finished levels now: only after a yes. Asked just before
+  /// each send.
+  bool get on => choice == true;
+
+  /// Whether to ask: only a tester, and only until they answer.
+  bool get ask => channel == 'test' && choice == null;
 
   /// Which build a play came from, such as '1.3.0+412 android'.
   String get build => _cut('$version $os', 64);
@@ -109,9 +109,9 @@ class Sharing {
   String get versionLine =>
       'Version: ${const {'android': 'Android', 'ios': 'iPhone or iPad', 'macos': 'Mac', 'windows': 'Windows', 'linux': 'Linux'}[os] ?? os} app $version';
 
-  /// What's sent for a note written in Settings: their words, then the app's
-  /// version and the device's system version, as the dialog says.
-  String noteText(String note) => '$note\n\n$versionLine\nDevice: ${_cut(osVersion, 300)}';
+  /// What's sent from Send feedback in Settings: the answers they picked, and
+  /// the app's version, as the dialog says.
+  String noteText(Iterable<String> picked) => '${picked.join(', ')}\n\n$versionLine';
 
   /// What's sent with a rating where a chapter ends: the set and the level
   /// name the board.

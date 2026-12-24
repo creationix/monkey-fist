@@ -360,22 +360,22 @@ function finish() {
   $('rating').disabled = false; $('rateNote').textContent = 'Sends Tim your rating and this level’s number.';
   $('next').hidden = G.index + 1 >= H.available(opts, chaptersFor(opts)); gameAudio.music?.fadeOut(); $('result').showModal(); syncMusic(); sfx.win(crown ? 4 : stars);
 }
-/** Sends Tim the finished level, once the person has turned sharing on (the switch in Settings,
- *  off until they do: the game is for every age, so nothing goes without a yes): the set and the level,
- *  which name the board, each move with its time, and the result. With those it can be played again.
+/** Sends Tim the finished Journey level, unless the person has turned sharing off (the switch in
+ *  Settings). Never a Custom one: its code has the seed, which a child may have typed their name
+ *  into. The set and the level name the board. With them go each move with its time, and the result. With those it can be played again.
  *  If it can't be sent it's lost: nothing here holds up the game. */
 function sharePlay(set, stars, crown) {
-  if (!sharing?.choice) return;
+  if (!sharing?.on || opts.kind !== 'journey') return;
   const { id, from, moves } = G.play, build = document.querySelector('meta[name=version]')?.content;
   const log = JSON.stringify({ v: 1, set, level: G.index + 1, grid: H.GRID_VERSION, speed: save.moveSpeed, art: save.graphics, moves,
     taps: G.taps, par: G.level.par, stars, crown, auto: G.usedAutoSolve, ms: Date.now() - from });
   sql('submit-play', { id, build, channel: sharing.channel, log }).catch(() => {});
 }
-/** A rating where a chapter ends, one tap, sent to Tim's inbox on revision with the game's address,
- *  which names the set and the level. */
+/** A rating where a chapter ends, one tap, sent to Tim's inbox on revision with the set and
+ *  the level. */
 async function rate(rating) {
   $('rating').disabled = true; $('rateNote').textContent = 'Sending…';
-  const sent = await feedback.send('Rated ' + rating + ' of 5\n' + location.href, { rating, play: G.play.id });
+  const sent = await feedback.send('Rated ' + rating + ' of 5\nSet ' + H.code(opts) + ', level ' + (G.index + 1), { rating, play: G.play.id });
   $('rating').disabled = sent.ok; $('rateNote').textContent = sent.ok ? 'Thanks: Tim will see it.' : sent.error;
 }
 function update(dt) {
@@ -1002,10 +1002,10 @@ function resume(level) {
 // Feedback goes to Tim's one inbox through revision's feedback.js (the settings link to feedback/,
 // and the rating in #result, which shows only once it loads). Tim's answers to notes sent from this
 // device are shown once, when the game opens. Finished levels go to the plays table (sharePlay)
-// only after a yes: revision's sharing.js keeps the person's choice, from the switch in Settings,
-// and Levels says so while it's on.
+// until the person turns that off in Settings: revision's sharing.js keeps the choice, and Levels
+// says so while it's on. The native apps ask first.
 let feedback, sharing, sql;
-const syncSharing = () => { $('sharing').checked = !!sharing.choice; $('sharingNote').hidden = !sharing.choice; };
+const syncSharing = () => { $('sharing').checked = sharing.on; $('sharingNote').hidden = !sharing.on; };
 Promise.all(['feedback', 'sharing', 'sql'].map(name => import('/_revision/' + name + '.js'))).then(async modules => {
   [{ feedback }, { sharing }, { sql }] = modules; document.documentElement.classList.add('feedback'); syncSharing();
   const answers = await feedback.replies();

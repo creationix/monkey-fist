@@ -52,7 +52,7 @@ revision's `/_revision/feedback.js`; when the game opens it shows Tim's answers 
 notes sent from this device, once. Without revision (offline, or served elsewhere)
 the rating stays hidden.
 
-**Shared levels.** When a level is finished and sharing is on, the game sends it to
+**Shared levels.** When a Journey level is finished and sharing is on, the game sends it to
 the `plays` table (`_sql/actions/submit-play.sql`): a random id for the play, the
 version, the channel (`web`) and a log, as JSON: the set's code and the level, which
 name the board, the grid version, the movement speed and art style, each move with
@@ -61,9 +61,10 @@ how it was made: `touch`, `mouse`, `pen`, `keyboard`, or `auto` for the game's o
 `[ms, "undo"]`; `[ms, "hint", rope]`), and the result (taps, par, stars, crown,
 whether auto-solve was used, and the time taken). With the set, the level and the
 moves, a play can be played again. No name, account, or id for the browser goes
-with it. Sharing is off until someone turns on the **Share finished levels with
-Tim** switch in Settings: the game is for every age, children included, so it
-follows revision's rule for those and sends nothing without a yes.
+with it, and a Custom set is never sent: its code has the seed, which a child may
+have typed their name into. The action refuses one too, and drops plays older
+than 60 days. Sharing is on until someone turns off the **Share finished levels
+with Tim** switch in Settings; the native apps ask first.
 revision's `/_revision/sharing.js` keeps the choice, and Levels says so while
 it's on. A play in progress goes with the level over an update. A play that
 can't be sent is lost, and nothing waits for it. The owner reads them with

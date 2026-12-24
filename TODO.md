@@ -28,14 +28,13 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
    (`.github/workflows/native-builds.yml`). The listing is in
    `flutter/store/google-play/`, and the tester and feedback pages are
    `testers/` and `feedback/`.
-3. **Shared levels and feedback.** Since 2026-12-23 the web game and the apps
-   can send each finished level to the `plays` table. Copies that a check proves
-   are test builds send until someone turns that off; the web game and every
-   other copy only after someone turns it on (Tim's decisions). `testing.json`
-   lists the Android builds that are in testing: take one off before promoting
-   it. The apps also have Send feedback and the chapter rating, which go to
-   Tim's revision inbox like the web's. Read the plays with `node agent.mjs
-   --sql monkey-fist plays '{"after": 0}'`. Still open:
+3. **Shared levels and feedback.** Finished Journey levels go to the `plays`
+   table: from the web until someone turns that off, from the apps only after a
+   yes, which test builds ask for (Tim's decisions, so the game can be sold to
+   children). `testing.json` lists the Android builds that are in testing: take
+   one off before promoting it. Feedback is answers to pick, with no text box, and
+   goes to Tim's revision inbox. Read the plays with
+   `node agent.mjs --sql monkey-fist plays '{"after": 0}'`. Still open:
    - Before a store release, Tim answers Play Console's Data safety and Families
      questions again, and Apple's privacy labels: `flutter/store/google-play/listing.md`
      says what the apps can send now.

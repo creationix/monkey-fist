@@ -278,8 +278,9 @@ class _GameScreenState extends State<GameScreen>
     final p = widget.progress;
     final opened = p.record(index, g.taps, stars, code: code, crown: g.crown);
     // Tim gets the finished level if sharing is on (the switch in Settings):
-    // which board, each move with its time, and the result.
-    final shared = p.sharing.sendPlay(
+    // which board, each move with its time, and the result. Never a Custom set's:
+    // its code has the seed, which a child may have typed their name into.
+    final shared = opts.journey && p.sharing.sendPlay(
       g.log.id,
       g.log.json(
         set: code,

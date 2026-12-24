@@ -64,21 +64,11 @@ same for everyone, and Custom sets have no end.
   app except the set link a player copies. It's no longer true that it collects
   no data (see Data safety, next), so the Families answers given on that basis
   need checking again; joining "Teacher Approved" is optional.
-- **Data safety:** to be answered again. The answer was No to "Does your app
-  collect or share any of the required user data types?", when nothing left the
-  device. The app can now send two things to the game's own server
-  (`flutter/README.md`, Sharing and feedback), over HTTPS, with no name, account
-  or advertising id, and to nobody else:
-  - finished levels, while "Share finished levels" is on in Settings (off until
-    the player turns it on in a copy from the store; on until they turn it off
-    in a tester's copy, which includes this closed test): the
-    level, the moves and their timing, the score, and the app's version and
-    platform;
-  - feedback the player writes and sends: the note, or a rating with the
-    level's number, with the app's version and the device's system version.
-
-  Saved progress stays on the device. Which of the form's data types these are
-  is Tim's to decide; it isn't decided here.
+- **Data safety:** the app collects data, all of it optional, sent over HTTPS, for
+  analytics, and shared with nobody. No accounts; no way to ask for deletion, as
+  nothing says whose it is.
+  - **App activity, Other actions:** finished Journey levels, after a yes, and the
+    feedback answers and ratings a player picks. Nothing they typed is sent.
 - **Government apps, financial features, health, news:** No to each.
 
 ## Closed testing (the 14-day test before production)
@@ -106,7 +96,7 @@ testers opted in for 14 days in a row before it can publish to production.
    install paid apps free, but don't count toward the 12.
 5. Before promoting a build to production, take its number off
    [`testing.json`](../../../testing.json) and push: until then every copy of
-   that build shares finished levels without being asked.
+   that build asks its player to share, as a tester's does.
 6. The 14 days count while at least 12 testers stay opted in. New builds can be
    uploaded to the same track at any time; testers get them as normal updates.
 

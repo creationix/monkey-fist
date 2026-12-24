@@ -39,24 +39,29 @@ The game plays without the network. The app uses it for two things only, both
 to the game's server, `https://monkey-fist.revision.site`
 (`lib/game/sharing.dart`):
 
-- **Finished levels**, while sharing is on: the set and the level, each move
-  with its time and how it was made (touch, mouse, pen, keyboard, gamepad or
-  remote), the score, and the app's version and platform, under a random id,
-  with no name or account. A copy that a check at startup proves is
-  a test build (`test`) sends until the switch in Settings is turned off. Any
-  other (`store`), or any doubt, sends nothing until it's turned on. While it's on, Levels says so beside Play, with a way to the
-  switch. The checks (`lib/ui/install_channel.dart`): a debug build is a test
-  build; iOS's provisioning profile and StoreKit `AppTransaction` answer for
-  TestFlight; the desktop apps count as store copies. Android can't tell a
-  tester's copy from a player's, so it looks for its build number in the site's
-  [`testing.json`](../testing.json), however it was installed.
-  `tools/release.sh` adds each build to that list. **Take a build off it, and
-  push, before promoting the build to production.** A play that can't be sent is lost, and
-  a level restarted or left unfinished is never sent.
-- **Feedback**, when the player sends it: a note from Settings, with the app's
-  version and the device's system version, and a rating from 1 to 5 where a
-  chapter ends, with the set and the level's number, and the same label. These
-  go to Tim's inbox on revision whatever the switch says.
+- **Finished Journey levels**, once the player says yes: the set and the level,
+  each move with its time and how it was made (touch, mouse, pen, keyboard,
+  gamepad or remote), the score, and the app's version and platform, under a
+  random id, with no name or account. A Custom set is never sent: its code has
+  the seed, which a child may have typed their name into. The switch is in
+  Settings, and while it's on Levels says so beside Play. A copy that a check at
+  startup proves is a test build (`test`) also asks once, on Levels; any other
+  (`store`), or any doubt, doesn't. The checks (`lib/ui/install_channel.dart`):
+  a debug build is a test build; iOS's provisioning profile and StoreKit
+  `AppTransaction` answer for TestFlight; the desktop apps count as store
+  copies. Android can't tell a tester's copy from a player's, so it looks for its
+  build number in the site's [`testing.json`](../testing.json), however it was
+  installed. `tools/release.sh` adds each build to that list. **Take a build off
+  it, and push, before promoting the build to production.** A play that can't be
+  sent is lost, and a level restarted or left unfinished is never sent.
+- **Feedback**, when the player sends it: answers picked in Settings, with the
+  app's version, and a rating from 1 to 5 where a chapter ends, with the set and
+  the level's number, and the same label. These go to Tim's inbox on revision
+  whatever the switch says. There's no text box, because children play this game
+  and could type who they are; testers write theirs in the tester app.
+
+The privacy policy is in the app (`lib/ui/privacy_screen.dart`), from
+`assets/privacy.md`: copy the site's `privacy.md` there when it changes.
 
 If the app
 starts to send anything more, the words beside the switch must say so.

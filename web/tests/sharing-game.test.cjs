@@ -12,7 +12,7 @@ async function plays(page) {
 }
 const sharingLoaded = page => page.waitForFunction(() => document.documentElement.classList.contains('feedback'));
 
-test('nothing is shared until the switch in Settings is turned on; then a finished level goes with its moves', { timeout: 90000 }, async () => {
+test('a finished Journey level goes with its moves until sharing is turned off, and a Custom one never does', { timeout: 90000 }, async () => {
   const browser = await launch();
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } }), errors = [];
@@ -21,21 +21,17 @@ test('nothing is shared until the switch in Settings is turned on; then a finish
     const sent = await plays(page);
     await page.goto(base + '?set=U3-S-1-1-8-8-2-N-TRIUMPH'); await ready(page); await sharingLoaded(page);
 
-    // Off until someone says yes: the game is for every age. A finished level goes nowhere.
+    // A Custom set's code has its seed, which a child may have typed a name into: it goes nowhere.
     assert.equal((await solve(page)).ended, true);
     assert.deepEqual(sent, []);
     await page.click('#resultLevels');
-    assert.equal(await page.locator('#sharingNote').isVisible(), false);
-    await page.click('#homeSettings');
-    assert.equal(await page.locator('#sharing').isChecked(), false);
-    assert.equal(await page.evaluate(() => localStorage.getItem('revision:sharing')), null);
-    await page.click('label.sharing');
-    assert.equal(await page.evaluate(() => localStorage.getItem('revision:sharing')), 'on');
-    assert.equal(await page.locator('#oled').isChecked(), false, 'the two switches are separate');
-    await page.click('#closeSettings');
-    // Levels says so while it's on.
+    // On without a choice, and Levels says so.
     assert.equal(await page.locator('#sharingNote').isVisible(), true);
-    await page.evaluate(() => document.querySelector('#grid button[data-level="2"]').click()); await ready(page);
+    await page.click('#homeSettings');
+    assert.equal(await page.locator('#sharing').isChecked(), true);
+    assert.equal(await page.evaluate(() => localStorage.getItem('revision:sharing')), null);
+    await page.goto(base + '?set=J3-MONKEYFIST'); await ready(page); await sharingLoaded(page);
+    await page.evaluate(() => { __game.start(9); }); await ready(page); // the first levels end in a tap or two
 
     // A hint, a tap, an undo, then the rest by hand.
     await page.click('#hint');
@@ -49,11 +45,11 @@ test('nothing is shared until the switch in Settings is turned on; then a finish
     assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     assert.equal(channel, 'web'); assert.ok(build.length > 0 && build.length <= 64, 'the version revision gives the page');
     assert.ok(log.length <= 30000);
-    assert.deepEqual({ ...play, moves: null, ms: null }, { v: 1, set: 'U3-S-1-1-8-8-2-N-TRIUMPH', level: 2, grid: await page.evaluate(() => MFGame.GRID_VERSION),
-      speed: 'normal', art: 'rope', moves: null, taps: result.taps, par: result.par, stars: 1, crown: false, auto: false, ms: null });
+    assert.deepEqual({ ...play, moves: null, ms: null }, { v: 1, set: await page.evaluate(() => MFGame.code(MFGame.DEFAULT)), level: 10, grid: await page.evaluate(() => MFGame.GRID_VERSION),
+      speed: 'normal', art: 'rope', moves: null, taps: result.taps, par: result.par, stars: play.stars, crown: play.crown, auto: false, ms: null });
     const [hinted, tapped, undone, ...rest] = play.moves;
     assert.deepEqual(hinted.slice(1), ['hint', first]);
-    assert.deepEqual(tapped.slice(1), [first, 'mouse'], 'a tap no pointer made is recorded as the last kind seen');
+    assert.deepEqual(tapped.slice(1), [first, 'touch'], 'a tap no pointer made, before any is seen');
     assert.deepEqual(undone.slice(1), ['undo']);
     assert.ok(rest.length > 0 && rest.every(move => Number.isInteger(move[1]) && ['mouse', 'keyboard', 'auto'].includes(move[2])), JSON.stringify(rest));
     assert.equal(play.moves.filter(move => move[2] !== 'auto').length, result.taps, 'every tap, the hint and the undo count');

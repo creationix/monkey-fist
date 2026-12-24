@@ -1,6 +1,6 @@
 // What the app sends, and when it may (lib/game/sharing.dart): finished levels
-// after a yes, or from a tester's copy until a no, which builds are testers', a
-// finished level's request, and a note's text and request.
+// only after a yes, who is asked, which builds are testers', a finished level's
+// request, and what feedback says.
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,7 +18,6 @@ void main() {
         },
     version: '1.3.0+412',
     os: 'android',
-    osVersion: 'BP4A.251205.006',
   );
 
   setUp(() {
@@ -26,25 +25,16 @@ void main() {
     reply = (status: 200, body: '{"id":"n1"}');
   });
 
-  test('before a choice a test copy shares and a store copy doesn\'t, and a choice decides in both', () async {
+  test('levels go only after a yes, and only a test copy with no answer yet asks', () async {
     for (final channel in ['store', 'test']) {
       final s = sharing()..channel = channel;
-      final test = channel == 'test';
-      expect((s.choice, s.on), (null, test), reason: '$channel, before they choose');
-      expect(s.sendPlay('id-of-a-play', '{}'), test, reason: '$channel, before they choose');
+      for (final (choice, on, ask) in [(null, false, channel == 'test'), (false, false, false), (true, true, false)]) {
+        s.choice = choice;
+        expect((s.on, s.ask), (on, ask), reason: '$channel, $choice');
+        expect(s.sendPlay('id-of-a-play', '{}'), on, reason: '$channel, $choice');
+      }
       await pumpEventQueue();
-      expect(sent, hasLength(test ? 1 : 0));
-      sent.clear();
-      s.choice = false;
-      expect(s.on, isFalse, reason: '$channel, after a no');
-      expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: '$channel, after a no');
-      await pumpEventQueue();
-      expect(sent, isEmpty);
-      s.choice = true;
-      expect(s.on, isTrue, reason: '$channel, after a yes');
-      expect(s.sendPlay('id-of-a-play', '{}'), isTrue, reason: '$channel, after a yes');
-      await pumpEventQueue();
-      expect(sent.single.$2['channel'], channel, reason: 'where it came from only labels it');
+      expect(sent.single.$2['channel'], channel);
       sent.clear();
     }
     expect(sharing().channel, 'store', reason: 'a copy that hasn\'t been told is a store copy');
@@ -116,28 +106,26 @@ void main() {
   });
 
   test('the build is cut to 64 characters', () {
-    final s = Sharing(post: (_, _) async => reply, version: '1.3.0+${'9' * 80}', os: 'android', osVersion: '');
+    final s = Sharing(post: (_, _) async => reply, version: '1.3.0+${'9' * 80}', os: 'android');
     expect(s.build, hasLength(64));
   });
 
-  test('a note carries the app\'s version and the system\'s, and needs no sharing', () async {
+  test('feedback is the answers picked and the app\'s version, and needs no sharing', () async {
     final s = sharing();
     expect(s.on, isFalse);
-    final text = s.noteText('Level 12 felt wrong.');
-    expect(text, 'Level 12 felt wrong.\n\nVersion: Android app 1.3.0+412\nDevice: BP4A.251205.006');
+    final text = s.noteText(['Too hard', 'I like it']);
+    expect(text, 'Too hard, I like it\n\nVersion: Android app 1.3.0+412');
     expect(await s.sendFeedback(text), isNull);
     expect(sent.single.$1, Uri.parse('https://monkey-fist.revision.site/_revision/feedback'));
     expect(sent.single.$2, {'text': text, 'channel': 'store'}, reason: 'no rating and no play to name');
   });
 
-  test('each platform is named as its players know it, and a long system version is cut', () {
-    String line(String os) => Sharing(post: (_, _) async => reply, version: '1.3.0+412', os: os, osVersion: '').versionLine;
+  test('each platform is named as its players know it', () {
+    String line(String os) => Sharing(post: (_, _) async => reply, version: '1.3.0+412', os: os).versionLine;
     expect(line('ios'), 'Version: iPhone or iPad app 1.3.0+412');
     expect(line('macos'), 'Version: Mac app 1.3.0+412');
     expect(line('windows'), 'Version: Windows app 1.3.0+412');
     expect(line('linux'), 'Version: Linux app 1.3.0+412');
-    final long = Sharing(post: (_, _) async => reply, version: '1', os: 'linux', osVersion: 'v' * 400);
-    expect(long.noteText('Hi').split('Device: ').last, 'v' * 300);
   });
 
   test('a rating names the set and the level, with the rating and the play', () async {

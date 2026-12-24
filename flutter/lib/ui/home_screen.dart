@@ -13,6 +13,7 @@ import '../game/levels.dart';
 import '../game/progress.dart';
 import 'audio.dart';
 import 'game_screen.dart';
+import 'privacy_screen.dart';
 import 'theme.dart';
 import 'set_editor.dart';
 import 'settings_screen.dart';
@@ -55,10 +56,14 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // Weave the first open level while the menu is showing.
     widget.store.prefetch(_resume(), _code);
+    // Where the app came from is known only after a moment.
+    widget.progress.addListener(_askToShare);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _askToShare());
   }
 
   @override
   void dispose() {
+    widget.progress.removeListener(_askToShare);
     _editButton.dispose();
     super.dispose();
   }
@@ -93,6 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (mounted) setState(() => _copied = false);
+    _askToShare();
   }
 
   Future<void> _copy() async {
@@ -325,8 +331,42 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
-  /// Said beside Play whenever finished levels are shared, which in a tester's
-  /// copy is before the person has chosen. All of it opens Settings, where the
+  bool _asking = false;
+
+  /// Asks a tester, once, whether to share finished levels: never over a puzzle,
+  /// and with neither answer favoured. Leaving without one is a no.
+  Future<void> _askToShare() async {
+    if (!mounted || _asking || !widget.progress.sharing.ask || ModalRoute.of(context)?.isCurrent != true) return;
+    _asking = true;
+    final yes = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        Widget answer(String text, bool value) => OutlinedButton(
+          key: ValueKey('share-$value'),
+          autofocus: !value,
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: () => Navigator.pop(context, value),
+          child: Text(text),
+        );
+        return AlertDialog(
+          scrollable: true,
+          title: const Text('Share finished levels?'),
+          content: const Text(
+            'You’re testing Monkey Fist. Sharing sends Tim, who makes it, each Journey level you finish: your moves and '
+            'their timing, the score and the app’s version, with no name or account. It helps him find levels that are '
+            'too hard or broken. You can change this in Settings.',
+          ),
+          actions: [answer('No thanks', false), answer('Share', true)],
+        );
+      },
+    );
+    _asking = false;
+    widget.progress.sharing.choice = yes ?? false;
+    widget.progress.save();
+  }
+
+  /// Said beside Play while finished levels are shared. All of it opens Settings, where the
   /// switch is: one target for a finger, and one stop for a keyboard or a TV
   /// remote.
   Widget _sharingNote() => Semantics(
@@ -492,13 +532,19 @@ class _HomeScreenState extends State<HomeScreen> {
         style: TextStyle(fontSize: 12, height: 1.5, color: muted),
       ),
       const SizedBox(height: 6),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton(
-          onPressed: _copy,
-          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
-          child: Text(_copied ? 'Link copied' : 'Copy set link', style: const TextStyle(fontSize: 12, color: kAccent)),
-        ),
+      Wrap(
+        spacing: 20,
+        children: [
+          for (final (text, tap) in [
+            (_copied ? 'Link copied' : 'Copy set link', _copy),
+            ('Privacy', () => openPrivacy(context)),
+          ])
+            TextButton(
+              onPressed: tap,
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+              child: Text(text, style: const TextStyle(fontSize: 12, color: kAccent)),
+            ),
+        ],
       ),
       Text('Tap to slide. Mirrors turn. Springs reverse.', style: TextStyle(fontSize: 11, color: muted)),
     ];

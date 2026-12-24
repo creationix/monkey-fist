@@ -54,12 +54,12 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(feedback));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('feedback-text')).hitTestable(), findsOneWidget);
+      expect(find.text('Too hard').hitTestable(), findsOneWidget);
       await tester.ensureVisible(find.byKey(const ValueKey('feedback-close')));
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('feedback-close')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('feedback-text')), findsNothing);
+      expect(find.text('Too hard'), findsNothing);
       // Back remains pinned and tappable even after scrolling to the bottom.
       expect(
         tester.getRect(find.byTooltip('Back')).top,

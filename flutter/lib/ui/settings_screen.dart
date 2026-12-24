@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../game/progress.dart';
 import '../game/sharing.dart';
 import 'audio.dart';
+import 'privacy_screen.dart';
 import 'theme.dart';
 
 /// The same entry point, in the same corner, on the journey and puzzle screens.
@@ -194,15 +194,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'A bug, a level that felt wrong, an idea: Tim, who makes Monkey Fist, reads every note.',
+                      'Tell Tim, who makes Monkey Fist, how the game feels.',
                       style: TextStyle(fontSize: 12, color: appMuted(context)),
                     ),
                     const SizedBox(height: 16),
                     const Divider(height: 1),
                     const SizedBox(height: 12),
-                    // Shows whether finished levels are shared now, which
-                    // before they choose depends on where the app came from
-                    // (game/sharing.dart), and sets their choice.
+                    // Off until they turn it on (game/sharing.dart).
                     SwitchListTile(
                       key: const ValueKey('settings-share'),
                       contentPadding: EdgeInsets.zero,
@@ -214,11 +212,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                       ),
                       subtitle: const Text(
-                        'Sends the level, your moves and their timing, the score and the app’s version, with no name or account.',
+                        'Sends the Journey level, your moves and their timing, the score and the app’s version, with no name or account.',
                         style: TextStyle(fontSize: 12),
                       ),
                       value: p.sharing.on,
                       onChanged: (v) => _change(() => p.sharing.choice = v),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        key: const ValueKey('settings-privacy'),
+                        onPressed: () => openPrivacy(context),
+                        child: const Text('Privacy policy'),
+                      ),
                     ),
                   ]),
                   Text(
@@ -354,10 +361,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   );
 }
 
-/// A note to Tim: a few lines of text, sent to his inbox with the app's version
-/// and the device's system version (Sharing.noteText). It stays open after a
-/// note is sent, to say so.
+/// Feedback for Tim: answers to pick, never words to type, as children play
+/// this game and could type who they are. It stays open after it's sent, to say
+/// so. Testers write theirs in the tester app.
 class FeedbackDialog extends StatefulWidget {
+  static const answers = ['Too hard', 'Too easy', 'Something went wrong', 'I like it'];
   final Sharing sharing;
   const FeedbackDialog({super.key, required this.sharing});
 
@@ -366,39 +374,20 @@ class FeedbackDialog extends StatefulWidget {
 }
 
 class _FeedbackDialogState extends State<FeedbackDialog> {
-  final _text = TextEditingController();
-  late final _field = FocusNode(onKeyEvent: _fieldKey);
+  final _picked = <String>{};
   final _send = FocusNode(), _close = FocusNode();
   bool _sending = false, _sent = false;
   String _status = '';
 
   @override
   void dispose() {
-    _text.dispose();
-    _field.dispose();
     _send.dispose();
     _close.dispose();
     super.dispose();
   }
 
-  /// A text field keeps the arrow keys for its caret, which would hold a TV
-  /// remote in it for good. With the caret at the end (always, in an empty
-  /// field), Down moves on to the buttons.
-  KeyEventResult _fieldKey(FocusNode node, KeyEvent e) {
-    final caret = _text.selection;
-    if (e is KeyUpEvent ||
-        e.logicalKey != LogicalKeyboardKey.arrowDown ||
-        !caret.isCollapsed ||
-        (caret.end >= 0 && caret.end < _text.text.length)) {
-      return KeyEventResult.ignored;
-    }
-    node.focusInDirection(TraversalDirection.down);
-    return KeyEventResult.handled;
-  }
-
   Future<void> _submit() async {
-    final note = _text.text.trim();
-    if (note.isEmpty || _sending) return;
+    if (_picked.isEmpty || _sending) return;
     // Send is about to be disabled, and a disabled button can't keep the
     // focus: a remote or a keyboard waits on the other button.
     if (_send.hasFocus) _close.requestFocus();
@@ -406,17 +395,17 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
       _sending = true;
       _status = '';
     });
-    final error = await widget.sharing.sendFeedback(widget.sharing.noteText(note));
+    final error = await widget.sharing.sendFeedback(widget.sharing.noteText(FeedbackDialog.answers.where(_picked.contains)));
     if (!mounted) return;
     setState(() {
       _sending = false;
       _status = error ?? 'Thanks: Tim will see it.';
       if (error == null) {
         _sent = true;
-        _text.clear();
+        _picked.clear();
       }
     });
-    // Sent: on to Done, which also puts a phone's keyboard away.
+    // Sent: on to Done.
     if (error == null) _close.requestFocus();
   }
 
@@ -443,25 +432,26 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 14),
-              TextField(
-                key: const ValueKey('feedback-text'),
-                controller: _text,
-                focusNode: _field,
-                autofocus: true,
-                minLines: 4,
-                maxLines: 8,
-                maxLength: 3200,
-                textCapitalization: TextCapitalization.sentences,
-                // Enables Send once there's something to send.
-                onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  counterText: '',
-                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final answer in FeedbackDialog.answers)
+                    FilterChip(
+                      key: ValueKey('feedback-$answer'),
+                      autofocus: answer == FeedbackDialog.answers.first,
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      label: Text(answer),
+                      selected: _picked.contains(answer),
+                      onSelected: _sending
+                          ? null
+                          : (on) => setState(() => on ? _picked.add(answer) : _picked.remove(answer)),
+                    ),
+                ],
               ),
               const SizedBox(height: 10),
               Text(
-                'Your note goes to Tim with the app’s version and your device’s system version.',
+                'Tim, who makes Monkey Fist, gets what you pick and the app’s version. Grown-ups can write to tim@creationix.com.',
                 style: TextStyle(fontSize: 12, color: muted),
               ),
               if (_status.isNotEmpty) ...[
@@ -493,7 +483,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                     key: const ValueKey('feedback-send'),
                     focusNode: _send,
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                    onPressed: _sending || _text.text.trim().isEmpty ? null : _submit,
+                    onPressed: _sending || _picked.isEmpty ? null : _submit,
                     child: Text(_sending ? 'Sending…' : 'Send'),
                   ),
                 ],

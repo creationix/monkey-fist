@@ -50,7 +50,7 @@ class Progress extends ChangeNotifier {
   Progress.memory({Sharing? sharing}) : _prefs = null, sharing = sharing ?? Sharing();
 
   /// Where this copy was installed from, once the platform has answered:
-  /// the Levels screen shows whether finished levels are shared.
+  /// the Levels screen asks a tester whether to share finished levels.
   void setChannel(String channel) {
     sharing.channel = channel;
     notifyListeners();
@@ -159,7 +159,7 @@ class Progress extends ChangeNotifier {
         'music': music,
         'graphics': graphics,
         'speed': speed,
-        // Left out until they choose, so the default can follow the install.
+        // Left out until they choose, so a test build knows to ask.
         'share': ?switch (sharing.choice) { true => 'on', false => 'off', null => null },
         'code': code,
         if (custom != null) 'custom': setCode(custom!),

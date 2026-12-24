@@ -20,9 +20,6 @@ legend, label.field { font-weight: 600; margin-bottom: 8px; display: block; }
 .choice span { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .choice input:checked + span { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; }
 .choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-textarea, input[type=email] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
-textarea { min-height: 10em; resize: vertical; }
-.hint { font-weight: 400; color: var(--muted); font-size: 14px; }
 button { justify-self: start; font: inherit; font-weight: 700; font-size: 16px; padding: 12px 24px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; }
 button:disabled { opacity: .6; cursor: default; }
 .note { margin: 0; min-height: 1.5em; color: var(--text); }
@@ -30,7 +27,7 @@ button:disabled { opacity: .6; cursor: default; }
 </head>
 <body>
 <h1>Send feedback</h1>
-<p>A bug, a level that felt wrong, an idea: anything helps. Tim, who makes Monkey Fist, reads every note.</p>
+<p>Tim, who makes Monkey Fist, gets what you pick, and never who you are. Testers can write to him in the <a href="https://testers.revision.site/">tester app</a>, and grown-ups at <a href="mailto:tim@creationix.com">tim@creationix.com</a>.</p>
 <form id="feedback">
   <fieldset>
     <legend>Which version?</legend>
@@ -38,14 +35,13 @@ button:disabled { opacity: .6; cursor: default; }
     <label class="choice"><input type="radio" name="platform" value="ios"><span>iPhone or iPad</span></label>
     <label class="choice"><input type="radio" name="platform" value="web"><span>Web</span></label>
   </fieldset>
-  <div>
-    <label class="field" for="words">What happened, or what would you change?</label>
-    <textarea id="words" name="words" required maxlength="3200" placeholder="If something went wrong, say what you were doing, and which level if you know."></textarea>
-  </div>
-  <div>
-    <label class="field" for="email">Email <span class="hint">(optional, if you'd like a reply: it goes with your note to Tim)</span></label>
-    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-  </div>
+  <fieldset>
+    <legend>How does it feel?</legend>
+    <label class="choice"><input type="checkbox" name="answer" value="Too hard"><span>Too hard</span></label>
+    <label class="choice"><input type="checkbox" name="answer" value="Too easy"><span>Too easy</span></label>
+    <label class="choice"><input type="checkbox" name="answer" value="Something went wrong"><span>Something went wrong</span></label>
+    <label class="choice"><input type="checkbox" name="answer" value="I like it"><span>I like it</span></label>
+  </fieldset>
   <button type="submit">Send</button>
   <p class="note" role="status"></p>
 </form>
@@ -53,8 +49,8 @@ button:disabled { opacity: .6; cursor: default; }
 
 <script type="module">
 // Sends the note to Tim's feedback inbox on revision (/_revision/feedback.js), which adds the game,
-// the address, the commit and the channel. The version, the reply address and the browser's
-// description of itself go in the text, a line each.
+// the address, the commit and the channel. There's nothing to type: children play this game, and
+// could type who they are.
 // ?platform=android (Play's feedback URL for the closed test), ios or web chooses the version.
 const form = document.getElementById('feedback'), note = form.querySelector('.note'), button = form.querySelector('button');
 const VERSIONS = { android: 'Android', ios: 'iPhone or iPad', web: 'Web' };
@@ -69,10 +65,10 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!feedback) return note.replaceChildren("Couldn't send that. Try again later, or use Contact at the foot of the ",
     Object.assign(document.createElement('a'), { href: '../', textContent: 'home page' }), '.');
+  const picked = [...form.querySelectorAll('input[name=answer]:checked')].map(each => each.value);
+  if (!picked.length) return note.textContent = 'Pick at least one.';
   button.disabled = true; note.textContent = 'Sending…';
-  const email = form.email.value.trim();
-  const text = [form.words.value.trim(), '', 'Version: ' + VERSIONS[form.platform.value],
-    ...(email ? ['Reply to: ' + email] : []), 'Device: ' + navigator.userAgent.slice(0, 300)].join('\n');
+  const text = picked.join(', ') + '\n\nVersion: ' + VERSIONS[form.platform.value];
   const sent = await feedback.send(text);
   if (sent.ok) { form.reset(); choose(); note.textContent = 'Thanks: Tim will see it.'; }
   else note.textContent = sent.error;

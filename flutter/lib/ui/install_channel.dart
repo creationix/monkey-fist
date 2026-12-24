@@ -1,4 +1,4 @@
-// Where this copy of the app came from, which decides whether sharing starts on
+// Where this copy of the app came from, which decides whether it asks to share
 // (game/sharing.dart) and labels what's sent: 'test' only once a check proves
 // this is a test build, and 'store' for any other, or in any doubt. On iOS
 // native code answers (AppDelegate.swift, the provisioning profile and

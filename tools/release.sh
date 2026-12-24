@@ -37,7 +37,7 @@ rm flutter/pubspec.yaml.bak
 grep -q "^version: $version+$build\$" flutter/pubspec.yaml ||
   { echo "Couldn't set the version in flutter/pubspec.yaml." >&2; exit 1; }
 
-# Test builds share finished levels until someone turns it off. An Android app can't
+# Test builds ask their player to share finished levels. An Android app can't
 # tell that it's one, so testing.json lists the builds only testers have.
 # Take a build off it, and push, before promoting that build to production.
 node -e '
