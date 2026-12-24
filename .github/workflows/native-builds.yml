@@ -203,6 +203,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
+          pattern: "{android,macos,windows}" # not the iPhone build's
           path: flutter/dist
           merge-multiple: true
       - name: Update the rolling prereleases
@@ -261,8 +262,23 @@ jobs:
         working-directory: .
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
-  stores:
-    name: Stores
+  # Each store on its own: TestFlight's build needs nothing from the others, so it doesn't wait for them.
+  # The tester app's release page (creationix/testers) knows these two names.
+  testflight:
+    name: TestFlight
+    needs: version
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/stores.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      stores: testflight
+    secrets:
+      ASC_KEY: ${{ secrets.ASC_KEY }}
+
+  play:
+    name: Google Play
     needs: [version, publish]
     permissions:
       contents: read
@@ -270,5 +286,6 @@ jobs:
     uses: ./.github/workflows/stores.yml
     with:
       version: ${{ needs.version.outputs.version }}
+      stores: play
     secrets:
       ASC_KEY: ${{ secrets.ASC_KEY }}
