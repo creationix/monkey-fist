@@ -1,10 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
-const { base } = require('./browser-helpers.cjs');
+const { launch, base } = require('./browser-helpers.cjs');
 
 test('the sound and music settings choose actual mix levels and persist offline', { timeout: 60000 }, async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
+  const browser = await launch();
   try {
     {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await context.newPage(), errors = [];

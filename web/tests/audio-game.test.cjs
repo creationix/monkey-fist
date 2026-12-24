@@ -1,10 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
-const { base } = require('./browser-helpers.cjs');
+const { launch, base } = require('./browser-helpers.cjs');
 
 test('the game lazily shares one audio session across gestures, song changes, and backgrounding', { timeout: 60000 }, async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
+  const browser = await launch();
   try {
     {
       const context = await browser.newContext(), page = await context.newPage(), errors = [];
@@ -53,7 +52,7 @@ test('the game lazily shares one audio session across gestures, song changes, an
 });
 
 test('the game remains playable without Web Audio', { timeout: 30000 }, async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
+  const browser = await launch();
   try {
     {
       const context = await browser.newContext(), page = await context.newPage(), errors = [];

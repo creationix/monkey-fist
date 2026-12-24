@@ -1,10 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const { launch } = require('./browser-helpers.cjs');
 const path = require('node:path');
 
 test('all six arrangements render real audio with percussion, breathing room, and bounded voices', { timeout: 120000 }, async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
+  const browser = await launch();
   try {
     const page = await browser.newPage(); await page.addScriptTag({ path: path.join(__dirname, '../music.js') });
     const results = await page.evaluate(async () => {
