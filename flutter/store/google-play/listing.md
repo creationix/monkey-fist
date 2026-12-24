@@ -69,8 +69,9 @@ same for everyone, and Custom sets have no end.
   device. The app can now send two things to the game's own server
   (`flutter/README.md`, Sharing and feedback), over HTTPS, with no name, account
   or advertising id, and to nobody else:
-  - finished levels, only after the player turns on "Share finished levels" in
-    Settings (off until then in every copy, however it was installed): the
+  - finished levels, while "Share finished levels" is on in Settings (off until
+    the player turns it on in a copy from the store; on until they turn it off
+    in a tester's copy, which includes this closed test): the
     level, the moves and their timing, the score, and the app's version and
     platform;
   - feedback the player writes and sends: the note, or a rating with the
@@ -103,7 +104,10 @@ testers opted in for 14 days in a row before it can publish to production.
    tester try one first. If they don't, testers buy it and are refunded in
    Order management, without revoking, so they keep the app. Internal testers
    install paid apps free, but don't count toward the 12.
-5. The 14 days count while at least 12 testers stay opted in. New builds can be
+5. Before promoting a build to production, take its number off
+   [`testing.json`](../../../testing.json) and push: until then every copy of
+   that build shares finished levels without being asked.
+6. The 14 days count while at least 12 testers stay opted in. New builds can be
    uploaded to the same track at any time; testers get them as normal updates.
 
 A copy installed from a GitHub APK can't be updated from Play: Play signs with

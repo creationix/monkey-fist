@@ -1,9 +1,9 @@
 // Everything the app sends over the network, and when it may: each finished
 // level while sharing is on, and the notes and ratings a person sends
-// themselves. The rule for sharing is revision's for a game that children
-// play (https://revision.studio/usage/telemetry.md): finished levels are sent
-// only after the person says yes, with the switch in Settings, in every copy
-// however it was installed. Pure Dart, with dart:io for the requests.
+// themselves. The rule for sharing is Tim's: a tester's copy sends finished
+// levels until they turn it off, and says so beside Play; every other copy
+// sends them only after the person says yes, with the switch in Settings.
+// Pure Dart, with dart:io for the requests.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -43,11 +43,39 @@ Future<Reply> httpPost(Uri url, String json) async {
   }
 }
 
+/// GETs a small file, giving up after 10 seconds.
+Future<Reply> httpGet(Uri url) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+  Future<Reply> exchange() async {
+    final response = await (await client.getUrl(url)).close();
+    return (status: response.statusCode, body: await utf8.decodeStream(response));
+  }
+
+  try {
+    return await exchange().timeout(const Duration(seconds: 10));
+  } finally {
+    client.close(force: true);
+  }
+}
+
+/// Whether testing.json on the game's server lists this build as one that only
+/// testers have. An Android copy can't tell by itself: Google Play installs a
+/// tester's and a player's alike, and can put the very build that was tested in
+/// the store. No answer, or one that makes no sense, is a no.
+Future<bool> inTesting({String build = appBuild, Future<Reply> Function(Uri url) get = httpGet}) async {
+  try {
+    final reply = await get(Uri.parse('$origin/testing.json'));
+    final number = int.parse(build);
+    return reply.status == 200 && ((jsonDecode(reply.body) as Map)['builds'] as List).contains(number);
+  } catch (_) {
+    return false;
+  }
+}
+
 class Sharing {
-  /// 'store' for a copy installed from an app store, 'test' for one installed
-  /// by hand or from TestFlight (install_channel.dart asks at startup), and
-  /// 'store' until that's known. It only labels what's sent: it doesn't decide
-  /// whether anything is.
+  /// 'test' once a check proves this is a test build (install_channel.dart asks
+  /// at startup). 'store' for any other, and until that's known, so nothing is
+  /// sent on a guess.
   String channel = 'store';
 
   /// The person's choice, from the switch in Settings: null until they make
@@ -70,9 +98,9 @@ class Sharing {
         os = os ?? Platform.operatingSystem,
         osVersion = osVersion ?? Platform.operatingSystemVersion;
 
-  /// Whether to send finished levels now: only once they've said yes. Asked
-  /// just before each send.
-  bool get on => choice == true;
+  /// Whether to send finished levels now: their choice if they've made one,
+  /// and otherwise only in a tester's copy. Asked just before each send.
+  bool get on => choice ?? channel == 'test';
 
   /// Which build a play came from, such as '1.3.0+412 android'.
   String get build => _cut('$version $os', 64);

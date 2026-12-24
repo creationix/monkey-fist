@@ -20,7 +20,7 @@ import 'package:monkey_fist/main.dart';
 import 'package:monkey_fist/ui/audio.dart';
 import 'package:monkey_fist/ui/focus_ring.dart';
 import 'package:monkey_fist/ui/game_screen.dart';
-import 'package:monkey_fist/ui/install_channel.dart';
+import 'package:monkey_fist/ui/install_channel.dart' as install;
 import 'package:monkey_fist/ui/settings_screen.dart';
 import 'package:monkey_fist/ui/theme.dart';
 
@@ -82,7 +82,7 @@ Future<void> _show(WidgetTester tester, Key key) async {
 Rect _focused() => FocusManager.instance.primaryFocus!.rect;
 
 void main() {
-  testWidgets('the switch is off until they turn it on, however the app was installed', (tester) async {
+  testWidgets('the switch shows whether sharing is on now, and sets the choice', (tester) async {
     bool shown() => tester.widget<SwitchListTile>(find.byKey(_share)).value;
     for (final channel in ['test', 'store']) {
       final progress = Progress.memory()..setChannel(channel);
@@ -94,7 +94,13 @@ void main() {
         find.text('Sends the level, your moves and their timing, the score and the app’s version, with no name or account.'),
         findsOneWidget,
       );
-      expect((shown(), progress.sharing.choice, progress.sharing.on), (false, null, false), reason: '$channel, before any choice');
+      final test = channel == 'test';
+      expect((shown(), progress.sharing.choice, progress.sharing.on), (test, null, test), reason: '$channel, before any choice');
+      if (test) {
+        await tester.tap(find.byKey(_share));
+        await tester.pump();
+        expect((shown(), progress.sharing.choice, progress.sharing.on), (false, false, false), reason: 'a tester says no');
+      }
       await tester.tap(find.byKey(_share));
       await tester.pump();
       expect((shown(), progress.sharing.choice, progress.sharing.on), (true, true, true), reason: '$channel, after a yes');
@@ -244,15 +250,10 @@ void main() {
     );
     await tester.pump();
     final note = find.byKey(const ValueKey('home-sharing'));
-    expect(note, findsNothing, reason: 'nothing is shared until it is turned on');
+    expect(note, findsNothing, reason: 'a store copy shares nothing until it is turned on');
 
-    // A copy installed by hand says nothing either: only a yes turns it on.
+    // The answer arrives after the first frame: this is a tester's copy.
     progress.setChannel('test');
-    progress.save();
-    await tester.pump();
-    expect(note, findsNothing);
-    progress.sharing.choice = true;
-    progress.save();
     await tester.pump();
     expect(note, findsOneWidget);
     expect(
@@ -383,9 +384,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('before a yes nothing is shared, in a test copy too, and a rating names no play', (tester) async {
+  testWidgets('before a choice a store copy shares nothing, and a rating names no play', (tester) async {
     final server = _Server();
-    await finishLevel10(tester, Progress.memory(sharing: server.sharing)..setChannel('test'));
+    await finishLevel10(tester, Progress.memory(sharing: server.sharing));
     expect(server.sent, isEmpty);
     await tester.ensureVisible(find.byKey(const ValueKey('rate-5')));
     await tester.tap(find.byKey(const ValueKey('rate-5')));
@@ -394,10 +395,18 @@ void main() {
     expect(server.sent.single.$2, {
       'text': 'Rated 5 of 5\nSet J3-MONKEYFIST, level 10\nVersion: Android app 1.3.0+412',
       'rating': 5,
-      'channel': 'test',
+      'channel': 'store',
     });
     server.answer(200, '{"id":"n3"}');
     await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('before a choice a test copy shares the finished level', (tester) async {
+    final server = _Server();
+    await finishLevel10(tester, Progress.memory(sharing: server.sharing)..setChannel('test'));
+    expect((server.sent.single.$1, server.sent.single.$2['channel']), ('/_revision/sql/submit-play', 'test'));
+    server.answer(200, '{}');
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -422,7 +431,15 @@ void main() {
     final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
     String? answer = 'test';
-    var asked = 0;
+    var asked = 0, listed = false, askedServer = 0;
+    Future<String> installChannel({required bool debug, required TargetPlatform platform}) => install.installChannel(
+      debug: debug,
+      platform: platform,
+      testing: () async {
+        askedServer++;
+        return listed;
+      },
+    );
     messenger.setMockMethodCallHandler(channel, (call) async {
       asked++;
       if (answer == null) throw PlatformException(code: 'install');
@@ -431,16 +448,21 @@ void main() {
     expect(await installChannel(debug: true, platform: TargetPlatform.android), 'test');
     expect(await installChannel(debug: false, platform: TargetPlatform.macOS), 'store');
     expect(await installChannel(debug: false, platform: TargetPlatform.windows), 'store');
-    expect(asked, 0, reason: 'only Android and iOS have an answer');
-    expect(await installChannel(debug: false, platform: TargetPlatform.android), 'test');
+    expect(asked, 0, reason: 'the desktop apps don\'t ask');
     expect(await installChannel(debug: false, platform: TargetPlatform.iOS), 'test');
+    expect(askedServer, 0, reason: 'only Android has to ask');
     answer = 'store';
+    listed = true;
+    expect(await installChannel(debug: false, platform: TargetPlatform.iOS), 'store', reason: 'iOS knows by itself');
+    expect(await installChannel(debug: false, platform: TargetPlatform.android), 'test', reason: 'a build in testing');
+    expect((asked, askedServer), (2, 1), reason: 'Android asks only the server');
+    listed = false;
     expect(await installChannel(debug: false, platform: TargetPlatform.android), 'store');
     answer = 'something else';
-    expect(await installChannel(debug: false, platform: TargetPlatform.android), 'store');
+    expect(await installChannel(debug: false, platform: TargetPlatform.iOS), 'store');
     answer = null;
     expect(await installChannel(debug: false, platform: TargetPlatform.iOS), 'store');
     messenger.setMockMethodCallHandler(channel, null);
-    expect(await installChannel(debug: false, platform: TargetPlatform.android), 'store', reason: 'no native side');
+    expect(await installChannel(debug: false, platform: TargetPlatform.iOS), 'store', reason: 'no native side');
   });
 }

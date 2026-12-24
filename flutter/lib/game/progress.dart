@@ -49,9 +49,12 @@ class Progress extends ChangeNotifier {
   /// In-memory progress (tests, or when storage is unavailable).
   Progress.memory({Sharing? sharing}) : _prefs = null, sharing = sharing ?? Sharing();
 
-  /// Where this copy was installed from, once the platform has answered. It
-  /// labels what's sent, and changes nothing on screen.
-  void setChannel(String channel) => sharing.channel = channel;
+  /// Where this copy was installed from, once the platform has answered:
+  /// the Levels screen shows whether finished levels are shared.
+  void setChannel(String channel) {
+    sharing.channel = channel;
+    notifyListeners();
+  }
 
   int get chapters => chaptersFor(journeyCode);
   set chapters(int value) => chapterSets[journeyCode] = value;
@@ -156,7 +159,7 @@ class Progress extends ChangeNotifier {
         'music': music,
         'graphics': graphics,
         'speed': speed,
-        // Left out until they choose.
+        // Left out until they choose, so the default can follow the install.
         'share': ?switch (sharing.choice) { true => 'on', false => 'off', null => null },
         'code': code,
         if (custom != null) 'custom': setCode(custom!),

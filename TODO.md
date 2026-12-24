@@ -29,11 +29,13 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
    `flutter/store/google-play/`, and the tester and feedback pages are
    `testers/` and `feedback/`.
 3. **Shared levels and feedback.** Since 2026-12-23 the web game and the apps
-   can send each finished level to the `plays` table, only after someone turns
-   on the switch in Settings (Tim's decision: the game is for every age, so
-   nothing goes without a yes), and the apps have Send feedback and the chapter
-   rating, which go to Tim's revision inbox like the web's. Read the plays with
-   `node agent.mjs --sql monkey-fist plays '{"after": 0}'`. Still open:
+   can send each finished level to the `plays` table. Copies that a check proves
+   are test builds send until someone turns that off; the web game and every
+   other copy only after someone turns it on (Tim's decisions). `testing.json`
+   lists the Android builds that are in testing: take one off before promoting
+   it. The apps also have Send feedback and the chapter rating, which go to
+   Tim's revision inbox like the web's. Read the plays with `node agent.mjs
+   --sql monkey-fist plays '{"after": 0}'`. Still open:
    - Before a store release, Tim answers Play Console's Data safety and Families
      questions again, and Apple's privacy labels: `flutter/store/google-play/listing.md`
      says what the apps can send now.

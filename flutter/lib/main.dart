@@ -16,8 +16,8 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
   DesktopWindow.init();
   final progress = await Progress.load();
-  // Where this copy came from labels what it sends. The app doesn't wait for
-  // the answer: until it comes, this counts as a store copy.
+  // Where this copy came from decides whether sharing starts on. The app
+  // doesn't wait for the answer: until it comes, this counts as a store copy.
   installChannel().then(progress.setChannel);
   final audio = SfxPlayer(enabled: progress.sound);
   audio.setSetting(progress.soundLevel);

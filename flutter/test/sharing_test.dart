@@ -1,6 +1,6 @@
 // What the app sends, and when it may (lib/game/sharing.dart): finished levels
-// only after a yes, however the app was installed, a finished level's request,
-// and a note's text and request.
+// after a yes, or from a tester's copy until a no, which builds are testers', a
+// finished level's request, and a note's text and request.
 import 'dart:convert';
 import 'dart:io';
 
@@ -26,11 +26,15 @@ void main() {
     reply = (status: 200, body: '{"id":"n1"}');
   });
 
-  test('sharing is on only after a yes, in a test copy and a store copy alike', () async {
+  test('before a choice a test copy shares and a store copy doesn\'t, and a choice decides in both', () async {
     for (final channel in ['store', 'test']) {
       final s = sharing()..channel = channel;
-      expect((s.choice, s.on), (null, false), reason: '$channel, before they choose');
-      expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: '$channel, before they choose');
+      final test = channel == 'test';
+      expect((s.choice, s.on), (null, test), reason: '$channel, before they choose');
+      expect(s.sendPlay('id-of-a-play', '{}'), test, reason: '$channel, before they choose');
+      await pumpEventQueue();
+      expect(sent, hasLength(test ? 1 : 0));
+      sent.clear();
       s.choice = false;
       expect(s.on, isFalse, reason: '$channel, after a no');
       expect(s.sendPlay('id-of-a-play', '{}'), isFalse, reason: '$channel, after a no');
@@ -44,6 +48,31 @@ void main() {
       sent.clear();
     }
     expect(sharing().channel, 'store', reason: 'a copy that hasn\'t been told is a store copy');
+  });
+
+  test('a build is in testing only when the server\'s list has it', () async {
+    Uri? asked;
+    Future<bool> ask(int status, String body, {String build = '421'}) => inTesting(
+      build: build,
+      get: (url) async {
+        asked = url;
+        return (status: status, body: body);
+      },
+    );
+    expect(await ask(200, '{"builds":[412,421]}'), isTrue);
+    expect(asked, Uri.parse('https://monkey-fist.revision.site/testing.json'));
+    expect(await ask(200, '{"builds":[412]}'), isFalse, reason: 'taken off the list, or never on it');
+    expect(await ask(200, '{"builds":[]}'), isFalse);
+    expect(await ask(200, '{"builds":[421]}', build: ''), isFalse, reason: 'a build with no number');
+    expect(await ask(404, '{"builds":[421]}'), isFalse);
+    expect(await ask(200, '<html>Sign in to the Wi-Fi</html>'), isFalse);
+    expect(await ask(200, '{"builds":"421"}'), isFalse);
+    expect(await inTesting(build: '421', get: (_) => throw const SocketException('offline')), isFalse);
+  });
+
+  test('the list the site serves is one the app can read', () async {
+    final list = File('../testing.json').readAsStringSync();
+    expect((jsonDecode(list) as Map)['builds'], everyElement(isA<int>()));
   });
 
   test('a finished level goes to submit-play with its id, build, channel and log', () async {
