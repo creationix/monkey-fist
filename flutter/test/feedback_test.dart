@@ -358,7 +358,7 @@ void main() {
     final log = jsonDecode(play['log'] as String) as Map<String, dynamic>;
     expect(
       (log['v'], log['set'], log['level'], log['grid'], log['speed'], log['art']),
-      (1, 'J3-MONKEYFIST', 10, 9, 'normal', 'rope'),
+      (2, 'J3-MONKEYFIST', 10, 9, 'normal', 'rope'),
     );
     expect((log['taps'], log['par'], log['stars'], log['auto']), (game.taps, game.par, game.stars, false));
     expect(log['moves'], game.log.moves);
