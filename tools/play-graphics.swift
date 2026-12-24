@@ -4,6 +4,8 @@
 //
 // - icon-512.png: the Android icon, full square (Play rounds the corners itself).
 // - feature-graphic.png: 1024x500, the banner at the top of the listing.
+// - tv-banner.png: 1280x720, for Android TV. Its screenshots, tv-N.png, come from
+//   flutter/tool/tv_screenshots.dart.
 // - phone-N.png: each screenshot given, padded with the game's background to
 //   Play's limit of 2:1 (a Pixel 8 Pro's 1344x2992 is taller than that).
 // Uses the green Android icon drawn by tools/icon.swift.
@@ -40,9 +42,15 @@ func write(_ data: Data, _ name: String) {
 
 write(png(NSSize(width: 512, height: 512)) { icon.draw(in: NSRect(x: 0, y: 0, width: 512, height: 512)) }, "icon-512.png")
 
-write(png(NSSize(width: 1024, height: 500)) {
+/// The icon, the name and a line about it, in the middle of a graphic this wide and high.
+func banner(_ width: CGFloat, _ height: CGFloat, scale: CGFloat = 1) -> Data {
+  png(NSSize(width: width, height: height)) {
   NSGradient(colors: [NSColor(srgbRed: 0x1a / 255, green: 0x4a / 255, blue: 0x60 / 255, alpha: 1), page])!
-    .draw(in: NSRect(x: 0, y: 0, width: 1024, height: 500), angle: -90)
+    .draw(in: NSRect(x: 0, y: 0, width: width, height: height), angle: -90)
+  let place = NSAffineTransform()
+  place.translateX(by: (width - 1024 * scale) / 2, yBy: (height - 500 * scale) / 2)
+  place.scale(by: scale)
+  place.concat()
   let tile = NSRect(x: 96, y: 90, width: 320, height: 320)
   NSGraphicsContext.saveGraphicsState()
   let shadow = NSShadow()
@@ -64,7 +72,10 @@ write(png(NSSize(width: 1024, height: 500)) {
     .font: NSFont.systemFont(ofSize: 34, weight: .medium),
     .foregroundColor: NSColor(srgbRed: 0xf5 / 255, green: 0xbd / 255, blue: 0x69 / 255, alpha: 1),
   ])
-}, "feature-graphic.png")
+  }
+}
+write(banner(1024, 500), "feature-graphic.png")
+write(banner(1280, 720, scale: 1.2), "tv-banner.png")
 
 for (n, path) in CommandLine.arguments.dropFirst().enumerated() {
   let shot = NSImage(contentsOfFile: path)!

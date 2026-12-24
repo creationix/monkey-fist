@@ -48,6 +48,19 @@ same for everyone, and Custom sets have no end.
 - **Phone screenshots:** `phone-1.png` to `phone-5.png`: the levels screen,
   levels 15 (square), 50 (hex) and 120, and a result: from
   `flutter/integration_test/play_test.dart` on a Pixel 8 Pro.
+- **TV banner:** `tv-banner.png` (1280 x 720).
+- **Android TV screenshots:** `tv-1.png` to `tv-5.png` (1920 x 1080): the same
+  five screens as a TV shows them, with the remote's highlight, from
+  `flutter/tool/tv_screenshots.dart`. Uploading several at once puts them out of
+  order: attach them one at a time from the asset library.
+
+## Android TV
+
+The one app bundle serves phones and TVs, but Google reviews the TV side
+separately. In Test and release → Advanced settings → Form factors: add Android
+TV, upload the TV graphics above to the store listing, then opt in and agree to
+the review policy. Stay on the mobile release track: a TV track of its own is
+optional, and choosing one can't be undone.
 
 ## App content (Policy → App content)
 
