@@ -80,7 +80,9 @@ class SfxPlayer {
         ).build(),
       );
       for (var i = 0; i < 8; i++) {
-        final p = AudioPlayer();
+        // Following each clip's position asks for a frame at every refresh, and
+        // on Android a low-latency player never hears that its clip has ended.
+        final p = AudioPlayer()..positionUpdater = null;
         await p.setReleaseMode(ReleaseMode.stop);
         if (defaultTargetPlatform == TargetPlatform.android) {
           await p.setPlayerMode(PlayerMode.lowLatency);

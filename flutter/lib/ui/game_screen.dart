@@ -59,6 +59,8 @@ class _GameScreenState extends State<GameScreen>
   late final String code = setCode(opts);
   GameState? game;
   bool failed = false;
+
+  /// Runs only while something moves, so a level waiting for a tap costs no battery.
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   int _frame = 0;
@@ -182,7 +184,7 @@ class _GameScreenState extends State<GameScreen>
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(_tick)..start();
+    _ticker = createTicker(_tick);
     FocusRing.ringless.add(_board);
     widget.audio.warmUp();
     final session = widget.session;
@@ -250,27 +252,39 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
+  /// Every change to the game is in a setState, so each build calls this.
+  void _wake() {
+    if (_ticker.isActive || game == null || _settingsOpen) return;
+    _last = Duration.zero;
+    _ticker.start();
+  }
+
   void _tick(Duration elapsed) {
     final dt = math.min(.05, (elapsed - _last).inMicroseconds / 1e6);
     _last = elapsed;
-    if (_settingsOpen) return;
     final g = game;
-    if (g == null) return;
-    final busy =
-        g.moves.isNotEmpty ||
-        g.hintTime > 0 ||
-        g.selected >= 0 ||
-        g.aimMoving ||
-        g.bump >= 0 ||
-        g.activations.isNotEmpty ||
-        g.noticeTime > 0 ||
-        g.fading ||
-        g.cameraMoving ||
-        (g.auto && !g.ended) ||
-        (!g.ended && g.ropesLeft == 0);
+    if (g == null || _settingsOpen) return _ticker.stop();
+    final busy = _busy(g);
     g.update(dt);
-    if (busy) setState(() => _frame++);
+    if (busy) {
+      setState(() => _frame++);
+    } else if (!_busy(g)) {
+      _ticker.stop();
+    }
   }
+
+  static bool _busy(GameState g) =>
+      g.moves.isNotEmpty ||
+      g.hintTime > 0 ||
+      g.selected >= 0 ||
+      g.aimMoving ||
+      g.bump >= 0 ||
+      g.activations.isNotEmpty ||
+      g.noticeTime > 0 ||
+      g.fading ||
+      g.cameraMoving ||
+      (g.auto && !g.ended) ||
+      (!g.ended && g.ropesLeft == 0);
 
   void _finished(int stars) {
     widget.audio.music.fadeOut();
@@ -374,6 +388,7 @@ class _GameScreenState extends State<GameScreen>
               _bands = layout.bands;
               if (g != null) _fit(g);
             }
+            _wake();
             // While auto-solve plays, the board is the whole screen (as on the web).
             final hud = g == null || !(g.usedAuto && !g.ended);
             return Stack(
