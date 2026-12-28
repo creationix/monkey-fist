@@ -1264,7 +1264,7 @@ data style_table: *[3]Style = [
 ]
 
 // The three styles: short, medium and twisty, in that order (STYLES).
-export func styles() -> []Style => style_table
+export func styles() -> *[3]Style => style_table
 
 // The longest rope a style wants on a board whose shorter side is w.
 export func len_hi_of(s: Style, w: i32) -> i32 => if s.kind == Short { 5 } elif s.kind == Medium { 8 } else { max(8, w) }

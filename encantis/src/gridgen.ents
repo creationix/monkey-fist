@@ -35,6 +35,7 @@ import "./lib/vec" (
 import "./random" (
   "rng" func rng(seed: u32) -> *mut Rng
   "next" func next(r: *mut Rng) -> f64
+  "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
   "below" func below(r: *mut Rng, n: i32) -> i32
   "fnv" func fnv() -> u32
   "hash_byte" func hash_byte(h: u32, c: u8) -> u32
@@ -73,7 +74,7 @@ import "./hexbuild" (
 import "./weave" (
   "weave_run" func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven
   "knots_for" func knots_for(d: f64) -> i32
-  "styles" func styles() -> []Style
+  "styles" func styles() -> *[3]Style
   "len_hi_of" func len_hi_of(s: Style, w: i32) -> i32
 )
 import "./mech" (
@@ -206,7 +207,7 @@ export func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut 
   let tries = 0
   while n < count as u32 && cells.len > 0 && tries < count * 40 {
     tries += 1
-    let pick = cells.ptr[rng.below(cells.len as i32)]  // unchecked: below(n) < n
+    let pick = rng.one_of(cells.items())
     let at = index_of(hex, w, pick)
     continue when near[at] != 0  // unchecked: a cell of the board
     let kind = if hex { rng.below(3) } elif rng.next() < 0.5 { 0 } else { 1 }
@@ -245,8 +246,8 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
     if let c = core {
       if hex {
         let hb = hex_compile_exn(w, height, [], some_paths(c.ropes))
-        for i in hb.n as u32 {
-          for x in hb.tracks[i] {  // unchecked: a rope of the core
+        for t in hb.tracks[..hb.n as u32] {  // unchecked: the core's ropes
+          for x in t {
             avoid[x] = 1  // unchecked: a track is on the board
           }
         }
@@ -389,8 +390,7 @@ func bounce_step(g: *mut Geo, plan: []i32, at: Pt) -> i32 {
   return -1 when !played.solved
   let start = some_paths(g.b.ropes)
   let paths = start
-  for step in played.taps as u32 {
-    let i = plan.ptr[step]  // unchecked: the replay made this many taps of plan
+  for step, i in plan.ptr[..played.taps as u32] {  // unchecked: the replay made this many taps of plan
     let st = g.walk(paths, i)
     if st.event == Bounce && same(last(last_route()), at) {
       return if g.walk(start, i).event == Bounce { -1 } else { step as i32 }
@@ -419,9 +419,9 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
       let z = alloc_n(i32, n + 1)
       for k, x in plan {
         a[if k <= step { k } else { k + 1 }] = x
-        z[k] = x
       }
       a[step + 1] = i
+      z[..n] = plan
       z[n] = i
       for p in 2 {
         let tried = if p == 0 { a[0..n + 1] } else { z[0..n + 1] }
@@ -466,9 +466,10 @@ func try_cells(board: *Board, cells: []Pt) -> ?*Board {
 // the others are freed.
 func first_fit(board: *Board, cells: []Pt, count: u32, comptime make: (*Board, Pt) -> ?*Board) -> ?*Board {
   let found: ?*Board = none
-  for k in min(count, cells.len) {
+  for k, cell in cells {
+    break when k >= count
     let scope = mark()
-    let b = make(board, cells.ptr[k])  // unchecked: k < cells.len
+    let b = make(board, cell)
     if found == none && b != none {
       found = b
     } else {
@@ -511,8 +512,7 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
     let manual = g.replay_plan(board.plan).taps
     let routes = vec(Pt, 64)  // grows: nothing is reset while it does
     let paths = some_paths(board.ropes)
-    for step in manual as u32 {
-      let i = board.plan.ptr[step]  // unchecked: the replay made this many taps
+    for i in board.plan.ptr[..manual as u32] {  // unchecked: the replay made this many taps
       let len = if let was = paths[i as u32] { was.len } else { 0 }
       let st = g.walk(paths, i)
       assert st.event != Refused  // the replay took this tap
@@ -578,7 +578,8 @@ export func grid_generate(s: *Spec) -> ?*Level {
   let r = rng(fnv().text("grid/3/", hash_byte).text(s.seed, hash_byte))
   let roll = r.next()
   let twisty = min(w, height) >= 7 && d >= 35.0
-  let style = styles().ptr[if roll < 0.4 { 0 } elif roll < 0.73 || !twisty { 1 } else { 2 }]  // unchecked: 3 styles
+  let pick: u32#3 = if roll < 0.4 { 0 } elif roll < 0.73 || !twisty { 1 } else { 2 }
+  let style = styles()[pick]
   let colossal = s.colossal
   let strength = d / 100.0
   let spinner_count = if s.springs { max(1, s.min_springs) } else { 0 }
