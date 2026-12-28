@@ -5,8 +5,8 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
 ## State of main
 
 - main is the published game (https://monkey-fist.revision.site/web/), last
-  released as v1.3.0. Since then main has only had the Encantis 0.8, 0.8.1 and
-  0.9.0 migrations (smaller wasm, the same play: the differential check found no
+  released as v1.3.0. Since then main has only had the Encantis 0.8, 0.8.1, 0.9.0
+  and 0.9.1 migrations (smaller wasm, the same play: the differential check found no
   differences in 20,000 cases and the Journey is byte for byte the same) and doc updates. No
   release is needed for those alone.
 - Since 2026-12-23 main also has shared levels and the apps' feedback (below),
@@ -54,9 +54,6 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
    the Encantis project with a repro (one is on creationix/encantis#625). When
    a fix lands, try that form again.
    Clarity counts, not only size.
-6. **Encantis 0.9.1** is out and is the `encantis` on the PATH; the build pins
-   0.9.0 (`encantis/versions`), which is still installed as `encantis-0.9.0`.
-   Moving the pin is Tim's call.
 
 ## Checks for an Encantis change
 
