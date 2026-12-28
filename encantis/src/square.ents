@@ -112,8 +112,8 @@ export func turn(s: i32, dx: i32, dy: i32) -> (i32, i32) => if s == 0 { (-dy, -d
 // tail to head, and has two cells or more.
 export func head_dir(path: []Pt) -> (dx: i32, dy: i32) {
   assert path.len >= 2
-  let h = path.ptr[path.len - 1]  // unchecked: len >= 2
-  let p = path.ptr[path.len - 2]  // unchecked: len >= 2
+  let h = path[path.len - 1]
+  let p = path[path.len - 2]
   dx = h.q - p.q
   dy = h.r - p.r
 }

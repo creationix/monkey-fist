@@ -59,7 +59,7 @@ export func all_gone(paths: []?[]Pt) -> bool {
 // The head of a path. The path must not be empty.
 export func last(p: []Pt) -> Pt {
   assert p.len > 0
-  return p.ptr[p.len - 1]  // unchecked: p.len > 0
+  return p[p.len - 1]
 }
 
 // --- SqMirrors ---

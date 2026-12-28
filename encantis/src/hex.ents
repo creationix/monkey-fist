@@ -163,8 +163,8 @@ func turn(d: u32#6, axis: i32) -> u32#6 => ((2 * axis - (d as i32)) % 6 + 6) as 
 // tail to head, and has two cells or more.
 func head_dir(path: []Pt) -> (dq: i32, dr: i32) {
   assert path.len >= 2
-  let h = path.ptr[path.len - 1]  // unchecked: len >= 2
-  let p = path.ptr[path.len - 2]  // unchecked: len >= 2
+  let h = path[path.len - 1]
+  let p = path[path.len - 2]
   dq = h.q - p.q
   dr = h.r - p.r
 }
