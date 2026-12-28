@@ -162,8 +162,8 @@ def s_max = 999999:i32
 data dir_x = [1, 0, -1, 0]
 data dir_y = [0, 1, 0, -1]
 
-func dx_of(d: i32) -> i32 => dir_x.ptr[d]
-func dy_of(d: i32) -> i32 => dir_y.ptr[d]
+func dx_of(d: i32) -> i32 => dir_x[d as u32#4]
+func dy_of(d: i32) -> i32 => dir_y[d as u32#4]
 
 // The kinds of rope a step tries: where a new rope starts.
 enum Kind {
@@ -265,17 +265,18 @@ type Walked = (cells: []i32, tail: []i32)
 func inside(x: i32, y: i32) -> bool => x >= 0 && y >= 0 && x < width && y < height
 
 func bends_of(path: []i32) -> (bends: i32) {
-  let p = path.ptr
   bends = 0
-  for i in path.len {
-    continue when i < 2
-    let ax = p[i - 2] % width
-    let ay = p[i - 2] / width
-    let bx = p[i - 1] % width
-    let by = p[i - 1] / width
-    if p[i] % width - bx != bx - ax || p[i] / width - by != by - ay {
+  let (x, y) = (0, 0)    // the cell before
+  let (dx, dy) = (0, 0)  // and the step to it
+  for i, c in path {
+    let sx = c % width - x
+    let sy = c / width - y
+    if i >= 2 && (sx != dx || sy != dy) {
       bends += 1
     }
+    x += sx
+    y += sy
+    (dx, dy) = (sx, sy)
   }
 }
 
@@ -502,9 +503,11 @@ func survey() {
     lanes[cell] = vec(i32, 2)
   }
   for i in n {
-    let free = vec(i32, seq[i].len - len[i] as u32)
+    let track = seq[i]
+    let out = track.ptr[len[i] as u32..track.len]  // its way out
+    let free = vec(i32, out.len)
     let ids = vec(i32, 4)
-    for c in part(seq[i].ptr, len[i], seq[i].len as i32) {
+    for c in out {
       let o = grid[c]
       if o == -1 {
         free.push(c)
@@ -680,13 +683,12 @@ func gap_ahead(x: i32, y: i32, dx: i32, dy: i32) -> i32 {
     defer reset(scope)
     let way = vec(i32, 16)
     return 0 when !ray(way, x, y, dx, dy)
-    let cells = way.ptr
-    let length = way.len as i32
-    let run = 0
-    while run < length && run <= pull && (grid[cells[run]] == -1 || grid[cells[run]] == mirror) {
+    let cells = way.items()
+    let run: u32 = 0
+    while run < cells.len && run as i32 <= pull && (grid[cells[run]] == -1 || grid[cells[run]] == mirror) {
       run += 1
     }
-    return run when run > 0 && run <= pull && run < length && grid[cells[run]] >= 0
+    return run as i32 when run > 0 && run as i32 <= pull && run < cells.len && grid[cells[run]] >= 0
     return 0
   }
   let gap = 0
@@ -918,7 +920,7 @@ func reaches_idle_mirror(cells: []i32) -> bool {
 // and one that brings an idle mirror into play (while any lies on no rope's way
 // out, one try per step aims at it).
 func best_rope(budget: i32, desire: f64, need: i32) -> ?*Cand {
-  let row: u32 = if n == 0 { 0 } elif budget < 1 { 1 } elif desire >= 2.0 { 2 } elif desire >= 1.0 { 3 } else { 4 }
+  let row: u32#5 = if n == 0 { 0 } elif budget < 1 { 1 } elif desire >= 2.0 { 2 } elif desire >= 1.0 { 3 } else { 4 }
   let aim = mirrors.len as i32 > mirrors_used && n >= 1
   let best: ?*Cand = none
   let best_miss = 1.0e300
@@ -926,7 +928,7 @@ func best_rope(budget: i32, desire: f64, need: i32) -> ?*Cand {
     // each try in a scope of its own; the best so far is kept outside it
     let scope = mark()
     defer reset(scope)
-    let kind = if aim && k == 0 { AtMirror } else { kinds.ptr[row * 8 + k] }
+    let kind = if aim && k == 0 { AtMirror } else { kinds[row * 8 + k] }
     if let c = candidate(kind, -1).fits(budget) {
       if let lane = c.lane {
         let lands = need > 0 && c.gain + c.bends >= need &&
@@ -1098,9 +1100,10 @@ func finished() -> Finish {
   defer reset(scope)
   let cells = 0
   let blocked = 0
-  for i in n {
-    cells += len[i]
-    if cost[i] > 0 {
+  let costs = cost[..n as u32]
+  for i, l in len[..costs.len] {
+    cells += l
+    if costs[i] > 0 {
       blocked += 1
     }
   }
@@ -1230,10 +1233,11 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   for i in n {
     let path = path_of(i as i32)
     assert used + path.len <= cells
+    let cells_out = (cell_room + used)[..path.len]
     for j, c in path {
-      cell_room[used + j] = Pt(c % width, c / width)
+      cells_out[j] = Pt(c % width, c / width)
     }
-    rope_room[i] = cell_room[used..used + path.len]
+    rope_room[i] = cells_out
     used += path.len
   }
   let solution = taps.items()

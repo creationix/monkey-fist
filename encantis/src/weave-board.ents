@@ -68,10 +68,10 @@ export func push_all(comptime T: type, v: *mut Vec(T), xs: []T) {
 
 // Pushes xs last element first.
 export func push_reversed(comptime T: type, v: *mut Vec(T), xs: []T) {
-  let i = xs.len
-  while i > 0 {
-    i -= 1
-    v.push(xs.ptr[i])
+  while xs.len > 0 {
+    let last = xs.len - 1
+    v.push(xs[last])
+    xs = xs[..last]
   }
 }
 
@@ -170,7 +170,7 @@ export func add_mirror(c: i32, kind: i32) {
 // Which way a rope's head points: one step from the cell behind it. A path
 // runs from tail to head.
 export func head_dir(path: []i32) -> (dx: i32, dy: i32) {
-  let h = path.ptr[path.len - 1]
+  let h = path.ptr[path.len - 1]  // unchecked, as below: a rope has two cells or more
   let p = path.ptr[path.len - 2]
   dx = h % width - p % width
   dy = h / width - p / width
@@ -303,40 +303,43 @@ export func set_up() {
 
 // Where rope i would stop if tapped: its new offset, or -1 if it would leave.
 export func slide_to(i: i32) -> i32 {
-  let s = seq[i].ptr
-  let total = seq[i].len as i32
-  let p = off[i] + len[i]
-  while p < total && occ[s[p]] == -1 {
+  let s = seq[i]
+  let p = (off[i] + len[i]) as u32
+  while p < s.len && occ[s[p]] == -1 {
     p += 1
   }
-  return -1 when p == total
-  return p - len[i]
+  return -1 when p == s.len
+  return p as i32 - len[i]
 }
 
 // The relaxation: how many ropes certainly can never leave. Each rope advances
 // as far as it could if every rope ahead of it advanced first; repeat until
 // none moves.
 export func relax() -> (waiting: i32) {
+  let before = was[..n as u32]
+  let after = now[..before.len]
+  let tracks = seq[..before.len]
+  let lengths = len[..before.len]
   waiting = 0
-  for i in n {
-    if off[i] >= 0 {
+  for i, o in off[..before.len] {
+    let v = if o >= 0 { o } else { gone }
+    before[i] = v
+    after[i] = v
+    if o >= 0 {
       waiting += 1
     }
-    was[i] = if off[i] >= 0 { off[i] } else { gone }
-    now[i] = was[i]
   }
   let moved = true
   while moved && waiting > 0 {
     moved = false
-    for i in n {
-      continue when was[i] == gone
-      let s = seq[i].ptr
-      let total = seq[i].len as i32
-      let l = len[i]
-      let r = was[i]
+    for i, start in before {
+      continue when start == gone
+      let s = tracks[i]
+      let l = lengths[i]
+      let r = start
       loop {
-        let p = r + l
-        if p >= total {
+        let p = (r + l) as u32
+        if p >= s.len {
           r = gone
           break
         }
@@ -346,15 +349,15 @@ export func relax() -> (waiting: i32) {
         break when z != -1 && (z == i as i32 || was[z] <= at[c])
         r += 1
       }
-      if r != was[i] {
-        now[i] = r
+      if r != start {
+        after[i] = r
         moved = true
         if r == gone {
           waiting -= 1
         }
       }
     }
-    was[..n] = now[..n]
+    before[..] = after
   }
 }
 
@@ -379,14 +382,13 @@ export func plays_out(order: []i32) -> bool {
 // for: those that emptied a cell it passes over, the one that brought the rope
 // it stops against into place, and the rope's own last slide.
 func tap(i: i32) -> bool {
-  let q = seq[i].ptr
-  let total = seq[i].len as i32
+  let q = seq[i]
   let l = len[i]
   let from = off[i]
-  let p = from + l
+  let p = (from + l) as u32
   let lay = rope_at[i]
   let by = -1
-  while p < total && occ[q[p]] == -1 {
+  while p < q.len && occ[q[p]] == -1 {
     let c = q[p]
     if cell_at[c] > lay {
       lay = cell_at[c]
@@ -394,10 +396,10 @@ func tap(i: i32) -> bool {
     }
     p += 1
   }
-  let target = if p < total { p - l } else { -1 }
+  let target = if p < q.len { p as i32 - l } else { -1 }
   let want = stops[i][done[i]] ?? -1
   return false when target != want
-  if target >= 0 {
+  if p < q.len {
     // what it stops against had to get there first
     let z = occ[q[p]]
     if rope_at[z] > lay {
@@ -407,14 +409,13 @@ func tap(i: i32) -> bool {
   }
   lay += 1
   let end = if target >= 0 { min(from + l, target) } else { from + l }
-  for emptied in part(q, from, end) {
+  for emptied in part(q.ptr, from, end) {
     cell_at[emptied] = lay
     cell_by[emptied] = i
   }
   place(i, target)
   rope_at[i] = lay
-  assert taps.len < taps.cap
-  taps.push(i)
+  assert taps.push_within(i)
   if target < 0 {
     cost[i] = lay
     dep[i] = by
@@ -486,7 +487,8 @@ export func find_loops(looped: [*]mut i32) {
   let blk = table([]i32, n, [])
   for i in n {
     let ids = vec(i32, 4)
-    for c in part(seq[i].ptr, len[i], seq[i].len as i32) {
+    let track = seq[i]
+    for c in track.ptr[len[i] as u32..track.len] {
       let o = occ[c]
       if o != -1 && !ids.items().contains(o) {
         ids.push(o)
