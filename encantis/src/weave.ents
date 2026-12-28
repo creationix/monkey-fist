@@ -49,6 +49,10 @@ import "./lib/sort" (
   "sort" func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
 )
 
+import "./lib/table" (
+  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
+)
+
 import "./weave-rng" (
   "use_rng" func use_rng(r: *mut Rng)
   "seed" func seed(s: u32)
@@ -61,9 +65,7 @@ import "./weave-rng" (
 
 import "./weave-board" (
   "new" func new(comptime T: type, x: T) -> *mut T
-  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
   "part" func part(p: [*]i32, lo: i32, hi: i32) -> []i32
-  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
   "push_all" func push_all(comptime T: type, v: *mut Vec(T), xs: []T)
   "push_reversed" func push_reversed(comptime T: type, v: *mut Vec(T), xs: []T)
   "reversed" func reversed(xs: []i32) -> []i32
@@ -100,6 +102,7 @@ import "./weave-board" (
 )
 
 import "./random" (
+  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
   "round_i" func round_i(x: f64) -> i32
 )
 

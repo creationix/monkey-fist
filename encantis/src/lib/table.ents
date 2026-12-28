@@ -1,0 +1,24 @@
+// Tables of the Monkey Fist core: arrays by cell or by rope, on the bump stack of ./stack.
+//
+//   let occupied = table(i32, area, -1)
+//   occupied[cell] = rope
+
+import "./stack" (
+  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
+)
+
+// n Ts, each v, on the stack. A many-pointer, for an index that no loop or comparison proves: a
+// cell or a rope read from another table.
+export func table(comptime T: type, n: i32, v: T) -> [*]mut T {
+  assert n >= 0 && n < 0x10000000  // n * sizeof(T) must not wrap
+  let p = alloc_n(T, n as u32)
+  p[..n as u32] = v
+  return p
+}
+
+test "a table is filled" {
+  let t = table(i32, 4, -1)
+  assert t[0] == -1 && t[3] == -1
+  let lists = table([]u8, 2, "ab")
+  assert lists[1].len == 2
+}

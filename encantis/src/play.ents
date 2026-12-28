@@ -36,13 +36,14 @@ import "./random" (
   "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
   "hash_text" func hash_text(s: []u8) -> u32
   "index_from" func index_from(comptime T: eq, xs: []T, x: T, from: u32) -> i32
+  "to_end" func to_end(comptime T: type, xs: []mut T, at: u32)
 )
 import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
   "last" func last(p: []Pt) -> Pt
+  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
 )
 import "./square" (
-  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
   "sq_fewest_player_taps" func sq_fewest_player_taps(paths: []?[]Pt, w: i32, h: i32, known: []i32, budget: i32, m: *SqMirrors) -> ?*Par
   "sq_postpone_exits" func sq_postpone_exits(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> ?[]i32
   "sq_casual_wins" func sq_casual_wins(paths: []?[]Pt, w: i32, h: i32, r: *mut Rng, games: i32, m: *SqMirrors) -> f64
@@ -343,10 +344,8 @@ export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
     // only a rope's last tap is its exit
     if index_from(best[0..n], i, (k + 1) as u32) < 0 {
       // best without its k-th tap, then that tap last
-      let at = k as u32
-      trial[0..at] = best[0..at]
-      trial[at..n - 1] = best[at + 1..n]
-      trial[n - 1] = i
+      trial[..n] = best[..n]
+      trial[..n].to_end(k as u32)
       let scope = mark()
       let r = g.replay_plan(trial[0..n])
       let better = r.solved && r.taps < taps

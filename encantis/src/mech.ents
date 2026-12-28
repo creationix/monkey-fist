@@ -66,6 +66,8 @@ import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
   "all_gone" func all_gone(paths: []?[]Pt) -> bool
   "last" func last(p: []Pt) -> Pt
+  "head_dir" func head_dir(path: []Pt) -> (dx: i32, dy: i32)
+  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
   "no_mirrors" func no_mirrors() -> *mut SqMirrors
   "sq_mirrors" func sq_mirrors(b: *Board) -> *mut SqMirrors
 )
@@ -80,8 +82,6 @@ import "./keys" (
   "ref_key" func ref_key(comptime W: int, comptime V: type, m: *KeyMap(W, V), key: []W) -> ?*mut V
 )
 import "./square" (
-  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
-  "head_dir" func head_dir(path: []Pt) -> (dx: i32, dy: i32)
   "sq_board" func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqBoard
   "sq_free" func sq_free(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> bool
   "sq_frozen" func sq_frozen(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> []i32

@@ -55,6 +55,14 @@ export func keyset(comptime W: int, keys: u32, words: u32) -> *mut KeySet(W) {  
   return s
 }
 
+// Room for the positions of a search that looks at `limit` nodes at most: keys of n words, one a
+// node.
+export func search_room(limit: i32, n: i32) -> (keys: u32, words: u32) {
+  keys = (max(limit, 0) + 1) as u32
+  assert keys <= 0x4000000 && (n == 0 || keys <= 0x10000000 / (n as u32))
+  words = keys * (n as u32)
+}
+
 // The slot of key: its own, or the empty one where it would go.
 func slot_of(comptime W: int, s: *KeySet(W), h: u32, key: []W) -> u32 {
   let slots = s.slots

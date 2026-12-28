@@ -20,15 +20,27 @@ import "./lib/stack" (
   "mark" func mark() -> u32
   "reset" func reset(m: u32)
   "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
   "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
   "push" func push(comptime T: type, v: *mut Vec(T), x: T)
+  "push_within" func push_within(comptime T: type, v: *mut Vec(T), x: T) -> bool
   "items" func items(comptime T: type, v: *Vec(T)) -> []T
   "clear" func clear(comptime T: type, v: *mut Vec(T))
+)
+
+import "./lib/table" (
+  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
+)
+
+import "./random" (
+  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
+)
+
+import "./board" (
+  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
 )
 
 // --- Lists and tables -------------------------------------------------------
@@ -44,23 +56,9 @@ export func new(comptime T: type, x: T) -> *mut T {
   return p
 }
 
-// A table of n elements, each set to v.
-export func table(comptime T: type, n: i32, v: T) -> [*]mut T {
-  let p = alloc_n(T, n as u32)
-  p[..n as u32] = v
-  return p
-}
-
 // Elements lo..hi (hi not included) of the array at p. Inline: the builder
 // takes parts in loops everywhere, and each call cost more than the slice.
 export inline func part(p: [*]i32, lo: i32, hi: i32) -> []i32 => p[lo as u32..hi as u32]
-
-export func contains(comptime T: eq, xs: []T, x: T) -> bool {
-  for y in xs {
-    return true when y == x
-  }
-  return false
-}
 
 export func push_all(comptime T: type, v: *mut Vec(T), xs: []T) {
   for x in xs {
@@ -168,9 +166,6 @@ export func add_mirror(c: i32, kind: i32) {
   }
   slope[c] = kind
 }
-
-// (dx, dy) turned by the mirror of slope s: '/' sends it to (-dy, -dx), '\' to (dy, dx).
-func turn(s: i32, dx: i32, dy: i32) -> (i32, i32) => if s == 0 { (-dy, -dx) } else { (dy, dx) }
 
 // Which way a rope's head points: one step from the cell behind it. A path
 // runs from tail to head.

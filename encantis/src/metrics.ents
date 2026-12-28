@@ -37,8 +37,6 @@ import "./fmath" (
 import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
   "last" func last(p: []Pt) -> Pt
-)
-import "./square" (
   "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
 )
 import "./hex" (

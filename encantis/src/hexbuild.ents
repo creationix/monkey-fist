@@ -45,6 +45,7 @@ import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
   "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
   "push" func push(comptime T: type, v: *mut Vec(T), x: T)
+  "push_within" func push_within(comptime T: type, v: *mut Vec(T), x: T) -> bool
   "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
   "items" func items(comptime T: type, v: *Vec(T)) -> []T
   "clear" func clear(comptime T: type, v: *mut Vec(T))
@@ -54,6 +55,9 @@ import "./lib/fixedvec" (
   "push" func fixed_push(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T), x: T) -> bool
   "items" func fixed_items(comptime n: u32, comptime T: type, v: *FixedVec(n, T)) -> []T
   "clear" func fixed_clear(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T))
+)
+import "./lib/table" (
+  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
 )
 import "./random" (
   "next" func next(r: *mut Rng) -> f64
@@ -66,7 +70,6 @@ import "./board" (
   "size" func size(m: *SqMirrors) -> i32
 )
 import "./hex" (
-  "table" func table(n: i32, v: i32) -> [*]mut i32
   "hex_inside" func hex_inside(w: i32, h: i32, p: Pt) -> bool
   "hex_cell" func hex_cell(p: Pt, w: i32) -> i32
   "hex_point" func hex_point(c: i32, w: i32) -> Pt
@@ -127,9 +130,9 @@ func replay_stops(b: *mut HexBoard, cells: i32, stops: [][]i32, certificate: ?[]
   // By rope the stops passed and the layer it last moved at; by cell the layer at which it was
   // last left empty; the moves made, and the summed layers of the exits, the deepest layer and
   // the slides.
-  let done = table(n, 0)
-  let released = table(cells, 0)
-  let moved_at = table(n, 0)
+  let done = table(i32, n, 0)
+  let released = table(i32, cells, 0)
+  let moved_at = table(i32, n, 0)
   let moves = vec(i32, room)
   let cost = 0
   let depth = 0
@@ -330,7 +333,7 @@ func with_shape(base: *HexBoard, s: *Shape) -> *mut HexBoard {
   lengths[n] = body as i32
   offsets[n] = 0
   let b = alloc_one(HexBoard)
-  b.* = HexBoard(base.w, (n + 1) as i32, base.left + 1, tracks, lengths, offsets, occupied_now, at, table((n + 1) as i32, 0))
+  b.* = HexBoard(base.w, (n + 1) as i32, base.left + 1, tracks, lengths, offsets, occupied_now, at, table(i32, (n + 1) as i32, 0))
   return b
 }
 
@@ -797,7 +800,7 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
   best_moves = vec(i32, move_room)
   ropes = vec(?[]Pt, rope_room)
   rope_stops = vec([]i32, rope_room)
-  stop1 = table(rope_room as i32, -1)
+  stop1 = table(i32, rope_room as i32, -1)
   nb = alloc_n(i32, (cells * 6) as u32)
   for k in cells {
     let pk = hex_point(k as i32, w)
@@ -807,8 +810,8 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
       nb[k * 6 + d] = if hex_inside(w, h, q) { hex_cell(q, w) } else { -1 }
     }
   }
-  occupied = table(cells, -1)
-  taken = table(cells, 0)
+  occupied = table(i32, cells, -1)
+  taken = table(i32, cells, 0)
   walls = zeroed_n(u8, cells as u32)
   kept = zeroed_n(u8, cells as u32)
   turned_by = zeroed_n(u8, cells as u32)
@@ -821,8 +824,8 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
   covered = 0
   knots = 0
   traps = 0
-  open_cells = table(cells, 0)
-  open_at = table(cells, -1)
+  open_cells = table(i32, cells, 0)
+  open_at = table(i32, cells, -1)
   open_n = 0
   held = 0
 
@@ -917,13 +920,14 @@ export func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt {
 // Paths from words q, r, ... cut at the given lengths.
 func paths_of(words: []i32, lens: []i32) -> []?[]Pt {
   let pts = view(Pt, words)
-  let out = alloc_n(?[]Pt, lens.len)
-  let at: u32 = 0
+  let paths = alloc_n(?[]Pt, lens.len)[..lens.len]
   for i, l in lens {
-    out[i] = pts.ptr[at..at + l as u32]
-    at += l as u32
+    let n = l as u32
+    assert n <= pts.len
+    paths[i] = pts[..n]
+    pts = pts[n..]
   }
-  return out[0..lens.len]
+  return paths
 }
 
 test "a rope slides to its stop, then leaves" {
