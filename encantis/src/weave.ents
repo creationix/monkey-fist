@@ -115,7 +115,7 @@ import "./board" (
 type Pt = (q: i32, r: i32)
 // --- end of the canonical type block ---
 type Rng = (a: u32)
-type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 
 // What weave is asked for: the board, the rope lengths
 // wanted, the chance a growing rope carries straight on, the share of cells to
@@ -1207,7 +1207,7 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   start_build(w, h, core_stops)
   // the mirrors in the order they were set: aimed() picks one by index
   for c in cfg.mirrors.keys.items() {
-    add_mirror(c, cfg.mirrors.slope[c])  // unchecked: a cell with a mirror
+    add_mirror(c, cfg.mirrors.slope.ptr[c])  // unchecked: a cell with a mirror
   }
   for c in mirrors.items() {
     grid[c] = mirror

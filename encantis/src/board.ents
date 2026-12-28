@@ -37,15 +37,15 @@ def max_area = max_w * max_h
 
 // Fixed two-sided mirrors of a square board by cell (y * W + x): -1 none, 0 '/',
 // 1 '\'. keys keeps the cells in the order they were set, as a JS Map does.
-type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 
 // --- Paths and positions ---
 
 // Every rope still there: a position for ropes.
 export func some_paths(ropes: [][]Pt) -> []?[]Pt {
-  let p = alloc_n(?[]Pt, ropes.len)
-  p[0..ropes.len] = ropes
-  return p[0..ropes.len]
+  let paths = alloc_n(?[]Pt, ropes.len)[..ropes.len]
+  paths[..] = ropes
+  return paths
 }
 
 // Whether every rope has left.
@@ -67,19 +67,19 @@ export func last(p: []Pt) -> Pt {
 // No mirrors on any cell.
 export func no_mirrors() -> *mut SqMirrors {
   let m = alloc_one(SqMirrors)
-  m.* = SqMirrors(alloc_n(i32, 0), 0, vec(i32, 1))
+  m.* = SqMirrors([], vec(i32, 1))
   return m
 }
 
 // The mirrors of square board b. Its keys have room for every
 // cell, so set_at never grows them.
 export func sq_mirrors(b: *Board) -> *mut SqMirrors {
-  let cells = b.w * b.h
-  assert cells >= 0  // cells * 4 would wrap
+  assert b.w * b.h >= 0  // cells * 4 would wrap
+  let cells = (b.w * b.h) as u32
   let m = alloc_one(SqMirrors)
-  let slope = alloc_n(i32, cells as u32)
-  slope[0..cells as u32] = -1
-  m.* = SqMirrors(slope, cells, vec(i32, cells as u32))  // reserve: a key per cell
+  let slope = alloc_n(i32, cells)[..cells]
+  slope[..] = -1
+  m.* = SqMirrors(slope, vec(i32, cells))  // reserve: a key per cell
   for x in b.mirrors {
     m.set_at(x.cell.r * b.w + x.cell.q, x.kind)
   }
@@ -88,15 +88,17 @@ export func sq_mirrors(b: *Board) -> *mut SqMirrors {
 
 // Puts mirror s on cell c, a cell of the board.
 export func set_at(m: *mut SqMirrors, c: i32, s: i32) {
-  assert c >= 0 && c < m.cells
-  if m.slope[c as u32] < 0 {  // unchecked: asserted
+  let slope = m.slope
+  let i = c as u32
+  assert i < slope.len  // and c >= 0: a negative c is above it as a u32
+  if slope[i] < 0 {
     m.keys.push(c)
   }
-  m.slope[c as u32] = s  // unchecked: asserted
+  slope[i] = s
 }
 
 // The mirror on cell c, or -1 where there is none or c is off the board.
-export func at(m: *SqMirrors, c: i32) -> i32 => if c >= 0 && c < m.cells { m.slope[c as u32] } else { -1 }  // unchecked: c in range
+export func at(m: *SqMirrors, c: i32) -> i32 => m.slope[c as u32] ?? -1
 
 export func has(m: *SqMirrors, c: i32) -> bool => m.at(c) >= 0
 

@@ -54,7 +54,7 @@ import "./codes" (
   "win_ceiling" func win_ceiling(d: f64) -> f64
 )
 import "./abi" (
-  "keep_level" func keep_level(l: *Level, buf: [*]mut i32, room: u32) -> []i32
+  "keep_level" func keep_level(l: *Level, buf: []mut i32) -> []i32
   "read_level" func read_level(words: []i32) -> Level
 )
 import "./square" (
@@ -117,7 +117,7 @@ type Level = (board: Board, par: i32, exact: bool, coverage: f64, wins: f64, cha
               used_mirrors: i32, used_springs: i32, manual_mirrors: i32, manual_springs: i32)
 // --- end of the canonical type block ---
 type Rng = (a: u32)
-type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
@@ -156,7 +156,6 @@ export func built() -> Built => level_built
 
 // The two buffers a best level is kept in, as its level words: one holds the best so far, the
 // other is written when a better one comes (each 64 Ki words, as the ABI's).
-def keep_room = 65536:u32
 data keep_a = mut [0:i32; 65536]
 data keep_b = mut [0:i32; 65536]
 
@@ -599,7 +598,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
   // two static buffers; the other, the spare, is written when a better one comes.
   let best_value = -1.0e300
   let best: []i32 = []
-  let spare = keep_a as [*]mut i32
+  let spare: []mut i32 = keep_a
   let best_wins = 0.0
   let best_challenge = 0.0
   let best_coverage = 0.0
@@ -648,8 +647,8 @@ export func grid_generate(s: *Spec) -> ?*Level {
         l.manual_springs = m.manual_springs
       }
       // into the spare buffer, which then holds the best; the other becomes the spare
-      best = keep_level(l, spare, keep_room)
-      spare = if spare == keep_a as [*]mut i32 { keep_b as [*]mut i32 } else { keep_a as [*]mut i32 }
+      best = keep_level(l, spare)
+      spare = if spare.ptr == keep_a as [*]mut i32 { keep_b } else { keep_a }
       best_wins = wins
       best_challenge = challenge
       best_coverage = density

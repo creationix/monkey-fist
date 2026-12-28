@@ -64,10 +64,10 @@ func slot_of(comptime W: int, s: *KeySet(W), h: u32, key: []W) -> u32 {
     let at = slots[i]  // unchecked: i <= mask
     return i when at.len == 0
     if at.hash == h && at.len == n {
-      let old = s.pool + at.at
+      let old = (s.pool + at.at)[..key.len]  // unchecked: the key kept has key.len words
       do differ {
         for j, w in key {
-          break differ when old[j] != w  // unchecked: the key kept has key.len words
+          break differ when old[j] != w
         }
         return i
       }
@@ -178,18 +178,16 @@ test "a map from word lists, changed in place" {
 
 test "many keys, many collisions in the low bits" {
   let s = keyset(i32, 1000, 2000)
-  let k = alloc_n(i32, 2)
+  let k = alloc_one([2]i32)
   for i in 1000 {
-    k[0] = (i as i32) * 4096
-    k[1] = (i as i32) % 3
-    assert s.add_key(k[0..2])
+    k.* = [(i as i32) * 4096, (i as i32) % 3]
+    assert s.add_key(k)
   }
   for i in 1000 {
-    k[0] = (i as i32) * 4096
-    k[1] = (i as i32) % 3
-    assert s.has_key(k[0..2])
-    k[1] = (i as i32) % 3 + 1
-    assert !s.has_key(k[0..2])
+    k.* = [(i as i32) * 4096, (i as i32) % 3]
+    assert s.has_key(k)
+    k[1] += 1
+    assert !s.has_key(k)
   }
   assert s.count == 1000
 }

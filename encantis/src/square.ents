@@ -68,7 +68,7 @@ import "./keys" (
 type Pt = (q: i32, r: i32)
 // --- end of the canonical type block ---
 type Rng = (a: u32)
-type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 
 // The compact board (levels.js's boardOf): seq[i] is rope i's track, len[i] its length,
 // off[i] how far along it has slid (-1 once it has left). By cell: occ, the rope on it
@@ -773,7 +773,7 @@ func two_ropes() -> []?[]Pt {
 
 func nothing() -> *SqMirrors {
   let m = alloc_one(SqMirrors)
-  m.* = SqMirrors(alloc_n(i32, 0), 0, vec(i32, 1))
+  m.* = SqMirrors([], vec(i32, 1))
   return m
 }
 

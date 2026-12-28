@@ -15,7 +15,6 @@
 
 import "./lib/stack" (
   "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
@@ -185,15 +184,12 @@ export func unique(comptime T: eq, xs: []T) -> *mut Vec(T) {
 
 // Reverses xs in place (rev_in_place).
 export func reverse(comptime T: type, xs: []mut T) {
-  let p = xs.ptr
-  let i: u32 = 0
-  let j = xs.len
-  while i + 1 < j {
-    j -= 1
-    let t = p[i]
-    p[i] = p[j]
-    p[j] = t
-    i += 1
+  while xs.len > 1 {
+    let last = xs.len - 1
+    let x = xs[0]
+    xs[0] = xs[last]
+    xs[last] = x
+    xs = (xs.ptr + 1)[..last - 1]  // unchecked: without its ends, which it has
   }
 }
 
@@ -252,11 +248,8 @@ test "index_from, contains, unique and reverse" {
   assert contains(some, 2)
   let u = unique(some)
   assert u.len == 3
-  assert u.ptr[2] == 2
-  let m = alloc_n(i32, 3)
-  m[0] = 1
-  m[1] = 2
-  m[2] = 3
-  reverse(m[0..3])
-  assert m[0] == 3 && m[2] == 1
+  assert (u.items()[2] ?? 0) == 2
+  data m = mut [1:i32, 2, 3]
+  reverse(m)
+  assert m[0] == 3 && m[1] == 2 && m[2] == 1
 }

@@ -25,6 +25,7 @@ import "./random" (
   "js_round" func js_round(x: f64) -> f64
   "floor_div" func floor_div(a: i32, b: i32) -> i32
   "rng" func rng(seed: u32) -> *mut Rng
+  "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
 )
 import "./board" (
   "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
@@ -43,7 +44,7 @@ type Mirror = (cell: Pt, kind: i32)       // kind: the axis on Hex; 1 for '\', 0
 type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, springs: []Pt, plan: []i32)
 // --- end of the canonical type block ---
 type Rng = (a: u32)
-type SqMirrors = (slope: [*]mut i32, cells: i32, keys: *mut Vec(i32))
+type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 enum Answer { Unknown, No, Yes }
 type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
@@ -79,12 +80,12 @@ func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {
 // are measured with each row's offset, floor((r - r0 + row) / 2), but moved without it, as the
 // JS moves them.)
 func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> []Pt {
-  let out = alloc_n(Pt, rope.len)
+  let out = alloc_n(Pt, rope.len)[..rope.len]
   for k, p in rope {
     let t = turned(p, turn, flip, hex)
     out[k] = Pt(t.q + dq, t.r + dr)
   }
-  return out[0..rope.len]
+  return out
 }
 
 // The core for a board of w columns and height rows at difficulty d (repeated_core).
@@ -193,22 +194,20 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
     depth -= 1
   }
   return none when options.len == 0
-  let chosen = options.ptr[rng.below(options.len as i32) as u32]  // unchecked: below(n) < n
-  let ropes = alloc_n([]Pt, 2)
-  ropes[0] = chosen.a
-  ropes[1] = chosen.b
-  let pair = ropes[0..2]
+  let chosen = rng.one_of(options.items())
+  let pair = alloc_one([2][]Pt)
+  pair.* = [chosen.a, chosen.b]
   let g = geo(Board(hex, w, height, pair, [], [], []))
   let start = some_paths(pair)
   let solution = g.solve(start, 2000, [])
   return none when solution.solved != Yes
   if let proven = g.minimum_taps(solution.moves, 20000) {
     // each rope's stops along the proven plan: how far it has slid after each of its slides
-    let stops = alloc_n([]i32, 2)
-    let offsets = alloc_n(i32, 2)
-    let lists = alloc_n(*mut Vec(i32), 2)
+    let stops = alloc_one([2][]i32)
+    let offsets = alloc_one([2]i32)
+    let lists = alloc_one([2]*mut Vec(i32))
+    offsets.* = [0; 2]
     for k in 2 {
-      offsets[k] = 0
       lists[k] = vec(i32, proven.plan.len)  // reserve: a stop a tap at most
     }
     let paths = start
@@ -216,8 +215,10 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
       let st = g.walk(paths, i)
       return none when st.event == Refused
       if st.event == Slide {
-        offsets[i] += st.distance  // unchecked: a rope of the pair
-        lists[i].push(offsets[i])  // unchecked: a rope of the pair
+        let rope = i as u32
+        assert rope < 2  // the pair's
+        offsets[rope] += st.distance
+        lists[rope].push(offsets[rope])
       }
       paths = replace(paths, i, st.path)
     }
@@ -225,7 +226,7 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
       stops[k] = lists[k].items()
     }
     let core = alloc_one(Core)
-    core.* = Core(pair, stops[0..2], proven.plan, proven.par, proven.exact, laid)
+    core.* = Core(pair, stops, proven.plan, proven.par, proven.exact, laid)
     return core
   }
   return none
