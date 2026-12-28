@@ -1,5 +1,4 @@
-// Adapted from lib/text.ents of Encantis (github.com/creationix/encantis) at commit
-// cb3fc4f3514fc834b4fb6c3e2ea5fcfd11a720da.
+// Copied from lib/text.ents of Encantis (github.com/creationix/encantis) at 0.9.2, unchanged.
 //
 // Byte-string helpers for parsing text input. Nothing allocates: results are
 // slices of the input.
@@ -7,8 +6,9 @@
 // Whether a and b hold the same bytes.
 export func eq(a: []u8, b: []u8) -> bool {
   return false when a.len != b.len
+  let other = b[..a.len]  // as long as a, so i is in it
   for i, c in a {
-    return false when c != b.ptr[i]  // unchecked: b.len == a.len
+    return false when c != other[i]
   }
   return true
 }
@@ -31,8 +31,7 @@ export func index_of(s: []u8, c: u8) -> u32 {
 // when there's no c).
 export func split_once(s: []u8, c: u8) -> (head: []u8, rest: []u8) {
   let i = index_of(s, c)
-  head = s[..i] ?? s
-  rest = s[i + 1..] ?? ""
+  return (s[..i] ?? s, s[i + 1..] ?? "")
 }
 
 // The first line of s (without its \n) and everything after it. A final line
@@ -66,11 +65,8 @@ export func parse_i64(s: []u8) -> (value: i64, rest: []u8, ok: bool) {
   let t = skip_spaces(s)
   let sign = t[0] ?? 0
   let neg = sign == '-'
-  let digits = if neg || sign == '+' { t[1..] ?? "" } else { t }
-  let magnitude: u64
-  (magnitude, rest, ok) = parse_u64(digits)
-  value = magnitude as i64
-  if neg { value = -value }
+  let (v, after, any) = parse_u64(if neg || sign == '+' { t[1..] ?? "" } else { t })
+  return (if neg { -(v as i64) } else { v as i64 }, after, any)
 }
 
 test "eq and starts_with" {
@@ -82,7 +78,7 @@ test "eq and starts_with" {
 }
 
 test "split_once and next_line" {
-  let (head:, rest:) = split_once("a=b=c", 61)
+  let (head:, rest:) = split_once("a=b=c", '=')
   assert eq(head, "a")
   assert eq(rest, "b=c")
   let (line: l1, rest: r1) = next_line("one\ntwo")
@@ -103,6 +99,6 @@ test "parse numbers" {
   assert eq(r3, ",")
   let (value: p, ok: signed) = parse_i64(" +7")
   assert signed && p == 7
-  let (value: z, rest: r4, ok: bad) = parse_u64("x")
-  assert !bad && z == 0 && eq(r4, "x")
+  let (value: z, ok: bad) = parse_u64("x")
+  assert !bad && z == 0
 }

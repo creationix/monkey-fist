@@ -1,6 +1,4 @@
-// Copied from lib/fixedvec.ents of Encantis (github.com/creationix/encantis) at commit
-// 8f459f1b04de1e315cf9786702028710b2ecb676 (origin/main). Unchanged but for the
-// comments, which say what Encantis 0.8 does.
+// Copied from lib/fixedvec.ents of Encantis (github.com/creationix/encantis) at 0.9.2, unchanged.
 //
 // A vector of at most n elements that never grows, for a known maximum (the
 // moves of a position, the neighbours of a cell): no copying, and the
@@ -53,7 +51,7 @@ export func pop(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T)) -> T 
 // The last element. Traps when there is none.
 export func last(comptime n: u32, comptime T: type, v: *FixedVec(n, T)) -> T {
   assert v.len > 0
-  return v.buf[(v.len - 1) as u32#n]
+  return v.buf[v.len - 1]  // len is above 0 and at most n: one less is below n
 }
 
 // The elements, in the order they were pushed: a slice of proven bounds.

@@ -1,27 +1,39 @@
-// Adapted from lib/set.ents of Encantis (github.com/creationix/encantis) at commit
-// cb3fc4f3514fc834b4fb6c3e2ea5fcfd11a720da: since Encantis 0.7 a name is one function, so the
-// set takes its key's hash and eq as comptime function parameters, part of its type.
+// Copied from lib/set.ents of Encantis (github.com/creationix/encantis) at 0.9.2. Unchanged but for
+// its table, a zeroed_n of this core's ./stack, and the asserts on its size, left out: the core
+// makes its sets of 16 and 1024 slots, and doubling one past the 16 MiB stack traps there.
 //
 // A hash set of any key type, on the bump stack of ./stack: open addressing
 // with linear probing, doubled when it is half full.
 //
-//   let seen = hashset(u32, 6, hash_u32, eq_u32)  // *mut Set(u32, hash_u32, eq_u32), 64 slots
-//   if seen.add(x) { ... }         // true where x is new
+//   let seen = hashset(u32, 6, hash_u32, eq_u32)  // 64 slots
+//   if seen.add(x) { ... }                        // true where x is new
 //   seen.has(x)
 //   seen.count
 //
-// The set calls hash(k) and eq(a, b) for its key type, the functions given to
-// hashset. This file has them for u32, u64, i32, i64, []u8 and []u32 (hash_u32,
-// eq_u32 and so on). For any other key type, the module that makes the set
-// writes them and gives them:
+// A set is made with hash(k) -> u32 and eq(a, b) -> bool for its key type,
+// which are part of its type, Set(K, hash, eq): every operation on it calls
+// those two, directly, and a set cannot be used with any others. This file
+// has them for u32, u64, i32, i64, []u8 and []u32 (hash_u32, eq_u32, ...,
+// hash_bytes, eq_bytes). For any other key type, the
+// module that makes the set writes them:
 //
 //   type Cell = (x: i32, y: i32)
 //   func hash_cell(c: Cell) -> u32 => ((c.x * 73856093) ^ (c.y * 19349663)) as u32
 //   func eq_cell(a: Cell, b: Cell) -> bool => a.x == b.x && a.y == b.y
-//   let cells = hashset(Cell, 4, hash_cell, eq_cell)
+//   let seen = hashset(Cell, 4, hash_cell, eq_cell)
+//   seen.add(c)
 //
 // Keys are copied into the set by value; a slice key is the slice, not its
 // bytes, so the bytes must stay where they are while the set is used.
+//
+// The table is on the stack, in the scope that was innermost when it was
+// allocated, and lives until that scope resets the stack. A set that
+// doubles allocates a new table, so one that doubles inside an inner scope
+// moves there, and that scope's reset frees the table while the set still
+// points to it. So a set of an outer scope needs its table before the mark
+// of any scope it grows in. A table of 2^bits slots doubles on the add that
+// would make it more than half full, so make the set with bits enough that
+// 2^bits is twice the keys it will hold.
 
 import "./stack" (
   "mark" func mark() -> u32
@@ -40,10 +52,11 @@ func table(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> b
   s.count = 0
 }
 
-// An empty set with 2^bits slots to start with.
+// An empty set with 2^bits slots to start with, that hashes and compares its
+// keys with these.
 export func hashset(comptime K: type, bits: u32, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> *mut Set(K, hash, eq) {
   let s = alloc_one(Set(K, hash, eq))
-  s.table((1:u32) << bits)
+  s.table(1:u32 << bits)
   return s
 }
 
@@ -60,7 +73,9 @@ func slot(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bo
 // Whether k is in the set.
 export func has(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool, s: *Set(K, hash, eq), k: K) -> bool => s.slots[s.slot(hash(k), k)].used
 
-// Adds k. True where it was not in the set.
+// Adds k. True where it was not in the set. Doubles the table first when
+// that add would make it more than half full: in the innermost open scope
+// (above).
 export func add(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool, s: *mut Set(K, hash, eq), k: K) -> bool {
   let h = hash(k)
   let i = s.slot(h, k)
@@ -82,9 +97,10 @@ export func add(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K)
 
 // hash and eq for the common key types
 
-export func hash_u32(k: u32) -> (h: u32) {
-  h = (k ^ (k >> 16)) * 0x45d9f3b
+export func hash_u32(k: u32) -> u32 {
+  let h = (k ^ (k >> 16)) * 0x45d9f3b
   h ^= h >> 16
+  return h
 }
 export func eq_u32(a: u32, b: u32) -> bool => a == b
 
@@ -98,31 +114,33 @@ export func hash_i64(k: i64) -> u32 => hash_u64(k as u64)
 export func eq_i64(a: i64, b: i64) -> bool => a == b
 
 // FNV-1a over the bytes
-export func hash_bytes(k: []u8) -> (h: u32) {
-  h = 0x811c9dc5
+export func hash_bytes(k: []u8) -> (hash: u32) {
+  hash = 0x811c9dc5
   for c in k {
-    h = (h ^ c) * 0x01000193
+    hash = (hash ^ (c as u32)) * 0x01000193
   }
 }
 export func eq_bytes(a: []u8, b: []u8) -> bool {
   return false when a.len != b.len
-  for i, x in a {
-    return false when x != b.ptr[i]  // unchecked: b.len == a.len
+  let other = b[..a.len]  // as long as a, so i is in it
+  for i, c in a {
+    return false when c != other[i]
   }
   return true
 }
 
 // FNV-1a over the words
-export func hash_words(k: []u32) -> (h: u32) {
-  h = 0x811c9dc5
+export func hash_words(k: []u32) -> (hash: u32) {
+  hash = 0x811c9dc5
   for w in k {
-    h = (h ^ w) * 0x01000193
+    hash = (hash ^ w) * 0x01000193
   }
 }
 export func eq_words(a: []u32, b: []u32) -> bool {
   return false when a.len != b.len
-  for i, x in a {
-    return false when x != b.ptr[i]  // unchecked: b.len == a.len
+  let other = b[..a.len]  // as long as a, so i is in it
+  for i, w in a {
+    return false when w != other[i]
   }
   return true
 }
