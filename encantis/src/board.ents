@@ -114,8 +114,6 @@ export func set_at(m: *mut SqMirrors, c: i32, s: i32) {
 // The mirror on cell c, or -1 where there is none or c is off the board.
 export func at(m: *SqMirrors, c: i32) -> i32 => m.slope[c as u32] ?? -1
 
-export func has(m: *SqMirrors, c: i32) -> bool => m.at(c) >= 0
-
 // How many cells have a mirror.
 export func size(m: *SqMirrors) -> i32 => m.keys.len as i32
 
@@ -180,7 +178,7 @@ test "mirrors keep the order they were set in" {
   assert m.size() == 2
   m.set_at(11, 1)
   assert m.keys.ptr[2] == 11
-  assert !no_mirrors().has(3)
+  assert no_mirrors().at(3) == -1
 }
 
 test "has_dup" {

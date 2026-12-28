@@ -18,9 +18,7 @@ import "./lib/stack" (
 )
 import "./lib/vec" (
   "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
   "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
 )
 
 // mulberry32's state. u32 arithmetic wraps, so `*` is Math.imul and `>>` is >>>.
@@ -171,17 +169,6 @@ export func contains(comptime T: eq, xs: []T, x: T) -> bool {
   return false
 }
 
-// [...new Set(xs)]: the first of each, in order, in a new Vec.
-export func unique(comptime T: eq, xs: []T) -> *mut Vec(T) {
-  let out = vec(T, xs.len)
-  for x in xs {
-    if !out.items().contains(x) {
-      out.push(x)
-    }
-  }
-  return out
-}
-
 // Moves the element of xs at `at` to its end, and those after it one down.
 export func to_end(comptime T: type, xs: []mut T, at: u32) {
   assert at <= xs.len
@@ -253,13 +240,10 @@ test "js_round and floor_div follow Math.round and Math.floor" {
 
 data some = [3:i32, 1, 3, 2, 1]
 
-test "index_from, contains, unique, to_end and reverse" {
+test "index_from, contains, to_end and reverse" {
   assert index_from(some, 3, 1) == 2
   assert index_from(some, 7, 0) == -1
   assert contains(some, 2)
-  let u = unique(some)
-  assert u.len == 3
-  assert (u.items()[2] ?? 0) == 2
   data m = mut [3:i32, 1, 2]
   m.to_end(0)
   assert m[0] == 1 && m[1] == 2 && m[2] == 3

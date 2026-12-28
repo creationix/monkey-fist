@@ -113,14 +113,6 @@ export func end_count(at: u32) {
   }
 }
 
-// A counted string: its length, then its code units.
-export func put_string(s: []u8) {
-  put(s.len as i32)
-  for c in s {
-    put(c as i32)
-  }
-}
-
 // --- Views of words ---
 
 // The words not read yet.

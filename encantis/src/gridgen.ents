@@ -144,17 +144,6 @@ type SlideStats = (slides: i32, bounces: i32, repeated: i32, automatic: i32, any
 type Complexity = (interaction: f64, joins: i32, mutual: i32, revisited: i32, branching: i32, largest: i32)
 
 
-// What the builder said of a board (grid-generator.js's constructionStats): the knots it meant
-// (intendedSlides) and the traps it made, the certificate's deepest layer and its summed layers
-// (depth, and averageDepth times the ropes), and how many ropes came from the repeated-slide core
-// (seededRopes). -1 where weave_run does not say (a square board's knots, depth and cost). Of the
-// candidate woven last, and of the level grid_generate made last (built()).
-type Built = (knots: i32, traps: i32, depth: i32, cost: i32, seeded: i32)
-global woven_built: Built = (knots: 0, traps: 0, depth: 0, cost: 0, seeded: 0)
-global level_built: Built = (knots: 0, traps: 0, depth: 0, cost: 0, seeded: 0)
-
-export func built() -> Built => level_built
-
 // The two buffers a best level is kept in, as its level words: one holds the best so far, the
 // other is written when a better one comes (each 64 Ki words, as the ABI's).
 data keep_a = mut [0:i32; 65536]
@@ -306,7 +295,6 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
         }
       }
       out.* = Board(true, w, height, raw.ropes, kept(used), [], raw.plan)
-      woven_built = Built(raw.slides, raw.traps, raw.depth, raw.cost, iropes.len as i32)
       return out
     }
     return none
@@ -338,7 +326,6 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
         }
       }
       out.* = Board(false, w, height, raw.ropes, kept(used), [], raw.taps)
-      woven_built = Built(-1, raw.traps, -1, -1, iropes.len as i32)
       return out
     }
     return none
@@ -603,7 +590,6 @@ export func grid_generate(s: *Spec) -> ?*Level {
   let best_wins = 0.0
   let best_challenge = 0.0
   let best_coverage = 0.0
-  let best_built = woven_built
 
   // Checks candidate b of attempt by the generator's rules, measures it and keeps it if it is
   // the best so far. Whether the search should stop (a colossal map's first candidate, or one
@@ -653,7 +639,6 @@ export func grid_generate(s: *Spec) -> ?*Level {
       best_wins = wins
       best_challenge = challenge
       best_coverage = density
-      best_built = woven_built
     }
     return colossal || (density >= 0.9 && abs(challenge - target) <= 0.5 && wins <= ceiling)
   }
@@ -675,7 +660,6 @@ export func grid_generate(s: *Spec) -> ?*Level {
     }
   }
   return none when best.len == 0
-  level_built = best_built
   out.* = read_level(best)
   out.wins = best_wins
   out.challenge = best_challenge
