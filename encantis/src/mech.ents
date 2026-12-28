@@ -663,7 +663,7 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
     changed = false
     for i, p in remaining {
       if p != none && g.walk_at(remaining, i as i32, stamped).event != Refused {
-        remaining.ptr[i] = none  // unchecked: i < len
+        remaining[i] = none
         changed = true
         stamped = g.mark_ropes(remaining)
       }
