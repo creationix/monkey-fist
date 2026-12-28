@@ -5,9 +5,9 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
 ## State of main
 
 - main is the published game (https://monkey-fist.revision.site/web/), last
-  released as v1.3.0. Since then main has only had the Encantis 0.8, 0.8.1, 0.9.0
-  and 0.9.1 migrations (smaller wasm, the same play: the differential check found no
-  differences in 20,000 cases and the Journey is byte for byte the same) and doc updates. No
+  released as v1.3.0. Since then main has only had the Encantis 0.8, 0.8.1, 0.9.0,
+  0.9.1 and 0.9.2 migrations (smaller wasm, the same play: the differential check found no
+  differences in 20,000 cases up to 0.9.1 and the Journey is byte for byte the same) and doc updates. No
   release is needed for those alone.
 - Since 2026-12-23 main also has shared levels and the apps' feedback (below),
   which no release carries yet: the web game has them at once, the apps from
@@ -46,10 +46,7 @@ Updated on 2026-12-23. This is the list to pick up from. Remove items as they're
      a TestFlight build and a Play test track when there is one.
    - Nothing reads the plays yet: a replay, or a report of where players get
      stuck, is the point of having them.
-4. **Small cleanups.** Several Encantis modules keep their own copy of the same
-   small table and equality helpers. They could share one in `encantis/src/lib/`
-   if the bytes stay the same or shrink.
-5. **Encantis feedback.** Some clearer forms of code were left out of the core
+4. **Encantis feedback.** Some clearer forms of code were left out of the core
    because they compiled larger than the hand-written form. Each was reported to
    the Encantis project with a repro (one is on creationix/encantis#625). When
    a fix lands, try that form again.
