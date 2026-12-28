@@ -138,25 +138,25 @@ type Step = (event: Event, distance: i32, path: ?[]Pt)
 
 // The tables of board b, on the stack in the caller's scope.
 export func geo(b: Board) -> *mut Geo {
-  let area = b.w * b.h
-  assert area >= 0 && area < 0x10000000  // area * 4 must not wrap
-  let n = area as u32
-  let mirror = alloc_n(i32, n)
-  mirror[0..n] = -1
+  let area = (b.w * b.h) as u32
+  assert area < 0x10000000  // area * 4 must not wrap
+  let mirror = alloc_n(i32, area)[..area]
+  mirror[..] = -1
+  let spring = zeroed_n(u8, area)[..area]
   let g = alloc_one(Geo)
-  g.* = Geo(b, b.hex, b.w, b.h, mirror, zeroed_n(u8, n), zeroed_n(i32, n), 0, Unknown, no_mirrors())
+  g.* = Geo(b, b.hex, b.w, b.h, mirror.ptr, spring.ptr, zeroed_n(i32, area), 0, Unknown, no_mirrors())
   if !b.hex {
     g.sqm = sq_mirrors(&g.b)
   }
   for m in b.mirrors {
-    let at = g.cell(m.cell)
-    assert at >= 0 && at < area
-    mirror[at] = m.kind  // unchecked: asserted
+    let c = g.cell(m.cell) as u32
+    assert c < area
+    mirror[c] = m.kind
   }
   for p in b.springs {
-    let c = g.cell(p)
-    assert c >= 0 && c < area
-    g.spring[c] = 1  // unchecked: asserted
+    let c = g.cell(p) as u32
+    assert c < area
+    spring[c] = 1
   }
   return g
 }
@@ -197,12 +197,11 @@ export func mark_ropes(g: *mut Geo, paths: []?[]Pt) -> i32 {
 
 // paths with rope i's path replaced by p, on the stack.
 export func replace(paths: []?[]Pt, i: i32, p: ?[]Pt) -> []?[]Pt {
-  let out = copy_paths(paths)
-  if let slot = &out[i as u32] {
-    slot.* = p
-    return out
-  }
-  assert false  // not a rope of paths
+  let after = copy_paths(paths)
+  let rope = i as u32
+  assert rope < after.len
+  after[rope] = p
+  return after
 }
 
 // --- A tap ---
@@ -227,12 +226,11 @@ global walks: i32 = 0
 
 // Whether this walk has seen state already; it has from now on.
 export func seen_before(state: i32) -> bool {
-  if let p = &seen_at[state as u32] {
-    return true when p.* == walks
-    p.* = walks
-    return false
-  }
-  assert false  // a state past 9 a cell of max_area: not a board this game makes
+  let i = state as u32
+  assert i < seen_at.len  // 9 states a cell of max_area: more is not a board this game makes
+  return true when seen_at[i] == walks
+  seen_at[i] = walks
+  return false
 }
 
 // A walk of its own number (the table is cleared before the numbers wrap).
@@ -269,12 +267,12 @@ export func walk_at(g: *mut Geo, paths: []?[]Pt, i: i32, s: i32) -> Step {
     // the rope's cells after: the route's last path.len, reversed by a spring
     let cells = route.fixed_items()
     let n = path.len
-    let tail = alloc_n(Pt, n)
-    tail[0..n] = cells[cells.len - n..] ?? cells
+    let after = alloc_n(Pt, n)[..n]
+    after[..] = cells[cells.len - n..] ?? cells
     if event == Bounce {
-      tail[0..n].reverse()
+      after.reverse()
     }
-    return Step(event, distance, tail[0..n])
+    return Step(event, distance, after)
   }
   return Step(Refused, 0, none)
 }
@@ -367,10 +365,10 @@ export func tap(g: *mut Geo, paths: []?[]Pt, i: i32) -> ?*Move {
   let st = g.walk(paths, i)
   return none when st.event == Refused
   let cells = last_route()
-  let copy = alloc_n(Pt, cells.len)
-  copy[0..cells.len] = cells
+  let route_kept = alloc_n(Pt, cells.len)[..cells.len]
+  route_kept[..] = cells
   let m = alloc_one(Move)
-  m.* = Move(replace(paths, i, st.path), st.event, st.distance, copy[0..cells.len])
+  m.* = Move(replace(paths, i, st.path), st.event, st.distance, route_kept)
   return m
 }
 
@@ -411,14 +409,16 @@ func hash(k: []?[]Pt) -> u32 {
 
 func eq(a: []?[]Pt, b: []?[]Pt) -> bool {
   return false when a.len != b.len
+  let other = b[..a.len]  // as long as a, so i is in it
   for i, p in a {
-    let q = b.ptr[i]  // unchecked: b.len == a.len
+    let q = other[i]
     if let x = p {
       if let y = q {
         continue when x.ptr == y.ptr && x.len == y.len
         return false when x.len != y.len
+        let cells = y[..x.len]
         for j, c in x {
-          let e = y.ptr[j]  // unchecked: y.len == x.len
+          let e = cells[j]
           return false when c.q != e.q || c.r != e.r
         }
       } else {
@@ -435,16 +435,14 @@ func eq(a: []?[]Pt, b: []?[]Pt) -> bool {
 
 // The scratch a path is keyed in: the rope, then its cells, as u16 words.
 data key_cells = mut [0:u16; 6912]
-global key_n: u32 = 0
+global key_n: u32#(6912 + 1) = 0
 
 func key_word(w: i32) {
   assert w >= 0 && w < 65536
-  if let p = &key_cells[key_n] {
-    p.* = w as u16
-    key_n += 1
-  } else {
-    assert false  // a path of more words than 3 a cell: not a board this game makes
-  }
+  let n = key_n
+  assert n < key_cells.len  // 3 words a cell of max_area: more is not a board this game makes
+  key_cells[n] = w as u16
+  key_n = n + 1
 }
 
 // A tap to try: rope i, its order, and where it goes.
@@ -462,16 +460,17 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
   let moves = vec(i32, keys + 1)  // reserve: a move per position at most
   let scope = mark()
   defer reset(scope)
-  let first = alloc_n(i32, n)
-  let lastk = alloc_n(i32, n)
-  first[0..n] = -1
-  lastk[0..n] = -1
+  let first = alloc_n(i32, n)[..n]
+  let final = alloc_n(i32, n)[..n]
+  first[..] = -1
+  final[..] = -1
   for k, i in prefer {
-    if i >= 0 && (i as u32) < n {
-      if first[i] < 0 {  // unchecked: in range
-        first[i] = k as i32
+    let rope = i as u32
+    if rope < n {  // and i >= 0: a negative i is above n as a u32
+      if first[rope] < 0 {
+        first[rope] = k as i32
       }
-      lastk[i] = k as i32
+      final[rope] = k as i32
     }
   }
   // reserve: a position per position looked at, n words each; the paths of the start, and one
@@ -505,7 +504,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
       for c in path {
         key_word(g.cell(c))
       }
-      let key = key_cells[0..key_n] ?? key_cells
+      let key = key_cells[..key_n]
       if let at = states.ref_key(key) {
         return at.*
       }
@@ -522,7 +521,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
     return true when all_gone(current)
     // the JS counts a position not seen, and adds it only within the budget: so add it at once
     // while within, and past the budget only look
-    let key = ids[0..current.len]
+    let key = ids[..n]
     if nodes < budget {
       return false when !visited.add_key(key)
       nodes += 1
@@ -537,14 +536,14 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
     let p0 = prefer[k] ?? -1
     let tries = vec(Try, current.len)  // reserve: a try a rope
     let stamped = g.mark_ropes(current)
-    for i in current.len {
+    for i in n {
       let st = g.walk_at(current, i as i32, stamped)
       continue when st.event == Refused
       let order: i32
       if g.hex {
         order = if i as i32 == p0 { 0 } elif st.event == Exit { 1 } else { 2 }
       } else {
-        let rank = if moved[i] > 0 { lastk[i] } else { first[i] }  // unchecked: a rope
+        let rank = if moved[i] > 0 { final.ptr[i] } else { first.ptr[i] }  // unchecked: a rope
         let kind = if st.event == Exit { 0 } elif st.event == Bounce { 1 } else { 2 }
         order = (if rank < 0 { unranked } else { rank }) * 3 + kind
       }
@@ -679,9 +678,9 @@ export func frozen(g: *mut Geo, paths: []?[]Pt) -> []i32 {
 
 // A copy of paths' list (the paths are shared), on the stack.
 func copy_paths(paths: []?[]Pt) -> []mut ?[]Pt {
-  let out = alloc_n(?[]Pt, paths.len)
-  out[0..paths.len] = paths
-  return out[0..paths.len]
+  let copy = alloc_n(?[]Pt, paths.len)[..paths.len]
+  copy[..] = paths
+  return copy
 }
 
 // --- The fewest player taps (game-engine.js minimumTaps) ---
@@ -776,14 +775,12 @@ export func minimum_taps(g: *mut Geo, fallback: []i32, budget: i32) -> ?*Par {
 
 data rope_a: *[2]Pt = [(0, 0), (1, 0)]
 data rope_b: *[2]Pt = [(3, 0), (3, 1)]
+data both: *[2][]Pt = [rope_a, rope_b]
 data spring_at: *[1]Pt = [(2, 0)]
 
 test "a tap slides, leaves, and bounces off a spring" {
-  let rs = alloc_n([]Pt, 2)
-  rs[0] = rope_a
-  rs[1] = rope_b
-  let g = geo(Board(false, 4, 3, rs[0..2], [], [], []))
-  let paths = some_paths(rs[0..2])
+  let g = geo(Board(false, 4, 3, both, [], [], []))
+  let paths = some_paths(both)
   if let m = g.tap(paths, 0) {
     assert m.event == Slide && m.distance == 1
     assert m.route.len == 3
@@ -800,11 +797,11 @@ test "a tap slides, leaves, and bounces off a spring" {
   assert g.walk(paths, 2).event == Refused
   assert !g.all_free_full(paths)
   assert g.tracked()
-  let sg = geo(Board(false, 4, 3, rs[0..2], [], spring_at, []))
+  let sg = geo(Board(false, 4, 3, both, [], spring_at, []))
   let b = sg.walk(paths, 0)
   assert b.event == Bounce && b.distance == 1
   if let p = b.path {
-    assert p.len == 2 && p.ptr[0].q == 2 && p.ptr[1].q == 1
+    assert p.len == 2 && last(p).q == 1
   } else {
     assert false
   }

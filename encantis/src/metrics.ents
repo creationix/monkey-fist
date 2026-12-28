@@ -114,6 +114,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
 // The snapshot of paths into out (a Snap a rope), owner being a table of the board's cells.
 func snapshot(g: *mut Geo, paths: []?[]Pt, out: [*]mut Snap, owner: [*]mut i32) {
   let s = g.mark_ropes(paths)
+  let snaps = out[..paths.len]
   for i, p in paths {
     if let path = p {
       for c in path {
@@ -122,7 +123,7 @@ func snapshot(g: *mut Geo, paths: []?[]Pt, out: [*]mut Snap, owner: [*]mut i32) 
     }
   }
   for i, p in paths {
-    out[i] = if let path = p { g.ray(path, s, owner) } else { Gone }
+    snaps[i] = if let path = p { g.ray(path, s, owner) } else { Gone }
   }
 }
 
@@ -143,8 +144,8 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
   let actions = zeroed_n(i32, n)
   let last_action = alloc_n(i32, n)
   let last_freed = alloc_n(i32, n)
-  last_action[0..n] = -1
-  last_freed[0..n] = -1
+  last_action[..n] = -1
+  last_freed[..n] = -1
   let revisited = zeroed_n(u8, n)
   let revisited_count = 0
   let paths = some_paths(g.b.ropes)
@@ -156,10 +157,11 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
     paths = replace(paths, id, st.path)
     g.snapshot(paths, after, owner)
     // j is freed by id where id blocked it before the tap, and after it j leaves or gets further
-    for j in n {
+    let snaps = after[..n]
+    for j, was in before[..n] {
       continue when j as i32 == id
-      if let Blocked(distance: waited, blocker:) = before[j] {  // unchecked: j < n
-        let now = after[j]  // unchecked: j < n
+      if let Blocked(distance: waited, blocker:) = was {
+        let now = snaps[j]
         let freed = if let Leaves = now { true }
           elif let Blocked(distance:, blocker: _) = now { distance > waited }
           elif let Bounces(distance:) = now { distance > waited }
@@ -188,16 +190,20 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
 
 // Group edges by source or target, preserving their order within each group.
 func lists(edges: []Edge, n: i32, by_source: bool) -> Lists {
-  let at = zeroed_n(i32, n as u32 + 1)
+  let nodes = n as u32
+  let at = zeroed_n(i32, nodes + 1)
   let list = alloc_n(i32, edges.len)
+  let ends = at + 1
   for e in edges {
-    at[(if by_source { e.source } else { e.target }) + 1] += 1  // unchecked: a node
+    ends[if by_source { e.source } else { e.target }] += 1  // unchecked: a node
   }
-  for v in n as u32 {
-    at[v + 1] += at[v]
+  let sum = 0
+  for &end in ends[..nodes] {
+    sum += end.*
+    end.* = sum
   }
-  let fill = alloc_n(i32, n as u32 + 1)
-  fill[0..n as u32 + 1] = at[0..n as u32 + 1]
+  let fill = alloc_n(i32, nodes)
+  fill[..nodes] = at[..nodes]
   for e in edges {
     let v = if by_source { e.source } else { e.target }
     list[fill[v]] = if by_source { e.target } else { e.source }  // unchecked: fill[v] < at[v + 1]
@@ -218,7 +224,7 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   // Tarjan's strongly connected components: the numbering, the stack, and the components found,
   // as their members in the order they were popped (component c is members[starts[c]..starts[c + 1]])
   let index = alloc_n(i32, un)
-  index[0..un] = -1
+  index[..un] = -1
   let numbered: i32 = 0
   let low = alloc_n(i32, un)
   let on = zeroed_n(u8, un)
@@ -268,9 +274,8 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let arc_seen = zeroed_n(u8, uk * uk)
   let arc_list = vec(Edge, 8)  // grows in this scope only
   let indegree = zeroed_n(i32, uk)
-  for i in un {
+  for i, source in comp[..un] {
     for j in dep.of(i as i32) {
-      let source = comp[i]
       let target = comp[j]
       if source != target && arc_seen[source * k + target] == 0 {  // unchecked: components
         arc_seen[source * k + target] = 1
@@ -283,8 +288,8 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   // a topological order (Kahn's)
   let queue = alloc_n(i32, uk)
   let qn: u32 = 0
-  for c in uk {
-    if indegree[c] == 0 {
+  for c, waits in indegree[..uk] {
+    if waits == 0 {
       queue[qn] = c as i32
       qn += 1
     }
@@ -333,25 +338,28 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   }
   // the ropes with two prerequisites or more in their own component, by component
   let internal = zeroed_n(i32, uk)
-  for i in un {
+  for i, own in comp[..un] {
     let same = 0
     for j in pre.of(i as i32) {
-      if comp[j] == comp[i] {
+      if comp[j] == own {
         same += 1
       }
     }
     if same >= 2 {
-      internal[comp[i]] += 1
+      internal[own] += 1
     }
   }
   let joins = 0
   let junctions = alloc_n(i32, uk)
   let branch = alloc_n(i32, uk)
-  for c in uk {
-    joins += (incoming[c] >= 2) as i32 + internal[c]
-    junctions[c] = (incoming[c] >= 2) as i32 + (internal[c] > 0) as i32
-    branch[c] = junctions[c]
+  let arcs_in = incoming[..uk]
+  let own_joins = internal[..uk]
+  for c, &junction in junctions[..uk] {
+    let join = (arcs_in[c] >= 2) as i32
+    joins += join + own_joins[c]
+    junction.* = join + (own_joins[c] > 0) as i32
   }
+  branch[..uk] = junctions[..uk]
   // the branching depth: the most junctions on a path of essential arcs, in topological order
   for qk in qn {
     let up = queue[qk]
@@ -364,12 +372,16 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   }
   let mutual = 0
   let branching = 0
-  for c in uk {
-    let m = starts[c + 1] - starts[c]  // the component's ropes
+  let from = 0
+  for end in (starts + 1)[..uk] {
+    let m = end - from  // the component's ropes
     if m > 1 {
       mutual += m
     }
-    branching = max(branching, branch[c])
+    from = end
+  }
+  for depth in branch[..uk] {
+    branching = max(branching, depth)
   }
   // the largest group of ropes coupled by any relation, either way (breadth first)
   let seen = zeroed_n(u8, un)
