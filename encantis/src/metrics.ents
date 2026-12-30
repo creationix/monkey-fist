@@ -28,7 +28,6 @@ import "./mech" (
   "Geo" "cell" "inside" "direction" "mark_ropes" "walk" "replace" "new_walk" "seen_before"
 )
 
-
 // Where a rope's head would go now: nowhere, for a rope that has left; off the board; into
 // another rope after `distance` cells; round a loop; or onto a spring after `distance` cells.
 enum Snap { Gone, Leaves, Blocked(distance: i32, blocker: i32), Loops, Bounces(distance: i32) }
@@ -63,7 +62,7 @@ func ray(g: *Geo, path: []Pt, s: i32, owner: [*]i32) -> Snap {
     return Loops when seen_before(state)
     distance += 1
     p = next
-    return Bounces(distance) when g.spring[c] != 0  // unchecked: on the board
+    return Bounces(distance) when g.spring[c]  // unchecked: on the board
     let m = g.mirror[c]  // unchecked: on the board
     if m >= 0 {
       (dq, dr) = if g.hex { hex_dir(hex_reflect(hex_dir_index(dq, dr), m)) } else { turn(m, dq, dr) }
@@ -100,14 +99,14 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
   let owner = alloc_n(i32, area)
   let before = alloc_n(Snap, n)
   let after = alloc_n(Snap, n)
-  let related = zeroed_n(u8, n * n)  // related[id * n + j]: j depends on id (the JS's Sets)
+  let related = zeroed_n(bool, n * n)  // related[id * n + j]: j depends on id (the JS's Sets)
   let edges = vec(Edge, n)  // grows in this scope only
   let actions = zeroed_n(i32, n)
   let last_action = alloc_n(i32, n)
   let last_freed = alloc_n(i32, n)
   last_action[..n] = -1
   last_freed[..n] = -1
-  let revisited = zeroed_n(u8, n)
+  let revisited = zeroed_n(bool, n)
   let revisited_count = 0
   let paths = some_paths(g.b.ropes)
   g.snapshot(paths, before, owner)
@@ -129,8 +128,8 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
           else { false }
         if blocker == id && freed {
           let at = id as u32 * n + j  // id < n: the tap moved it
-          if related[at] == 0 {  // unchecked: id < n and j < n
-            related[at] = 1  // unchecked: as above
+          if !related[at] {  // unchecked: id < n and j < n
+            related[at] = true  // unchecked: as above
             edges.push(Edge(id, j as i32))
           }
           last_freed[j] = step as i32  // unchecked: j < n
@@ -138,8 +137,8 @@ export func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity {
       }
     }
     // id < n: the tap moved it
-    if actions[id] > 0 && last_freed[id] > last_action[id] && revisited[id] == 0 {  // unchecked: id < n
-      revisited[id] = 1  // unchecked: id < n
+    if actions[id] > 0 && last_freed[id] > last_action[id] && !revisited[id] {  // unchecked: id < n
+      revisited[id] = true  // unchecked: id < n
       revisited_count += 1
     }
     actions[id] += 1  // unchecked: id < n
@@ -182,45 +181,45 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
   let un = n as u32
   let dep = lists(edges, n, true)
   let pre = lists(edges, n, false)
-  // Tarjan's strongly connected components: the numbering, the stack, and the components found,
-  // as their members in the order they were popped (component c is members[starts[c]..starts[c + 1]])
+  // Tarjan's strongly connected components: the numbering, the stack, each node's component, and
+  // the ropes in components of two or more
   let index = alloc_n(i32, un)
   index[..un] = -1
   let numbered: i32 = 0
   let low = alloc_n(i32, un)
-  let on = zeroed_n(u8, un)
+  let on = zeroed_n(bool, un)
   let stack = alloc_n(i32, un)
   let top: u32 = 0
   let comp = alloc_n(i32, un)
   let k: i32 = 0
-  let members = alloc_n(i32, un)
-  let count: i32 = 0
-  let starts = alloc_n(i32, un + 1)
+  let mutual: i32 = 0
   func visit(v: i32) {
     index[v] = numbered  // unchecked: v is a node, as every index below
     low[v] = numbered
     numbered += 1
     stack[top] = v
     top += 1
-    on[v] = 1
+    on[v] = true
     for x in dep.of(v) {
       if index[x] < 0 {
         visit(x)
         low[v] = min(low[v], low[x])
-      } elif on[x] != 0 {
+      } elif on[x] {
         low[v] = min(low[v], index[x])
       }
     }
     return when low[v] != index[v]
-    starts[k] = count
+    let size = 0
     loop {
       top -= 1
       let x = stack[top]
-      on[x] = 0
+      on[x] = false
       comp[x] = k
-      members[count] = x
-      count += 1
+      size += 1
       break when x == v
+    }
+    if size > 1 {
+      mutual += size
     }
     k += 1
   }
@@ -230,16 +229,15 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     }
   }
   let uk = k as u32
-  starts[uk] = n
   // the arcs between components, each once, in the order met
-  let arc_seen = zeroed_n(u8, uk * uk)
+  let arc_seen = zeroed_n(bool, uk * uk)
   let arc_list = vec(Edge, 8)  // grows in this scope only
   let indegree = zeroed_n(i32, uk)
   for i, source in comp[..un] {
     for j in dep.of(i as i32) {
       let target = comp[j]
-      if source != target && arc_seen[source * k + target] == 0 {  // unchecked: components
-        arc_seen[source * k + target] = 1
+      if source != target && !arc_seen[source * k + target] {  // unchecked: components
+        arc_seen[source * k + target] = true
         arc_list.push(Edge(source, target))
         indegree[target] += 1
       }
@@ -267,22 +265,21 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     q += 1
   }
   // reach[a * k + x]: x can be reached from a, for the transitive reduction
-  let reach = zeroed_n(u8, uk * uk)
-  let qi = qn as i32 - 1
-  while qi >= 0 {
-    let src = queue[qi]
+  let reach = zeroed_n(bool, uk * uk)
+  for done in qn {
+    let src = queue[qn - 1 - done]
+    let from_src = (reach + src * k)[..uk]
     for c in arcs.of(src) {
-      reach[src * k + c] = 1
-      for x in k {
-        if reach[c * k + x as i32] != 0 {
-          reach[src * k + x as i32] = 1
+      reach[src * k + c] = true
+      for x, reached in (reach + c * k)[..uk] {
+        if reached {
+          from_src[x] = true
         }
       }
     }
-    qi -= 1
   }
   // an arc a -> c is essential where no other arc a -> x reaches c (by the arc's place in arcs.list)
-  let essential = zeroed_n(u8, arc_list.len)
+  let essential = zeroed_n(bool, arc_list.len)
   let incoming = zeroed_n(i32, uk)
   for a in uk {
     let next = arcs.of(a as i32)
@@ -290,9 +287,9 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     for e, c in next {
       do implied {
         for x in next {
-          break implied when x != c && reach[x * k + c] != 0
+          break implied when x != c && reach[x * k + c]
         }
-        essential[first + e] = 1
+        essential[first + e] = true
         incoming[c] += 1
       }
     }
@@ -326,50 +323,39 @@ func graph(edges: []Edge, n: i32, revisited: i32) -> Complexity {
     let up = queue[qk]
     let up_first = arcs.at[up] as u32
     for e, c in arcs.of(up) {
-      if essential[up_first + e] != 0 {
+      if essential[up_first + e] {
         branch[c] = max(branch[c], branch[up] + junctions[c])
       }
     }
   }
-  let mutual = 0
   let branching = 0
-  let from = 0
-  for end in (starts + 1)[..uk] {
-    let m = end - from  // the component's ropes
-    if m > 1 {
-      mutual += m
-    }
-    from = end
-  }
   for depth in branch[..uk] {
     branching = max(branching, depth)
   }
   // the largest group of ropes coupled by any relation, either way (breadth first)
-  let seen = zeroed_n(u8, un)
+  let seen = zeroed_n(bool, un)
   let group = alloc_n(i32, un)
+  let size: u32 = 0
+  // The ropes of xs not seen yet join the group.
+  func gather(xs: []i32) {
+    for x in xs {
+      continue when seen[x]
+      seen[x] = true
+      group[size] = x
+      size += 1
+    }
+  }
   let largest = 0
   for i in un {
-    continue when seen[i] != 0
-    seen[i] = 1
+    continue when seen[i]
+    seen[i] = true
     group[0] = i as i32
-    let size: u32 = 1
+    size = 1
     let gq: u32 = 0
     while gq < size {
       let v = group[gq]
-      for x in pre.of(v) {
-        if seen[x] == 0 {
-          seen[x] = 1
-          group[size] = x
-          size += 1
-        }
-      }
-      for x in dep.of(v) {
-        if seen[x] == 0 {
-          seen[x] = 1
-          group[size] = x
-          size += 1
-        }
-      }
+      gather(pre.of(v))
+      gather(dep.of(v))
       gq += 1
     }
     if size > 1 {

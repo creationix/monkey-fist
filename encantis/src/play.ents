@@ -13,8 +13,7 @@
 // The functions take the board's tables (mech.ents's Geo, which holds the board): g.valid(),
 // g.score(skip), g.casual_rate(r, games). What they return is a value, or (score's and postpone's
 // plans, feature_stats's result) on the stack in the caller's scope; their work is in scopes of
-// their own. feature_stats returns ?*FeatureStats, 0 where a tap of the plan is not
-// allowed.
+// their own.
 
 import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n" "zeroed_n")
 import "./lib/vec" ("vec" "push" "items" "clear")
@@ -29,7 +28,6 @@ import "./mech" (
   "Geo" "geo" "cell" "inside" "mark_ropes" "walk" "walk_at" "last_route" "replace" "all_free"
   "replay_plan" "minimum_taps"
 )
-
 
 // The par search's budget (score's default in the JS), minimum_taps's on spinner boards of at most
 // a dozen ropes, and that dozen.
@@ -50,11 +48,11 @@ export type SlideStats = (slides: i32, bounces: i32, repeated: i32, automatic: i
 
 // The share of the cells ropes can hold (mirror and spring tiles left out) that ropes hold.
 export func coverage(b: Board) -> f64 {
-  let sum = 0
+  let held: u32 = 0
   for p in b.ropes {
-    sum += p.len as i32
+    held += p.len
   }
-  return sum to f64 / (b.w * b.h - b.mirrors.len as i32 - b.springs.len as i32) to f64
+  return held to f64 / (b.w * b.h - b.mirrors.len as i32 - b.springs.len as i32) to f64
 }
 
 // Whether b is one step from a on the grid.
@@ -70,20 +68,20 @@ export func adjacent(a: Pt, b: Pt, hex: bool) -> bool {
 export func valid(g: *Geo) -> bool {
   let scope = mark()
   defer reset(scope)
-  let used = zeroed_n(u8, (g.w * g.h) as u32)
+  let used = zeroed_n(bool, (g.w * g.h) as u32)
   for p in g.b.springs {
-    used[g.cell(p)] = 1  // unchecked: geo() asserted every spring is on the board
+    used[g.cell(p)] = true  // unchecked: geo() asserted every spring is on the board
   }
   for m in g.b.mirrors {
-    used[g.cell(m.cell)] = 1  // unchecked: and every mirror
+    used[g.cell(m.cell)] = true  // unchecked: and every mirror
   }
   let prev = Pt(0, 0)
   for path in g.b.ropes {
     return false when path.len < 2
     for i, p in path {
-      return false when !g.inside(p) || used[g.cell(p)] != 0  // unchecked: inside
+      return false when !g.inside(p) || used[g.cell(p)]  // unchecked: inside
       return false when i > 0 && !adjacent(prev, p, g.hex)
-      used[g.cell(p)] = 1  // unchecked: inside
+      used[g.cell(p)] = true  // unchecked: inside
       prev = p
     }
   }
@@ -149,19 +147,19 @@ export func trivial(g: *mut Geo) -> bool {
 export func features_used(g: *mut Geo) -> bool {
   let scope = mark()
   defer reset(scope)
-  let wanted = zeroed_n(u8, (g.w * g.h) as u32)
+  let wanted = zeroed_n(bool, (g.w * g.h) as u32)
   let left = 0
   for p in g.b.springs {
     let sc = g.cell(p)
-    if wanted[sc] == 0 {  // unchecked: a spring is on the board
-      wanted[sc] = 1
+    if !wanted[sc] {  // unchecked: a spring is on the board
+      wanted[sc] = true
       left += 1
     }
   }
   for m in g.b.mirrors {
     let mc = g.cell(m.cell)
-    if wanted[mc] == 0 {  // unchecked: a mirror is on the board
-      wanted[mc] = 1
+    if !wanted[mc] {  // unchecked: a mirror is on the board
+      wanted[mc] = true
       left += 1
     }
   }
@@ -173,8 +171,8 @@ export func features_used(g: *mut Geo) -> bool {
     for k, p in last_route() {  // the cells the head entered
       if k >= len && g.inside(p) {
         let c = g.cell(p)
-        if wanted[c] != 0 {  // unchecked: inside
-          wanted[c] = 0
+        if wanted[c] {  // unchecked: inside
+          wanted[c] = false
           left -= 1
         }
       }
@@ -236,12 +234,12 @@ export func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureSta
 }
 
 // What the replay of plan does by hand (its first par taps) and after.
-export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
+export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> (s: SlideStats) {
   let scope = mark()
   defer reset(scope)
   let played = g.replay_plan(plan)
   let actions = zeroed_n(i32, g.b.ropes.len)
-  let s = SlideStats(0, 0, 0, 0, false)
+  s = SlideStats(0, 0, 0, 0, false)
   for k, e in played.events {
     let manual = (k as i32) < par
     if e == Slide {
@@ -263,7 +261,6 @@ export func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats {
       s.repeated += 1
     }
   }
-  return s
 }
 
 // --- Par ---
@@ -363,10 +360,10 @@ export func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64 {
   let moves = vec(Choice, n)  // reserve: a tap a rope
   let exits = vec(Choice, n)  // reserve: a tap a rope
   let wins = 0
-  for game in games {
+  for _ in games {
     paths[..] = start
     let left = n
-    for step in n * 6 + 20 {
+    for _ in n * 6 + 20 {
       let taps = mark()
       moves.clear()
       exits.clear()

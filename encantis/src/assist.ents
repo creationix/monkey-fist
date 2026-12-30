@@ -14,7 +14,6 @@ import "./lib/set" ("hashset" "add" "hash_words" "eq_words")
 import "./hex" ("hex_dir_index" "hex_dir")
 import "./mech" ("Geo" "cell" "inside" "walk" "replace" "solve" "geo")
 
-
 // --- guide ---
 
 // A plan from paths (the JS's guide). The preferred order is tried first, skipping the
@@ -53,11 +52,11 @@ export func guide(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> So
 // moves are in the caller's scope.
 export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed: u32, steps: i32) -> Solved {
   let n = paths.len
-  let room = if budget < 0 { 1 } else { budget as u32 + 1 }
   let first = g.guide(paths, budget, prefer)
   return first when first.solved != Yes
-  let limit = if steps < 0 { 2 * n } else { (steps as u32).min(2 * n) }
-  let check_budget = if budget < 0 { (8 * n + 200) as i32 } else { budget.min((8 * n + 200) as i32) }
+  let room = budget as u32 + 1                    // the most moves a route of guide's has
+  let limit = min(steps as u32, 2 * n)            // a negative steps is above it as a u32
+  let check_budget = min(budget, (8 * n + 200) as i32)
   let moves = vec(i32, limit + room + 1)  // reserve: the random moves, then guide's route
   let scope = mark()
   defer reset(scope)
@@ -67,44 +66,52 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
   route[..len] = first.moves
   let ropes = alloc_n(i32, n)
   let current = paths
-  for _ in limit {
-    break when all_gone(current)
-    // The ropes left, shuffled.
-    let live: u32 = 0
-    for i, p in current {
-      if p != none {
-        ropes[live] = i as i32
-        live += 1
-      }
-    }
-    for k in live {
-      let j = k + r.below((live - k) as i32) as u32
-      let t = ropes[k]
-      ropes[k] = ropes[j]
-      ropes[j] = t
-    }
-    let taken = -1
-    for i in ropes[..live] {
-      let check = mark()
-      let st = g.walk(current, i)
-      if st.event != Refused {
-        let s = g.guide(replace(current, i, st.path), check_budget, route[0..len])
-        if s.solved == Yes {
-          len = s.moves.len
-          route[..len] = s.moves
-          taken = i
+
+  // Whether a tap of rope i is allowed and leaves a position guide clears: its route is kept then.
+  func clears(i: i32) -> bool {
+    let check = mark()
+    defer reset(check)
+    let st = g.walk(current, i)
+    return false when st.event == Refused
+    let s = g.guide(replace(current, i, st.path), check_budget, route[..len])
+    return false when s.solved != Yes
+    len = s.moves.len
+    route[..len] = s.moves
+    return true
+  }
+
+  do stuck {
+    for _ in limit {
+      break when all_gone(current)
+      // The ropes left, shuffled.
+      let live: u32 = 0
+      for i, p in current {
+        if p != none {
+          ropes[live] = i as i32
+          live += 1
         }
       }
-      reset(check)
-      break when taken >= 0
+      for k in live {
+        let j = k + r.below((live - k) as i32) as u32
+        let t = ropes[k]
+        ropes[k] = ropes[j]
+        ropes[j] = t
+      }
+      do moved {
+        for i in ropes[..live] {
+          if clears(i) {
+            moves.push(i)
+            current = replace(current, i, g.walk(current, i).path)
+            break moved
+          }
+        }
+        break stuck  // no tap keeps a route
+      }
     }
-    break when taken < 0
-    moves.push(taken)
-    current = replace(current, taken, g.walk(current, taken).path)
   }
   if !all_gone(current) {
     // guide's route from here: the last check found it, and replaying it finds it again.
-    let rest = g.guide(current, budget, route[0..len])
+    let rest = g.guide(current, budget, route[..len])
     for m in rest.moves {
       moves.push(m)
     }
@@ -156,11 +163,11 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
   for k, p in b.springs {
     feature[g.cell(p)] = (nm + k) as i32  // unchecked: a spring is on the board
   }
-  let reached = zeroed_n(u8, total)
+  let reached = zeroed_n(bool, total)
   // Feature f is reached: kept in the order reached, once.
   func note(f: i32) {
-    if reached[f] == 0 {  // unchecked: a feature index
-      reached[f] = 1
+    if !reached[f] {  // unchecked: a feature index
+      reached[f] = true
       live.push(f)
     }
   }
@@ -211,7 +218,7 @@ export func reachable_features(g: *mut Geo, paths: []?[]Pt, budget: i32) -> []i3
         // the path one step on: its tail cell off, next on; a spring reverses it
         spare[..n - 1] = path[1..n]
         spare[n - 1] = next
-        if g.spring[at] != 0 {  // unchecked: next is on the board
+        if g.spring[at] {  // unchecked: next is on the board
           spare[0..n].reverse()
         }
         (path, spare) = (spare, path)
