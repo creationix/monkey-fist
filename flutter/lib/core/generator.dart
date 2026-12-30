@@ -124,7 +124,7 @@ class Move {
 /// or null when the search ran out first.
 typedef Guide = ({bool? solved, List<int> moves});
 
-/// The rules of play on one board, the core's (encantis/src/gen.ents), as the
+/// The rules of play on one board, the core's (encantis/src/core.ents), as the
 /// web game plays by them. Each call writes a position to the core's input, as
 /// read_position in encantis/src/abi.ents reads it: the board, the ropes' paths
 /// now, and a list of moves. One core serves every board of an isolate; after a

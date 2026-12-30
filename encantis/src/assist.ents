@@ -54,8 +54,9 @@ export func wander(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32, seed
   let n = paths.len
   let first = g.guide(paths, budget, prefer)
   return first when first.solved != Yes
-  let room = budget as u32 + 1                    // the most moves a route of guide's has
-  let limit = min(steps as u32, 2 * n)            // a negative steps is above it as a u32
+  // the most moves a route of guide's has: the search's, or all it was asked to prefer
+  let room = max(budget as u32, prefer.len) + 1
+  let limit = min(steps as u32, 2 * n)  // a negative steps is above it as a u32
   let check_budget = min(budget, (8 * n + 200) as i32)
   let moves = vec(i32, limit + room + 1)  // reserve: the random moves, then guide's route
   let scope = mark()

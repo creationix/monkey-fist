@@ -29,7 +29,7 @@ import "./board" (
   "sq_mirrors"
 )
 import "./codes" ("target_challenge" "win_ceiling")
-import "./abi" ("keep_level" "read_level")
+import "./abi" ("room" "keep_level" "read_level")
 import "./square" ("sq_tracks")
 import "./hex" ("hex_cell" "hex_point" "hex_dir" "hex_compile_exn" "hex_turning")
 import "./hexbuild" ("HexCfg" "hex_build")
@@ -47,8 +47,8 @@ import "./metrics" ("analyze")
 
 // The two buffers a best level is kept in, as its level words: one holds the best so far, the
 // other is written when a better one comes (each 64 Ki words, as the ABI's).
-data keep_a = mut [0:i32; 65536]
-data keep_b = mut [0:i32; 65536]
+data keep_a = mut [0:i32; room]
+data keep_b = mut [0:i32; room]
 
 // --- Small helpers ---
 

@@ -269,4 +269,3 @@ export func bench_solve(budget: i32) -> i32 {
 }
 
 export func stack_peak() -> i32 => peak() as i32
-
