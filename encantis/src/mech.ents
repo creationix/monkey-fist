@@ -30,109 +30,47 @@
 // (none where the JS gives null or throws); walk gives a Step whose event is Refused for none
 // (an enum tag). Solved.solved is an Answer (Yes, No, or Unknown when the budget ran out).
 
-import "./lib/stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
-)
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
-  "items_mut" func items_mut(comptime T: type, v: *mut Vec(T)) -> []mut T
-)
+import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n" "zeroed_n")
+import "./lib/vec" ("vec" "push" "pop" "items" "items_mut")
 import "./lib/fixedvec" (
-  "FixedVec" func FixedVec(comptime n: u32, comptime T: type) -> type
+  "FixedVec"
   "push" func fixed_push(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T), x: T) -> bool
   "items" func fixed_items(comptime n: u32, comptime T: type, v: *FixedVec(n, T)) -> []T
   "clear" func fixed_clear(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T))
 )
-import "./lib/sort" (
-  "sort" func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
-)
-import "./lib/set" (
-  "Set" func Set(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> type
-  "hashset" func hashset(comptime K: type, bits: u32, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool) -> *mut Set(K, hash, eq)
-  "add" func add(comptime K: type, comptime hash: (K) -> u32, comptime eq: (K, K) -> bool, s: *mut Set(K, hash, eq), k: K) -> bool
-)
-import "./random" (
-  "reverse" func reverse(comptime T: type, xs: []mut T)
-)
+import "./lib/sort" ("sort")
+import "./lib/set" ("hashset" "add")
+import "./random" ("reverse")
 import "./board" (
-  "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
-  "all_gone" func all_gone(paths: []?[]Pt) -> bool
-  "last" func last(p: []Pt) -> Pt
-  "head_dir" func head_dir(path: []Pt) -> (dx: i32, dy: i32)
-  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
-  "no_mirrors" func no_mirrors() -> *mut SqMirrors
-  "sq_mirrors" func sq_mirrors(b: *Board) -> *mut SqMirrors
+  "Pt" "Board" "SqMirrors" "Event" "Exit" "Bounce" "Slide" "Refused" "Answer" "Unknown" "No" "Yes"
+  "Solved" "Par" "Replayed" "Taps" "Fails" "Clears" "some_paths" "all_gone" "last" "head_dir"
+  "turn" "no_mirrors" "sq_mirrors"
 )
-import "./keys" (
-  "KeySet" func KeySet(comptime W: type) -> type
-  "keyset" func keyset(comptime W: int, keys: u32, words: u32) -> *mut KeySet(W)
-  "add_key" func add_key(comptime W: int, s: *mut KeySet(W), key: []W) -> bool
-  "has_key" func has_key(comptime W: int, s: *KeySet(W), key: []W) -> bool
-  "KeyMap" func KeyMap(comptime W: type, comptime V: type) -> type
-  "keymap" func keymap(comptime W: int, comptime V: type, keys: u32, words: u32) -> *mut KeyMap(W, V)
-  "set_key" func set_key(comptime W: int, comptime V: type, m: *mut KeyMap(W, V), key: []W, v: V) -> bool
-  "ref_key" func ref_key(comptime W: int, comptime V: type, m: *KeyMap(W, V), key: []W) -> ?*mut V
-)
-import "./square" (
-  "sq_board" func sq_board(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?*mut SqBoard
-  "sq_free" func sq_free(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> bool
-  "sq_frozen" func sq_frozen(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> []i32
-  "sq_solve" func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32, m: *SqMirrors) -> Solved
-  "sq_replay" func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> Replayed
-)
+import "./keys" ("keyset" "add_key" "has_key" "keymap" "set_key" "ref_key")
+import "./square" ("sq_board" "sq_free" "sq_frozen" "sq_solve" "sq_replay")
 import "./hex" (
-  "hex_inside" func hex_inside(w: i32, h: i32, p: Pt) -> bool
-  "hex_cell" func hex_cell(p: Pt, w: i32) -> i32
-  "hex_reflect" func hex_reflect(d: i32, axis: i32) -> i32
-  "hex_dir_index" func hex_dir_index(dq: i32, dr: i32) -> i32
-  "hex_dir" func hex_dir(d: i32) -> Pt
-  "hex_compile" func hex_compile(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> ?*mut HexBoard
-  "hex_compile_exn" func hex_compile_exn(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> *mut HexBoard
+  "HexBoard" "hex_inside" "hex_cell" "hex_reflect" "hex_dir_index" "hex_dir" "hex_compile"
+  "hex_compile_exn"
   "free" func hex_free(b: *HexBoard) -> bool
   "frozen" func hex_frozen(b: *HexBoard) -> []i32
-  "hex_solve" func hex_solve(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved
-  "hex_replay" func hex_replay(w: i32, h: i32, mirrors: []Mirror, moves: []i32, paths: []?[]Pt) -> Replayed
+  "hex_solve" "hex_replay"
 )
-
-// --- The canonical type block ---
-type Pt = (q: i32, r: i32)
-type Mirror = (cell: Pt, kind: i32)       // kind: the axis on Hex; 1 for '\', 0 for '/' on square
-type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, springs: []Pt, plan: []i32)
-// --- end of the canonical type block ---
-type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
-type SqBoard = (n: i32, left: i32, occ: [*]mut i32, at: [*]mut i32, seq: [*]mut []i32, len: [*]mut i32,
-                off: [*]mut i32, was: [*]mut i32, now: [*]mut i32)
-type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
-                 occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
-enum Answer { Unknown, No, Yes }
-type Solved = (solved: Answer, moves: []i32, nodes: i32)
-type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
-enum Event { Exit, Bounce, Slide, Refused }
-type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 
 // The lookup tables of a board: by cell, the mirror's kind (-1 for none),
 // whether a spring is there, and occ, the stamp of the last mark() on the cells ropes held.
 // kernels: whether the board runs on the offset kernels, Unknown until worked out. sqm: the
 // square kernels' mirrors (none on Hex).
-type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
+export type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
             stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
 
 // A tap: the paths after it (none for a rope that has left), what happened, how far the head
 // went, and the route it took (the old path, then each cell the head entered).
-type Move = (paths: []?[]Pt, event: Event, distance: i32, route: []Pt)
+export type Move = (paths: []?[]Pt, event: Event, distance: i32, route: []Pt)
 
 // What a tap does to its own rope: the event (Refused where the tap is not allowed), the
 // distance, and the rope's path after it (none once it has left).
-type Step = (event: Event, distance: i32, path: ?[]Pt)
+export type Step = (event: Event, distance: i32, path: ?[]Pt)
 
 // --- The board's tables ---
 
@@ -686,7 +624,6 @@ func copy_paths(paths: []?[]Pt) -> []mut ?[]Pt {
 // --- The fewest player taps (game-engine.js minimumTaps) ---
 
 // The player taps of plan from the board's start, if it clears the board.
-enum Taps { Fails, Clears(i32) }
 func plan_taps(g: *mut Geo, plan: []i32) -> Taps {
   let scope = mark()
   defer reset(scope)

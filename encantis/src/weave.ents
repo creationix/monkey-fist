@@ -27,98 +27,33 @@
 //     the call and are written in a try (taps, the kept candidate) are given
 //     their room up front, and assert that it is enough.
 
-import "./lib/stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-)
+import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n")
 
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
-  "last" func last(comptime T: type, v: *Vec(T)) -> T
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
-  "items_mut" func items_mut(comptime T: type, v: *mut Vec(T)) -> []mut T
-  "clear" func clear(comptime T: type, v: *mut Vec(T))
-)
+import "./lib/vec" ("Vec" "vec" "push" "pop" "last" "items" "items_mut" "clear")
 
-import "./lib/sort" (
-  "sort" func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
-)
+import "./lib/sort" ("sort")
 
-import "./lib/table" (
-  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
-)
+import "./lib/table" ("table")
 
 import "./weave-rng" (
-  "use_rng" func use_rng(r: *mut Rng)
-  "seed" func seed(s: u32)
+  "use_rng" "seed"
   "draws" func draw_count() -> u32
-  "rng" func rng(site: u32, n: i32) -> f64
-  "below" func below(site: u32, n: i32) -> i32
-  "chance" func chance(site: u32, p: f64) -> bool
-  "one_of" func one_of(comptime T: type, site: u32, xs: []T) -> T
+  "rng" "below" "chance" "one_of"
 )
 
 import "./weave-board" (
-  "new" func new(comptime T: type, x: T) -> *mut T
-  "part" func part(p: [*]i32, lo: i32, hi: i32) -> []i32
-  "push_all" func push_all(comptime T: type, v: *mut Vec(T), xs: []T)
-  "push_reversed" func push_reversed(comptime T: type, v: *mut Vec(T), xs: []T)
-  "reversed" func reversed(xs: []i32) -> []i32
-  "width" global width: i32
-  "height" global height: i32
-  "area" global area: i32
-  "slope" global slope: [*]mut i32
-  "mirrors" global mirrors: *mut Vec(i32)
-  "n" global n: i32
-  "seq" global seq: [*]mut []i32
-  "len" global len: [*]mut i32
-  "stops" global stops: [*]mut []i32
-  "cost" global cost: [*]mut i32
-  "dep" global dep: [*]mut i32
-  "taps" global taps: *mut Vec(i32)
-  "cost_sum" global cost_sum: i32
-  "new_board" func new_board(w: i32, h: i32, max_taps: i32)
-  "add_mirror" func add_mirror(c: i32, kind: i32)
-  "head_dir" func head_dir(path: []i32) -> (dx: i32, dy: i32)
-  "ray" func ray(way: *mut Vec(i32), x: i32, y: i32, dx: i32, dy: i32) -> bool
-  "self_blocked" func self_blocked(path: []i32) -> bool
-  "add" func add(path: []i32, st: []i32) -> i32
-  "drop" func drop()
-  "path_of" func path_of(i: i32) -> []i32
-  "place" func place(i: i32, target: i32)
-  "set_up" func set_up()
-  "slide_to" func slide_to(i: i32) -> i32
-  "relax" func relax() -> i32
-  "plays_out" func plays_out(order: []i32) -> bool
-  "replay" func replay(list: []i32, fresh: i32) -> bool
-  "replay_first" func replay_first(id: i32, order: []i32) -> bool
-  "trial" func trial(path: []i32, st: []i32, order: []i32) -> i32
-  "find_loops" func find_loops(looped: [*]mut i32)
+  "new" "part" "push_all" "push_reversed" "reversed" "width" "height" "area" "slope" "mirrors" "n"
+  "seq" "len" "stops" "cost" "dep" "taps" "cost_sum" "new_board" "add_mirror" "head_dir" "ray"
+  "self_blocked" "add" "drop" "path_of" "place" "set_up" "slide_to" "relax" "plays_out" "replay"
+  "replay_first" "trial" "find_loops"
 )
 
-import "./random" (
-  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
-  "round_i" func round_i(x: f64) -> i32
-)
+import "./random" ("Rng" "contains" "round_i")
 
-import "./fmath" (
-  "pow" func pow(x: f64, y: f64) -> f64
-)
+import "./fmath" ("pow")
 
-import "./board" (
-  "no_mirrors" func no_mirrors() -> *mut SqMirrors
-)
+import "./board" ("Pt" "SqMirrors" "no_mirrors")
 
-// --- The canonical type block ---
-type Pt = (q: i32, r: i32)
-// --- end of the canonical type block ---
-type Rng = (a: u32)
-type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 
 // What weave is asked for: the board, the rope lengths
 // wanted, the chance a growing rope carries straight on, the share of cells to
@@ -126,13 +61,13 @@ type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 // longest slide, the fixed mirrors (in the order they were set: aimed() picks one
 // by index), and a repeated-slide core: ropes with the offsets each is meant to
 // stop at, and the order to tap them in (none: every rope once, in order).
-type WeaveCfg = (w: i32, h: i32, len_lo: i32, len_hi: i32, min_len: i32, straight: f64, cover: f64,
+export type WeaveCfg = (w: i32, h: i32, len_lo: i32, len_hi: i32, min_len: i32, straight: f64, cover: f64,
                  tap_depth: f64, tie: i32, bait: i32, pull: i32, mirrors: *SqMirrors,
                  initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
 
 // A woven board: the ropes from tail to head, the taps that solve it, and the
 // knots and traps it really has.
-type Woven = (ropes: [][]Pt, taps: []i32, knots: i32, traps: i32)
+export type Woven = (ropes: [][]Pt, taps: []i32, knots: i32, traps: i32)
 
 // --- Constants ---------------------------------------------------------------
 
@@ -1258,8 +1193,8 @@ export func knots_for(d: f64) -> i32 => knots_wanted(300.0 * pow(max(0.0, d) / 1
 // Rope styles: every level draws one, so some levels are made of short straight
 // ropes and others of long twisty ones. `straight` is the chance a growing rope
 // carries straight on.
-enum Ropes { Short, Medium, Twisty }
-type Style = (kind: Ropes, min_len: i32, straight: f64, len_lo: i32)
+export enum Ropes { Short, Medium, Twisty }
+export type Style = (kind: Ropes, min_len: i32, straight: f64, len_lo: i32)
 
 data style_table: *[3]Style = [
   (kind: Short, min_len: 2, straight: 0.5, len_lo: 3),

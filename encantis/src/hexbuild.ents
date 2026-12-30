@@ -34,65 +34,22 @@
 //       cells kept as ropes are laid.
 // The replays and every check of a board are the JS's own, exactly.
 
-import "./lib/stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
-)
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "push_within" func push_within(comptime T: type, v: *mut Vec(T), x: T) -> bool
-  "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
-  "clear" func clear(comptime T: type, v: *mut Vec(T))
-)
+import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n" "zeroed_n")
+import "./lib/vec" ("Vec" "vec" "push" "push_within" "pop" "items" "clear")
 import "./lib/fixedvec" (
-  "FixedVec" func FixedVec(comptime n: u32, comptime T: type) -> type
+  "FixedVec"
   "push" func fixed_push(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T), x: T) -> bool
   "items" func fixed_items(comptime n: u32, comptime T: type, v: *FixedVec(n, T)) -> []T
   "clear" func fixed_clear(comptime n: u32, comptime T: type, v: *mut FixedVec(n, T))
 )
-import "./lib/table" (
-  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
-)
-import "./random" (
-  "next" func next(r: *mut Rng) -> f64
-  "below" func below(r: *mut Rng, n: i32) -> i32
-  "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
-  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
-)
-import "./board" (
-  "last" func last(p: []Pt) -> Pt
-  "size" func size(m: *SqMirrors) -> i32
-)
+import "./lib/table" ("table")
+import "./random" ("Rng" "next" "below" "one_of" "contains")
+import "./board" ("Pt" "Mirror" "SqMirrors" "last" "size")
 import "./hex" (
-  "hex_inside" func hex_inside(w: i32, h: i32, p: Pt) -> bool
-  "hex_cell" func hex_cell(p: Pt, w: i32) -> i32
-  "hex_point" func hex_point(c: i32, w: i32) -> Pt
-  "hex_dir" func hex_dir(d: i32) -> Pt
-  "hex_mirrors" func hex_mirrors(w: i32, h: i32, mirrors: []Mirror) -> *mut SqMirrors
-  "ray_track" func ray_track(w: i32, h: i32, head: i32, d0: i32, m: *SqMirrors, out: *mut Vec(i32), turns: ?*mut Vec(i32)) -> bool
-  "exit_index" func exit_index(w: i32, path: []Pt, m: *SqMirrors) -> i32
-  "hex_compile" func hex_compile(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> ?*mut HexBoard
-  "hex_compile_exn" func hex_compile_exn(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> *mut HexBoard
-  "slide_to" func slide_to(b: *HexBoard, i: i32) -> i32
-  "slide" func slide(track: []i32, length: i32, o: i32, occupied: [*]i32) -> i32
-  "place" func place(b: *mut HexBoard, i: i32, target: i32)
-  "dead" func dead(b: *HexBoard) -> bool
+  "HexBoard" "hex_inside" "hex_cell" "hex_point" "hex_dir" "hex_mirrors" "ray_track" "exit_index"
+  "hex_compile" "hex_compile_exn" "slide_to" "slide" "place" "dead"
 )
 
-// --- The canonical type block ---
-type Pt = (q: i32, r: i32)
-type Mirror = (cell: Pt, kind: i32)       // kind: the axis on Hex; 1 for '\', 0 for '/' on square
-// --- end of the canonical type block ---
-type Rng = (a: u32)
-type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
-type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
-                 occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
 
 // What a replay with stops gives: the moves in the
 // order made, the summed layers of the exits, the deepest layer, and the slides made.
@@ -101,14 +58,14 @@ type HexIntent = (moves: []i32, cost: i32, depth: i32, slides: i32)
 // What hex_build is asked for. initial_ropes is the repeated-slide core, from tail to
 // head (empty without one); initial_stops gives per core rope the offsets it stops at;
 // initial_plan is the core's certificate, or none.
-type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth: f64, mirrors: []Mirror,
+export type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth: f64, mirrors: []Mirror,
                knots: i32, traps: i32, initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
 
 // What hex_build made: the ropes from tail to head, the certificate, and what the JS's
 // result also says: the stops (per rope the head cells it
 // stops at), the knots made (slides), the traps made, and the certified replay's deepest layer
 // and summed exit layers (stats.depth, and stats.averageDepth times the rope count).
-type HexBuilt = (ropes: [][]Pt, stops: [][]i32, plan: []i32, slides: i32, traps: i32, depth: i32, cost: i32)
+export type HexBuilt = (ropes: [][]Pt, stops: [][]i32, plan: []i32, slides: i32, traps: i32, depth: i32, cost: i32)
 
 // --- Replays with stops ---
 

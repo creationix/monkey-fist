@@ -8,11 +8,9 @@
 // changes the draw.
 
 import "./random" (
-  "next" func next(r: *mut Rng) -> f64
+  "Rng" "next"
   "below" func below_of(r: *mut Rng, n: i32) -> i32
 )
-
-type Rng = (a: u32)
 
 data tracebuf = mut [0:u32; 65536]   // site << 24 | n, one per draw, with tracing on
 data own: *mut Rng = mut (a: 0)      // the generator seed() makes

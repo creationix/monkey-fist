@@ -22,9 +22,7 @@
 // the next one without room. Square levels are the ones the JS generator made (README.md); Hex
 // levels are other ones with the same qualities, since hex_build draws less (hexbuild.ents).
 
-import "./lib/stack" (
-  "peak" func peak() -> u32
-)
+import "./lib/stack" ("peak")
 import "./codes" (
   "target_challenge" func codes_target_challenge(d: f64) -> f64
   "win_ceiling" func codes_win_ceiling(d: f64) -> f64

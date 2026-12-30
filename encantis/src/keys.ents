@@ -17,11 +17,7 @@
 // W is the word: i32 or u32. Iteration order is not kept, and the searches never
 // need it.
 
-import "./lib/stack" (
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
-)
+import "./lib/stack" ("alloc_one" "alloc_n" "zeroed_n")
 
 // A slot: the key's hash, where its words start in the pool, and how many there
 // are plus one (0 is an empty slot, so a key of no words can be kept too).

@@ -16,32 +16,15 @@
 // lib/vec: values and tables on the stack, parts of tables, and the JS's
 // includes() and reverse().
 
-import "./lib/stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-)
+import "./lib/stack" ("mark" "reset" "alloc_one")
 
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "push_within" func push_within(comptime T: type, v: *mut Vec(T), x: T) -> bool
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
-  "clear" func clear(comptime T: type, v: *mut Vec(T))
-)
+import "./lib/vec" ("Vec" "vec" "push" "push_within" "items" "clear")
 
-import "./lib/table" (
-  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
-)
+import "./lib/table" ("table")
 
-import "./random" (
-  "contains" func contains(comptime T: eq, xs: []T, x: T) -> bool
-)
+import "./random" ("contains")
 
-import "./board" (
-  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
-)
+import "./board" ("turn")
 
 // --- Lists and tables -------------------------------------------------------
 // A list whose length is not known in advance is a Vec (lib/vec) and travels

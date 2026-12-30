@@ -13,16 +13,11 @@
 // the first draw where this generator and the JS part. Sorting is lib/sort
 // (stable, with a comptime `before`).
 
-import "./lib/stack" (
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-)
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-)
+import "./lib/stack" ("alloc_one")
+import "./lib/vec" ("Vec" "push")
 
 // mulberry32's state. u32 arithmetic wraps, so `*` is Math.imul and `>>` is >>>.
-type Rng = (a: u32)
+export type Rng = (a: u32)
 
 global count: u32 = 0
 global tracing: bool = false

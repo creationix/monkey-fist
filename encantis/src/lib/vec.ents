@@ -29,13 +29,7 @@
 // Vec([3]i32) is a [*]mut [3]i32, rows of 12 bytes one after another, and
 // so is it for a struct with an array field, Vec((cells: [3]i32)).
 
-import "./stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "extend" func extend(n: u32) -> u32
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-)
+import "./stack" ("mark" "reset" "extend" "alloc_one" "alloc_n")
 
 export func Vec(comptime T: type) -> type => (ptr: [*]mut T, len: u32, cap: u32)
 

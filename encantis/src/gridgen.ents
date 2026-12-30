@@ -19,129 +19,31 @@
 // next grid_generate. A candidate of add_spinners that fits keeps the scope it was made in (the
 // stack above it is not reset), and those made after it are freed.
 
-import "./lib/stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-  "zeroed_n" func zeroed_n(comptime T: type, n: u32) -> [*]mut T
-)
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
-)
+import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n" "zeroed_n")
+import "./lib/vec" ("vec" "push" "items")
 import "./random" (
-  "rng" func rng(seed: u32) -> *mut Rng
-  "next" func next(r: *mut Rng) -> f64
-  "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
-  "below" func below(r: *mut Rng, n: i32) -> i32
-  "fnv" func fnv() -> u32
-  "hash_byte" func hash_byte(h: u32, c: u8) -> u32
-  "text" func text(comptime S: type, s: S, t: []u8, comptime put: (S, u8) -> S) -> S
-  "dec" func dec(comptime S: type, s: S, v: i32, comptime put: (S, u8) -> S) -> S
-  "round_i" func round_i(x: f64) -> i32
-  "floor_div" func floor_div(a: i32, b: i32) -> i32
+  "Rng" "rng" "next" "one_of" "below" "fnv" "hash_byte" "text" "dec" "round_i" "floor_div"
 )
 import "./board" (
-  "some_paths" func some_paths(ropes: [][]Pt) -> []?[]Pt
-  "last" func last(p: []Pt) -> Pt
-  "no_mirrors" func no_mirrors() -> *mut SqMirrors
-  "sq_mirrors" func sq_mirrors(b: *Board) -> *mut SqMirrors
+  "Pt" "Mirror" "Board" "Spec" "Level" "Bounce" "Refused" "Yes" "some_paths" "last" "no_mirrors"
+  "sq_mirrors"
 )
-import "./codes" (
-  "target_challenge" func target_challenge(d: f64) -> f64
-  "win_ceiling" func win_ceiling(d: f64) -> f64
-)
-import "./abi" (
-  "keep_level" func keep_level(l: *Level, buf: []mut i32) -> []i32
-  "read_level" func read_level(words: []i32) -> Level
-)
-import "./square" (
-  "sq_tracks" func sq_tracks(paths: []?[]Pt, w: i32, h: i32, m: *SqMirrors) -> ?[][]i32
-)
-import "./hex" (
-  "hex_cell" func hex_cell(p: Pt, w: i32) -> i32
-  "hex_point" func hex_point(c: i32, w: i32) -> Pt
-  "hex_dir" func hex_dir(d: i32) -> Pt
-  "hex_compile_exn" func hex_compile_exn(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> *mut HexBoard
-  "hex_turning" func hex_turning(w: i32, h: i32, mirrors: []Mirror, paths: []?[]Pt) -> []i32
-)
-import "./hexbuild" (
-  "hex_build" func hex_build(r: *mut Rng, c: *HexCfg) -> ?*HexBuilt
-)
-import "./weave" (
-  "weave_run" func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven
-  "knots_for" func knots_for(d: f64) -> i32
-  "styles" func styles() -> *[3]Style
-  "len_hi_of" func len_hi_of(s: Style, w: i32) -> i32
-)
+import "./codes" ("target_challenge" "win_ceiling")
+import "./abi" ("keep_level" "read_level")
+import "./square" ("sq_tracks")
+import "./hex" ("hex_cell" "hex_point" "hex_dir" "hex_compile_exn" "hex_turning")
+import "./hexbuild" ("HexCfg" "hex_build")
+import "./weave" ("WeaveCfg" "Style" "weave_run" "knots_for" "styles" "len_hi_of")
 import "./mech" (
-  "geo" func geo(b: Board) -> *mut Geo
-  "cell" func cell(g: *Geo, p: Pt) -> i32
-  "inside" func inside(g: *Geo, p: Pt) -> bool
-  "direction" func direction(g: *Geo, path: []Pt) -> Pt
-  "walk" func walk(g: *mut Geo, paths: []?[]Pt, i: i32) -> Step
-  "last_route" func last_route() -> []Pt
-  "replace" func replace(paths: []?[]Pt, i: i32, p: ?[]Pt) -> []?[]Pt
-  "all_free" func all_free(g: *mut Geo, paths: []?[]Pt) -> bool
-  "replay_plan" func replay_plan(g: *mut Geo, plan: []i32) -> Replayed
-  "solve" func solve(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved
+  "Geo" "geo" "cell" "inside" "direction" "walk" "last_route" "replace" "all_free" "replay_plan"
+  "solve"
 )
-import "./core-rope" (
-  "repeated_core" func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng) -> ?*Core
-)
+import "./core-rope" ("Core" "repeated_core")
 import "./play" (
-  "coverage" func coverage(b: Board) -> f64
-  "valid" func valid(g: *Geo) -> bool
-  "regional" func regional(b: Board) -> bool
-  "trivial" func trivial(g: *mut Geo) -> bool
-  "features_used" func features_used(g: *mut Geo) -> bool
-  "feature_stats" func feature_stats(g: *mut Geo, plan: []i32, manual: i32) -> ?*FeatureStats
-  "slide_stats" func slide_stats(g: *mut Geo, plan: []i32, par: i32) -> SlideStats
-  "score" func score(g: *mut Geo, skip: bool) -> Par
-  "casual_rate" func casual_rate(g: *mut Geo, r: *mut Rng, games: i32) -> f64
+  "FeatureStats" "coverage" "valid" "regional" "trivial" "features_used" "feature_stats"
+  "slide_stats" "score" "casual_rate"
 )
-import "./metrics" (
-  "analyze" func analyze(g: *mut Geo, plan: []i32, manual: i32) -> Complexity
-)
-
-// --- The canonical type block ---
-type Pt = (q: i32, r: i32)
-type Mirror = (cell: Pt, kind: i32)       // kind: the axis on Hex; 1 for '\', 0 for '/' on square
-type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, springs: []Pt, plan: []i32)
-type Spec = (hex: bool, w: i32, h: i32, difficulty: f64, mirrors: bool, springs: bool, seed: []u8,
-             require_slide: bool, min_mirrors: i32, min_springs: i32, colossal: bool)
-type Level = (board: Board, par: i32, exact: bool, coverage: f64, wins: f64, challenge: f64,
-              slides: i32, bounces: i32, repeated: i32, automatic: i32,
-              used_mirrors: i32, used_springs: i32, manual_mirrors: i32, manual_springs: i32)
-// --- end of the canonical type block ---
-type Rng = (a: u32)
-type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
-enum Answer { Unknown, No, Yes }
-type Geo = (b: Board, hex: bool, w: i32, h: i32, mirror: [*]mut i32, spring: [*]mut u8, occ: [*]mut i32,
-            stamp: i32, kernels: Answer, sqm: *mut SqMirrors)
-enum Event { Exit, Bounce, Slide, Refused }
-type Step = (event: Event, distance: i32, path: ?[]Pt)
-type Solved = (solved: Answer, moves: []i32, nodes: i32)
-type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
-type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
-type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths: [*]mut i32, offsets: [*]mut i32,
-                 occupied: [*]mut i32, at: [*]mut i32, reach: [*]mut i32)
-type HexCfg = (w: i32, h: i32, stage: i32, coverage: f64, length: i32, tap_depth: f64, mirrors: []Mirror,
-               knots: i32, traps: i32, initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
-type HexBuilt = (ropes: [][]Pt, stops: [][]i32, plan: []i32, slides: i32, traps: i32, depth: i32, cost: i32)
-type WeaveCfg = (w: i32, h: i32, len_lo: i32, len_hi: i32, min_len: i32, straight: f64, cover: f64,
-                 tap_depth: f64, tie: i32, bait: i32, pull: i32, mirrors: *SqMirrors,
-                 initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
-type Woven = (ropes: [][]Pt, taps: []i32, knots: i32, traps: i32)
-enum Ropes { Short, Medium, Twisty }
-type Style = (kind: Ropes, min_len: i32, straight: f64, len_lo: i32)
-type Core = (ropes: [][]Pt, stops: [][]i32, plan: []i32, par: i32, exact: bool, depth: i32)
-type FeatureStats = (used_mirrors: i32, used_springs: i32, manual_mirrors: i32, manual_springs: i32)
-type SlideStats = (slides: i32, bounces: i32, repeated: i32, automatic: i32, any_slide: bool)
-type Complexity = (interaction: f64, joins: i32, mutual: i32, revisited: i32, branching: i32, largest: i32)
+import "./metrics" ("analyze")
 
 
 // The two buffers a best level is kept in, as its level words: one holds the best so far, the

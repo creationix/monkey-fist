@@ -24,79 +24,35 @@
 // 0 for none; sq_player_taps returns Taps. Solved.solved is an Answer (Yes, No, or
 // Unknown when the budget ran out).
 
-import "./lib/stack" (
-  "mark" func mark() -> u32
-  "reset" func reset(m: u32)
-  "alloc_one" func alloc_one(comptime T: type) -> *mut T
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-)
-import "./lib/vec" (
-  "Vec" func Vec(comptime T: type) -> type
-  "vec" func vec(comptime T: type, cap: u32) -> *mut Vec(T)
-  "push" func push(comptime T: type, v: *mut Vec(T), x: T)
-  "push_within" func push_within(comptime T: type, v: *mut Vec(T), x: T) -> bool
-  "pop" func pop(comptime T: type, v: *mut Vec(T)) -> T
-  "items" func items(comptime T: type, v: *Vec(T)) -> []T
-  "items_mut" func items_mut(comptime T: type, v: *mut Vec(T)) -> []mut T
-  "clear" func clear(comptime T: type, v: *mut Vec(T))
-)
-import "./lib/sort" (
-  "sort" func sort(comptime T: type, xs: []mut T, comptime before: (T, T) -> bool)
-)
-import "./lib/table" (
-  "table" func table(comptime T: type, n: i32, v: T) -> [*]mut T
-)
-import "./random" (
-  "one_of" func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T
-  "index_from" func index_from(comptime T: eq, xs: []T, x: T, from: u32) -> i32
-  "to_end" func to_end(comptime T: type, xs: []mut T, at: u32)
-)
+import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n")
+import "./lib/vec" ("Vec" "vec" "push" "push_within" "pop" "items" "items_mut" "clear")
+import "./lib/sort" ("sort")
+import "./lib/table" ("table")
+import "./random" ("Rng" "one_of" "index_from" "to_end")
 import "./board" (
-  "last" func last(p: []Pt) -> Pt
-  "head_dir" func head_dir(path: []Pt) -> (dx: i32, dy: i32)
-  "turn" func turn(s: i32, dx: i32, dy: i32) -> (i32, i32)
+  "Pt" "SqMirrors" "Event" "Exit" "Slide" "Unknown" "No" "Yes" "Solved" "Par" "Replayed" "Taps"
+  "Fails" "Clears" "Tap" "last" "head_dir" "turn"
   "at" func slope_at(m: *SqMirrors, c: i32) -> i32
-  "size" func size(m: *SqMirrors) -> i32
-  "has_dup" func has_dup(cells: []i32) -> bool
+  "size" "has_dup"
 )
-import "./keys" (
-  "KeySet" func KeySet(comptime W: type) -> type
-  "KeyMap" func KeyMap(comptime W: type, comptime V: type) -> type
-  "search_room" func search_room(limit: i32, n: i32) -> (keys: u32, words: u32)
-  "keyset" func keyset(comptime W: int, keys: u32, words: u32) -> *mut KeySet(W)
-  "add_key" func add_key(comptime W: int, s: *mut KeySet(W), key: []W) -> bool
-  "has_key" func has_key(comptime W: int, s: *KeySet(W), key: []W) -> bool
-  "keymap" func keymap(comptime W: int, comptime V: type, keys: u32, words: u32) -> *mut KeyMap(W, V)
-  "set_key" func set_key(comptime W: int, comptime V: type, m: *mut KeyMap(W, V), key: []W, v: V) -> bool
-  "get_key" func get_key(comptime W: int, comptime V: type, m: *KeyMap(W, V), key: []W, fallback: V) -> V
-)
+import "./keys" ("search_room" "keyset" "add_key" "has_key" "keymap" "set_key" "get_key")
 
-// --- The canonical type block ---
-type Pt = (q: i32, r: i32)
-// --- end of the canonical type block ---
-type Rng = (a: u32)
-type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 
 // The compact board (levels.js's boardOf): seq[i] is rope i's track, len[i] its length,
 // off[i] how far along it has slid (-1 once it has left). By cell: occ, the rope on it
 // (-1 for none), and at, the cell's index along that rope's track. was and now are
 // relax()'s double buffer.
-type SqBoard = (n: i32, left: i32, occ: [*]mut i32, at: [*]mut i32, seq: [*]mut []i32, len: [*]mut i32,
+export type SqBoard = (n: i32, left: i32, occ: [*]mut i32, at: [*]mut i32, seq: [*]mut []i32, len: [*]mut i32,
                 off: [*]mut i32, was: [*]mut i32, now: [*]mut i32)
 
 // What sq_solve found. solved: Yes with the taps in moves, No when there is certainly
 // no way, Unknown when the budget ran out first.
-enum Answer { Unknown, No, Yes }
-type Solved = (solved: Answer, moves: []i32, nodes: i32)
 
 // What sq_fewest_player_taps found: a plan, its player taps, whether the search
 // finished, and the positions it looked at (the JS's nodes).
-type Par = (plan: []i32, par: i32, exact: bool, nodes: i32)
 
 // What sq_replay did: whether the board emptied, the player taps, an event per tap, and
 // the paths as they were left.
-enum Event { Exit, Bounce, Slide, Refused }
-type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt)
 
 def gone_at = 32767:i32   // relax(): where a rope that has left is (GONE)
 def unranked = 1000000:i32    // the rank of a rope the preferred order does not name (1e6)
@@ -474,7 +430,6 @@ export func sq_solve(paths: []?[]Pt, w: i32, h: i32, budget: i32, prefer: []i32,
 
 // The player taps of a solution: once no rope blocks another the rest is automatic.
 // Fails if the taps do not clear the board, or one does not move its rope.
-enum Taps { Fails, Clears(i32) }
 export func sq_player_taps(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors) -> Taps {
   let scope = mark()
   defer reset(scope)
@@ -663,7 +618,6 @@ export func sq_replay(paths: []?[]Pt, w: i32, h: i32, taps: []i32, m: *SqMirrors
 }
 
 // A tap that slides: the rope, and its new offset.
-type Tap = (i: i32, target: i32)
 
 // The casual player: taps a rope that can leave if there is one, otherwise any rope
 // that can move, at random. The share of `games` it wins. Each game starts the board

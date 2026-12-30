@@ -3,9 +3,7 @@
 //   let occupied = table(i32, area, -1)
 //   occupied[cell] = rope
 
-import "./stack" (
-  "alloc_n" func alloc_n(comptime T: type, n: u32) -> [*]mut T
-)
+import "./stack" ("alloc_n")
 
 // n Ts, each v, on the stack. A many-pointer, for an index that no loop or comparison proves: a
 // cell or a rope read from another table.
