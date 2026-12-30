@@ -58,6 +58,7 @@ export type HexBoard = (w: i32, n: i32, left: i32, tracks: [*]mut []i32, lengths
 // --- Geometry ---
 
 // The six directions, (dq, dr) by index, in the JS's order (DIRS).
+export type Dir = u32#6
 data dirs: *[6]Pt = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
 
 // Whether p is on a board of w columns and h rows.
@@ -89,7 +90,7 @@ export func hex_dir_index(dq: i32, dr: i32) -> i32 {
 }
 
 // d as a direction index. Traps on anything but 0 to 5, as the JS does (DIRS[d] is undefined).
-func dir(d: i32) -> u32#6 {
+func dir(d: i32) -> Dir {
   let k = d as u32
   assert k < 6
   return k
@@ -99,7 +100,7 @@ func dir(d: i32) -> u32#6 {
 export func hex_dir(d: i32) -> Pt => dirs[dir(d)]
 
 // hex_reflect on a direction index.
-func turn(d: u32#6, axis: i32) -> u32#6 => ((2 * axis - (d as i32)) % 6 + 6) as u32 % 6
+func turn(d: Dir, axis: i32) -> Dir => ((2 * axis - (d as i32)) % 6 + 6) as u32 % 6
 
 // --- Mirrors and ways out ---
 
@@ -115,14 +116,14 @@ export func hex_mirrors(w: i32, h: i32, mirrors: []Mirror) -> *mut SqMirrors {
   return m
 }
 
-// Pushes onto out the cells ahead of cell `head` moving in direction d0, to the edge; a mirror
+// Pushes onto out the cells ahead of cell `head` moving in direction d, to the edge; a mirror
 // turns the head as it enters the mirror's cell. False if the way out would enter a cell twice
 // (the game refuses that tap), or runs on past twice the board. The mirror cells where it turns
 // go to turns, if given, once each, in the order met.
-export func ray_track(w: i32, h: i32, head: i32, d0: i32, m: *SqMirrors, out: *mut Vec(i32), turns: ?*mut Vec(i32)) -> bool {
+export func ray_track(w: i32, h: i32, head: i32, d: Dir, m: *SqMirrors, out: *mut Vec(i32), turns: ?*mut Vec(i32)) -> bool {
   let start = out.len
   let p = hex_point(head, w)
-  let d: u32#6 = dir(d0)
+
   let turned = false
   loop {
     let step = dirs[d]
@@ -146,14 +147,13 @@ export func ray_track(w: i32, h: i32, head: i32, d0: i32, m: *SqMirrors, out: *m
   return !(turned && has_dup(out.ptr[start..out.len]))
 }
 
-// Which way a path's head leaves: its direction index, turned by a mirror on its own cell.
-// -1 when its last step is not a direction.
-export func exit_index(w: i32, path: []Pt, m: *SqMirrors) -> i32 {
+// Which way a path's head leaves: its direction, turned by a mirror on its own cell. Traps
+// when its last step is not a direction and no mirror turns it.
+export func exit_index(w: i32, path: []Pt, m: *SqMirrors) -> Dir {
   let (dq, dr) = head_dir(path)
   let d = hex_dir_index(dq, dr)
   let axis = m.slope_at(hex_cell(last(path), w))
-  return d when axis < 0
-  return hex_reflect(d, axis)
+  return dir(if axis < 0 { d } else { hex_reflect(d, axis) })
 }
 
 // The mirror cells on which some rope's way out actually turns, in the order met, in the
