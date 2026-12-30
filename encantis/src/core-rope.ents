@@ -16,24 +16,16 @@ import "./random" ("Rng" "below" "js_round" "floor_div" "rng" "one_of")
 import "./board" ("Pt" "Board" "Slide" "Refused" "Yes" "some_paths")
 import "./mech" ("geo" "solve" "minimum_taps" "walk" "replace")
 
-
 // The core, with what the JS's result carries: the two ropes, each rope's
 // stops (how far along it has slid at each of its slides in the plan), the plan, its par and
 // whether that is exact, and the depth laid.
 export type Core = (ropes: [][]Pt, stops: [][]i32, plan: []i32, par: i32, exact: bool, depth: i32)
 
-// A placing of the pair: the two ropes, turned, flipped and moved onto the board.
-type Placing = (a: []Pt, b: []Pt)
-
 // p turned `turn` times (a sixth of a turn on Hex, a quarter on square), after its q and r are
 // swapped when flip is set.
 func turned(p: Pt, turn: u32, flip: bool, hex: bool) -> Pt {
-  let q = p.q
-  let r = p.r
-  if flip {
-    (q, r) = (r, q)
-  }
-  for k in turn {
+  let (q, r) = if flip { (p.r, p.q) } else { (p.q, p.r) }
+  for _ in turn {
     (q, r) = if hex { (-r, q + r) } else { (-r, q) }
   }
   return Pt(q, r)
@@ -51,80 +43,60 @@ func placed(rope: []Pt, turn: u32, flip: bool, hex: bool, dq: i32, dr: i32) -> [
   return out
 }
 
-// The core for a board of w columns and height rows at difficulty d (repeated_core).
+// n cells in a straight line, the first at (q, r) and each (dq, dr) from the one before.
+func run(path: *mut Vec(Pt), q: i32, r: i32, dq: i32, dr: i32, n: i32) {
+  for _ in n {
+    path.push(Pt(q, r))
+    q += dq
+    r += dr
+  }
+}
+
+// The core for a board of w columns and height rows at difficulty d (repeatedCore).
 export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng) -> ?*Core {
-  let options = vec(Placing, 2 * 2 * 6)  // reserve: every turn and flip of one depth
+  let options = vec([2][]Pt, 2 * 2 * 6)  // reserve: the pair, every turn and flip of one depth
   let maximum = (10).min(w.min(height) / 2).min(w.max(height) - 4)
   let wanted = js_round(3.0 + (0.0).max((1.0).min((d - 60.0) / 40.0)) * (maximum - 3) to f64)
   let depth = maximum.min(wanted to i32)
-  let laid: i32 = 0
   while depth >= 3 {
     let roomy = w.min(height) >= 10
     let extra = if roomy { rng.below(3) } else { 0 }
     let bottom = if roomy { 2 + rng.below(3) } else { 2 }
     let side = if roomy { 1 + rng.below(2) } else { 1 }
-    let a = vec(Pt, 64)
-    let b = vec(Pt, 64)
     let left = -depth - 3 - extra
-    // the JS's counted loops: for (r = 1; r <= depth; r++) and so on
-    for k in depth {
-      a.push(Pt(0, k as i32 + 1))
-    }
-    let q = -1
-    while q >= left {
-      a.push(Pt(q, depth))
-      q -= 1
-    }
+    let a = vec(Pt, 64)
+    a.run(0, 1, 0, 1, depth)
+    a.run(-1, depth, -1, 0, -left)
+    // back up, every third row one further out where there is room
     let column = left
-    let r2 = depth - 1
-    while r2 >= 0 {
-      let next = if extra > 0 && r2 > 0 && r2 % 3 == 1 { left - 1 } else { left }
-      if next != column {
-        a.push(Pt(next, r2 + 1))
-      }
-      a.push(Pt(next, r2))
-      column = next
-      r2 -= 1
-    }
-    for k in -depth - 2 - left {
-      a.push(Pt(left + 1 + k as i32, 0))
-    }
     for k in depth {
-      b.push(Pt(k as i32 - depth, 0))
+      let r = depth - 1 - k as i32
+      let next = if extra > 0 && r > 0 && r % 3 == 1 { left - 1 } else { left }
+      if next != column {
+        a.push(Pt(next, r + 1))
+      }
+      a.push(Pt(next, r))
+      column = next
     }
-    let q4 = -1
-    while q4 >= -side {
-      b.push(Pt(q4, -1))
-      q4 -= 1
-    }
-    let r3 = -2
-    while r3 >= -bottom {
-      b.push(Pt(-side, r3))
-      r3 -= 1
-    }
-    for k in side {
-      b.push(Pt(1 - side + k as i32, -bottom))
-    }
-    for k in bottom - 1 {
-      b.push(Pt(0, 1 - bottom + k as i32))
-    }
-    let pa = a.items()
-    let pb = b.items()
+    a.run(left + 1, 0, 1, 0, -depth - 2 - left)
+    let b = vec(Pt, 64)
+    b.run(-depth, 0, 1, 0, depth)
+    b.run(-1, -1, -1, 0, side)
+    b.run(-side, -2, 0, -1, bottom - 1)
+    b.run(1 - side, -bottom, 1, 0, side)
+    b.run(0, 1 - bottom, 0, 1, bottom - 1)
+    let laid = &[a.items(), b.items()]
     for turn in if hex { 6 } else { 4 } {
-      for f in 2 {
-        let flip = f == 1
+      for flip in &[false, true] {
         // the rows the pair spans, turned
         let r0 = 1000000
         let r1 = -1000000
-        for p in pa {
-          let ta = turned(p, turn, flip, hex)
-          r0 = r0.min(ta.r)
-          r1 = r1.max(ta.r)
-        }
-        for p in pb {
-          let tb = turned(p, turn, flip, hex)
-          r0 = r0.min(tb.r)
-          r1 = r1.max(tb.r)
+        for rope in laid {
+          for p in rope {
+            let r = turned(p, turn, flip, hex).r
+            r0 = r0.min(r)
+            r1 = r1.max(r)
+          }
         }
         let rows = r1 - r0 + 1
         continue when rows > height
@@ -132,67 +104,55 @@ export func repeated_core(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng)
         // and the columns, once placed on its rows
         let x0 = 1000000
         let x1 = -1000000
-        for p in pa {
-          let tc = turned(p, turn, flip, hex)
-          let c = tc.q + (if hex { floor_div(tc.r - r0 + row, 2) } else { 0 })
-          x0 = x0.min(c)
-          x1 = x1.max(c)
-        }
-        for p in pb {
-          let td = turned(p, turn, flip, hex)
-          let c2 = td.q + (if hex { floor_div(td.r - r0 + row, 2) } else { 0 })
-          x0 = x0.min(c2)
-          x1 = x1.max(c2)
+        for rope in laid {
+          for p in rope {
+            let t = turned(p, turn, flip, hex)
+            let c = t.q + (if hex { floor_div(t.r - r0 + row, 2) } else { 0 })
+            x0 = x0.min(c)
+            x1 = x1.max(c)
+          }
         }
         let width = x1 - x0 + 1
         continue when width > w
-        let col = rng.below(w - width + 1)
-        options.push(Placing(placed(pa, turn, flip, hex, col - x0, row - r0), placed(pb, turn, flip, hex, col - x0, row - r0)))
+        let dq = rng.below(w - width + 1) - x0
+        let dr = row - r0
+        options.push([placed(laid[0], turn, flip, hex, dq, dr), placed(laid[1], turn, flip, hex, dq, dr)])
       }
     }
-    if options.len > 0 {
-      laid = depth
-      break
-    }
+    break when options.len > 0
     depth -= 1
   }
   return none when options.len == 0
-  let chosen = rng.one_of(options.items())
   let pair = alloc_one([2][]Pt)
-  pair.* = [chosen.a, chosen.b]
+  pair.* = rng.one_of(options.items())
   let g = geo(Board(hex, w, height, pair, [], [], []))
   let start = some_paths(pair)
   let solution = g.solve(start, 2000, [])
   return none when solution.solved != Yes
-  if let proven = g.minimum_taps(solution.moves, 20000) {
-    // each rope's stops along the proven plan: how far it has slid after each of its slides
-    let stops = alloc_one([2][]i32)
-    let offsets = alloc_one([2]i32)
-    let lists = alloc_one([2]*mut Vec(i32))
-    offsets.* = [0; 2]
-    for k in 2 {
-      lists[k] = vec(i32, proven.plan.len)  // reserve: a stop a tap at most
+  let proven = g.minimum_taps(solution.moves, 20000)
+  return none when proven == none
+  // each rope's stops along the proven plan: how far it has slid after each of its slides
+  let offsets = alloc_one([2]i32)
+  offsets.* = [0, 0]
+  let lists = alloc_one([2]*mut Vec(i32))
+  lists.* = [vec(i32, proven.plan.len), vec(i32, proven.plan.len)]  // reserve: a stop a tap at most
+  let paths = start
+  for i in proven.plan {
+    let st = g.walk(paths, i)
+    return none when st.event == Refused
+    if st.event == Slide {
+      let rope = i as u32
+      assert rope < 2  // the pair's
+      offsets[rope] += st.distance
+      lists[rope].push(offsets[rope])
     }
-    let paths = start
-    for i in proven.plan {
-      let st = g.walk(paths, i)
-      return none when st.event == Refused
-      if st.event == Slide {
-        let rope = i as u32
-        assert rope < 2  // the pair's
-        offsets[rope] += st.distance
-        lists[rope].push(offsets[rope])
-      }
-      paths = replace(paths, i, st.path)
-    }
-    for k in 2 {
-      stops[k] = lists[k].items()
-    }
-    let core = alloc_one(Core)
-    core.* = Core(pair, stops, proven.plan, proven.par, proven.exact, laid)
-    return core
+    paths = replace(paths, i, st.path)
   }
-  return none
+  let stops = alloc_one([2][]i32)
+  stops.* = [lists[0].items(), lists[1].items()]
+  let core = alloc_one(Core)
+  core.* = Core(pair, stops, proven.plan, proven.par, proven.exact, depth)
+  return core
 }
 
 // --- Tests ---
