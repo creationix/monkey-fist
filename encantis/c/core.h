@@ -26,15 +26,15 @@ extern "C" {
 
 typedef struct w2c_core {
   u32 w2c_g0;
-  u32 w2c_g1;
-  u32 w2c_g2;
-  u32 w2c_g3;
+  f64 w2c_g1;
+  f64 w2c_g2;
+  f64 w2c_g3;
   u32 w2c_g4;
   u32 w2c_g5;
   u32 w2c_g6;
-  f64 w2c_g7;
-  f64 w2c_g8;
-  f64 w2c_g9;
+  u32 w2c_g7;
+  u32 w2c_g8;
+  u32 w2c_g9;
   u32 w2c_g10;
   u32 w2c_g11;
   u32 w2c_g12;
@@ -72,11 +72,11 @@ typedef struct w2c_core {
   u32 w2c_g44;
   u32 w2c_g45;
   u32 w2c_g46;
-  u32 w2c_g47;
+  f64 w2c_g47;
   f64 w2c_g48;
   f64 w2c_g49;
   f64 w2c_g50;
-  f64 w2c_g51;
+  u32 w2c_g51;
   u32 w2c_g52;
   u32 w2c_g53;
   u32 w2c_g54;
@@ -126,7 +126,6 @@ typedef struct w2c_core {
   u32 w2c_g98;
   u32 w2c_g99;
   u32 w2c_g100;
-  u32 w2c_g101;
   wasm_rt_memory_t w2c_memory;
 } w2c_core;
 
@@ -252,38 +251,22 @@ struct wasm_multi_iiiii {
 };
 #endif  /* wasm_multi_iiiii */
 
-#ifndef wasm_multi_iiidiiiiiiii
-#define wasm_multi_iiidiiiiiiii wasm_multi_iiidiiiiiiii
-struct wasm_multi_iiidiiiiiiii {
-  u32 i0;
-  u32 i1;
-  u32 i2;
-  f64 d3;
-  u32 i4;
-  u32 i5;
-  u32 i6;
-  u32 i7;
-  u32 i8;
-  u32 i9;
-  u32 i10;
-  u32 i11;
-};
-#endif  /* wasm_multi_iiidiiiiiiii */
-
-#ifndef wasm_multi_idiiiiddd
-#define wasm_multi_idiiiiddd wasm_multi_idiiiiddd
-struct wasm_multi_idiiiiddd {
+#ifndef wasm_multi_idiiiiiiddd
+#define wasm_multi_idiiiiiiddd wasm_multi_idiiiiiiddd
+struct wasm_multi_idiiiiiiddd {
   u32 i0;
   f64 d1;
   u32 i2;
   u32 i3;
   u32 i4;
   u32 i5;
-  f64 d6;
-  f64 d7;
+  u32 i6;
+  u32 i7;
   f64 d8;
+  f64 d9;
+  f64 d10;
 };
-#endif  /* wasm_multi_idiiiiddd */
+#endif  /* wasm_multi_idiiiiiiddd */
 
 /* export: 'memory' */
 wasm_rt_memory_t* w2c_core_memory(w2c_core* instance);
@@ -318,6 +301,12 @@ f64 w2c_core_target_challenge(w2c_core*, f64);
 /* export: 'win_ceiling' */
 f64 w2c_core_win_ceiling(w2c_core*, f64);
 
+/* export: 'guide' */
+void w2c_core_guide(w2c_core*);
+
+/* export: 'wander' */
+void w2c_core_wander(w2c_core*, u32, u32);
+
 /* export: 'tap' */
 u32 w2c_core_tap(w2c_core*, u32);
 
@@ -329,12 +318,6 @@ u32 w2c_core_replay(w2c_core*);
 
 /* export: 'frozen' */
 void w2c_core_frozen(w2c_core*);
-
-/* export: 'guide' */
-void w2c_core_guide(w2c_core*);
-
-/* export: 'wander' */
-void w2c_core_wander(w2c_core*, u32, u32);
 
 /* export: 'knotted' */
 u32 w2c_core_knotted(w2c_core*);
