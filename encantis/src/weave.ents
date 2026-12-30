@@ -1,10 +1,11 @@
-// The square woven builder: weave(rng, cfg) of levels.js. A sliding level is built backwards from the solved board,
-// together with a way to solve it: each step lays one more rope (or a knot, or
-// a trap) and is kept only if the board still replays (weave-board.ents). Every
-// random draw is made in the same order as the JS, so the same seed weaves the
-// same board. The entry is weave_run(r, cfg), which draws from the caller's
-// *mut Rng (weave-rng.ents) and returns the woven board as Pt paths. The rope
-// styles, knots_wanted and knots_for (the generator's choices) are here too.
+// The square woven builder: weave(rng, cfg) of levels.js. A sliding level is
+// built backwards from the solved board, together with a way to solve it: each
+// step lays one more rope (or a knot, or a trap) and is kept only if the board
+// still replays (weave-board.ents). Every random draw is made in the same order
+// as the JS, so the same seed weaves the same board. The entry is
+// weave_run(r, cfg), which draws from the caller's *mut Rng (weave-rng.ents) and
+// returns the woven board as Pt paths. The rope styles, knots_wanted and
+// knots_for (the generator's choices) are here too.
 //
 // In the JS, weave is one function with some 25 closures over its locals. Here
 // those locals are module globals, set up again by every call, and the closures
@@ -27,7 +28,7 @@
 //     the call and are written in a try (taps, the kept candidate) are given
 //     their room up front, and assert that it is enough.
 
-import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n")
+import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n" "zeroed_n")
 
 import "./lib/vec" ("Vec" "vec" "push" "pop" "last" "items" "items_mut" "clear")
 
@@ -54,7 +55,6 @@ import "./fmath" ("pow")
 
 import "./board" ("Pt" "SqMirrors" "no_mirrors")
 
-
 // What weave is asked for: the board, the rope lengths
 // wanted, the chance a growing rope carries straight on, the share of cells to
 // fill, the block cost each new rope should add, the knots and traps wanted, the
@@ -62,8 +62,8 @@ import "./board" ("Pt" "SqMirrors" "no_mirrors")
 // by index), and a repeated-slide core: ropes with the offsets each is meant to
 // stop at, and the order to tap them in (none: every rope once, in order).
 export type WeaveCfg = (w: i32, h: i32, len_lo: i32, len_hi: i32, min_len: i32, straight: f64, cover: f64,
-                 tap_depth: f64, tie: i32, bait: i32, pull: i32, mirrors: *SqMirrors,
-                 initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
+  tap_depth: f64, tie: i32, bait: i32, pull: i32, mirrors: *SqMirrors,
+  initial_ropes: [][]Pt, initial_stops: [][]i32, initial_plan: ?[]i32)
 
 // A woven board: the ropes from tail to head, the taps that solve it, and the
 // knots and traps it really has.
@@ -94,11 +94,12 @@ def s_min = 0:i32
 def s_max = 999999:i32
 
 // Directions 0 to 3: +x, +y, -x, -y.
+type Dir = u32#4
 data dir_x = [1, 0, -1, 0]
 data dir_y = [0, 1, 0, -1]
 
-func dx_of(d: i32) -> i32 => dir_x[d as u32#4]
-func dy_of(d: i32) -> i32 => dir_y[d as u32#4]
+// Which way a rope is to go: any, or the one direction given.
+enum Way { AnyWay, Toward(Dir) }
 
 // The kinds of rope a step tries: where a new rope starts.
 enum Kind {
@@ -110,15 +111,14 @@ enum Kind {
   AtMirror  // aimed at a mirror no rope uses yet
 }
 
-// The kinds a step goes through, try by try (it makes 6 tries). Rows: an empty
-// board; no budget left; then by the block cost wanted of the new rope: 2 or
-// more, 1 or more, less.
-data kinds: *[40]Kind = [
-  Any, Any, Any, Any, Any, Any, Any, Any,
-  Plain, Plain, Plain, Plain, Plain, Plain, Plain, Plain,
-  Deep, Deep, Leaf, Inner, Deep, Any, Leaf, Inner,
-  Leaf, Inner, Any, Leaf, Inner, Plain, Any, Leaf,
-  Inner, Any, Plain, Inner, Any, Plain, Inner, Any
+// The kinds a step goes through, try by try. Rows: an empty board; no budget left;
+// then by the block cost wanted of the new rope: 2 or more, 1 or more, less.
+data kinds: *[5][tries_per_step]Kind = [
+  [Any, Any, Any, Any, Any, Any],
+  [Plain, Plain, Plain, Plain, Plain, Plain],
+  [Deep, Deep, Leaf, Inner, Deep, Any],
+  [Leaf, Inner, Any, Leaf, Inner, Plain],
+  [Inner, Any, Plain, Inner, Any, Plain],
 ]
 
 // --- What the builder is asked for (cfg) ---------------------------------------
@@ -138,7 +138,7 @@ global cover_goal: f64 = 0.0  // cells to fill before the laying stops
 
 global grid: [*]mut i32         // the board as the level starts: per cell a rope id, -1, or a mark
 global rest: [*]mut i32         // per cell: the knot that will come to rest here (it is empty for now), or -1
-global mirror_used: [*]mut i32  // per cell: 1 once the mirror here lies on some rope's track
+global mirror_used: [*]mut bool  // per cell: whether the mirror here lies on some rope's track
 global mirrors_used: i32 = 0
 global order: *mut Vec(i32)     // the ropes in the order the last replay first tapped them
 global total0: i32 = 0              // the total block cost of the board as it stands
@@ -169,7 +169,7 @@ global settled: u32 = 0
 
 // --- Values ------------------------------------------------------------------------
 // A function that may find nothing returns an optional pointer to what it found,
-// stored on the stack in its caller's scope: 0 when there is nothing.
+// stored on the stack in its caller's scope.
 
 // A way out: every cell to the edge, how many are empty, the ropes standing in it.
 type Lane = (cells: []i32, free: i32, ids: []i32)
@@ -187,12 +187,12 @@ type Cand = (path: []i32, lane: ?*Lane, gain: i32, bends: i32, pull: i32, rest: 
 // knot, `room` is the straight room behind and `against` the knot it would come
 // to rest against, or -1 if a rope is there now. For a trap, `gap` is the empty
 // run ahead.
-type Spot = (c: i32, di: i32, room: i32, against: i32, gap: i32)
+type Spot = (c: i32, di: Dir, room: i32, against: i32, gap: i32)
 
 type Spots = (tight: []Spot, chain: []Spot, gapped: []Spot)
 
 // A direction a new rope's head could point, with its way out.
-type Option = (d: i32, lane: *Lane)
+type Option = (d: Dir, lane: *Lane)
 
 // A walked rope: its body cells from the head back, and for a knot its tail.
 type Walked = (cells: []i32, tail: []i32)
@@ -217,39 +217,51 @@ func bends_of(path: []i32) -> (bends: i32) {
 
 // --- Shaping ropes (shaper in levels.js) ----------------------------------------------
 
-// A random walk through empty cells from `start`, with its first step forced in
-// direction `first` unless that is -1. `straightness` is the chance each step
-// carries straight on. Returns the cells, `start` first.
-func grow(start: i32, first: i32, straightness: f64) -> []i32 {
+// The directions from cell c to an empty cell beside it, into opts: with untied,
+// to one that is not tied (tied).
+func open_ways(c: i32, opts: *mut Vec(Dir), untied: bool) {
+  opts.clear()
+  for d in 4 {
+    let x = c % width + dir_x[d]
+    let y = c / width + dir_y[d]
+    let next = y * width + x
+    if inside(x, y) && grid[next] == -1 && !(untied && tied(next)) {
+      opts.push(d)
+    }
+  }
+}
+
+// The cell one step in direction d from cell c.
+func next_to(c: i32, d: Dir) -> i32 => c + dir_y[d] * width + dir_x[d]
+
+// A random walk through empty cells from `start`, its first step taken as `first`
+// says. `straightness` is the chance each step carries straight on. Returns the
+// cells, `start` first.
+func grow(start: i32, first: Way, straightness: f64) -> []i32 {
   let want = len_lo + below(1, len_hi - len_lo + 1)
   let cells = vec(i32, max(want, 1) as u32)
-  let opts = vec(i32, 4)
+  let opts = vec(Dir, 4)
   cells.push(start)
-  let went = -1
+  let went: Dir = 0  // the last step, once there is one
   grid[start] = walked
   while (cells.len as i32) < want {
     let c = cells.last()
-    let x = c % width
-    let y = c / width
-    opts.clear()
-    for d in 4 {
-      let nx = x + dir_x[d]
-      let ny = y + dir_y[d]
-      if inside(nx, ny) && grid[ny * width + nx] == -1 {
-        opts.push(d as i32)
+    c.open_ways(opts, false)
+    let free = opts.items()
+    break when free.len == 0
+    if cells.len > 1 {
+      if !free.contains(went) || !chance(2, straightness) {
+        went = one_of(3, free)
       }
+    } elif let Toward(d) = first {
+      break when !free.contains(d)
+      went = d
+    } else {
+      went = one_of(3, free)
     }
-    break when opts.len == 0
-    let go = first
-    if cells.len > 1 || first < 0 {
-      go = if went >= 0 && opts.items().contains(went) && chance(2, straightness) { went } else { one_of(3, opts.items()) }
-    } elif !opts.items().contains(first) {
-      break
-    }
-    went = go
-    let nc = (y + dy_of(go)) * width + x + dx_of(go)
-    cells.push(nc)
-    grid[nc] = walked
+    let next = c.next_to(went)
+    cells.push(next)
+    grid[next] = walked
   }
   for cell in cells.items() {
     grid[cell] = -1
@@ -287,24 +299,27 @@ func lane_of(path: []i32) -> ?*Lane {
 
 // Shapes a rope that includes `start`. Usually head first: point the head from
 // `start` (longer ways out favoured: they cross more of the board) and lay the
-// body out behind it; `dir`, unless -1, is the one direction the head may
-// point. Otherwise walk a body through `start` and take whichever end has the
-// longer way out.
-func shape(start: i32, straightness: f64, dir: i32) -> ?*Shaped {
+// body out behind it; `way` says where the head may point. Otherwise, where that
+// is any way, walk a body through `start` and take whichever end has the longer
+// way out.
+func shape(start: i32, straightness: f64, way: Way) -> ?*Shaped {
   let sx = start % width
   let sy = start / width
-  if dir >= 0 || chance(4, 0.75) {
+  let aimed_at = if let Toward(_) = way { true } else { false }
+  if aimed_at || chance(4, 0.75) {
     // The directions the head could point, each with its way out.
     let opts = vec(Option, 4)
     let sum = 0
     for d in 4 {
-      continue when dir >= 0 && d as i32 != dir
+      if let Toward(only) = way {
+        continue when d != only
+      }
       // the body's first cell sits behind the head
       let bx = sx - dir_x[d]
       let by = sy - dir_y[d]
       continue when !inside(bx, by) || grid[by * width + bx] != -1
       if let lane = way_out(sx, sy, dir_x[d], dir_y[d]) {
-        opts.push(Option(d as i32, lane))
+        opts.push(Option(d, lane))
         sum += lane.cells.len as i32 + 1
       }
     }
@@ -319,41 +334,33 @@ func shape(start: i32, straightness: f64, dir: i32) -> ?*Shaped {
           break
         }
       }
-      let behind = grow(start, (o.d + 2) % 4, straightness)
+      let behind = grow(start, Toward((o.d + 2) % 4), straightness)
       let path = behind.reversed()
       if behind.len as i32 >= min_len && !self_blocked(path) {
         return new(Shaped(path, o.lane))
       }
     }
-    return none when dir >= 0
+    return none when aimed_at
   }
-  let body = grow(start, -1, straightness)
+  let body = grow(start, AnyWay, straightness)
   return none when (body.len as i32) < min_len
   let back = body.reversed()
   let forth = lane_of(body)
   let backward = lane_of(back)
-  if let a = forth {
-    if let b = backward {
-      return new(Shaped(back, b)) when b.cells.len > a.cells.len || (b.cells.len == a.cells.len && chance(6, 0.5))
-    }
-    return new(Shaped(body, a))
+  if backward != none && (forth == none || backward.cells.len > forth.cells.len ||
+    (backward.cells.len == forth.cells.len && chance(6, 0.5))) {
+    return new(Shaped(back, backward))
   }
-  if let b = backward {
-    return new(Shaped(back, b))
-  }
-  return none
+  return none when forth == none
+  return new(Shaped(body, forth))
 }
 
 // --- Adding to the board ----------------------------------------------------------------
 
 // The candidate, if there is one and its gain and bends fit the budget and the
 // score slot.
-func fits(c: ?*Cand, budget: i32) -> ?*Cand {
-  if let x = c {
-    return x when x.gain + x.bends <= budget && bend_sum + x.bends <= s_max
-  }
-  return none
-}
+func fits(c: ?*Cand, budget: i32) -> ?*Cand =>
+  if c != none && c.gain + c.bends <= budget && bend_sum + c.bends <= s_max { c } else { none }
 
 // Copies a candidate's cells to the lists that last for the call, so that it
 // outlives the scope it was tried in. There is one set of them: keeping a
@@ -395,8 +402,8 @@ func commit(c: *Cand) {
   let id = add(c.path, st.items())
   if mirrors.len > 0 {
     for cell in seq[id] {
-      if slope[cell] >= 0 && mirror_used[cell] == 0 {
-        mirror_used[cell] = 1
+      if slope[cell] >= 0 && !mirror_used[cell] {
+        mirror_used[cell] = true
         mirrors_used += 1
       }
     }
@@ -500,38 +507,42 @@ func pick_parent(kind: Kind) -> i32 {
 
 // A start for a head 1 to 3 cells before an unused mirror, and the direction
 // that points it at the mirror. The start is -1 if there is none.
-func aimed() -> (start: i32, di: i32) {
+func aimed() -> (start: i32, di: Dir) {
   let scope = mark()
   defer reset(scope)
   let idle = vec(i32, mirrors.len)
   for c in mirrors.items() {
-    if mirror_used[c] == 0 {
+    if !mirror_used[c] {
       idle.push(c)
     }
   }
   return (-1, 0) when idle.len == 0
   start = -1
   let m = one_of(8, idle.items())
-  di = below(9, 4)
+  di = below(9, 4) as Dir  // unchecked: below(n) < n
   let j = 1 + below(10, 3)
-  let x = m % width - dx_of(di) * j
-  let y = m / width - dy_of(di) * j
+  let x = m % width - dir_x[di] * j
+  let y = m / width - dir_y[di] * j
   return when !inside(x, y)
-  for k in j {
-    let step = k as i32
-    return when grid[(y + dy_of(di) * step) * width + x + dx_of(di) * step] != -1
+  let first = y * width + x
+  let c = first
+  for _ in j {
+    return when grid[c] != -1
+    c = c.next_to(di)
   }
-  start = y * width + x
+  start = first
 }
 
 // One possible next rope, with what it would do to the score. `at` is the cell
 // it must include, or -1 to choose one by `kind`.
 func candidate(kind: Kind, at: i32) -> ?*Cand {
   let start = at
-  let dir = -1
+  let way = AnyWay
   if kind == AtMirror {
-    (start, dir) = aimed()
-    return none when start < 0
+    let (head, d) = aimed()
+    return none when head < 0
+    start = head
+    way = Toward(d)
   }
   let parent = -1
   if start < 0 && kind != Any && kind != Plain {
@@ -549,12 +560,11 @@ func candidate(kind: Kind, at: i32) -> ?*Cand {
     tries += 1
   }
   return none when start < 0
-  if let s = shape(start, if kind == Plain { 1.0 } else { straight }, dir) {
-    let sum = trial(s.path, [], order.items())
-    return none when sum < 0
-    return new(Cand(s.path, s.lane, sum - total0, bends_of(s.path), 0, [], []))
-  }
-  return none
+  let s = shape(start, if kind == Plain { 1.0 } else { straight }, way)
+  return none when s == none
+  let sum = trial(s.path, [], order.items())
+  return none when sum < 0
+  return new(Cand(s.path, s.lane, sum - total0, bends_of(s.path), 0, [], []))
 }
 
 // --- Knots and traps ------------------------------------------------------------------------------
@@ -592,17 +602,13 @@ func knot_spots() -> Spots {
           by -= dy
         }
         if room >= 2 {
-          if o >= 0 {
-            tight.push(Spot(c, d as i32, room, against, 0))
-          } else {
-            chain.push(Spot(c, d as i32, room, against, 0))
-          }
+          (if o >= 0 { tight } else { chain }).push(Spot(c, d, room, against, 0))
         }
         continue
       }
       let gap = gap_ahead(x, y, dx, dy)
       if gap > 0 {
-        gapped.push(Spot(c, d as i32, 0, -1, gap))
+        gapped.push(Spot(c, d, 0, -1, gap))
       }
     }
   }
@@ -689,50 +695,38 @@ func walk(spot: Spot, k: i32) -> ?*Walked {
   let want = max(k + 2, len_lo + below(13, len_hi - len_lo + 1))
   let cells = vec(i32, want as u32)
   let tail = vec(i32, k as u32)
-  let opts = vec(i32, 4)
-  let ties = vec(i32, 4)
+  let opts = vec(Dir, 4)
+  let ties = vec(Dir, 4)
   cells.push(spot.c)
-  let went = back
+  let went: Dir = back
   let got = false
   grid[spot.c] = walked
   while cells.len + tail.len < (want + k) as u32 {
     let body = cells.len < want as u32
     let c = if !body && tail.len > 0 { tail.last() } else { cells.last() }
-    let x = c % width
-    let y = c / width
-    opts.clear()
-    for d in 4 {
-      let nx = x + dir_x[d]
-      let ny = y + dir_y[d]
-      if inside(nx, ny) && grid[ny * width + nx] == -1 && (!body || !tied(ny * width + nx)) {
-        opts.push(d as i32)
-      }
-    }
-    break when opts.len == 0
-    let di = back
+    c.open_ways(opts, body)
+    let free = opts.items()
+    break when free.len == 0
     if body {
       // the first step is straight back, and a knot's first k + 1 are
       if cells.len <= (k + 1) as u32 {
-        break when !opts.items().contains(back)
-      } elif opts.items().contains(went) && chance(14, straight) {
-        di = went
-      } else {
-        di = one_of(15, opts.items())
+        break when !free.contains(back)
+      } elif !free.contains(went) || !chance(14, straight) {
+        went = one_of(15, free)
       }
     } else {
       // the tail of a knot heads for a tied cell if it has not found one yet
       ties.clear()
       if !got {
-        for o in opts.items() {
-          if tied((y + dy_of(o)) * width + x + dx_of(o)) {
-            ties.push(o)
+        for d in free {
+          if tied(c.next_to(d)) {
+            ties.push(d)
           }
         }
       }
-      di = if ties.len > 0 { one_of(16, ties.items()) } else { one_of(17, opts.items()) }
+      went = if ties.len > 0 { one_of(16, ties.items()) } else { one_of(17, free) }
     }
-    went = di
-    let next = (y + dy_of(di)) * width + x + dx_of(di)
+    let next = c.next_to(went)
     grid[next] = walked
     if body {
       cells.push(next)
@@ -769,46 +763,44 @@ func slid(w: *Walked, k: i32) -> []i32 {
 // A knot at a spot where there is something to stop against: shaped in the
 // place it slides to, and starting k cells back.
 func knot(spot: Spot) -> ?*Cand {
-  if let lane = way_out(spot.c % width, spot.c / width, dx_of(spot.di), dy_of(spot.di)) {
-    mark_below(lane.ids, spot.against)
-    return none when tied(spot.c)
-    let k = 1 + below(18, min(pull, spot.room - 1))
-    if let w = walk(spot, k) {
-      let first = w.slid(k)
-      // [k] is one cell, written again at each knot tried: enough for a
-      // trial, which drops the rope before the next one (commit() gives a
-      // kept rope a list of its own)
-      let sum = trial(first, &[k], order.items())
-      return none when sum < 0
-      return new(Cand(first, none, sum - total0, bends_of(first), k, part(w.cells.ptr, 0, k), []))
-    }
-  }
-  return none
+  let lane = way_out(spot.c % width, spot.c / width, dir_x[spot.di], dir_y[spot.di])
+  return none when lane == none
+  mark_below(lane.ids, spot.against)
+  return none when tied(spot.c)
+  let k = 1 + below(18, min(pull, spot.room - 1))
+  let w = walk(spot, k)
+  return none when w == none
+  let first = w.slid(k)
+  // [k] is one cell, written again at each knot tried: enough for a
+  // trial, which drops the rope before the next one (commit() gives a
+  // kept rope a list of its own)
+  let sum = trial(first, &[k], order.items())
+  return none when sum < 0
+  return new(Cand(first, none, sum - total0, bends_of(first), k, part(w.cells.ptr, 0, k), []))
 }
 
 // A trap at a spot with a gap ahead. Sliding it into the gap must leave ropes
 // that can never get out, which is checked by doing it.
 func trap(spot: Spot) -> ?*Cand {
-  if let lane = way_out(spot.c % width, spot.c / width, dx_of(spot.di), dy_of(spot.di)) {
-    let gap = part(lane.cells.ptr, 0, spot.gap)
-    mark_below(lane.ids, -1)
-    return none when tied(spot.c) || !any_tied(gap)
-    if let w = walk(spot, 0) {
-      let path = w.cells.reversed()
-      let sum = trial(path, [], order.items())
-      return none when sum < 0
-      // (This leaves the board with the rope slid into the gap, and then
-      // dropped: every replay sets the board up again first.)
-      let id = add(path, [])
-      set_up()
-      place(id, spot.gap)
-      let dead = relax()
-      drop()
-      return none when dead == 0
-      return new(Cand(path, none, sum - total0, bends_of(path), 0, [], gap))
-    }
-  }
-  return none
+  let lane = way_out(spot.c % width, spot.c / width, dir_x[spot.di], dir_y[spot.di])
+  return none when lane == none
+  let gap = part(lane.cells.ptr, 0, spot.gap)
+  mark_below(lane.ids, -1)
+  return none when tied(spot.c) || !any_tied(gap)
+  let w = walk(spot, 0)
+  return none when w == none
+  let path = w.cells.reversed()
+  let sum = trial(path, [], order.items())
+  return none when sum < 0
+  // (This leaves the board with the rope slid into the gap, and then
+  // dropped: every replay sets the board up again first.)
+  let id = add(path, [])
+  set_up()
+  place(id, spot.gap)
+  let dead = relax()
+  drop()
+  return none when dead == 0
+  return new(Cand(path, none, sum - total0, bends_of(path), 0, [], gap))
 }
 
 // While the level still wants knots or traps, try for one first, spreading them
@@ -824,7 +816,7 @@ func knot_or_trap(room: f64, budget: i32) -> ?*Cand {
   for half in 2 {
     let is_knot = knot_first == (half == 0)
     continue when (is_knot && want_knots <= 0) || (!is_knot && want_traps <= 0)
-    for t in knot_tries {
+    for _ in knot_tries {
       // each try in a scope of its own: a candidate that fits is kept before
       // the scope is freed
       let scope = mark()
@@ -845,7 +837,7 @@ func knot_or_trap(room: f64, budget: i32) -> ?*Cand {
 
 func reaches_idle_mirror(cells: []i32) -> bool {
   for c in cells {
-    return true when slope[c] >= 0 && mirror_used[c] == 0
+    return true when slope[c] >= 0 && !mirror_used[c]
   }
   return false
 }
@@ -863,21 +855,21 @@ func best_rope(budget: i32, desire: f64, need: i32) -> ?*Cand {
     // each try in a scope of its own; the best so far is kept outside it
     let scope = mark()
     defer reset(scope)
-    let kind = if aim && k == 0 { AtMirror } else { kinds[row * 8 + k] }
-    if let c = candidate(kind, -1).fits(budget) {
-      if let lane = c.lane {
-        let lands = need > 0 && c.gain + c.bends >= need &&
-          (covered + c.path.len as i32) to f64 >= min_coverage_slide * area to f64
-        let reaches = aim && reaches_idle_mirror(lane.cells)
-        let long = if desire >= 2.0 { min(lane.free, 4) to f64 * 0.2 } else { 0.0 }
-        let landing = if lands { 100.0 } else { 0.0 }
-        let reaching = if reaches { 1.5 } else { 0.0 }
-        let miss = abs(c.gain to f64 - desire) + rng(22, 0) * 0.6 - long - landing - reaching
-        if miss < best_miss {
-          best = keep(c)
-          best_miss = miss
-        }
-      }
+    let kind = if aim && k == 0 { AtMirror } else { kinds[row][k] }
+    let c = candidate(kind, -1).fits(budget)
+    continue when c == none
+    let lane = c.lane
+    continue when lane == none
+    let lands = need > 0 && c.gain + c.bends >= need &&
+      (covered + c.path.len as i32) to f64 >= min_coverage_slide * area to f64
+    let reaches = aim && reaches_idle_mirror(lane.cells)
+    let long = if desire >= 2.0 { min(lane.free, 4) to f64 * 0.2 } else { 0.0 }
+    let landing = if lands { 100.0 } else { 0.0 }
+    let reaching = if reaches { 1.5 } else { 0.0 }
+    let miss = abs(c.gain to f64 - desire) + rng(22, 0) * 0.6 - long - landing - reaching
+    if miss < best_miss {
+      best = keep(c)
+      best_miss = miss
     }
   }
   return best
@@ -899,7 +891,7 @@ func next_addition(score: i32) -> ?*Cand {
 
 func lay_ropes() {
   let stuck = 0
-  for guard in 2 * area {
+  for _ in 2 * area {
     let score = total0 + bend_sum
     break when score >= s_min && n >= min_ropes && covered to f64 >= cover_goal
     if let best = next_addition(score) {
@@ -928,26 +920,26 @@ func gap_rope(cell: i32, budget: i32) -> ?*Cand {
 func pack_gaps() {
   let empty = vec(i32, area as u32)
   settled = mark()
-  for sweep in 2 {
+  for _ in 2 {
     empty.clear()
     for cell in area {
       if grid[cell] == -1 {
         empty.push(cell as i32)
       }
     }
-    let cells = empty.ptr
-    let i = empty.len as i32 - 1
-    while i > 0 {
-      let j = below(23, i + 1)
-      let swap = cells[i]
-      cells[i] = cells[j]
-      cells[j] = swap
-      i -= 1
+    let unpicked = empty.items_mut()  // shuffled from its end
+    while unpicked.len > 1 {
+      let pick = below(23, unpicked.len as i32)
+      let top = unpicked.len - 1
+      let moved = unpicked[top]
+      unpicked[top] = unpicked.ptr[pick]  // unchecked: below(n) < n
+      unpicked.ptr[pick] = moved
+      unpicked = unpicked[..top]
     }
     for c in empty.items() {
       continue when grid[c] != -1
       let budget = s_max - total0 - bend_sum
-      for t in 3 {
+      for _ in 3 {
         if let rope = gap_rope(c, budget) {
           commit(rope)
           break
@@ -1008,14 +1000,14 @@ func seed_core(core: [][]Pt, core_stops: [][]i32, plan: ?[]i32) -> bool {
 func core_fits(ropes: [][]Pt) -> bool {
   let scope = mark()
   defer reset(scope)
-  let taken = table(i32, area, 0)
+  let taken = zeroed_n(bool, area as u32)
   for rope in ropes {
     return false when rope.len < 2
     for p in rope {
       return false when p.q < 0 || p.r < 0 || p.q >= width || p.r >= height
       let c = p.r * width + p.q
-      return false when taken[c] == 1
-      taken[c] = 1
+      return false when taken[c]
+      taken[c] = true
     }
   }
   return true
@@ -1057,13 +1049,12 @@ func finished() -> Finish {
   // loop), and the slides open at the start that would leave ropes that can
   // never get out.
   set_up()
-  let looped = table(i32, n, 0)
-  find_loops(looped)
+  let looped = find_loops()
   let tied_up = 0
   let fatal = 0
   for rope in n {
     let id = rope as i32
-    if stops[id].len > 0 && looped[id] == 1 {
+    if stops[id].len > 0 && looped[id] {
       tied_up += 1
     }
     let target = slide_to(id)
@@ -1091,7 +1082,7 @@ func start_build(w: i32, h: i32, core_stops: i32) {
   new_board(w, h, w * h + 2 + core_stops)
   grid = table(i32, area, -1)
   rest = table(i32, area, -1)
-  mirror_used = table(i32, area, 0)
+  mirror_used = zeroed_n(bool, area as u32)
   mirrors_used = 0
   order = vec(i32, area as u32)
   total0 = 0
@@ -1120,8 +1111,7 @@ export func weave_run(r: *mut Rng, cfg: WeaveCfg) -> ?*Woven {
   assert w >= 0 && h >= 0 && w * h < 0x1000000
   // The core's stops decide how many taps a replay can make.
   let core_stops = 0
-  for k, st in cfg.initial_stops {
-    break when k >= cfg.initial_ropes.len
+  for st in cfg.initial_stops[..cfg.initial_ropes.len] ?? cfg.initial_stops {
     core_stops += st.len as i32
   }
   let cells = (w * h) as u32
@@ -1220,23 +1210,13 @@ func test_board() {
   start_build(4, 4, 0)
 }
 
-func list3(a: i32, b: i32, c: i32) -> []i32 {
-  let v = vec(i32, 3)
-  v.push(a)
-  v.push(b)
-  v.push(c)
-  return v.items()
-}
-
 test "bends are counted along a path" {
   let scope = mark()
   defer reset(scope)
   test_board()
-  assert bends_of(list3(0, 1, 2)) == 0
-  assert bends_of(list3(0, 1, 5)) == 1
-  let zigzag = vec(i32, 5)
-  zigzag.push_all(&[0, 4, 5, 9, 13])
-  assert bends_of(zigzag.items()) == 2
+  assert bends_of(&[0, 1, 2]) == 0
+  assert bends_of(&[0, 1, 5]) == 1
+  assert bends_of(&[0, 4, 5, 9, 13]) == 2
 }
 
 test "a way out lists its cells, the empty ones and the ropes in it" {
@@ -1245,15 +1225,13 @@ test "a way out lists its cells, the empty ones and the ropes in it" {
   test_board()
   grid[6] = 0       // rope 0 on (2, 1)
   grid[7] = held    // a cell kept empty for a trap: neither free nor a rope
-  if let lane = way_out(0, 1, 1, 0) {
-    assert lane.cells.len == 3
-    assert lane.cells.ptr[0] == 5
-    assert lane.free == 1
-    assert lane.ids.len == 1
-    assert lane.ids.ptr[0] == 0
-  } else {
-    assert false
-  }
+  let lane = way_out(0, 1, 1, 0)
+  assert lane != none
+  assert lane.cells.len == 3
+  assert lane.cells.ptr[0] == 5
+  assert lane.free == 1
+  assert lane.ids.len == 1
+  assert lane.ids.ptr[0] == 0
 }
 
 test "a grown rope stays on the board and leaves the grid as it was" {
@@ -1261,7 +1239,7 @@ test "a grown rope stays on the board and leaves the grid as it was" {
   defer reset(scope)
   test_board()
   seed(7)
-  let cells = grow(5, 1, 0.5)   // from (1, 1), first step +y
+  let cells = grow(5, Toward(1), 0.5)   // from (1, 1), first step +y
   assert cells.len >= 2 && cells.len <= 5
   assert cells.ptr[0] == 5
   assert cells.ptr[1] == 9
@@ -1308,24 +1286,20 @@ test "weave gives the board the JS gives" {
   let r = alloc_one(Rng)
   r.* = Rng(1776415523)
   let cfg = WeaveCfg(4, 4, 4, 8, 2, 0.35, 0.99, 6.24, 9, 9, 3, no_mirrors(), [], [], none)
-  let before = mark()
-  if let wv = weave_run(r, cfg) {
-    assert wv.knots == 0 && wv.traps == 0
-    assert wv.ropes.len == 4
-    let k: u32 = 0
-    for i, rope in wv.ropes {
-      assert rope.len as i32 == (case_lens[i] ?? 0)
-      for p in rope {
-        assert p.r * 4 + p.q == (case_cells[k] ?? -1)
-        k += 1
-      }
+  let wv = weave_run(r, cfg)
+  assert wv != none && wv.knots == 0 && wv.traps == 0
+  assert wv.ropes.len == 4
+  let k: u32 = 0
+  for i, rope in wv.ropes {
+    assert rope.len as i32 == (case_lens[i] ?? 0)
+    for p in rope {
+      assert p.r * 4 + p.q == (case_cells[k] ?? -1)
+      k += 1
     }
-    assert wv.taps.len == 4
-    for j, t in wv.taps {
-      assert t == (case_taps[j] ?? -1)
-    }
-  } else {
-    assert false
+  }
+  assert wv.taps.len == 4
+  for j, t in wv.taps {
+    assert t == (case_taps[j] ?? -1)
   }
   assert draw_count() == 231
 }

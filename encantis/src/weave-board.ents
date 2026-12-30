@@ -16,7 +16,7 @@
 // lib/vec: values and tables on the stack, parts of tables, and the JS's
 // includes() and reverse().
 
-import "./lib/stack" ("mark" "reset" "alloc_one")
+import "./lib/stack" ("mark" "reset" "alloc_one" "zeroed_n")
 
 import "./lib/vec" ("Vec" "vec" "push" "push_within" "items" "clear")
 
@@ -82,7 +82,7 @@ global stamp: i32 = 0
 // --- The board (SqBoard) ----------------------------------------------------
 
 export global n: i32 = 0                // ropes on the board
-export global left: i32 = 0             // of them, those that have not left
+global left: i32 = 0                    // of them, those that have not left
 export global seq: [*]mut []i32     // per rope: its track
 export global len: [*]mut i32       // per rope: its length
 global occ: [*]mut i32              // per cell: the rope on it, or -1
@@ -229,7 +229,7 @@ export func self_blocked(path: []i32) -> bool {
 // Puts one more rope on the board: its path from tail to head, and the offsets
 // it is meant to stop at before it leaves. Returns its id. The track goes on
 // top of the stack; `st` is kept as it is, so it must last as long as the rope.
-export func add(path: []i32, st: []i32) -> i32 {
+export func add(path: []i32, st: []i32) -> (id: i32) {
   assert n < area
   let h = path.ptr[path.len - 1]
   let (dx, dy) = head_dir(path)
@@ -238,11 +238,11 @@ export func add(path: []i32, st: []i32) -> i32 {
   // The builder only adds ropes it has checked with self_blocked.
   let straight = ray(track, h % width, h / width, dx, dy)
   assert straight
-  seq[n] = track.items()
-  len[n] = path.len as i32
-  stops[n] = st
+  id = n
+  seq[id] = track.items()
+  len[id] = path.len as i32
+  stops[id] = st
   n += 1
-  return n - 1
 }
 
 // Takes the last rope added off again. (Its track is freed with its scope.)
@@ -452,18 +452,17 @@ export func trial(path: []i32, st: []i32, order: []i32) -> i32 {
   defer reset(scope)
   let id = add(path, st)
   let ok = replay_first(id, order)
-  let sum = cost_sum
   drop()
-  return -1 when !ok
-  return sum
+  return if ok { cost_sum } else { -1 }
 }
 
 // --- Loops ---------------------------------------------------------------------------
 
-// Sets looped[i] to 1 for every rope that waits on itself round a circle of
-// others, on the board as it stands: the strongly connected groups, of more
-// than one rope, of the "stands in my way out" links (Tarjan, iterative).
-export func find_loops(looped: [*]mut i32) {
+// Whether each rope waits on itself round a circle of others, on the board as it
+// stands: the strongly connected groups, of more than one rope, of the "stands in
+// my way out" links (Tarjan, iterative). In the caller's scope.
+export func find_loops() -> (looped: [*]mut bool) {
+  looped = zeroed_n(bool, n as u32)
   let scope = mark()
   defer reset(scope)
   // blk[i]: every rope standing in rope i's way out, in track order
@@ -481,7 +480,7 @@ export func find_loops(looped: [*]mut i32) {
   }
   let index = table(i32, n, -1)
   let low = table(i32, n, 0)
-  let on = table(i32, n, 0)
+  let on = zeroed_n(bool, n as u32)
   let stack = table(i32, n, 0)   // ropes whose group is not closed yet
   let held = 0
   let work = table(i32, n, 0)    // the path from the root, and how far each rope's links are done
@@ -495,7 +494,7 @@ export func find_loops(looped: [*]mut i32) {
     next += 1
     stack[held] = root
     held += 1
-    on[root] = 1
+    on[root] = true
     work[0] = root
     pos[0] = 0
     let depth = 1
@@ -510,11 +509,11 @@ export func find_loops(looped: [*]mut i32) {
           next += 1
           stack[held] = x
           held += 1
-          on[x] = 1
+          on[x] = true
           work[depth] = x
           pos[depth] = 0
           depth += 1
-        } elif on[x] == 1 && index[x] < low[v] {
+        } elif on[x] && index[x] < low[v] {
           low[v] = index[x]
         }
       } else {
@@ -528,12 +527,12 @@ export func find_loops(looped: [*]mut i32) {
           let top = held
           loop {
             held -= 1
-            on[stack[held]] = 0
+            on[stack[held]] = false
             break when stack[held] == v
           }
           if top - held > 1 {
             for member in part(stack, held, top) {
-              looped[member] = 1
+              looped[member] = true
             }
           }
         }
@@ -571,13 +570,6 @@ test "tables, parts, and lists read back" {
 
 // The tests below play on a 4 x 2 board, cells 0..3 over 4..7.
 
-func list2(a: i32, b: i32) -> []i32 {
-  let v = vec(i32, 2)
-  v.push(a)
-  v.push(b)
-  return v.items()
-}
-
 test "a ray runs to the edge and turns at mirrors" {
   let scope = mark()
   defer reset(scope)
@@ -606,28 +598,21 @@ test "a rope pointing at its own body is blocked" {
   let scope = mark()
   defer reset(scope)
   new_board(4, 2, 8)
-  let free = vec(i32, 4)
-  free.push(0)
-  free.push(1)
-  free.push(5)
-  free.push(4)
-  assert !self_blocked(free.items())    // head at (0, 1) leaving to the left
-  let bad = vec(i32, 6)
-  bad.push_all(&[2, 6, 5, 4, 0, 1])
-  assert self_blocked(bad.items())      // head at (1, 0) moving +x, its tail on (2, 0)
+  assert !self_blocked(&[0, 1, 5, 4])      // head at (0, 1) leaving to the left
+  assert self_blocked(&[2, 6, 5, 4, 0, 1])  // head at (1, 0) moving +x, its tail on (2, 0)
 }
 
 test "replay gives block costs, and a trial leaves the board as it was" {
   let scope = mark()
   defer reset(scope)
   new_board(4, 2, 8)
-  let a = add(list2(0, 1), [])   // heads +x along the top row
-  let b = add(list2(7, 3), [])   // stands on (3, 0), heading up and out
+  let a = add(&[0, 1], [])   // heads +x along the top row
+  let b = add(&[7, 3], [])   // stands on (3, 0), heading up and out
   assert a == 0
   assert b == 1
   assert seq[a].len == 4
   assert seq[b].len == 2
-  assert replay(list2(a, b), -1)
+  assert replay(&[a, b], -1)
   assert taps.len == 2
   assert taps.ptr[0] == b
   assert taps.ptr[1] == a
@@ -637,29 +622,26 @@ test "replay gives block costs, and a trial leaves the board as it was" {
   assert dep[b] == -1
   assert cost_sum == 1
   // one more rope behind b's tail has to wait for b as well
-  assert trial(list2(5, 6), [], list2(b, a)) == 2
+  assert trial(&[5, 6], [], &[b, a]) == 2
   assert n == 2
   set_up()
   assert relax() == 0
-  assert plays_out(list2(b, a))
-  assert !plays_out(list2(a, b))
+  assert plays_out(&[b, a])
+  assert !plays_out(&[a, b])
 }
 
 test "two ropes facing each other can never leave, and are a loop" {
   let scope = mark()
   defer reset(scope)
   new_board(4, 2, 8)
-  let a = add(list2(0, 1), [])
-  let d = add(list2(3, 2), [])
-  let e = add(list2(4, 5), [])   // alone on the bottom row
-  assert !replay(list2(a, d), -1)
+  let a = add(&[0, 1], [])
+  let d = add(&[3, 2], [])
+  let e = add(&[4, 5], [])   // alone on the bottom row
+  assert !replay(&[a, d], -1)
   set_up()
   assert relax() == 2
-  let looped = table(i32, 3, 0)
-  find_loops(looped)
-  assert looped[a] == 1
-  assert looped[d] == 1
-  assert looped[e] == 0
+  let looped = find_loops()
+  assert looped[a] && looped[d] && !looped[e]
 }
 
 test "a rope meant to stop slides to its stop, then leaves" {
@@ -667,9 +649,9 @@ test "a rope meant to stop slides to its stop, then leaves" {
   defer reset(scope)
   new_board(4, 2, 8)
   // a slides one cell up to b, which then leaves, and then a can
-  let a = add(list2(0, 1), part(list2(1, 0).ptr, 0, 1))
-  let b = add(list2(7, 3), [])
-  assert replay(list2(a, b), -1)
+  let a = add(&[0, 1], &[1])
+  let b = add(&[7, 3], [])
+  assert replay(&[a, b], -1)
   assert taps.len == 3
   assert taps.ptr[0] == a
   assert taps.ptr[1] == b
