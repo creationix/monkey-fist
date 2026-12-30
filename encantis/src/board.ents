@@ -1,9 +1,5 @@
-// The types every module shares (boards, specs, levels), and the square mirror
-// tables and has_dup that every grid uses.
-//
-// The canonical type block below is copied, unchanged, into every module that
-// uses these types: a type is structural and is not imported (reference 7.1),
-// and its field order is its identity. Copy it; never retype it.
+// The types every module shares (boards, specs, levels), the size of the largest board, and
+// the square mirror tables and has_dup that every grid uses.
 //
 // A path is a []Pt. A position is a []?[]Pt: per rope its
 // path, or none once the rope has left.
@@ -15,10 +11,10 @@ export type Pt = (q: i32, r: i32)
 export type Mirror = (cell: Pt, kind: i32)       // kind: the axis on Hex; 1 for '\', 0 for '/' on square
 export type Board = (hex: bool, w: i32, h: i32, ropes: [][]Pt, mirrors: []Mirror, springs: []Pt, plan: []i32)
 export type Spec = (hex: bool, w: i32, h: i32, difficulty: f64, mirrors: bool, springs: bool, seed: []u8,
-             require_slide: bool, min_mirrors: i32, min_springs: i32, colossal: bool)
+                    require_slide: bool, min_mirrors: i32, min_springs: i32, colossal: bool)
 export type Level = (board: Board, par: i32, exact: bool, coverage: f64, wins: f64, challenge: f64,
-              slides: i32, bounces: i32, repeated: i32, automatic: i32,
-              used_mirrors: i32, used_springs: i32, manual_mirrors: i32, manual_springs: i32)
+                     slides: i32, bounces: i32, repeated: i32, automatic: i32,
+                     used_mirrors: i32, used_springs: i32, manual_mirrors: i32, manual_springs: i32)
 export enum Event { Exit, Bounce, Slide, Refused }
 export enum Answer { Unknown, No, Yes }
 export type Solved = (solved: Answer, moves: []i32, nodes: i32)
@@ -27,11 +23,10 @@ export type Replayed = (solved: bool, taps: i32, events: []Event, paths: []?[]Pt
 export enum Taps { Fails, Clears(i32) }
 export type Tap = (i: i32, target: i32)
 
-// The largest board a set code allows (parse_code: colossal maps are up to 48x48).
-// Tables by cell are sized for max_area.
-def max_w = 48
-def max_h = 48
-def max_area = max_w * max_h
+// The largest board: a colossal map of max_side by max_side. Static tables by cell are sized
+// for max_area.
+export def max_side = 48
+export def max_area = max_side * max_side
 
 // Fixed two-sided mirrors of a square board by cell (y * W + x): -1 none, 0 '/',
 // 1 '\'. keys keeps the cells in the order they were set, as a JS Map does.
@@ -39,7 +34,7 @@ export type SqMirrors = (slope: []mut i32, keys: *mut Vec(i32))
 
 // --- Paths and positions ---
 
-// Every rope still there: a position for ropes.
+// Every rope still there: ropes as a position.
 export func some_paths(ropes: [][]Pt) -> []?[]Pt {
   let paths = alloc_n(?[]Pt, ropes.len)[..ropes.len]
   paths[..] = ropes
@@ -77,25 +72,23 @@ export func head_dir(path: []Pt) -> (dx: i32, dy: i32) {
 export func turn(s: i32, dx: i32, dy: i32) -> (i32, i32) => if s == 0 { (-dy, -dx) } else { (dy, dx) }
 
 // No mirrors on any cell.
-export func no_mirrors() -> *mut SqMirrors {
-  let m = alloc_one(SqMirrors)
+export func no_mirrors() -> (m: *mut SqMirrors) {
+  m = alloc_one(SqMirrors)
   m.* = SqMirrors([], vec(i32, 1))
-  return m
 }
 
-// The mirrors of square board b. Its keys have room for every
-// cell, so set_at never grows them.
-export func sq_mirrors(b: *Board) -> *mut SqMirrors {
+// The mirrors of square board b. Its keys have room for every cell, so set_at never grows
+// them.
+export func sq_mirrors(b: *Board) -> (m: *mut SqMirrors) {
   assert b.w * b.h >= 0  // cells * 4 would wrap
   let cells = (b.w * b.h) as u32
-  let m = alloc_one(SqMirrors)
+  m = alloc_one(SqMirrors)
   let slope = alloc_n(i32, cells)[..cells]
   slope[..] = -1
   m.* = SqMirrors(slope, vec(i32, cells))  // reserve: a key per cell
   for x in b.mirrors {
     m.set_at(x.cell.r * b.w + x.cell.q, x.kind)
   }
-  return m
 }
 
 // Puts mirror s on cell c, a cell of the board.
@@ -136,18 +129,10 @@ export func has_dup(cells: []i32) -> bool {
 // --- Tests ---
 
 test "a position, and its ropes gone" {
-  let ropes = alloc_n([]Pt, 2)
-  let a = alloc_n(Pt, 2)
-  a[0] = Pt(1, 2)
-  a[1] = Pt(3, 4)
-  ropes[0] = a[0..2]
-  ropes[1] = a[1..2]
-  let paths = some_paths(ropes[0..2])
+  data a: *[2]Pt = [(1, 2), (3, 4)]
+  let paths = some_paths(&[a, a[1..]])
   assert !all_gone(paths)
-  let p = alloc_n(?[]Pt, 2)
-  p[0] = none
-  p[1] = none
-  assert all_gone(p[0..2])
+  assert all_gone(&[none, none])
   if let q = paths[0] {
     assert last(q).r == 4
   } else {
@@ -163,28 +148,21 @@ test "turn" {
 }
 
 test "mirrors keep the order they were set in" {
-  let mirrors = alloc_n(Mirror, 2)
-  mirrors[0] = Mirror(Pt(2, 1), 1)
-  mirrors[1] = Mirror(Pt(0, 0), 0)
-  let b = alloc_one(Board)
-  b.* = Board(false, 4, 3, [], mirrors[0..2], [], [])
-  let m = sq_mirrors(b)
+  data two: *[2]Mirror = [((2, 1), 1), ((0, 0), 0)]
+  let m = sq_mirrors(&Board(false, 4, 3, [], two, [], []))
   assert m.size() == 2
   assert m.at(6) == 1 && m.at(0) == 0 && m.at(1) == -1
   assert m.at(-1) == -1 && m.at(12) == -1
   m.set_at(6, 0)
   assert m.size() == 2
   m.set_at(11, 1)
-  assert m.keys.ptr[2] == 11
+  assert m.size() == 3 && m.keys.ptr[2] == 11
   assert no_mirrors().at(3) == -1
 }
 
 test "has_dup" {
-  let c = alloc_n(i32, 4)
-  c[0] = 5
-  c[1] = 7
-  c[2] = 5
-  assert !has_dup(c[0..2])
-  assert has_dup(c[0..3])
-  assert !has_dup(c[1..3])
+  data c = [5:i32, 7, 5]
+  assert !has_dup(c[..2])
+  assert has_dup(c)
+  assert !has_dup(c[1..])
 }

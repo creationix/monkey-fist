@@ -1,4 +1,4 @@
-// Adapted from lib/vec.ents of Encantis (github.com/creationix/encantis) at 0.9.2. Unchanged but for
+// Adapted from lib/vec.ents of Encantis (github.com/creationix/encantis) at 0.9.6. Unchanged but for
 // its storage, an alloc_n of this core's ./stack (a [*]mut T), and the asserts that a capacity's
 // bytes fit a u32, left out: twice what a 16 MiB stack holds never wraps, and the searches check
 // what they reserve themselves (keys.ents).

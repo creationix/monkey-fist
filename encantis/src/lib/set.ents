@@ -1,4 +1,4 @@
-// Copied from lib/set.ents of Encantis (github.com/creationix/encantis) at 0.9.2. Unchanged but for
+// Copied from lib/set.ents of Encantis (github.com/creationix/encantis) at 0.9.6. Unchanged but for
 // its table, a zeroed_n of this core's ./stack, and the asserts on its size, left out: the core
 // makes its sets of 16 and 1024 slots, and doubling one past the 16 MiB stack traps there.
 //

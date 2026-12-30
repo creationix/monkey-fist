@@ -1,4 +1,4 @@
-// Copied from lib/sort.ents of Encantis (github.com/creationix/encantis) at 0.9.2. Unchanged but for
+// Copied from lib/sort.ents of Encantis (github.com/creationix/encantis) at 0.9.6. Unchanged but for
 // its scratch, an alloc_n of this core's ./stack.
 //
 // Sorting in place, with the order given at compile time.
