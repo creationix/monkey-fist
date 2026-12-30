@@ -410,18 +410,6 @@ export func casual_measure(b: Board, seed: []u8, games: i32) -> f64 {
   return geo(b).casual_rate(rng(hash_text(seed)), games)
 }
 
-// --- The timing hooks of src/api ---
-
-// The casual win rate over `games` games seeded by "bench".
-export func bench_casual(b: Board, games: i32) -> f64 => casual_measure(b, "bench", games)
-
-// The par of the board's plan.
-export func bench_par(b: Board) -> i32 {
-  let scope = mark()
-  defer reset(scope)
-  return geo(b).score(false).par
-}
-
 // --- Tests ---
 
 data rope_a: *[2]Pt = [(0, 0), (1, 0)]

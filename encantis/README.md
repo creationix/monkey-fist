@@ -14,7 +14,7 @@ route comes from here, on every platform:
   it into each app, and `flutter/lib/core/generator.dart` calls it through dart:ffi
   (`generateCode`, and `Rules` for play).
 
-- `src/`: the generator. `core.ents` lists the exports; `journey.ents` is written
+- `src/`: the core. `core.ents` has the exports; `journey.ents` is written
   from `web/grid-journey.js` by `scripts/journey.cjs`.
 - `web/generator.js`: the glue, behind `MFGame.generate`'s interface, and `rules`, the rules of
   play with `MFGame`'s call shapes, which `web/app.js` and its worker use, and Node uses

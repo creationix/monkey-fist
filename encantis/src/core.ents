@@ -18,96 +18,257 @@
 //   bench_casual(games), bench_par(), bench_solve(budget)    on the current level
 //   stack_peak()            the most bytes of stack the last call used (not in the contract)
 //
-// Every export that uses the stack clears it first (gen.ents), so a trap in one call never leaves
-// the next one without room. Square levels are the ones the JS generator made (README.md); Hex
+// Every export that uses the stack clears it first, so a trap in one call never leaves the next
+// one without room.
+//
+// The current level (which measure and bench_* read) is kept as its own level words, put_level's,
+// copied into a static buffer once a level is made: a later guide or features call, which writes
+// the output words, leaves it as it is, and so does a generate that makes nothing (only a level
+// made replaces it). Its board is read back as views of those words (read_level).
+//
+// Square levels are the ones the JS generator made (README.md); Hex
 // levels are other ones with the same qualities, since hex_build draws less (hexbuild.ents).
 
-import "./lib/stack" ("peak")
-import "./codes" (
-  "target_challenge" func codes_target_challenge(d: f64) -> f64
-  "win_ceiling" func codes_win_ceiling(d: f64) -> f64
+import "./lib/stack" ("clear" "release" "peak" "alloc_one")
+import "./board" (
+  "Pt" "Board" "Spec" "Level" "Exit" "Bounce" "Slide" "No" "Yes" "Solved" "some_paths" "max_area"
 )
+import "./codes" ("level_spec" "target_challenge" "win_ceiling")
 import "./abi" (
-  "in_reset" func abi_in_reset()
-  "in_push" func abi_in_push(c: i32)
-  "out_len" func abi_out_len() -> i32
-  "out_get" func abi_out_get(i: i32) -> i32
-  "outf_get" func abi_outf_get(i: i32) -> f64
+  "room" "clear_input" "push_input" "input" "input_bytes" "output" "word" "double" "out_clear" "put"
+  "read_position" "read_level" "put_level"
 )
-import "./gen" (
-  "generate" func gen_generate(index: i32) -> i32
-  "generate_spec" func gen_generate_spec(hex: i32, w: i32, h: i32, difficulty: f64, mirrors: i32, springs: i32,
-                                         require_slide: i32, min_mirrors: i32, min_springs: i32, colossal: i32) -> i32
-  "measure" func gen_measure(games: i32) -> f64
-  "tap" func gen_tap(i: i32) -> i32
-  "all_free" func gen_all_free() -> i32
-  "replay" func gen_replay() -> i32
-  "frozen" func gen_frozen()
-  "guide" func gen_guide()
-  "wander" func gen_wander(seed: i32, steps: i32)
-  "knotted" func gen_knotted() -> i32
-  "features" func gen_features(budget: i32)
-  "bench_casual" func gen_bench_casual(games: i32) -> f64
-  "bench_par" func gen_bench_par() -> i32
-  "bench_solve" func gen_bench_solve(budget: i32) -> i32
-)
+import "./gridgen" ("grid_generate")
+import "./mech" ("geo" "solve" "tap" "all_free" "replay" "frozen")
+import "./assist" ("guide" "wander" "knotted" "reachable_features")
+import "./play" ("casual_measure" "score")
 
 export memory
 
+// --- The buffers ---
+
 export func in_reset() {
-  abi_in_reset()
+  clear_input()
 }
 
 export func in_push(c: i32) {
-  abi_in_push(c)
+  push_input(c)
 }
 
-export func out_len() -> i32 => abi_out_len()
+export func out_len() -> i32 => output().len as i32
 
-export func out_get(i: i32) -> i32 => abi_out_get(i)
+export func out_get(i: i32) -> i32 => word(i)
 
-export func outf_get(i: i32) -> f64 => abi_outf_get(i)
+export func outf_get(i: i32) -> f64 => double(i)
 
-export func generate(index: i32) -> i32 => gen_generate(index)
+// --- The generator ---
 
+// The current level's words and how many (0: none yet), and its doubles.
+data current = mut [0:i32; room]
+global current_n: u32#(room + 1) = 0
+global current_wins: f64 = 0.0
+global current_challenge: f64 = 0.0
+global current_coverage: f64 = 0.0
+
+// The current level, as views of its words, with its doubles; none before the first level.
+func current_level() -> ?*Level {
+  return none when current_n == 0
+  let l = alloc_one(Level)
+  l.* = read_level(current[..current_n])
+  l.wins = current_wins
+  l.challenge = current_challenge
+  l.coverage = current_coverage
+  return l
+}
+
+// Puts level l (if any) in the output words, and makes it the current level. 1, or 0 for none.
+func made(l: ?*Level) -> i32 {
+  return 0 when l == none
+  put_level(l)
+  let words = output()
+  let n = words.len
+  assert n <= room
+  current[..n] = words
+  current_n = n
+  current_wins = l.wins
+  current_challenge = l.challenge
+  current_coverage = l.coverage
+  return 1
+}
+
+// Level `index` of the set whose code is in the input; 0 if the code is invalid or no board fits.
+export func generate(index: i32) -> i32 {
+  clear()
+  defer release()
+  return if let s = level_spec(input(), index) { made(grid_generate(s)) } else { 0 }
+}
+
+// The level of a specification whose seed is in the input (the Journey builder's candidates); 0
+// if no board fits, or for a board of no cells or more than a 48x48 one has.
 export func generate_spec(hex: i32, w: i32, h: i32, difficulty: f64, mirrors: i32, springs: i32,
-                          require_slide: i32, min_mirrors: i32, min_springs: i32, colossal: i32) -> i32 =>
-  gen_generate_spec(hex, w, h, difficulty, mirrors, springs, require_slide, min_mirrors, min_springs, colossal)
-
-export func measure(games: i32) -> f64 => gen_measure(games)
-
-export func target_challenge(d: f64) -> f64 => codes_target_challenge(d)
-
-export func win_ceiling(d: f64) -> f64 => codes_win_ceiling(d)
-
-export func tap(i: i32) -> i32 => gen_tap(i)
-
-export func all_free() -> i32 => gen_all_free()
-
-export func replay() -> i32 => gen_replay()
-
-export func frozen() {
-  gen_frozen()
+                          require_slide: i32, min_mirrors: i32, min_springs: i32, colossal: i32) -> i32 {
+  clear()
+  defer release()
+  return 0 when w < 1 || h < 1 || w > max_area || h > max_area || w * h > max_area
+  let s = alloc_one(Spec)
+  s.* = Spec(hex == 1, w, h, difficulty, mirrors == 1, springs == 1, input_bytes(), require_slide == 1,
+             min_mirrors, min_springs, colossal == 1)
+  return made(grid_generate(s))
 }
 
-export func guide() {
-  gen_guide()
+// How often a casual player wins the current level, over `games` games seeded by the text in the
+// input; -1 before the first level.
+export func measure(games: i32) -> f64 {
+  clear()
+  defer release()
+  return if let l = current_level() { casual_measure(l.board, input_bytes(), games) } else { -1.0 }
 }
 
-export func wander(seed: i32, steps: i32) {
-  gen_wander(seed, steps)
+export "target_challenge" func challenge_at(d: f64) -> f64 => target_challenge(d)
+
+export "win_ceiling" func ceiling_at(d: f64) -> f64 => win_ceiling(d)
+
+// --- The rules of play, for the game: each reads a position from the input (read_position) ---
+
+// How far a hint and an auto-solve search for a route (positions looked at). The same for both, and
+// the core's, so a hint never says there is no route where an auto-solve would find one.
+def route_budget = 5000:i32
+
+// Each of words to the output.
+func put_all(words: []i32) {
+  for w in words {
+    put(w)
+  }
 }
 
-export func knotted() -> i32 => gen_knotted()
+// A plan to the output: solved (1; 0 for a knot; -1 when the budget ran out first), the nodes
+// searched, then the moves.
+func put_plan(s: Solved) {
+  out_clear()
+  put(if s.solved == Yes { 1 } elif s.solved == No { 0 } else { -1 })
+  put(s.nodes)
+  put_all(s.moves)
+}
 
+// A plan from the position in the input, for a hint or an auto-solve:
+// solved (1; 0 for a knot, no route at all; -1 when route_budget ran out first), the nodes
+// searched, then the moves.
+export "guide" func guide_input() {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  put_plan(geo(board).guide(paths, route_budget, prefer))
+}
+
+// A random route from the position in the input, for an auto-solve that shows a way out without
+// giving away the best one: the same output as guide. The seed picks the route; the preferred
+// order is the route the game knows, which makes the checks on the way cheap.
+export "wander" func wander_input(seed: i32, steps: i32) {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  put_plan(geo(board).wander(paths, route_budget, prefer, seed as u32, steps))
+}
+
+// The cells of a path to the output: a count, then q and r of each.
+func put_cells(p: []Pt) {
+  put(p.len as i32)
+  for c in p {
+    put(c.q)
+    put(c.r)
+  }
+}
+
+// A tap of rope i, as the game makes it: 0 the rope leaves, 1 it bounces
+// off a spring, 2 it slides; -1 where the tap isn't allowed (nothing is output then). The
+// output: the distance its head went, the route it took (the old path, then each cell the head
+// entered, as put_cells), and the rope's path after (a count of 0 once it has left).
+export "tap" func tap_input(i: i32) -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:) = read_position()
+  out_clear()
+  let m = geo(board).tap(paths, i)
+  return -1 when m == none
+  put(m.distance)
+  put_cells(m.route)
+  put_cells(m.paths[i as u32] ?? &[])
+  return if m.event == Exit { 0 } elif m.event == Bounce { 1 } else { 2 }
+}
+
+// Whether every rope left can leave with one tap (1) or not (0): the rest of the game plays itself.
+export "all_free" func all_free_input() -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:) = read_position()
+  return geo(board).all_free(paths) as i32
+}
+
+// Replays the input's moves (its preferred order) from its paths, as the game does: 1 if they
+// clear the board, else 0. The output: the player's taps they take.
+export "replay" func replay_input() -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:, prefer:) = read_position()
+  let r = geo(board).replay(prefer, paths)
+  out_clear()
+  put(r.taps)
+  return r.solved as i32
+}
+
+// The ropes that can never move again, whatever else moves, to the output.
+export "frozen" func frozen_input() {
+  clear()
+  defer release()
+  let (board:, paths:) = read_position()
+  out_clear()
+  put_all(geo(board).frozen(paths))
+}
+
+// Whether the position in the input is a knot (1: ropes are left and none can move) or not (0).
+// A game asks after every move, the player's and its own.
+export "knotted" func knotted_input() -> i32 {
+  clear()
+  defer release()
+  let (board:, paths:) = read_position()
+  return geo(board).knotted(paths) as i32
+}
+
+// The mirrors and springs still within reach from the position in the input, as indices (mirrors
+// first, then springs).
 export func features(budget: i32) {
-  gen_features(budget)
+  clear()
+  defer release()
+  let (board:, paths:) = read_position()
+  out_clear()
+  put_all(geo(board).reachable_features(paths, budget))
 }
 
-export func bench_casual(games: i32) -> f64 => gen_bench_casual(games)
+// --- Timing hooks, on the current level (-1 before the first) ---
 
-export func bench_par() -> i32 => gen_bench_par()
+// Casual playouts seeded by "bench".
+export func bench_casual(games: i32) -> f64 {
+  clear()
+  defer release()
+  return if let l = current_level() { casual_measure(l.board, "bench", games) } else { -1.0 }
+}
 
-export func bench_solve(budget: i32) -> i32 => gen_bench_solve(budget)
+// The par search. Par.
+export func bench_par() -> i32 {
+  clear()
+  defer release()
+  return if let l = current_level() { geo(l.board).score(false).par } else { -1 }
+}
+
+// The solver from the start position. The nodes searched.
+export func bench_solve(budget: i32) -> i32 {
+  clear()
+  defer release()
+  let l = current_level()
+  return -1 when l == none
+  let b = l.board
+  return geo(b).solve(some_paths(b.ropes), budget, []).nodes
+}
 
 export func stack_peak() -> i32 => peak() as i32
+

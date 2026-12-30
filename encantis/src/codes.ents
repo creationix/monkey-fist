@@ -2,35 +2,33 @@
 // key; and target_challenge and win_ceiling of grid-generator.js.
 //
 // Text is bytes. A code arrives as UTF-16 code units (i32s) and is narrowed to
-// bytes only after it is trimmed and upper-cased. The code, the seed of a custom
+// bytes as it is upper-cased. The code, the seed of a custom
 // level and the layout key's JSON are each written once, by a writer that is
 // generic over its sink (a comptime function, as in random.ents): hashed as it is
 // written, or collected where the text itself is wanted.
 
 import "./lib/stack" ("alloc_one" "alloc_n")
 import "./lib/vec" ("vec" "items")
-import "./lib/text" ("eq")
+import "./lib/text" ("eq" "split_once")
 import "./random" ("fnv" "hash_byte" "text" "dec" "base36" "collect" "contains")
 import "./fmath" ("pow")
 import "./journey" ("journey")
-import "./board" ("Pt" "Board" "Spec")
+import "./board" ("Pt" "Board" "Spec" "max_side")
 
+// What a code names: the Journey, a custom set (a U3 code), or nothing.
+enum Named { Invalid, Journey, Custom(*SetOpts) }
 
-// A set: the Journey, or a custom set of a U3 code. grid is 'S', 'H' or 'M'.
-export type SetOpts = (journey: bool, grid: u8, min: i32, max: i32, w: i32, h: i32, count: i32,
+// A custom set. grid is 'S', 'H' or 'M' (mixed: square and Hex in turn).
+type SetOpts = (grid: u8, min: i32, max: i32, w: i32, h: i32, count: i32,
                 mirrors: bool, springs: bool, colossal: bool, seed: []u8)
 
 data journey_code = "J3-MONKEYFIST"
 data flag_sets: *[8][]u8 = ["N", "M", "S", "MS", "C", "MC", "SC", "MSC"]
 
-// The options of the Journey.
-export func journey_opts() -> SetOpts => SetOpts(true, 'M', 1, 100, 10, 14, 120, true, true, false, "MONKEYFIST")
-
 // --- Codes ---
 
-// The code of a set (set_code): J3-MONKEYFIST, or U3-grid-min-max-W-H-count-flags-seed.
-export func code(comptime S: type, s: S, o: *SetOpts, comptime put: (S, u8) -> S) -> S {
-  return s.text(journey_code, put) when o.journey
+// The code of a custom set (setCode): U3-grid-min-max-W-H-count-flags-seed.
+func code(comptime S: type, s: S, o: *SetOpts, comptime put: (S, u8) -> S) -> S {
   s = s.text("U3-", put).put(o.grid)
   s = s.put('-').dec(o.min, put).put('-').dec(o.max, put).put('-').dec(o.w, put).put('-').dec(o.h, put)
   s = s.put('-').dec(o.count, put).put('-')
@@ -60,77 +58,61 @@ func digits(t: []u8, lo: u32, hi: u32) -> i32 {
   return v
 }
 
-// The part of t from k to the next '-' (or the end), and where the part after it
-// starts: past the end where there is no '-'.
-func part(t: []u8, k: u32) -> (s: []u8, next: u32) {
-  let j = k
-  while j < t.len && t[j] != '-' {
-    j += 1
-  }
-  s = t[k..j] ?? ""
-  next = j + 1
-}
-
-// parseCode: a Journey or U3 custom set code, or none. The code is UTF-16 code
+// parseCode: what a code names. The code is UTF-16 code
 // units. It is trimmed of tabs, line ends and spaces only, and upper-cased in ASCII
 // only, so that a code unit past ASCII is never part of a valid code (the JS trims
 // every JS space and upper-cases U+0131 to I and U+017F to S, and so takes a few
-// codes more). The opts and their seed are on the stack.
-export func parse_code(units: []i32) -> ?*SetOpts {
+// codes more). A custom set and its seed are on the stack.
+func parse_code(units: []i32) -> Named {
   while units.len > 0 && is_space(units[0]) {
     units = units[1..]
   }
   while units.len > 0 && is_space(units[units.len - 1]) {
     units = units[..units.len - 1]
   }
-  let n = units.len
-  let t = alloc_n(u8, n)[..n]
+  let t = alloc_n(u8, units.len)[..units.len]
   for i, u in units {
-    return none when u < 0 || u > 127
+    return Invalid when u < 0 || u > 127
     t[i] = if u >= 'a' && u <= 'z' { (u - 32) as u8 } else { u as u8 }
   }
-  let o = alloc_one(SetOpts)
-  if eq(t, journey_code) {
-    o.* = journey_opts()
-    return o
+  return Journey when eq(t, journey_code)
+  // U3-grid-min-max-W-H-count-flags-seed. A part that is missing is empty, and refused as that.
+  let rest: []u8 = t
+  func next() -> (part: []u8) {
+    (part, rest) = rest.split_once('-')
   }
-  // U3-grid-min-max-W-H-count-flags-seed: nine parts
-  let (s: u3, next: k1) = part(t, 0)
-  let (s: grid, next: k2) = part(t, k1)
-  let (s: pmin, next: k3) = part(t, k2)
-  let (s: pmax, next: k4) = part(t, k3)
-  let (s: pw, next: k5) = part(t, k4)
-  let (s: ph, next: k6) = part(t, k5)
-  let (s: pcount, next: k7) = part(t, k6)
-  let (s: flags, next: k8) = part(t, k7)
-  let (s: seed, next: end) = part(t, k8)
-  return none when end != n + 1 || k8 > n || !eq(u3, "U3") || grid.len != 1
+  return Invalid when !eq(next(), "U3")
+  let grid = next()
+  return Invalid when grid.len != 1
   let g = grid[0]
-  return none when g != 'S' && g != 'H' && g != 'M'
-  let min = digits(pmin, 1, 3)
-  let max = digits(pmax, 1, 3)
-  let w = digits(pw, 1, 2)
-  let h = digits(ph, 1, 2)
-  let count = digits(pcount, 1, 3)
-  return none when min < 0 || max < 0 || w < 0 || h < 0 || count < 0
+  return Invalid when g != 'S' && g != 'H' && g != 'M'
+  let min = next().digits(1, 3)
+  let max = next().digits(1, 3)
+  let w = next().digits(1, 2)
+  let h = next().digits(1, 2)
+  let count = next().digits(1, 3)
+  let flags = next()
   do known {
     for f in flag_sets {
       break known when eq(flags, f)
     }
-    return none
+    return Invalid
   }
-  return none when seed.len < 1 || seed.len > 12
+  let seed = rest
+  return Invalid when seed.len < 1 || seed.len > 12
   for c in seed {
-    return none when !((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z'))
+    return Invalid when !((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z'))
   }
   let mirrors = flags.contains('M')
   let springs = flags.contains('S')
   let colossal = flags.contains('C')
   let small = if mirrors || springs { 8 } else { 4 }
-  let large = if colossal { 48 } else { 24 }
-  return none when min < 1 || max > 100 || min > max || w < small || w > large || h < small || h > large || count < 1 || count > 200
-  o.* = SetOpts(false, g, min, max, w, h, count, mirrors, springs, colossal, seed)
-  return o
+  let large = if colossal { max_side } else { 24 }
+  // the -1 of what is no number is out of each of these
+  return Invalid when min < 1 || max > 100 || min > max || w < small || w > large || h < small || h > large || count < 1 || count > 200
+  let o = alloc_one(SetOpts)
+  o.* = SetOpts(g, min, max, w, h, count, mirrors, springs, colossal, seed)
+  return Custom(o)
 }
 
 // The characters a code is trimmed of.
@@ -138,18 +120,27 @@ func is_space(c: i32) -> bool => c == ' ' || c == '\t' || c == '\n' || c == '\r'
 
 // --- Specifications ---
 
-// The specification of level index of set o (level_spec). A custom level's seed is
+// The specification of level index of the set a code names, on the stack: the first or the last
+// level for an index out of the set. None where the code is invalid.
+export func level_spec(units: []i32, index: i32) -> ?*Spec {
+  let named = parse_code(units)
+  let spec = alloc_one(Spec)
+  if let Custom(o) = named {
+    spec.* = custom_spec(o, max(0, min(o.count - 1, index)))
+  } elif let Journey = named {
+    let specs = journey()
+    spec.* = specs[min(max(0, index) as u32, specs.len - 1)]
+  } else {
+    return none
+  }
+  return spec
+}
+
+// The specification of level i of set o. Its seed is
 // hashString('grid/3/' + code + '/' + i).toString(36).toUpperCase(), streamed,
 // written on the stack.
-export func level_spec(o: *SetOpts, index: i32) -> Spec {
-  let i = max(0, min(o.count - 1, index))
-  if o.journey {
-    let specs = journey()
-    let level = i as u32
-    assert level < specs.len
-    return specs[level]
-  }
-  let hex = if o.grid == 'H' { true } elif o.grid == 'S' { false } else { i % 2 == 1 }
+func custom_spec(o: *SetOpts, i: i32) -> Spec {
+  let hex = o.grid == 'H' || (o.grid == 'M' && i % 2 == 1)
   let difficulty = o.min to f64 + ((o.max - o.min) * i) to f64 / max(1, o.count - 1) to f64
   let h = fnv().text("grid/3/", hash_byte).code(o, hash_byte).text("/", hash_byte).dec(i, hash_byte)
   let seed = vec(u8, 7).base36(h, true, collect)
@@ -160,7 +151,7 @@ export func level_spec(o: *SetOpts, index: i32) -> Spec {
 
 // The text game-engine.js hashes for the layout key:
 // JSON.stringify([grid, W, H, ropes as [q, r] lists, mirrors as [q, r, axis or slope], springs]).
-export func layout_json(comptime S: type, s: S, b: Board, comptime put: (S, u8) -> S) -> S {
+func layout_json(comptime S: type, s: S, b: Board, comptime put: (S, u8) -> S) -> S {
   s = s.text(if b.hex { "[\"hex\"," } else { "[\"square\"," }, put)
   s = s.dec(b.w, put).put(',').dec(b.h, put).put(',').put('[')
   for i, path in b.ropes {
@@ -224,36 +215,47 @@ export func win_ceiling(d: f64) -> f64 => 1.0 - 0.5 * max(0.0, min(1.0, (d - 30.
 
 // --- Tests ---
 
-data units_in: *[22]i32 = [32, 117, 51, 45, 104, 45, 49, 45, 49, 48, 48, 45, 54, 45, 56, 45, 49, 48, 45, 78, 45, 80]
+// The code units of s, as the ABI gives them.
+func units(s: []u8) -> []i32 {
+  let out = alloc_n(i32, s.len)[..s.len]
+  for i, c in s {
+    out[i] = c
+  }
+  return out
+}
 
 test "a code is parsed, and written back" {
-  // " u3-h-1-100-6-8-10-N-P": trimmed and upper-cased
-  if let o = parse_code(units_in) {
-    assert !o.journey && o.grid == 'H' && o.min == 1 && o.max == 100 && o.w == 6 && o.h == 8 && o.count == 10
+  if let Custom(o) = parse_code(units(" u3-h-1-100-6-8-10-N-P")) {
+    assert o.grid == 'H' && o.min == 1 && o.max == 100 && o.w == 6 && o.h == 8 && o.count == 10
     assert !o.mirrors && eq(o.seed, "P")
-    let v = vec(u8, 4).code(o, collect)
-    assert eq(v.items(), "U3-H-1-100-6-8-10-N-P")
+    assert eq(vec(u8, 4).code(o, collect).items(), "U3-H-1-100-6-8-10-N-P")
   } else {
     assert false
   }
-  assert parse_code(units_in[0..20]) == none
+}
+
+test "what is no code" {
+  data wrong: *[8][]u8 = ["", "U3-H-1-100-6-8-10-N", "U3-H-1-100-6-8-10-N-", "U3-H-1-100-6-8-10-N-P-Q",
+    "U3-H-1-100-6-8-10-X-P", "U3-H-1-100-6-x-10-N-P", "U3-H-1-100-6-49-10-C-P", "U3-H-9-8-6-8-10-N-P"]
+  for w in wrong {
+    assert level_spec(units(w), 0) == none
+  }
+  assert level_spec(units("U3-H-1-100-6-48-10-C-P"), 0) != none
 }
 
 test "a custom level's seed, as game-engine.js makes it" {
-  // spec of U3-S-1-100-4-5-10-N-PARITY, index 3: hashString('grid/3/U3-S-1-100-4-5-10-N-PARITY/3')
-  let o = alloc_one(SetOpts)
-  o.* = SetOpts(false, 'S', 1, 100, 4, 5, 10, false, false, false, "PARITY")
-  let s = level_spec(o, 3)
-  assert !s.hex && s.w == 4 && s.difficulty == 34.0
+  // hashString('grid/3/U3-S-1-100-4-5-10-N-PARITY/3')
+  let s = level_spec(units("U3-S-1-100-4-5-10-N-PARITY"), 3)
+  assert s != none && !s.hex && s.w == 4 && s.difficulty == 34.0
   assert s.seed.len >= 1 && s.seed.len <= 7
-  let j = alloc_one(SetOpts)
-  j.* = journey_opts()
-  let first = level_spec(j, 0)
-  if let want = journey()[0] {
-    assert first.hex == want.hex && eq(first.seed, want.seed)
-  } else {
-    assert false
-  }
+}
+
+test "the Journey's levels, and the last one past its end" {
+  let specs = journey()
+  let first = level_spec(units("j3-monkeyfist\n"), -1)
+  assert first != none && first.hex == specs[0].hex && eq(first.seed, specs[0].seed)
+  let last = level_spec(units("J3-MONKEYFIST"), 1000)
+  assert last != none && eq(last.seed, specs[specs.len - 1].seed)
 }
 
 test "selection targets" {

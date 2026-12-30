@@ -1,7 +1,5 @@
-// The numbers ABI without its exports: the word buffers, and
-// the readers and writers of positions, levels and strings. The entry module
-// (core.ents, or a test entry) exports the buffer functions under their own
-// names and calls clear() at the start of each other export.
+// The numbers ABI without its exports: the word buffers, and the readers and writers of
+// positions, levels and strings. core.ents exports the buffers under their ABI names.
 //
 // The words are the memory layout of the board: a run of q, r words is a []Pt (8
 // bytes a point), and a run of q, r, kind words a []Mirror (12 bytes). So a
@@ -15,8 +13,7 @@ import "./lib/vec" ("Vec" "push_within" "items")
 import "./codes" ("layout_key")
 import "./board" ("Pt" "Mirror" "Board" "Level")
 
-
-def room = 65536:u32       // words in each buffer
+export def room = 65536:u32       // words in each buffer
 
 data inbuf = mut [0:i32; room]
 data outbuf = mut [0:i32; room]
@@ -26,22 +23,22 @@ global out_n: u32#(room + 1) = 0
 
 // --- The buffers ---
 
-export func in_reset() {
+// Empties the input.
+export func clear_input() {
   in_n = 0
 }
 
-export func in_push(c: i32) {
+// One more input word.
+export func push_input(w: i32) {
   let n = in_n
   assert n < room
-  inbuf[n] = c
+  inbuf[n] = w
   in_n = n + 1
 }
 
-export func out_len() -> i32 => out_n as i32
-
-export func out_get(i: i32) -> i32 => outbuf[i as u32] ?? 0
-
-export func outf_get(i: i32) -> f64 => outf[i as u32] ?? 0.0
+// Word i of the output buffer, and double i: 0 past its end.
+export func word(i: i32) -> i32 => outbuf[i as u32] ?? 0
+export func double(i: i32) -> f64 => outf[i as u32] ?? 0.0
 
 // The input words.
 export func input() -> []i32 => inbuf[..in_n]
@@ -73,25 +70,25 @@ export func put(w: i32) {
 }
 
 // Output double k.
-export func putf(k: u32#64, x: f64) {
+func putf(k: u32#64, x: f64) {
   outf[k] = x
 }
 
 // A sink of text (random.ents's writers) that puts each byte as a word.
-export func put_byte(n: u32, c: u8) -> u32 {
+func put_byte(n: u32, c: u8) -> u32 {
   put(c as i32)
   return n + 1
 }
 
 // Starts a counted list of words whose length is known once they are written:
 // puts a 0 for the count, and returns where it is, for end_count.
-export func begin_count() -> u32 {
+func begin_count() -> u32 {
   put(0)
   return out_n - 1
 }
 
 // Ends the counted list begun at at: its count is the words written since.
-export func end_count(at: u32) {
+func end_count(at: u32) {
   if let p = &outbuf[at] {
     p.* = (out_n - at - 1) as i32
   }
@@ -139,15 +136,14 @@ func layout(r: *mut Reader, hex: bool, w: i32, h: i32) -> Board {
   return Board(hex, w, h, ropes, r.tiles(), r.cells(), [])
 }
 
-func reader(words: []i32) -> *mut Reader {
-  let r = alloc_one(Reader)
+func reader(words: []i32) -> (r: *mut Reader) {
+  r = alloc_one(Reader)
   r.* = Reader(words)
-  return r
 }
 
-// The board, current ropes and preferred order in the input: hex, W, H, then counted lists of ropes (each a counted list of q, r),
-// mirrors (q, r, kind) and springs (q, r), then the current paths (a count of 0 is
-// a rope that left) and the preferred move order. The board's plan is empty.
+// The board, current ropes and preferred order in the input: hex, W, H, then counted lists of
+// ropes (each a counted list of q, r), mirrors (q, r, kind) and springs (q, r), then the current
+// paths (a count of 0 is a rope that left) and the preferred move order. The board's plan is empty.
 export func read_position() -> (board: Board, paths: []?[]Pt, prefer: []i32) {
   let r = reader(input())
   let hex = r.next() == 1
@@ -220,9 +216,8 @@ func put_word(n: u32, w: i32) -> u32 {
   return n + 1
 }
 
-// The output words of level l: hex, W, H, par, exact; the
-// ropes; mirrors; springs; plan; the layout key; then the 8 stats. Doubles 0 to 2:
-// wins, challenge, coverage.
+// The output words of level l: hex, W, H, par, exact; the ropes; mirrors; springs; plan; the
+// layout key; then the 8 stats. Doubles 0 to 2: wins, challenge, coverage.
 export func put_level(l: *Level) {
   out_clear()
   level_head(0:u32, l, put_word)
@@ -241,9 +236,9 @@ func word_to(words: *mut Vec(i32), x: i32) -> *mut Vec(i32) {
   return words
 }
 
-// Level l as put_level's words, with an empty layout key, into buf: a level that must outlive
-// the stack, read back with read_level. The doubles are not in the words. The words, a view of
-// buf.
+// Level l as put_level's words, with an empty layout key, into buf, and the part of buf they
+// take: a level that must outlive the stack, read back with read_level. The doubles are not in
+// the words.
 export func keep_level(l: *Level, buf: []mut i32) -> []i32 {
   let words = alloc_one(Vec(i32))
   words.* = Vec(i32)(buf.ptr, 0, buf.len)
