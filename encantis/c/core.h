@@ -31,10 +31,10 @@ typedef struct w2c_core {
   u32 w2c_g3;
   u32 w2c_g4;
   u32 w2c_g5;
-  f64 w2c_g6;
+  u32 w2c_g6;
   f64 w2c_g7;
   f64 w2c_g8;
-  u32 w2c_g9;
+  f64 w2c_g9;
   u32 w2c_g10;
   u32 w2c_g11;
   u32 w2c_g12;
