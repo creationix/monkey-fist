@@ -23,7 +23,6 @@
 // and are written in a step, so they are given all their room up front (`// reserve:`): the
 // ropes never share a cell, so they hold at most area cells and area / 2 ropes.
 //
-
 // Draws. hex_build departs from the JS it was ported from in two places, each of which draws
 // less and leaves the law of what is built unchanged (the same distribution, another
 // realisation):

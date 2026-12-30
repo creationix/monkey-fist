@@ -123,7 +123,6 @@ export func hex_mirrors(w: i32, h: i32, mirrors: []Mirror) -> *mut SqMirrors {
 export func ray_track(w: i32, h: i32, head: i32, d: Dir, m: *SqMirrors, out: *mut Vec(i32), turns: ?*mut Vec(i32)) -> bool {
   let start = out.len
   let p = hex_point(head, w)
-
   let turned = false
   loop {
     let step = dirs[d]
