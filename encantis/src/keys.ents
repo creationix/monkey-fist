@@ -16,8 +16,12 @@
 //
 // W is the word: i32 or u32. Iteration order is not kept, and the searches never
 // need it.
+//
+// What else the two solvers (square.ents, hex.ents) have in common is here too: the
+// room their searches reserve, and the taps a search tries, in order.
 
 import "./lib/stack" ("alloc_one" "alloc_n" "zeroed_n")
+import "./lib/table" ("table")
 
 // A slot: the key's hash, where its words start in the pool, and how many there
 // are plus one (0 is an empty slot, so a key of no words can be kept too).
@@ -49,14 +53,6 @@ export func keyset(comptime W: int, keys: u32, words: u32) -> *mut KeySet(W) {  
   let s = alloc_one(KeySet(W))
   s.* = KeySet(W)(zeroed_n(Slot, size), size - 1, 0, keys, alloc_n(W, words), 0, words)
   return s
-}
-
-// Room for the positions of a search that looks at `limit` nodes at most: keys of n words, one a
-// node.
-export func search_room(limit: i32, n: i32) -> (keys: u32, words: u32) {
-  keys = (max(limit, 0) + 1) as u32
-  assert keys <= 0x4000000 && (n == 0 || keys <= 0x10000000 / (n as u32))
-  words = keys * (n as u32)
 }
 
 // The slot of key: its own, or the empty one where it would go.
@@ -142,6 +138,40 @@ export func get_key(comptime W: int, comptime V: type, m: *KeyMap(W, V), key: []
   return m.values[i]
 }
 
+// --- The searches ---
+
+// Room for the positions of a search that looks at `limit` nodes at most: keys of n words, one a
+// node.
+export func search_room(limit: i32, n: i32) -> (keys: u32, words: u32) {
+  keys = (max(limit, 0) + 1) as u32
+  assert keys <= 0x4000000 && (n == 0 || keys <= 0x10000000 / (n as u32))
+  words = keys * (n as u32)
+}
+
+// A tap to try: rope i to offset `target`, tried in order of rank, then of i.
+export type Try = (i: i32, target: i32, rank: i32)
+export func first(a: Try, b: Try) -> bool => a.rank < b.rank || (a.rank == b.rank && a.i < b.i)
+
+// The rank of a rope the order to follow does not name, and the depth of a position that is
+// lost whatever the taps left (1e6).
+export def unranked = 1000000:i32
+
+// For each of the n ropes, where it first (rank) and last (later) comes in order, or unranked:
+// a knot is tapped twice, to slide and then to leave, and `later` is used once it has moved.
+export func ranks(n: i32, order: []i32) -> (rank: [*]i32, later: [*]i32) {
+  let firsts = table(i32, n, unranked)
+  let lasts = table(i32, n, unranked)
+  for k, i in order {
+    if i >= 0 && i < n {
+      if firsts[i] == unranked {
+        firsts[i] = k as i32
+      }
+      lasts[i] = k as i32
+    }
+  }
+  return (firsts, lasts)
+}
+
 // --- Tests ---
 
 data a3 = [1:i32, 2, 3]
@@ -171,11 +201,9 @@ test "a map from word lists, changed in place" {
   assert m.get_key(words, -1) == 4
   assert m.get_key(words[0..2], -1) == 2
   assert m.get_key(words[2..4], -1) == -1
-  if let v = m.ref_key(words[1..3]) {
-    v.* += 10
-  } else {
-    assert false
-  }
+  let v = m.ref_key(words[1..3])
+  assert v != none
+  v.* += 10
   assert m.get_key(words[1..3], -1) == 13
   assert m.ref_key(words[3..4]) == none
 }
