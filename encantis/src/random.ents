@@ -43,8 +43,11 @@ export func one_of(comptime T: type, r: *mut Rng, xs: []T) -> T => xs.ptr[r.belo
 // The FNV-1a offset basis: the hash of the empty string.
 export func fnv() -> u32 => 0x811c9dc5
 
+// One more word of FNV-1a.
+export func hash_word(h: u32, w: u32) -> u32 => (h ^ w) * 0x01000193
+
 // One more byte of FNV-1a. The sink for hashing text.
-export func hash_byte(h: u32, c: u8) -> u32 => (h ^ c) * 0x01000193
+export func hash_byte(h: u32, c: u8) -> u32 => h.hash_word(c)
 
 // hashString(s) for an ASCII s.
 export func hash_text(s: []u8) -> u32 => fnv().text(s, hash_byte)
@@ -145,7 +148,7 @@ export func to_end(comptime T: type, xs: []mut T, at: u32) {
   tail[last] = x
 }
 
-// Reverses xs in place (rev_in_place).
+// Reverses xs in place.
 export func reverse(comptime T: type, xs: []mut T) {
   while xs.len > 1 {
     let last = xs.len - 1

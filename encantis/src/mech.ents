@@ -40,7 +40,7 @@ import "./lib/fixedvec" (
 )
 import "./lib/sort" ("sort")
 import "./lib/set" ("hashset" "add")
-import "./random" ("reverse" "fnv")
+import "./random" ("reverse" "fnv" "hash_word")
 import "./board" (
   "Pt" "Board" "SqMirrors" "Event" "Exit" "Bounce" "Slide" "Refused" "Answer" "Unknown" "No" "Yes"
   "Solved" "Par" "Replayed" "Taps" "Fails" "Clears" "some_paths" "all_gone" "last" "head_dir"
@@ -310,7 +310,7 @@ export func tap(g: *mut Geo, paths: []?[]Pt, i: i32) -> ?*Move {
 }
 
 // Whether every rope still there can leave with one tap (full geometry).
-export func all_free_full(g: *mut Geo, paths: []?[]Pt) -> bool {
+func all_free_full(g: *mut Geo, paths: []?[]Pt) -> bool {
   let scope = mark()
   defer reset(scope)
   let stamped = g.mark_ropes(paths)
@@ -331,13 +331,12 @@ func hash(k: []?[]Pt) -> (h: u32) {
   h = fnv()
   for p in k {
     if let path = p {
-      h = (h ^ path.len) * 0x01000193
+      h = h.hash_word(path.len)
       for c in path {
-        h = (h ^ (c.q as u32)) * 0x01000193
-        h = (h ^ (c.r as u32)) * 0x01000193
+        h = h.hash_word(c.q as u32).hash_word(c.r as u32)
       }
     } else {
-      h = (h ^ 0xFFFFFFFF) * 0x01000193
+      h = h.hash_word(0xFFFFFFFF)
     }
   }
   h = (h ^ (h >> 16)) * 0x45d9f3b
@@ -383,7 +382,7 @@ func before(a: Try, b: Try) -> bool => a.order < b.order  // the sort is stable:
 // (by each rope's first place in it, and by its last once it has moved), then ropes that leave,
 // bounce, slide; on Hex the next preferred tap first, then ropes that leave. The moves are in
 // the caller's scope.
-export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved {
+func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) -> Solved {
   let n = paths.len
   let keys = if budget < 0 { 1 } else { budget as u32 + 1 }
   let moves = vec(i32, keys + 1)  // reserve: a move per position at most
@@ -505,7 +504,7 @@ export func solve_full(g: *mut Geo, paths: []?[]Pt, budget: i32, prefer: []i32) 
 
 // Whether the board runs on the offset kernels: it has no springs, and each rope's way out
 // passes no cell twice. Worked out once.
-export func tracked(g: *mut Geo) -> bool {
+func tracked(g: *mut Geo) -> bool {
   if g.kernels == Unknown {
     let scope = mark()
     defer reset(scope)

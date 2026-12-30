@@ -77,10 +77,10 @@ func scalbn(x: f64, e: i32) -> f64 {
     }
   } elif n < -1022 {
     // make sure final n < -53 to avoid double rounding in the subnormal range
-    y *= 2.2250738585072014e-308 * 9007199254740992.0   // 0x1.0p-1022 * 0x1.0p53
+    y *= 2.2250738585072014e-308 * two53            // 0x1.0p-1022 * 0x1.0p53
     n += 1022 - 53
     if n < -1022 {
-      y *= 2.2250738585072014e-308 * 9007199254740992.0
+      y *= 2.2250738585072014e-308 * two53
       n += 1022 - 53
       if n < -1022 {
         n = -1022
@@ -329,7 +329,7 @@ export func to_fixed(x: f64, digits: u32) -> f64 {
   // From 2^53 up, f + 1 and n / scale round twice (67215938362.95128 to 7 decimals gave
   // ...95129). There x * 10^d has no fraction a double can show, and the decimals read
   // back as x itself: Number(x.toFixed(d)) is x.
-  return x when p >= 9007199254740992.0
+  return x when p >= two53
   // e = x * scale - p, exactly
   let c = 134217729.0 * x                       // 2^27 + 1
   let xh = c - (c - x)

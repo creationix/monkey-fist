@@ -56,7 +56,7 @@ export func coverage(b: Board) -> f64 {
 }
 
 // Whether b is one step from a on the grid.
-export func adjacent(a: Pt, b: Pt, hex: bool) -> bool {
+func adjacent(a: Pt, b: Pt, hex: bool) -> bool {
   let dq = b.q - a.q
   let dr = b.r - a.r
   return hex_dir_index(dq, dr) >= 0 when hex
@@ -275,7 +275,7 @@ func taps_of(g: *mut Geo, plan: []i32) -> i32 {
 // Exits the rest of a spinner solution does not need, moved to the automatic release: from the
 // last player tap back, a rope's last tap is moved to the end where that lowers the player taps.
 // In the caller's scope.
-export func postpone(g: *mut Geo, plan: []i32) -> []i32 {
+func postpone(g: *mut Geo, plan: []i32) -> []i32 {
   let n = plan.len
   let best = alloc_n(i32, n)[..n]
   let trial = alloc_n(i32, n)[..n]

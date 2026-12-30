@@ -30,9 +30,7 @@
 // levels are other ones with the same qualities, since hex_build draws less (hexbuild.ents).
 
 import "./lib/stack" ("clear" "release" "peak" "alloc_one")
-import "./board" (
-  "Pt" "Board" "Spec" "Level" "Exit" "Bounce" "Slide" "No" "Yes" "Solved" "some_paths" "max_area"
-)
+import "./board" ("Pt" "Spec" "Level" "Exit" "Bounce" "No" "Yes" "Solved" "some_paths" "max_area")
 import "./codes" ("level_spec" "target_challenge" "win_ceiling")
 import "./abi" (
   "room" "clear_input" "push_input" "input" "input_bytes" "output" "word" "double" "out_clear" "put"
