@@ -22,10 +22,10 @@
 import "./lib/stack" ("mark" "reset" "alloc_one" "alloc_n" "zeroed_n")
 import "./lib/vec" ("vec" "push" "items")
 import "./random" (
-  "Rng" "rng" "next" "one_of" "below" "fnv" "hash_byte" "text" "dec" "round_i" "floor_div"
+  "Rng" "rng" "next" "one_of" "below" "fnv" "hash_byte" "text" "dec" "round_i"
 )
 import "./board" (
-  "Pt" "Mirror" "Board" "Spec" "Level" "Bounce" "Refused" "Yes" "some_paths" "last" "no_mirrors"
+  "Pt" "Mirror" "Board" "Spec" "Level" "Bounce" "Refused" "Yes" "some_paths" "last"
   "sq_mirrors"
 )
 import "./codes" ("target_challenge" "win_ceiling")
@@ -45,7 +45,6 @@ import "./play" (
 )
 import "./metrics" ("analyze")
 
-
 // The two buffers a best level is kept in, as its level words: one holds the best so far, the
 // other is written when a better one comes (each 64 Ki words, as the ABI's).
 data keep_a = mut [0:i32; 65536]
@@ -58,21 +57,19 @@ func same(a: Pt, b: Pt) -> bool => a.q == b.q && a.r == b.r
 // The cell index of p on a board of width w (indexOf of grid-generator.js).
 func index_of(hex: bool, w: i32, p: Pt) -> i32 => if hex { hex_cell(p, w) } else { p.r * w + p.q }
 
-// The board b with another plan, on the stack.
-func with_plan(b: Board, plan: []i32) -> *mut Board {
-  let out = alloc_one(Board)
-  out.* = b
-  out.plan = plan
-  return out
-}
+// The cell of index c on a board of width w.
+func point_of(hex: bool, w: i32, c: i32) -> Pt => if hex { hex_point(c, w) } else { Pt(c % w, c / w) }
 
-// b's springs and one more, on the stack.
-func springs_and(b: Board, cell: Pt) -> []Pt {
+// The board b with one more spinner, on `cell`, on the stack.
+func with_spring(b: *Board, cell: Pt) -> *mut Board {
   let n = b.springs.len
-  let out = alloc_n(Pt, n + 1)
-  out[0..n] = b.springs
-  out[n] = cell
-  return out[0..n + 1]
+  let springs = alloc_n(Pt, n + 1)
+  springs[..n] = b.springs
+  springs[n] = cell
+  let out = alloc_one(Board)
+  out.* = b.*
+  out.springs = springs[..n + 1]
+  return out
 }
 
 // --- Mirrors ---
@@ -80,43 +77,41 @@ func springs_and(b: Board, cell: Pt) -> []Pt {
 // Up to count mirrors on cells off the edge, not on avoid's cells and not beside one another (each
 // placed mirror rules out its cell and its neighbours), from at most count * 40 tries
 // (placeMirrors). On the stack, in the caller's scope.
-export func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut Rng, avoid: [*]u8) -> []Mirror {
+func place_mirrors(hex: bool, w: i32, height: i32, count: i32, rng: *mut Rng, avoid: [*]bool) -> []Mirror {
   let area = (w * height) as u32
   let out = alloc_n(Mirror, count as u32)
   let scope = mark()
   defer reset(scope)
   let cells = vec(Pt, area)  // reserve: every cell
   for i in area {  // all.filter(p => ...) in the JS
-    let p = if hex { hex_point(i as i32, w) } else { Pt(i as i32 % w, i as i32 / w) }
-    let column = p.q + (if hex { floor_div(p.r, 2) } else { 0 })
-    if column > 0 && column < w - 1 && p.r > 0 && p.r < height - 1 && avoid[i] == 0 {  // unchecked: i < area
+    let p = point_of(hex, w, i as i32)
+    let column = p.q + (if hex { p.r / 2 } else { 0 })
+    if column > 0 && column < w - 1 && p.r > 0 && p.r < height - 1 && !avoid[i] {  // unchecked: i < area
       cells.push(p)
     }
   }
-  let near = zeroed_n(u8, area)
+  let near = zeroed_n(bool, area)
   let n: u32 = 0
   let tries = 0
   while n < count as u32 && cells.len > 0 && tries < count * 40 {
     tries += 1
     let pick = rng.one_of(cells.items())
     let at = index_of(hex, w, pick)
-    continue when near[at] != 0  // unchecked: a cell of the board
+    continue when near[at]  // unchecked: a cell of the board
     let kind = if hex { rng.below(3) } elif rng.next() < 0.5 { 0 } else { 1 }
     out[n] = Mirror(pick, kind)
     n += 1
-    near[at] = 1  // unchecked: a cell of the board
+    near[at] = true  // unchecked: a cell of the board
     // the neighbours of a cell off the edge are on the board
     for d in (if hex { 6 } else { 4 }) {  // dirs(grid).forEach(d => near.add(...)) in the JS
-      let s = if hex { hex_dir(d as i32) } else { square_dir(d as i32) }
-      near[index_of(hex, w, Pt(pick.q + s.q, pick.r + s.r))] = 1  // unchecked: on the board
+      let s = if hex { hex_dir(d as i32) } else { square_dirs[d % 4] }
+      near[index_of(hex, w, Pt(pick.q + s.q, pick.r + s.r))] = true  // unchecked: on the board
     }
   }
-  return out[0..n]
+  return out[..n]
 }
 
 data square_dirs: *[4]Pt = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-
-func square_dir(d: i32) -> Pt => square_dirs[d as u32 & 3]
 
 // --- The woven candidate ---
 
@@ -125,116 +120,116 @@ func square_dir(d: i32) -> Pt => square_dirs[d as u32 & 3]
 // only the mirrors some rope's way out turns on are kept. On colossal maps (long_ropes) longer ropes
 // and no core. None where no mirror could be placed or the builder gives up. Everything is in the
 // caller's scope.
-export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: Style, long_ropes: bool,
-           mirror_count: i32, core_wanted: bool) -> ?*Board {
+func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: Style, long_ropes: bool,
+  mirror_count: i32, core_wanted: bool) -> ?*Board {
   let area = w * height
   let strength = d / 100.0
   let length = if long_ropes { min(w, height) * 2 } else { max(7, min(w, height) * 2) }
   let core: ?*Core = if core_wanted && !long_ropes { repeated_core(hex, w, height, d, rng) } else { none }
   let mirrors: []Mirror = []
   if mirror_count > 0 {
-    let avoid = zeroed_n(u8, area as u32)
-    if let c = core {
-      if hex {
-        let hb = hex_compile_exn(w, height, [], some_paths(c.ropes))
-        for t in hb.tracks[..hb.n as u32] {  // unchecked: the core's ropes
-          for x in t {
-            avoid[x] = 1  // unchecked: a track is on the board
-          }
+    let avoid = zeroed_n(bool, area as u32)
+    if core != none {
+      let bare = alloc_one(Board)
+      bare.* = Board(hex, w, height, core.ropes, [], [], [])
+      for track in bare.tracks() {
+        for c in track {
+          avoid[c] = true  // unchecked: a track is on the board
         }
-      } elif let core_tracks = sq_tracks(some_paths(c.ropes), w, height, no_mirrors()) {
-        for t in core_tracks {
-          for y in t {
-            avoid[y] = 1  // unchecked: a track is on the board
-          }
-        }
-      } else {
-        assert false  // the core's ways out pass no cell twice
       }
     }
     mirrors = place_mirrors(hex, w, height, mirror_count, rng, avoid)
     return none when mirrors.len == 0
   }
-  let iropes: [][]Pt = []
-  let istops: [][]i32 = []
-  let iplan: ?[]i32 = none
-  if let c = core {
-    iropes = c.ropes
-    istops = c.stops
-    iplan = c.plan
+  let core_ropes: [][]Pt = []
+  let core_stops: [][]i32 = []
+  let core_plan: ?[]i32 = none
+  if core != none {
+    core_ropes = core.ropes
+    core_stops = core.stops
+    core_plan = core.plan
   }
 
   // The mirrors whose cell is marked in used, on the stack (mirrors.filter(...)).
-  func kept(used: [*]u8) -> []Mirror {
+  func kept(used: [*]bool) -> []Mirror {
     let out = alloc_n(Mirror, mirrors.len)
     let n: u32 = 0
     for m in mirrors {
-      if used[index_of(hex, w, m.cell)] != 0 {  // unchecked: a mirror is on the board
+      if used[index_of(hex, w, m.cell)] {  // unchecked: a mirror is on the board
         out[n] = m
         n += 1
       }
     }
-    return out[0..n]
+    return out[..n]
   }
 
   // The Hex board: hex_build with the knots and traps of the difficulty and the area.
   func hex_board() -> ?*Board {
     let out = alloc_one(Board)
-    let used = zeroed_n(u8, area as u32)
+    let used = zeroed_n(bool, area as u32)
     let kf = knots_for(d) to f64
     let share = min(1.0, area to f64 / 150.0)
     let knots = max(max(if area >= 30 && d >= 20.0 { 1 } else { 0 },
-                        round_i(area to f64 / (if long_ropes { 50.0 } else { 32.0 }) * strength * strength)),
-                    if long_ropes { 0 } else { round_i(kf * share * 0.7) })
+        round_i(area to f64 / (if long_ropes { 50.0 } else { 32.0 }) * strength * strength)),
+      if long_ropes { 0 } else { round_i(kf * share * 0.7) })
     let traps = if long_ropes { 0 } else { round_i(kf * share) }
     let cfg = alloc_one(HexCfg)
     cfg.* = HexCfg(w, height, round_i(d * 0.59), 0.99, length, strength * 8.0, mirrors, knots, traps,
-                   iropes, istops, iplan)
-    if let raw = hex_build(rng, cfg) {
-      if mirrors.len > 0 {
-        for c in hex_turning(w, height, mirrors, some_paths(raw.ropes)) {
-          used[c] = 1  // unchecked: a turning cell is on the board
-        }
+      core_ropes, core_stops, core_plan)
+    let raw = hex_build(rng, cfg)
+    return none when raw == none
+    if mirrors.len > 0 {
+      for c in hex_turning(w, height, mirrors, some_paths(raw.ropes)) {
+        used[c] = true  // unchecked: a turning cell is on the board
       }
-      out.* = Board(true, w, height, raw.ropes, kept(used), [], raw.plan)
-      return out
     }
-    return none
+    out.* = Board(true, w, height, raw.ropes, kept(used), [], raw.plan)
+    return out
   }
 
   // The square board: weave_run with the style's rope lengths (long ropes on colossal maps).
   func square_board() -> ?*Board {
     let out = alloc_one(Board)
-    let used = zeroed_n(u8, area as u32)
+    let used = zeroed_n(bool, area as u32)
     let knots = if long_ropes { round_i(area to f64 / 40.0 * strength) } else { knots_for(d) }
     let traps = if long_ropes { round_i(area to f64 / 70.0 * strength) } else { knots_for(d) }
     let laid = alloc_one(Board)
     laid.* = Board(false, w, height, [], mirrors, [], [])
-    let mmap = sq_mirrors(laid)
+    let bent = sq_mirrors(laid)
     let lo = if long_ropes { 6 } else { style.len_lo }
     let hi = if long_ropes { length } else { max(style.len_lo, len_hi_of(style, min(w, height))) }
     let cfg = WeaveCfg(w, height, lo, hi, if long_ropes { 2 } else { style.min_len }, style.straight, 0.99,
-                       strength * 8.0, knots, traps, if long_ropes { 5 } else { 3 }, mmap, iropes, istops, iplan)
-    if let raw = weave_run(rng, cfg) {
-      if mirrors.len > 0 {
-        if let tracks = sq_tracks(some_paths(raw.ropes), w, height, mmap) {
-          for t in tracks {
-            for c in t {
-              used[c] = 1  // unchecked: a track is on the board
-            }
-          }
-        } else {
-          assert false  // a woven board's ways out pass no cell twice
+      strength * 8.0, knots, traps, if long_ropes { 5 } else { 3 }, bent, core_ropes, core_stops, core_plan)
+    let raw = weave_run(rng, cfg)
+    return none when raw == none
+    if mirrors.len > 0 {
+      let tracks = sq_tracks(some_paths(raw.ropes), w, height, bent)
+      assert tracks != none  // a woven board's ways out pass no cell twice
+      for track in tracks {
+        for c in track {
+          used[c] = true  // unchecked: a track is on the board
         }
       }
-      out.* = Board(false, w, height, raw.ropes, kept(used), [], raw.taps)
-      return out
     }
-    return none
+    out.* = Board(false, w, height, raw.ropes, kept(used), [], raw.taps)
+    return out
   }
 
-  return hex_board() when hex
-  return square_board()
+  return if hex { hex_board() } else { square_board() }
+}
+
+// Each rope's track on board b as cells: its body, then its way out as the mirrors bend it.
+// Traps where a way out passes a cell twice, as none of a valid board does. In the caller's
+// scope.
+func tracks(b: *Board) -> [][]i32 {
+  let paths = some_paths(b.ropes)
+  if b.hex {
+    let compact = hex_compile_exn(b.w, b.h, b.mirrors, paths)
+    return compact.tracks[..compact.n as u32]  // unchecked: its ropes
+  }
+  let found = sq_tracks(paths, b.w, b.h, sq_mirrors(b))
+  assert found != none
+  return found
 }
 
 // --- Spinners ---
@@ -242,29 +237,12 @@ export func woven(hex: bool, w: i32, height: i32, d: f64, rng: *mut Rng, style: 
 // Every cell beyond each rope's body on its track (its way out, as mirrors bend it), in the
 // caller's scope.
 func ways_out(board: *Board) -> []Pt {
+  let all = board.tracks()
   let out = vec(Pt, 64)  // grows: nothing is reset while it does
-  let w = board.w
-  if board.hex {
-    let b = hex_compile_exn(w, board.h, board.mirrors, some_paths(board.ropes))
-    for i, rope in board.ropes {  // tracks.flatMap((track, i) => track.slice(...)) in the JS
-      if let beyond = b.tracks[i][rope.len..] {  // unchecked: a rope of the board
-        for c in beyond {
-          out.push(hex_point(c, w))
-        }
-      }
+  for i, rope in board.ropes {  // tracks.flatMap((track, i) => track.slice(...)) in the JS
+    for c in (all[i] ?? [])[rope.len..] ?? [] {
+      out.push(point_of(board.hex, board.w, c))
     }
-  } elif let tracks = sq_tracks(some_paths(board.ropes), w, board.h, sq_mirrors(board)) {
-    for k, path in board.ropes {
-      if let t = tracks[k] {
-        if let rest = t[path.len..] {
-          for c2 in rest {
-            out.push(Pt(c2 % w, c2 / w))
-          }
-        }
-      }
-    }
-  } else {
-    assert false  // a valid board's ways out pass no cell twice
   }
   return out.items()
 }
@@ -293,8 +271,7 @@ func bounce_step(g: *mut Geo, plan: []i32, at: Pt) -> i32 {
 // played once more (just after, or at the end) so that the plan still clears the board and the
 // bounce is needed (withSpinner). None otherwise. In the caller's scope.
 func with_spinner(board: *Board, cell: Pt) -> ?*Board {
-  let b = with_plan(board.*, board.plan)
-  b.springs = springs_and(board.*, cell)
+  let b = board.with_spring(cell)
   let g = geo(b.*)
   let paths = some_paths(b.ropes)
   let plan = b.plan
@@ -302,24 +279,19 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
     let st = g.walk(paths, i)
     return none when st.event == Refused
     if st.event == Bounce && same(last(last_route()), cell) {
-      // plan with tap i again after step, then plan with it again at the end
       let n = plan.len
-      let a = alloc_n(i32, n + 1)
-      let z = alloc_n(i32, n + 1)
-      for k, x in plan {
-        a[if k <= step { k } else { k + 1 }] = x
+      // plan with its tap at step twice, one after the other
+      let tried = alloc_n(i32, n + 1)[..n + 1]
+      tried[..step + 1] = plan[..step + 1]
+      tried[step + 1..] = plan[step..]
+      if g.bounce_step(tried, cell) != step as i32 {
+        // else plan with that tap again at the end
+        tried[..n] = plan
+        tried[n] = i
+        return none when g.bounce_step(tried, cell) != step as i32
       }
-      a[step + 1] = i
-      z[..n] = plan
-      z[n] = i
-      for p in 2 {
-        let tried = if p == 0 { a[0..n + 1] } else { z[0..n + 1] }
-        if g.bounce_step(tried, cell) == step as i32 {
-          b.plan = tried
-          return b
-        }
-      }
-      return none
+      b.plan = tried
+      return b
     }
     paths = replace(paths, i, st.path)
   }
@@ -330,15 +302,12 @@ func with_spinner(board: *Board, cell: Pt) -> ?*Board {
 // ropes, from the old plan), if the solution bounces a rope off it as bounce_step asks
 // (searchSpinner). None otherwise. In the caller's scope.
 func search_spinner(board: *Board, cell: Pt) -> ?*Board {
-  let b = with_plan(board.*, board.plan)
-  b.springs = springs_and(board.*, cell)
+  let b = board.with_spring(cell)
   let g = geo(b.*)
   let solution = g.solve(some_paths(b.ropes), round_i(12000.0 / b.ropes.len to f64), board.plan)
-  if solution.solved == Yes && g.bounce_step(solution.moves, cell) >= 0 {
-    b.plan = solution.moves
-    return b
-  }
-  return none
+  return none when solution.solved != Yes || g.bounce_step(solution.moves, cell) < 0
+  b.plan = solution.moves
+  return b
 }
 
 // The first of cells' boards that fits: with_spinner on the first 16 cells, else search_spinner on
@@ -355,8 +324,7 @@ func try_cells(board: *Board, cells: []Pt) -> ?*Board {
 // the others are freed.
 func first_fit(board: *Board, cells: []Pt, count: u32, comptime make: (*Board, Pt) -> ?*Board) -> ?*Board {
   let found: ?*Board = none
-  for k, cell in cells {
-    break when k >= count
+  for cell in cells[..count] ?? cells {
     let scope = mark()
     let b = make(board, cell)
     if found == none && b != none {
@@ -371,21 +339,22 @@ func first_fit(board: *Board, cells: []Pt, count: u32, comptime make: (*Board, P
 // start with count spinners added one by one (addSpinners): each on a cell the plan's manual taps
 // pass first, else on another cell of some rope's way out, where a solution must bounce a rope off
 // it. None where one cannot be placed. In the caller's scope.
-export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
+func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
   let board = start
-  for n in count {
+  for _ in count {
     let g = geo(board.*)
-    let blocked = zeroed_n(u8, (board.w * board.h) as u32)
+    // The cells no spinner may take: those in use, and those tried already.
+    let blocked = zeroed_n(bool, (board.w * board.h) as u32)
     for path in board.ropes {
       for p in path {
-        blocked[g.cell(p)] = 1  // unchecked: valid(): ropes are on the board
+        blocked[g.cell(p)] = true  // unchecked: valid(): ropes are on the board
       }
     }
     for m in board.mirrors {
-      blocked[g.cell(m.cell)] = 1  // unchecked: mirrors are on the board
+      blocked[g.cell(m.cell)] = true  // unchecked: mirrors are on the board
     }
-    for sp in board.springs {
-      blocked[g.cell(sp)] = 1  // unchecked: springs are on the board
+    for spring in board.springs {
+      blocked[g.cell(spring)] = true  // unchecked: springs are on the board
     }
     // A spinner straight in front of a head would bounce a rope that has not moved.
     for path in board.ropes {
@@ -393,7 +362,7 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       let head = last(path)
       let ahead = Pt(head.q + d.q, head.r + d.r)
       if g.inside(ahead) {
-        blocked[g.cell(ahead)] = 1  // unchecked: inside
+        blocked[g.cell(ahead)] = true  // unchecked: inside
       }
     }
     // The cells the manual moves pass first; only if none of them works, the other cells on the
@@ -405,48 +374,39 @@ export func add_spinners(start: *Board, rng: *mut Rng, count: i32) -> ?*Board {
       let len = if let was = paths[i as u32] { was.len } else { 0 }
       let st = g.walk(paths, i)
       assert st.event != Refused  // the replay took this tap
-      if let beyond = last_route()[len..] {
-        for c in beyond {
-          routes.push(c)
-        }
+      for c in last_route()[len..] ?? [] {
+        routes.push(c)
       }
       paths = replace(paths, i, st.path)
     }
-    let seen = zeroed_n(u8, (board.w * board.h) as u32)
-    // The cells of group on the board, off blocked and not seen before (now seen), shuffled.
-    // On the stack.
+    // The cells of group on the board that are not blocked (now they are), shuffled. On the
+    // stack.
     func fresh(group: []Pt) -> []Pt {
       let cells = alloc_n(Pt, group.len)
-      let k: u32 = 0
+      let n: u32 = 0
       for p in group {  // group.filter(p => ... && seen.add(key(p))) in the JS
-        if g.inside(p) {
-          let c = g.cell(p)
-          if blocked[c] == 0 && seen[c] == 0 {  // unchecked: inside
-            seen[c] = 1  // unchecked: inside
-            cells[k] = p
-            k += 1
-          }
-        }
+        continue when !g.inside(p) || blocked[g.cell(p)]  // unchecked: inside
+        blocked[g.cell(p)] = true
+        cells[n] = p
+        n += 1
       }
-      let top = k as i32 - 1
-      while top > 0 {
-        let j = rng.below(top + 1)
-        let t = cells[top as u32]
-        cells[top as u32] = cells[j as u32]
-        cells[j as u32] = t
-        top -= 1
+      let rest = cells[..n]
+      while rest.len > 1 {
+        let pick = rng.below(rest.len as i32)
+        let top = rest.len - 1
+        let moved = rest[top]
+        rest[top] = cells[pick]  // unchecked: below(n) < n
+        cells[pick] = moved
+        rest = rest[..top]
       }
-      return cells[0..k]
+      return cells[..n]
     }
     let placed = try_cells(board, fresh(routes.items()))
     if placed == none {
       placed = try_cells(board, fresh(ways_out(board)))
     }
-    if let b = placed {
-      board = b
-    } else {
-      return none
-    }
+    return none when placed == none
+    board = placed
   }
   return board
 }
@@ -489,6 +449,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
   let best_value = -1.0e300
   let best: []i32 = []
   let spare: []mut i32 = keep_a
+  let other: []mut i32 = keep_b
   let best_wins = 0.0
   let best_challenge = 0.0
   let best_coverage = 0.0
@@ -507,10 +468,8 @@ export func grid_generate(s: *Spec) -> ?*Level {
     let mech: ?*FeatureStats = if b.mirrors.len > 0 || b.springs.len > 0 { g.feature_stats(result.plan, result.par) } else { none }
     let nm = b.mirrors.len as i32
     let ns = b.springs.len as i32
-    if let m = mech {
-      return false when nm < s.min_mirrors || ns < s.min_springs || m.used_mirrors != nm || m.used_springs != ns ||
-        m.manual_mirrors < s.min_mirrors || m.manual_springs < s.min_springs
-    }
+    return false when mech != none && (nm < s.min_mirrors || ns < s.min_springs || mech.used_mirrors != nm ||
+      mech.used_springs != ns || mech.manual_mirrors < s.min_mirrors || mech.manual_springs < s.min_springs)
     let st = g.slide_stats(result.plan, result.par)
     return false when (s.require_slide || density < 0.85) && !st.any_slide
     return false when result.par * 3 < b.ropes.len as i32 || g.trivial()
@@ -527,17 +486,18 @@ export func grid_generate(s: *Spec) -> ?*Level {
     if value > best_value {
       best_value = value
       let l = alloc_one(Level)
-      l.* = Level(with_plan(b.*, result.plan).*, result.par, result.exact, density, wins, challenge,
-                  st.slides, st.bounces, st.repeated, st.automatic, -1, -1, -1, -1)
-      if let m = mech {
-        l.used_mirrors = m.used_mirrors
-        l.used_springs = m.used_springs
-        l.manual_mirrors = m.manual_mirrors
-        l.manual_springs = m.manual_springs
+      l.* = Level(b.*, result.par, result.exact, density, wins, challenge,
+        st.slides, st.bounces, st.repeated, st.automatic, -1, -1, -1, -1)
+      l.board.plan = result.plan
+      if mech != none {
+        l.used_mirrors = mech.used_mirrors
+        l.used_springs = mech.used_springs
+        l.manual_mirrors = mech.manual_mirrors
+        l.manual_springs = mech.manual_springs
       }
       // into the spare buffer, which then holds the best; the other becomes the spare
       best = keep_level(l, spare)
-      spare = if spare.ptr == keep_a as [*]mut i32 { keep_b } else { keep_a }
+      (spare, other) = (other, spare)
       best_wins = wins
       best_challenge = challenge
       best_coverage = density
@@ -550,16 +510,10 @@ export func grid_generate(s: *Spec) -> ?*Level {
     defer reset(scope)
     let wants_core = d >= 60.0 && attempt % 2 == 0
     let cand = woven(s.hex, w, height, d, r, style, colossal, mirror_count, wants_core)
-    if spinner_count > 0 {
-      if let b = cand {
-        if geo(b.*).valid() {
-          cand = add_spinners(b, r, spinner_count)
-        }
-      }
+    if spinner_count > 0 && cand != none && geo(cand.*).valid() {
+      cand = add_spinners(cand, r, spinner_count)
     }
-    if let b = cand {
-      break when measure(b, attempt as i32)
-    }
+    break when cand != none && measure(cand, attempt as i32)
   }
   return none when best.len == 0
   out.* = read_level(best)
@@ -574,7 +528,7 @@ export func grid_generate(s: *Spec) -> ?*Level {
 test "mirrors keep off the edge and off each other" {
   let scope = mark()
   defer reset(scope)
-  let avoid = zeroed_n(u8, 100)
+  let avoid = zeroed_n(bool, 100)
   let ms = place_mirrors(false, 10, 10, 6, rng(7), avoid)
   assert ms.len > 0 && ms.len <= 6
   for i, m in ms {
@@ -596,13 +550,10 @@ test "a small square level, kept as words" {
   defer reset(scope)
   let s = alloc_one(Spec)
   s.* = Spec(false, 6, 6, 30.0, false, false, "TEST", false, 0, 0, false)
-  if let l = grid_generate(s) {
-    assert l.board.w == 6 && l.board.h == 6 && l.board.ropes.len >= 2
-    assert l.par >= 1 && l.coverage >= 0.8 && l.wins >= 0.0 && l.wins <= 1.0
-    assert l.used_mirrors == -1  // no mechanics
-    let g = geo(l.board)
-    assert g.valid() && g.replay_plan(l.board.plan).solved
-  } else {
-    assert false
-  }
+  let l = grid_generate(s)
+  assert l != none && l.board.w == 6 && l.board.h == 6 && l.board.ropes.len >= 2
+  assert l.par >= 1 && l.coverage >= 0.8 && l.wins >= 0.0 && l.wins <= 1.0
+  assert l.used_mirrors == -1  // no mechanics
+  let g = geo(l.board)
+  assert g.valid() && g.replay_plan(l.board.plan).solved
 }
