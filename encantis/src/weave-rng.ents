@@ -1,11 +1,11 @@
-// The square builder's draws (rng, below, chance, one_of, draws, trace_at, seed):
+// The square builder's draws (rng, below, chance, one_of, draws, seed):
 // every draw comes from the *mut Rng the caller passes (use_rng), the generator's
 // own, and goes on in its sequence. random.ents counts these draws as it counts all
 // others; this file also counts them from use_rng on, and with trace_sites(true)
 // records each draw's site and bound, to find where a build and the JS's part.
 //
-// A draw's `site` is the number of its call site in weave.ents (1 to 23) and `n` the bound of a below or the sum of a weighted pick (0 otherwise). Neither
-// changes the draw.
+// A draw's `site` is the number of its call site in weave.ents (1 to 23) and `n` the
+// bound of a below or the sum of a weighted pick (0 otherwise). Neither changes the draw.
 
 import "./random" (
   "Rng" "next"
@@ -30,15 +30,13 @@ export func seed(s: u32) {
   use_rng(own)
 }
 
-// Whether to record each draw's site and bound (trace_at() is where they are).
-export func trace_sites(on: bool) {
+// Whether to record each draw's site and bound, in tracebuf.
+func trace_sites(on: bool) {
   tracing = on
 }
 
 // How many draws since use_rng.
 export func draws() -> u32 => count
-
-export func trace_at() -> u32 => tracebuf as u32
 
 // Inline: its two callers are smaller with its body written into them than
 // with a call.
